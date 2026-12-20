@@ -267,6 +267,7 @@ def check_json() -> None:
 
 
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ISO_TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 PROGRAM_SEMASA_STATUS = {"belum_mula", "aktif", "selesai"}
 PROGRAM_SLOT_STATUS = {"dijadualkan", "semasa", "selesai", "ditunda"}
 PROGRAM_LAPORAN_STATUS = {"belum", "draf", "disahkan"}
@@ -278,6 +279,7 @@ PROGRAM_FIELDS = (
     ("lokasi", "lokasi"),
     ("tarikh_mula", "tarikh"),
     ("tarikh_tamat", "tarikh_tamat"),
+    ("masa_mula", "masa_mula"),
 )
 
 
@@ -289,6 +291,10 @@ def valid_iso_date(value: object) -> bool:
     except ValueError:
         return False
     return True
+
+
+def valid_iso_time(value: object) -> bool:
+    return isinstance(value, str) and bool(ISO_TIME_RE.fullmatch(value))
 
 
 def check_program_image(source: str, image: object) -> None:
@@ -341,6 +347,10 @@ def check_programs(parsed: dict[Path, object]) -> None:
             errors.append(f"data/aktiviti.json: folder '{folder}' mesti sama dengan slug '{slug}'")
         if entry.get("anyflipQr") is not None:
             check_program_image(f"data/aktiviti.json ({slug})", entry["anyflipQr"])
+        if entry.get("masa_mula") not in (None, "") and not valid_iso_time(entry.get("masa_mula")):
+            errors.append(
+                f"data/aktiviti.json ({slug}): 'masa_mula' mesti masa HH:mm yang sah: {entry.get('masa_mula')!r}"
+            )
 
     for folder in sorted(p for p in PROGRAM_DIR.iterdir() if p.is_dir()):
         if folder.name.startswith(("_", ".")):
@@ -373,6 +383,10 @@ def check_programs(parsed: dict[Path, object]) -> None:
                 value = program.get(field)
                 if value not in (None, "") and not valid_iso_date(value):
                     errors.append(f"{base}/program.json: '{field}' mesti tarikh YYYY-MM-DD yang sah: {value!r}")
+            if program.get("masa_mula") not in (None, "") and not valid_iso_time(program.get("masa_mula")):
+                errors.append(
+                    f"{base}/program.json: 'masa_mula' mesti masa HH:mm yang sah: {program.get('masa_mula')!r}"
+                )
             mula = program.get("tarikh_mula")
             tamat = program.get("tarikh_tamat")
             if valid_iso_date(mula) and tamat not in (None, ""):

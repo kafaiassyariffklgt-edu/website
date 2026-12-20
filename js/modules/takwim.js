@@ -214,13 +214,25 @@ function programAkanDatang(items, today) {
   return items.filter((item) => item.status === 'disahkan' && item.tarikh_tamat >= today);
 }
 
+const CORAK_MASA = /^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/;
+
+function sasaranMula(item) {
+  const tarikh = String(item?.tarikh || '');
+  if (!pecahTarikh(tarikh)) return NaN;
+  const masa =
+    typeof item.masa_mula === 'string' && CORAK_MASA.test(item.masa_mula)
+      ? item.masa_mula
+      : '00:00';
+  const masaPenuh = masa.length === 5 ? `${masa}:00` : masa;
+  return Date.parse(`${tarikh}T${masaPenuh}+08:00`);
+}
+
 function kiraDetik(masa, item) {
   if (!masa || !item) return '';
   const today = masa.tarikh;
-  if (today < item.tarikh) {
-    const sasaran = Date.parse(`${item.tarikh}T00:00:00+08:00`);
-    const sekarang = Date.parse(masa.tepatPada);
-    if (Number.isNaN(sasaran) || Number.isNaN(sekarang)) return '';
+  const sasaran = sasaranMula(item);
+  const sekarang = Date.parse(masa.tepatPada);
+  if (Number.isFinite(sasaran) && Number.isFinite(sekarang) && sekarang < sasaran) {
     const bakiSaat = Math.max(0, Math.floor((sasaran - sekarang) / 1000));
     const hari = Math.floor(bakiSaat / 86400);
     const jam = Math.floor((bakiSaat % 86400) / 3600);

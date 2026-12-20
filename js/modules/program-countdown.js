@@ -111,6 +111,34 @@ function formatTarikhJulat(mula, tamat) {
   return `${a.hari} ${BULAN[a.bulan - 1]} ${a.tahun} - ${b.hari} ${BULAN[b.bulan - 1]} ${b.tahun}`;
 }
 
+const CORAK_MASA = /^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/;
+
+/**
+ * Waktu mula program dalam milisaat (waktu Malaysia).
+ * Guna medan pilihan `masa_mula` (HH:mm); jika tiada, jatuh pada 00:00.
+ */
+function sasaranMula(item) {
+  const tarikh = String(item?.tarikh || '');
+  if (!pecahTarikh(tarikh)) return NaN;
+  const masa =
+    typeof item.masa_mula === 'string' && CORAK_MASA.test(item.masa_mula)
+      ? item.masa_mula
+      : '00:00';
+  const masaPenuh = masa.length === 5 ? `${masa}:00` : masa;
+  return Date.parse(`${tarikh}T${masaPenuh}+08:00`);
+}
+
+function fasaPada(masa, item) {
+  if (!masa || !item) return 'akan-datang';
+  const sasaran = sasaranMula(item);
+  const sekarang = Date.parse(masa.tepatPada);
+  if (Number.isFinite(sasaran) && Number.isFinite(sekarang) && sekarang < sasaran) {
+    return 'akan-datang';
+  }
+  if (masa.tarikh <= item.tarikh_tamat) return 'sedang-berlangsung';
+  return 'selepas';
+}
+
 /**
  * Kiraan detik kepada program.
  * @returns {{penuh: string, ringkas: string, fasa: 'akan-datang'|'sedang-berlangsung'|'selepas'}}
@@ -121,12 +149,9 @@ function kiraDetik(masa, item) {
     return { penuh: '', ringkas: '', fasa: 'akan-datang' };
   }
 
-  if (today < item.tarikh) {
-    const sasaran = Date.parse(`${item.tarikh}T00:00:00+08:00`);
-    const sekarang = Date.parse(masa.tepatPada);
-    if (Number.isNaN(sasaran) || Number.isNaN(sekarang)) {
-      return { penuh: '', ringkas: '', fasa: 'akan-datang' };
-    }
+  const sasaran = sasaranMula(item);
+  const sekarang = Date.parse(masa.tepatPada);
+  if (Number.isFinite(sasaran) && Number.isFinite(sekarang) && sekarang < sasaran) {
     const sisa = Math.max(0, Math.floor((sasaran - sekarang) / 1000));
     const hari = Math.floor(sisa / 86400);
     const jam = Math.floor((sisa % 86400) / 3600);
@@ -210,7 +235,7 @@ export async function initProgramCountdown() {
   let hariDipapar = '';
   let kunciTerdekat = '';
 
-  function renderSenarai(akan, today) {
+  function renderSenarai(akan, masa) {
     if (!els.list) return;
     if (!akan.length) {
       els.list.innerHTML =
@@ -224,9 +249,7 @@ export async function initProgramCountdown() {
       dipapar
         .map((item, index) => {
           const url = pautanProgram(item);
-          const sedang =
-            item.tarikh <= today && today <= item.tarikh_tamat;
-          const fasa = sedang ? 'sedang-berlangsung' : 'akan-datang';
+          const fasa = fasaPada(masa, item);
           return `<li class="programbar__item" data-fasa="${fasa}">
           <span class="programbar__item-top">
             <time class="programbar__item-date" datetime="${esc(item.tarikh)}">${esc(
@@ -255,7 +278,15 @@ export async function initProgramCountdown() {
 
     if (today !== hariDipapar) {
       hariDipapar = today;
-      renderSenarai(akan, today);
+      renderSenarai(akan, masa);
+    }
+    if (els.list) {
+      els.list.querySelectorAll('.programbar__item').forEach((li, index) => {
+        const item = akan[index];
+        if (!item) return;
+        const fasa = fasaPada(masa, item);
+        if (li.dataset.fasa !== fasa) li.dataset.fasa = fasa;
+      });
     }
 
     if (terdekat) {
