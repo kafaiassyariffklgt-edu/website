@@ -21,6 +21,7 @@ const BASE_MENU = [
           { label: 'Profil & sejarah', href: '/pages/tentang.html' },
           { label: 'Statistik sekolah', href: '/pages/tentang.html#statistik' },
           { label: 'Prasarana', href: '/pages/prasarana.html' },
+          { label: 'AJK terdahulu 2012-2014', href: '/pages/tentang.html#sejarah-ajk' },
         ],
       },
       {
@@ -36,10 +37,6 @@ const BASE_MENU = [
   {
     label: 'Kepimpinan',
     href: '/pages/kepimpinan.html',
-    sub: [
-      { label: 'Kepimpinan semasa', href: '/pages/kepimpinan.html' },
-      { label: 'Jawatankuasa terdahulu 2012–2014', href: '/pages/kepimpinan.html#sejarah-ajk' },
-    ],
   },
   {
     label: 'Program',

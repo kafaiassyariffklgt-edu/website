@@ -233,7 +233,8 @@ node --input-type=module --check < js/main.js
   disiplin atau komunikasi tidak disimpan dalam folder awam.
 - Nama Guru Besar, GPK, guru dan guru ganti diambil daripada papan pergerakan guru serta
   rekod sekolah. Status kehadiran, cuti dan maklumat peribadi guru tidak disiarkan. Senarai
-  AJK 2012–2014 ialah rekod sejarah daripada blog Masjid As-Syarif dan bukan struktur semasa.
+  AJK 2012-2014 (arkib di halaman Tentang) ialah rekod sejarah daripada blog Masjid As-Syarif
+  dan bukan struktur semasa.
 - Tarikh penubuhan “sekitar 2000” dan bangunan sendiri “2007” masih memerlukan pengesahan
   pihak sekolah.
 - Rekod SIMPENI menyenaraikan aliran Tahfiz, tetapi strukturnya belum disahkan; halaman
