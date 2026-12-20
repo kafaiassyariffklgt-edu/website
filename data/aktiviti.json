@@ -18,7 +18,6 @@
     "tajuk": "Majlis Khatam",
     "kategori": "Majlis",
     "status": "disahkan",
-    "sorotan": 1,
     "laporan": "pages/program.html?slug=majlis-khatam-2026",
     "ringkas": "Majlis khatam bacaan Al-Quran murid, selepas raptai pada 16 November 2026.",
     "caption": "Majlis Khatam merupakan program rasmi dalam kalendar sekolah. Butiran masa, tempat dan kehadiran belum disahkan dalam data awam.",
@@ -148,8 +147,17 @@
     "tajuk": "HKM",
     "kategori": "Majlis",
     "status": "disahkan",
+    "sorotan": 1,
+    "laporan": "pages/program.html?slug=hkm-2026",
     "ringkas": "Program HKM mengikut kalendar sekolah.",
     "caption": "Program HKM. Butiran penuh belum disahkan dalam data awam.",
+    "gambar": [
+      {
+        "src": "assets/img/sorotan/hkm-2026.svg",
+        "alt": "Poster grafik HKM 2026 dengan lencana KAFAI As-Syariff Telok Datok.",
+        "kapsyen": "Poster grafik HKM 2026 — KAFAI As-Syariff Telok Datok."
+      }
+    ],
     "sumber": "Kalendar program sekolah (data awam).",
     "folder": "hkm-2026"
   },
