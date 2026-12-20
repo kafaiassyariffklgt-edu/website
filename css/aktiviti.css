@@ -1756,6 +1756,128 @@
   margin-top: 0.7rem;
 }
 
+/* Slaid dokumentasi program (laporan) */
+.slaid-galeri {
+  margin-top: 0.7rem;
+}
+
+.slaid-galeri__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-bg-alt);
+  box-shadow: var(--elev-1);
+}
+
+.slaid-galeri__track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.slaid-galeri__track::-webkit-scrollbar { display: none; }
+
+.slaid-galeri__track:focus-visible {
+  outline: 3px solid var(--c-gold);
+  outline-offset: -3px;
+}
+
+.slaid-galeri__slaid {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.slaid-galeri__slaid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--c-bg-alt);
+  object-fit: contain;
+}
+
+.slaid-galeri__slaid figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.6rem 1rem 0.8rem;
+  background: linear-gradient(to top, rgba(4, 30, 18, 0.82), rgba(4, 30, 18, 0));
+  color: #fff;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.slaid-galeri__nav {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--c-primary-dark);
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  transform: translateY(-50%);
+  transition:
+    background-color var(--t-color) var(--ease-out),
+    color var(--t-color) var(--ease-out),
+    opacity var(--t-color) var(--ease-out);
+}
+
+.slaid-galeri__nav--prev { left: 0.75rem; }
+.slaid-galeri__nav--next { right: 0.75rem; }
+
+.slaid-galeri__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slaid-galeri__nav:not(:disabled):hover { background: var(--c-primary); color: #fff; }
+}
+
+.slaid-galeri__nav:focus-visible {
+  outline: 3px solid var(--c-gold);
+  outline-offset: 2px;
+}
+
+.slaid-galeri__bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.55rem;
+}
+
+.slaid-galeri__kira {
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .slaid-galeri__slaid img { aspect-ratio: 1 / 1; }
+  .slaid-galeri__slaid figcaption { padding: 2rem 0.7rem 0.6rem; font-size: 0.76rem; }
+  .slaid-galeri__nav { width: 38px; height: 38px; }
+  .slaid-galeri__nav--prev { left: 0.4rem; }
+  .slaid-galeri__nav--next { right: 0.4rem; }
+}
+
 /* --------------------------------------------------------------------------
    Galeri & kandungan sampingan (program tanpa folder / AnyFlip)
    -------------------------------------------------------------------------- */

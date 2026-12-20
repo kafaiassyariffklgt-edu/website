@@ -1,11 +1,91 @@
 {
   "slug": "lawatan-2026",
-  "tajuk": "Lawatan",
+  "tajuk": "Lawatan Sambil Belajar 2026",
   "kategori": "Aktiviti",
-  "ringkas": "Lawatan sekolah mengikut kalendar program.",
-  "pengenalan": "Program lawatan. Destinasi dan butiran lain belum disahkan dalam data awam.",
+  "ringkas": "Lawatan sambil belajar sehari ke Tasik Shah Alam, AIWEC I-City Shah Alam, Masjid Negeri Shah Alam dan Kilang Coklat Beryl's.",
+  "pengenalan": "Lawatan sambil belajar sehari bagi murid KAFA Integrasi As-Syariff Telok Datok pada Isnin, 7 Disember 2026. Rombongan berkumpul di sekolah pada 8.00 pagi dan mengikuti aturcara ke Tasik Shah Alam untuk sarapan pagi dan Mini Santai Picnic, AIWEC I-City Shah Alam, Masjid Negeri Shah Alam untuk makan tengah hari dan solat, serta Kilang Coklat Beryl's di Sri Kembangan sebelum kembali ke sekolah pada waktu petang.",
   "tarikh_mula": "2026-12-07",
   "tarikh_tamat": "2026-12-07",
+  "masa": "8.00 pagi - 6.30 petang",
+  "lokasi": "Tasik Shah Alam, AIWEC I-City, Masjid Negeri Shah Alam & Beryl's",
+  "penganjur": "KAFA Integrasi As-Syariff Telok Datok",
+  "sasaran": "Murid KAFA Integrasi As-Syariff Telok Datok",
   "status": "disahkan",
-  "sumber": "Kalendar program sekolah (data awam)."
+  "tindakan": [
+    "Berkumpul di sekolah pada 8.00 pagi; jangan terlalu awal sampai di sekolah.",
+    "Murid digalakkan membawa sarapan pagi ringkas untuk acara Mini Santai Picnic.",
+    "Memakai baju T-shirt sekolah KAFA (bawa baju spare).",
+    "Memakai tudung putih (bawa spare tudung hitam).",
+    "Memakai kasut sukan atau kasut sekolah.",
+    "Membawa duit belanja yang mencukupi dan memadai.",
+    "Membawa telefon bimbit atas tanggungjawab sendiri.",
+    "Murid perempuan wajib membawa telekung dan memakai stokin."
+  ],
+  "tentatif": [
+    {
+      "hari": 1,
+      "tarikh": "2026-12-07",
+      "tajuk": "Isnin, 7 Disember 2026",
+      "item": [
+        {
+          "masa": "8.00 pagi",
+          "tajuk": "Berkumpul di sekolah",
+          "butiran": [
+            "Jangan terlalu awal sampai di sekolah."
+          ],
+          "jenis": "rutin"
+        },
+        {
+          "masa": "9.00 pagi",
+          "tajuk": "Tiba di Tasik Shah Alam",
+          "butiran": [
+            "Mini Santai Picnic",
+            "Sarapan pagi",
+            "Bergambar"
+          ],
+          "jenis": "makan"
+        },
+        {
+          "masa": "10.00 pagi",
+          "tajuk": "Tiba di AIWEC I-City Shah Alam",
+          "jenis": "lawatan"
+        },
+        {
+          "masa": "12.30 tengah hari",
+          "tajuk": "Bertolak ke Masjid Negeri Shah Alam",
+          "butiran": [
+            "Makan tengah hari",
+            "Solat tengah hari"
+          ],
+          "jenis": "ibadah"
+        },
+        {
+          "masa": "2.30 petang",
+          "tajuk": "Tiba di Kilang Coklat Beryl's, Sri Kembangan",
+          "jenis": "lawatan"
+        },
+        {
+          "masa": "5.00 petang",
+          "tajuk": "Bertolak pulang ke sekolah",
+          "jenis": "perjalanan"
+        },
+        {
+          "masa": "6.30 petang",
+          "tajuk": "Tiba di sekolah",
+          "jenis": "perjalanan"
+        }
+      ]
+    }
+  ],
+  "tentatif_nota": "Semua masa yang dijadualkan bergantung kepada faktor cuaca dan keadaan trafik semasa.",
+  "nota": "Halaman ini memaparkan maklumat program dan dokumentasi bergambar sahaja. Tiada nama, nombor kad pengenalan, markah atau rekod kehadiran murid dipaparkan.",
+  "dikemaskini": "2026-12-20",
+  "sumber": "Tentatif Program Lawatan, KAFA Integrasi As-Syariff Telok Datok (7 Disember 2026).",
+  "gambar": [
+    {
+      "src": "assets/img/program/lawatan-2026/cover-lawatan-2026.webp",
+      "alt": "Rombongan murid KAFA Integrasi As-Syariff Telok Datok bergambar di ruang pameran AIWEC I-City Shah Alam.",
+      "kapsyen": "Lawatan sambil belajar 2026 di AIWEC I-City Shah Alam."
+    }
+  ]
 }

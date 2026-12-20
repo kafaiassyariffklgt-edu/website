@@ -553,6 +553,111 @@ function detailGallery(gambar) {
   </div>`;
 }
 
+function galeriSlaid(imej) {
+  const senarai = Array.isArray(imej) ? imej : [];
+  if (!senarai.length) return '';
+  if (senarai.length === 1) {
+    const satu = senarai[0];
+    return `<div class="activity-gallery report-gallery"><figure>
+      <img src="${esc(satu.url)}" alt="${esc(satu.alt)}" loading="eager" decoding="async">
+      ${satu.kapsyen ? `<figcaption>${esc(satu.kapsyen)}</figcaption>` : ''}
+    </figure></div>`;
+  }
+
+  const jumlah = senarai.length;
+  const slaid = senarai
+    .map(
+      (g, index) => `<figure class="slaid-galeri__slaid" role="group" aria-roledescription="slaid" aria-label="${index + 1} daripada ${jumlah}">
+        <img src="${esc(g.url)}" alt="${esc(g.alt)}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
+        ${g.kapsyen ? `<figcaption>${esc(g.kapsyen)}</figcaption>` : ''}
+      </figure>`
+    )
+    .join('');
+
+  return `<div class="slaid-galeri" data-slaid>
+    <div class="slaid-galeri__frame">
+      <div class="slaid-galeri__track" tabindex="0" aria-label="Slaid dokumentasi program (${jumlah} gambar)">${slaid}</div>
+      <button type="button" class="slaid-galeri__nav slaid-galeri__nav--prev" data-slaid-prev aria-label="Gambar sebelumnya">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="slaid-galeri__nav slaid-galeri__nav--next" data-slaid-next aria-label="Gambar seterusnya">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="slaid-galeri__bar">
+      <span class="slaid-galeri__kira" aria-live="polite" data-slaid-kira>1 / ${jumlah}</span>
+    </div>
+  </div>`;
+}
+
+function initSlaidGaleri(akar) {
+  if (!akar) return;
+  akar.querySelectorAll('[data-slaid]').forEach((hos) => {
+    if (hos.dataset.siap === 'true') return;
+    hos.dataset.siap = 'true';
+
+    const trek = hos.querySelector('.slaid-galeri__track');
+    const slaid = trek ? Array.from(trek.children) : [];
+    if (!trek || slaid.length < 2) return;
+
+    const kira = hos.querySelector('[data-slaid-kira]');
+    const sebelum = hos.querySelector('[data-slaid-prev]');
+    const selepas = hos.querySelector('[data-slaid-next]');
+    const kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let indeks = 0;
+    let rafMenunggu = false;
+
+    const kemasKini = () => {
+      if (kira) kira.textContent = `${indeks + 1} / ${slaid.length}`;
+      if (sebelum) sebelum.disabled = indeks <= 0;
+      if (selepas) selepas.disabled = indeks >= slaid.length - 1;
+    };
+
+    const pergiKe = (n) => {
+      indeks = Math.max(0, Math.min(slaid.length - 1, n));
+      trek.scrollTo({
+        left: indeks * trek.clientWidth,
+        behavior: kurangGerak.matches ? 'auto' : 'smooth',
+      });
+      kemasKini();
+    };
+
+    trek.addEventListener(
+      'scroll',
+      () => {
+        if (rafMenunggu) return;
+        rafMenunggu = true;
+        requestAnimationFrame(() => {
+          rafMenunggu = false;
+          const baru = Math.round(trek.scrollLeft / Math.max(trek.clientWidth, 1));
+          if (baru !== indeks && baru >= 0 && baru < slaid.length) {
+            indeks = baru;
+            kemasKini();
+          }
+        });
+      },
+      { passive: true }
+    );
+
+    sebelum?.addEventListener('click', () => pergiKe(indeks - 1));
+    selepas?.addEventListener('click', () => pergiKe(indeks + 1));
+    trek.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        pergiKe(indeks - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        pergiKe(indeks + 1);
+      }
+    });
+    window.addEventListener('resize', () => {
+      trek.scrollTo({ left: indeks * trek.clientWidth, behavior: 'auto' });
+    });
+
+    kemasKini();
+  });
+}
+
 function anyflipButton(model) {
   if (!model.anyflipUrl) return '';
   const kapsyen = model.anyflipKapsyen || 'Buku program dalam pembaca AnyFlip.';
@@ -912,14 +1017,7 @@ function renderSelepas(model, today) {
       ? `<p class="report-text">${esc(dok.ringkasan)}</p>`
       : '',
     gambar.length
-      ? `<div class="activity-gallery report-gallery">${gambar
-          .map(
-            (g) => `<figure>
-              <img src="${esc(g.url)}" alt="${esc(g.alt)}" loading="lazy" decoding="async">
-              ${g.kapsyen ? `<figcaption>${esc(g.kapsyen)}</figcaption>` : ''}
-            </figure>`
-          )
-          .join('')}</div>`
+      ? galeriSlaid(gambar)
       : '',
   ].join('');
 
@@ -1212,6 +1310,7 @@ export async function initAktiviti() {
     const folder = item.folder ? await loadFolderProgram(item.folder) : null;
     const model = binaModel(item, folder);
     detail.innerHTML = renderDetail(model);
+    initSlaidGaleri(detail);
     kemasKiniHero(model);
     detail.setAttribute('aria-busy', 'false');
     return;

@@ -1,25 +1,327 @@
 {
-  "status": "belum",
-  "dikemaskini": "2026-12-07",
-  "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+  "status": "disahkan",
+  "dikemaskini": "2026-12-20",
+  "catatan": "Laporan akhir berdasarkan tentatif program dan dokumentasi bergambar Lawatan Sambil Belajar 2026.",
   "laporan": {
-    "ringkasan": "",
-    "metrik": [],
-    "hasil": [],
-    "dapatan": []
+    "ringkasan": "Lawatan sambil belajar sehari telah diadakan pada Isnin, 7 Disember 2026. Rombongan bertolak dari sekolah pada waktu pagi dan mengikuti aturcara ke Tasik Shah Alam untuk sarapan pagi serta Mini Santai Picnic, AIWEC I-City Shah Alam, Masjid Negeri Shah Alam untuk makan tengah hari dan solat, serta Kilang Coklat Beryl's di Sri Kembangan sebelum pulang ke sekolah pada waktu petang.",
+    "metrik": [
+      {
+        "label": "Hari",
+        "nilai": "1"
+      },
+      {
+        "label": "Lokasi utama",
+        "nilai": "4"
+      },
+      {
+        "label": "Tarikh",
+        "nilai": "7 Dis 2026"
+      }
+    ],
+    "hasil": [
+      "Murid menyertai Mini Santai Picnic dan menikmati sarapan pagi di Tasik Shah Alam.",
+      "Murid melawat pameran AI, robotik dan teknologi interaktif di AIWEC I-City Shah Alam.",
+      "Rombongan singgah di Masjid Negeri Shah Alam untuk makan tengah hari dan solat.",
+      "Murid diberi pendedahan kepada proses pembuatan coklat melalui lawatan ke Kilang Coklat Beryl's, Sri Kembangan."
+    ],
+    "dapatan": [
+      "Pembelajaran tidak formal melalui lawatan membantu murid mengaitkan ilmu dengan pengalaman sebenar di luar bilik darjah.",
+      "Aktiviti di AIWEC I-City Shah Alam dan Kilang Coklat Beryl's memberi pendedahan kepada teknologi, inovasi dan proses pengeluaran tempatan."
+    ]
   },
   "dokumentasi": {
-    "ringkasan": "",
-    "gambar": []
+    "ringkasan": "Dokumentasi bergambar merangkumi 54 keping gambar sepanjang Lawatan Sambil Belajar 2026: pemergian dari sekolah, Mini Santai Picnic di Tasik Shah Alam, aktiviti di AIWEC I-City Shah Alam, serta kunjungan ke Kilang Coklat Beryl's di Sri Kembangan. Gambar dipaparkan dalam slaid mengikut urutan perjalanan tanpa nama atau maklumat peribadi murid.",
+    "gambar": [
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-01.webp",
+        "alt": "Murid-murid dan guru KAFA Integrasi As-Syariff Telok Datok bergambar di hadapan bas persiaran sebelum bertolak dari sekolah.",
+        "kapsyen": "Pemergian rombongan dari sekolah pada 8.06 pagi, 7 Disember 2026."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-02.webp",
+        "alt": "Seorang murid melambai ke arah kamera dari tempat duduk bas persiaran ketika perjalanan bermula.",
+        "kapsyen": "Perjalanan bermula: murid-murid di dalam bas persiaran."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-03.webp",
+        "alt": "Murid-murid perempuan duduk di dalam bas persiaran sepanjang perjalanan ke Tasik Shah Alam.",
+        "kapsyen": "Suasana di dalam bas sepanjang perjalanan ke lokasi pertama."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-04.webp",
+        "alt": "Dua orang murid lelaki di bahagian hadapan bas persiaran dengan murid lain di belakang.",
+        "kapsyen": "Murid-murid di dalam bas sepanjang perjalanan pagi."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-05.webp",
+        "alt": "Murid-murid perempuan menikmati sarapan pagi secara berkumpulan di Tasik Shah Alam.",
+        "kapsyen": "Mini Santai Picnic: sarapan pagi murid perempuan di Tasik Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-06.webp",
+        "alt": "Murid perempuan duduk dalam bulatan menikmati sarapan semasa Mini Santai Picnic di Tasik Shah Alam.",
+        "kapsyen": "Sarapan pagi secara berkumpulan di tepi Tasik Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-07.webp",
+        "alt": "Murid-murid perempuan menikmati juadah sarapan di bawah pokok berhampiran Tasik Shah Alam.",
+        "kapsyen": "Suasana Mini Santai Picnic di Tasik Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-08.webp",
+        "alt": "Murid-murid lelaki menikmati sarapan pagi di atas lantai simen semasa Mini Santai Picnic.",
+        "kapsyen": "Mini Santai Picnic: murid lelaki menikmati sarapan pagi."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-09.webp",
+        "alt": "Sekumpulan murid lelaki berehat dan menikmati sarapan di Tasik Shah Alam.",
+        "kapsyen": "Kebersamaan murid lelaki semasa sarapan pagi di Tasik Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-10.webp",
+        "alt": "Murid-murid lelaki bergambar sambil menikmati sarapan di Tasik Shah Alam.",
+        "kapsyen": "Murid lelaki di Mini Santai Picnic Tasik Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-11.webp",
+        "alt": "Gambar berkumpulan murid dan guru di pavilion Tasik Shah Alam dengan latar tasik.",
+        "kapsyen": "Gambar kenangan rombongan di Tasik Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-12.webp",
+        "alt": "Gambar dekat sekumpulan murid perempuan dan lelaki di pavilion Tasik Shah Alam.",
+        "kapsyen": "Gambar kenangan murid-murid di Tasik Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-13.webp",
+        "alt": "Rombongan murid dan guru bergambar bersama di pavilion Tasik Shah Alam.",
+        "kapsyen": "Gambar kenangan rombongan di pavilion Tasik Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-14.webp",
+        "alt": "Gambar berkumpulan rombongan Lawatan Sambil Belajar 2026 di Tasik Shah Alam.",
+        "kapsyen": "Seluruh rombongan bergambar sebelum meninggalkan Tasik Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-15.webp",
+        "alt": "Murid-murid beratur memasuki bangunan pameran AIWEC I-City Shah Alam.",
+        "kapsyen": "Ketibaan rombongan di AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-16.webp",
+        "alt": "Murid-murid perempuan mencuba aktiviti interaktif di meja biru AIWEC I-City Shah Alam.",
+        "kapsyen": "Aktiviti penerokaan robotik dan teknologi di AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-17.webp",
+        "alt": "Murid-murid perempuan belajar mengendalikan peranti robotik di AIWEC I-City Shah Alam.",
+        "kapsyen": "Pembelajaran interaktif di stesen robotik AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-18.webp",
+        "alt": "Murid-murid lelaki mencuba robot kecil di meja aktiviti AIWEC I-City Shah Alam.",
+        "kapsyen": "Murid lelaki mencuba robotik di AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-19.webp",
+        "alt": "Sekumpulan murid lelaki berbincang sambil mengendalikan robot di AIWEC I-City Shah Alam.",
+        "kapsyen": "Aktiviti berkumpulan di stesen robotik AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-20.webp",
+        "alt": "Empat murid perempuan tersenyum sambil mencuba aktiviti robotik di AIWEC I-City Shah Alam.",
+        "kapsyen": "Keseronokan meneroka teknologi di AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-21.webp",
+        "alt": "Murid-murid lelaki memberi isyarat tangan sambil menikmati aktiviti di AIWEC I-City Shah Alam.",
+        "kapsyen": "Murid lelaki di stesen pembelajaran interaktif AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-22.webp",
+        "alt": "Murid-murid melambai dan tersenyum dari tempat duduk di dalam bas persiaran.",
+        "kapsyen": "Suasana ceria di dalam bas sepanjang perjalanan lawatan."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-23.webp",
+        "alt": "Murid-murid berjalan berkumpulan di sepanjang laluan berturap berhampiran kolam.",
+        "kapsyen": "Murid-murid bergerak ke lokasi aktiviti seterusnya."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-24.webp",
+        "alt": "Seorang murid lelaki memberi isyarat ibu jari di hadapan patung robot di AIWEC I-City Shah Alam.",
+        "kapsyen": "Gambar kenangan bersama patung robot di AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-25.webp",
+        "alt": "Gambar berkumpulan murid dan guru di ruang pameran AIWEC I-City Shah Alam.",
+        "kapsyen": "Gambar kenangan rombongan di AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-26.webp",
+        "alt": "Rombongan Lawatan Sambil Belajar 2026 bergambar di ruang pameran teknologi AIWEC I-City Shah Alam.",
+        "kapsyen": "Gambar berkumpulan di ruang pameran AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-27.webp",
+        "alt": "Murid-murid dan fasilitator memerhati demonstrasi robot di atas gelanggang kecil di AIWEC I-City Shah Alam.",
+        "kapsyen": "Demonstrasi robotik di AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-28.webp",
+        "alt": "Murid-murid mencuba robot di gelanggang bercorak laluan di AIWEC I-City Shah Alam.",
+        "kapsyen": "Aktiviti robotik dan pemprograman di AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-29.webp",
+        "alt": "Murid-murid lelaki memerhatikan robot bergerak di atas gelanggang aktiviti AIWEC I-City Shah Alam.",
+        "kapsyen": "Murid-murid memberi tumpuan semasa aktiviti robotik di AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-30.webp",
+        "alt": "Robot kecil di atas gelanggang bercorak diawasi oleh murid-murid di AIWEC I-City Shah Alam.",
+        "kapsyen": "Ujian robot di gelanggang aktiviti AIWEC I-City Shah Alam."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-31.webp",
+        "alt": "Dua orang murid lelaki menikmati juadah di meja luar berhampiran jalan raya.",
+        "kapsyen": "Juadah disediakan untuk murid di kawasan Kilang Coklat Beryl's, Sri Kembangan."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-32.webp",
+        "alt": "Murid-murid lelaki menikmati juadah di bangku luar sambil berbual.",
+        "kapsyen": "Waktu rehat dan juadah di Kilang Coklat Beryl's, Sri Kembangan."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-33.webp",
+        "alt": "Tiga orang murid lelaki menikmati juadah di bangku simen berhampiran jalan.",
+        "kapsyen": "Murid-murid berehat sambil menikmati juadah di Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-34.webp",
+        "alt": "Murid-murid lelaki berkumpul di bangku batu sambil menikmati juadah.",
+        "kapsyen": "Suasana rehat murid-murid di perkarangan Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-35.webp",
+        "alt": "Dua orang murid lelaki bergambar sambil memegang beg cenderamata di dalam premis Beryl's.",
+        "kapsyen": "Murid-murid membawa beg cenderamata selepas lawatan di Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-36.webp",
+        "alt": "Sekumpulan murid bergambar bersama beg cenderamata Beryl's di ruang menunggu.",
+        "kapsyen": "Gambar kenangan murid-murid dengan beg cenderamata di Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-37.webp",
+        "alt": "Dua murid lelaki tersenyum sambil memegang beg Beryl's di ruang masuk galeri.",
+        "kapsyen": "Murid-murid di pintu masuk galeri Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-38.webp",
+        "alt": "Gambar berkumpulan murid dan guru di perkarangan Kilang Coklat Beryl's dengan latar pokok rimbun.",
+        "kapsyen": "Gambar kenangan rombongan di perkarangan Kilang Coklat Beryl's, Sri Kembangan."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-39.webp",
+        "alt": "Rombongan bergambar bersama beg cenderamata di hadapan bangunan Kilang Coklat Beryl's.",
+        "kapsyen": "Gambar berkumpulan di perkarangan Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-40.webp",
+        "alt": "Gambar berkumpulan seluruh rombongan Lawatan Sambil Belajar 2026 di Kilang Coklat Beryl's.",
+        "kapsyen": "Seluruh rombongan bergambar di Kilang Coklat Beryl's, Sri Kembangan."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-41.webp",
+        "alt": "Gambar berkumpulan murid dan guru di bawah pokok di halaman Kilang Coklat Beryl's.",
+        "kapsyen": "Gambar kenangan terakhir di Kilang Coklat Beryl's sebelum pulang."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-42.webp",
+        "alt": "Murid-murid duduk di tangga kayu ruang taklimat galeri Kilang Coklat Beryl's.",
+        "kapsyen": "Menunggu sesi lawatan bermula di galeri Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-43.webp",
+        "alt": "Pemandu pelawat menerangkan proses penapisan coklat kepada murid-murid di galeri Beryl's.",
+        "kapsyen": "Penerangan proses pemprosesan coklat di galeri Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-44.webp",
+        "alt": "Murid-murid mendengar penerangan di sepanjang lorong pameran galeri Beryl's.",
+        "kapsyen": "Murid-murid mengikuti lawatan berpandu di galeri Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-45.webp",
+        "alt": "Murid-murid memerhati pameran bergambar di dinding galeri Kilang Coklat Beryl's.",
+        "kapsyen": "Lawatan berpandu di ruang pameran Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-46.webp",
+        "alt": "Seorang murid perempuan membaca paparan maklumat di galeri Kilang Coklat Beryl's.",
+        "kapsyen": "Murid-murid membaca maklumat pameran di galeri Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-47.webp",
+        "alt": "Murid-murid melihat paparan jenis coklat bersama pemandu pelawat di galeri Beryl's.",
+        "kapsyen": "Penerangan jenis coklat di galeri Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-48.webp",
+        "alt": "Rombongan murid bergerak melalui lorong pameran galeri Kilang Coklat Beryl's.",
+        "kapsyen": "Menyusuri lorong pameran kilang coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-49.webp",
+        "alt": "Murid-murid berjalan melepasi slaid penerangan proses pembuatan coklat di galeri.",
+        "kapsyen": "Murid-murid mengikuti aliran pameran pembuatan coklat di Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-50.webp",
+        "alt": "Murid-murid memerhati tayangan penerangan di ruang pameran Kilang Coklat Beryl's.",
+        "kapsyen": "Tayangan penerangan proses pembuatan coklat di galeri Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-51.webp",
+        "alt": "Seorang murid lelaki tersenyum ke arah kamera semasa lawatan galeri Beryl's.",
+        "kapsyen": "Suasana lawatan galeri Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-52.webp",
+        "alt": "Murid-murid melihat pameran artifak dan paparan maklumat di galeri Beryl's.",
+        "kapsyen": "Murid-murid meneroka pameran di galeri Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-53.webp",
+        "alt": "Murid-murid menonton paparan video di galeri Kilang Coklat Beryl's.",
+        "kapsyen": "Menonton paparan video di galeri Kilang Coklat Beryl's."
+      },
+      {
+        "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-54.webp",
+        "alt": "Murid-murid dan guru memberi tumpuan kepada tayangan di galeri Kilang Coklat Beryl's.",
+        "kapsyen": "Aktiviti akhir lawatan di galeri Kilang Coklat Beryl's."
+      }
+    ]
   },
   "rumusan": {
-    "perenggan": [],
+    "perenggan": [
+      "Lawatan sambil belajar 2026 menghimpunkan murid dan guru dalam pengalaman pembelajaran di luar sekolah. Setiap lokasi yang dikunjungi memberi pendedahan berbeza, daripada aktiviti santai dan kebersamaan di Tasik Shah Alam, penerokaan teknologi di AIWEC I-City Shah Alam, hingga pembelajaran tentang proses pembuatan coklat di Kilang Coklat Beryl's.",
+      "Dokumentasi ini direkodkan sebagai rujukan program sekolah. Tiada nama, nombor kad pengenalan, markah atau rekod kehadiran murid dipaparkan di laman awam."
+    ],
     "petikan": {
       "teks": "",
       "oleh": ""
     }
   },
-  "kelebihan": [],
-  "penambahbaikan": [],
+  "kelebihan": [
+    "Menggabungkan aktiviti luar bilik darjah dengan lawatan pendidikan ke pusat teknologi dan kilang.",
+    "Melibatkan murid secara aktif dalam aktiviti berkumpulan dan pameran interaktif.",
+    "Dokumentasi bergambar tersedia untuk rujukan sekolah dan ibu bapa."
+  ],
+  "penambahbaikan": [
+    "Masa perjalanan dan aktiviti boleh diselaraskan lagi dengan keadaan trafik dan cuaca semasa.",
+    "Dokumentasi bergambar dan video boleh dikumpulkan lebih awal selepas program untuk penerbitan laporan yang lebih lengkap."
+  ],
   "tindakan_susulan": []
 }
