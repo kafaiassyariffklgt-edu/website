@@ -47,7 +47,7 @@ Kunci dibaca daripada `.env`:
 
 ```dotenv
 NVIDIA_API_KEY=nvapi-...
-NVIDIA_MODEL=nvidia/nemotron-3-ultra-550b-a55b
+NVIDIA_MODEL=qwen/qwen4-35b-a3b
 CHAT_PROXY_PORT=8787
 ```
 

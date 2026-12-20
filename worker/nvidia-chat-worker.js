@@ -14,7 +14,7 @@
  * Pemboleh ubah biasa (wrangler.toml [vars]):
  *   SITE_ORIGIN        contoh: https://kafaiassyariffklgt-edu.github.io/website
  *   ALLOWED_ORIGINS    origin pelayar yang dibenarkan, dipisah koma
- *   MODEL              lalai: nvidia/nemotron-3-ultra-550b-a55b
+ *   MODEL              lalai: qwen/qwen4-35b-a3b
  *   TELEGRAM_ALLOWED_CHAT_IDS  pilihan; kosong bermaksud awam
  */
 import { LIMITS, buildMessages } from './prompt.mjs';
@@ -24,7 +24,7 @@ const CACHE_LAMAN_MS = 5 * 60 * 1000;
 const HAD_API_SEMINIT = 20;
 const HAD_TELEGRAM_SEMINIT = 8;
 const SEJARAH_TTL_MS = 60 * 60 * 1000;
-const MODEL_LALAI = 'nvidia/nemotron-3-ultra-550b-a55b';
+const MODEL_LALAI = 'qwen/qwen4-35b-a3b';
 
 const cacheLaman = { masa: 0, konteks: '', menu: [], salam: '', nota: '' };
 const hadApi = new Map();

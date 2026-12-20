@@ -9,7 +9,7 @@
  * pemboleh ubah persekitaran pelayan (.env atau Worker secret).
  */
 
-export const MODEL = 'nvidia/nemotron-3-ultra-550b-a55b';
+export const MODEL = 'qwen/qwen4-35b-a3b';
 export const API_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
 export const LIMITS = {

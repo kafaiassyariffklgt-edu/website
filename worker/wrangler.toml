@@ -4,7 +4,7 @@ compatibility_date = "2025-11-01"
 workers_dev = true
 
 [vars]
-MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
+MODEL = "qwen/qwen4-35b-a3b"
 
 # Tukar kepada URL laman sebenar (tanpa garis miring di hujung).
 # Untuk GitHub Pages projek: https://<akaun>.github.io/<repo>

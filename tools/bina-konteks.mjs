@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * bina-konteks.mjs — kemas kini fakta automatik dalam data/chatbot-kontekst.json
- * daripada data/sekolah.json dan data/statistik.json.
+ * bina-konteks.mjs - kemas kini fakta automatik dalam data/chatbot-kontekst.json
+ * daripada data/sekolah.json, data/statistik.json dan data/aktiviti.json.
  *
  * Mengapa: nombor dan alamat dahulu ditaip dua kali (laman dan konteks bot) dan
  * mudah tidak selaras. Kini fakta bertanda id di bawah dijana semula daripada
@@ -11,6 +11,7 @@
  *   identiti   <- sekolah.json
  *   hubungan   <- sekolah.json
  *   statistik  <- statistik.json
+ *   program    <- aktiviti.json
  *
  * Penggunaan:
  *   node tools/bina-konteks.mjs           tulis perubahan ke fail
@@ -25,12 +26,17 @@ const AKAR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FAIL = {
   sekolah: path.join(AKAR, 'data', 'sekolah.json'),
   statistik: path.join(AKAR, 'data', 'statistik.json'),
+  aktiviti: path.join(AKAR, 'data', 'aktiviti.json'),
   konteks: path.join(AKAR, 'data', 'chatbot-kontekst.json'),
 };
 
 const SEMAK_SAHAJA = process.argv.includes('--semak');
 
 const KATA_BILANGAN = { 1: 'satu', 2: 'dua', 3: 'tiga', 4: 'empat', 5: 'lima' };
+const BULAN = [
+  'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+  'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember',
+];
 
 async function bacaJson(laluan) {
   return JSON.parse(await readFile(laluan, 'utf8'));
@@ -85,6 +91,43 @@ const PENJANA = {
       asrama
     );
   },
+
+  program: ({ aktiviti }) => {
+    const rows = (Array.isArray(aktiviti) ? aktiviti : [])
+      .filter((i) => i && i.status === 'disahkan' && typeof i.tarikh === 'string' && i.tarikh)
+      .sort((a, b) => a.tarikh.localeCompare(b.tarikh) || String(a.id ?? '').localeCompare(String(b.id ?? '')));
+    const semuaTahun = [...new Set(rows.map((r) => r.tarikh.slice(0, 4)))].sort();
+    const tajuk = rows.length ? `Program ${semuaTahun.join('-')}` : 'Program sekolah';
+    if (!rows.length) {
+      return {
+        tajuk,
+        teks: 'Tiada program disahkan direkodkan dalam kalendar sekolah buat masa ini. Rujuk halaman Program untuk kemas kini.',
+      };
+    }
+    const kumpulan = [];
+    for (const row of rows) {
+      const akhir = kumpulan[kumpulan.length - 1];
+      if (akhir && akhir.tarikh === row.tarikh) {
+        akhir.tajuk.push(row.tajuk || row.slug || 'Program');
+      } else {
+        kumpulan.push({ tarikh: row.tarikh, tajuk: [row.tajuk || row.slug || 'Program'] });
+      }
+    }
+    const teksTarikh = (iso, denganTahun) => {
+      const [tahun, bulan, hari] = iso.split('-');
+      return `${Number(hari)} ${BULAN[Number(bulan) - 1] || bulan}${denganTahun ? ` ${tahun}` : ''}`;
+    };
+    const senarai = kumpulan
+      .map((k, idx) => `${teksTarikh(k.tarikh, semuaTahun.length > 1 || idx === 0)} ${k.tajuk.join(' dan ')}`)
+      .join('; ');
+    return {
+      tajuk,
+      teks:
+        `Program yang disahkan dalam kalendar sekolah: ${senarai}. ` +
+        'Masa, tempat dan kehadiran yang tiada dalam data awam hendaklah dirujuk kepada pihak sekolah ' +
+        '(Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.',
+    };
+  },
 };
 
 function tarikhHariIni() {
@@ -93,12 +136,13 @@ function tarikhHariIni() {
 }
 
 async function utama() {
-  const [sekolah, statistik, konteks] = await Promise.all([
+  const [sekolah, statistik, aktiviti, konteks] = await Promise.all([
     bacaJson(FAIL.sekolah),
     bacaJson(FAIL.statistik),
+    bacaJson(FAIL.aktiviti),
     bacaJson(FAIL.konteks),
   ]);
-  const sumber = { sekolah, statistik };
+  const sumber = { sekolah, statistik, aktiviti };
 
   const fakta = Array.isArray(konteks.fakta) ? konteks.fakta : [];
   const berubah = [];
@@ -110,11 +154,18 @@ async function utama() {
       hilang.push(id);
       continue;
     }
-    const baru = jana(sumber);
-    if (item.teks !== baru) {
-      berubah.push(id);
-      item.teks = baru;
+    const nilai = jana(sumber);
+    const hasil = typeof nilai === 'string' ? { teks: nilai } : nilai;
+    let tukar = false;
+    if (item.teks !== hasil.teks) {
+      item.teks = hasil.teks;
+      tukar = true;
     }
+    if (hasil.tajuk && item.tajuk !== hasil.tajuk) {
+      item.tajuk = hasil.tajuk;
+      tukar = true;
+    }
+    if (tukar) berubah.push(id);
   }
 
   if (hilang.length) {
