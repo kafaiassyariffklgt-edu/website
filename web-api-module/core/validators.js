@@ -113,9 +113,15 @@ export function normalisasiResponsESolat(payload, { url = null, diperolehPada = 
   };
 }
 
+const PEMBEKAL_DIBENARKAN = new Set(['e-solat-jakim', 'takwim-waktu-solat-selangor']);
+
 /** Sahkan semula data yang telah dinormalisasi sebelum fallback digunakan. */
 export function sahkanJadualDinormalisasi(data) {
-  if (!objek(data) || data.pembekal !== 'e-solat-jakim' || !Array.isArray(data.rekod)) {
+  if (
+    !objek(data) ||
+    !PEMBEKAL_DIBENARKAN.has(data.pembekal) ||
+    !Array.isArray(data.rekod)
+  ) {
     throw new TypeError('Fail fallback tidak mempunyai jadual e-Solat yang sah.');
   }
   if (!/^[A-Z]{3}\d{2}$/.test(String(data.zon)) || data.rekod.length === 0) {

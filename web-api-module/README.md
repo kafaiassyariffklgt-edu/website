@@ -8,7 +8,9 @@ Telok Datok. Ia berfungsi pada `localhost` dan GitHub Pages dalam subfolder `/ka
 - **Masa Malaysia:** `Intl.DateTimeFormat` dengan `Asia/Kuala_Lumpur`; tiada rangkaian.
 - **Gregorian:** jam peranti yang diformat dalam zon Malaysia.
 - **Hijrah:** tarikh yang dihantar bersama jadual e-Solat; `Intl` hanya fallback anggaran.
-- **Waktu solat:** API takwim [e-Solat JAKIM](https://www.e-solat.gov.my/).
+- **Waktu solat:** API takwim [e-Solat JAKIM](https://www.e-solat.gov.my/) bagi hari
+  semasa; fallback setempat 2026 (e-Solat JAKIM) dan 2027 (Takwim Waktu Solat Negeri
+  Selangor 2027/1448–1449H, Jabatan Mufti Negeri Selangor, Daerah Kuala Langat).
 - **Zon lalai:** `SGR03 — Klang, Kuala Langat`, berdasarkan senarai zon e-Solat.
 
 Modul ini ialah **klien API dalam pelayar**, bukan pelayan REST. GitHub Pages tidak boleh
@@ -52,11 +54,23 @@ berlaku apabila `dapatkanWaktuSolat()`, `dapatkanKalendarHariIni()` atau
 1. Cache segar dalam `localStorage` (lalai enam jam).
 2. API e-Solat bagi hari semasa.
 3. Cache hari sama yang telah luput, jika API gagal.
-4. `data/waktu-solat-fallback.json` bagi tahun yang dijana.
+4. Fail fallback setempat mengikut tahun tarikh: `data/waktu-solat-fallback.json`
+   (2026) atau `data/waktu-solat-fallback-2027.json` (2027) melalui peta `FALLBACK_URLS`.
 5. Waktu solat ditanda tidak tersedia — waktu tidak pernah direka atau dianggarkan.
 
 Tarikh Hijrah menggunakan `Intl` sebagai pilihan terakhir dan akan mempunyai
 `anggaran: true`. Antara muka pengguna perlu memaparkan amarannya.
+
+Rujukan lengkap 2027 (fardhu, sunat, Masihi, Hijrah, solat sunat khas dan snapshot
+urgent) disimpan dalam `data/rujukan-2027/`. API pembacanya:
+
+```js
+import { dapatkanHariRujukan, muatRujukanTahun } from './web-api-module/index.js';
+
+const rujukan = await muatRujukanTahun(2027);
+const hari = await dapatkanHariRujukan(2027, '2027-03-10');
+console.log(hari.waktu.zohor['24h'], hari.waktu_sunat.isyraq['24h']);
+```
 
 ## Konfigurasi
 
@@ -89,11 +103,24 @@ Skrip mengambil jadual tahunan `SGR03`, mengesahkan sekurang-kurangnya 365 rekod
 menulis `data/waktu-solat-fallback.json`. Fail itu ialah data janaan dan tidak patut disunting
 secara manual.
 
+Bagi fallback daripada fail rujukan lengkap yang telah disimpan (contoh 2027):
+
+```powershell
+node web-api-module/scripts/jana-fallback-rujukan.mjs --tahun 2027
+```
+
+Skrip membaca `data/rujukan-2027/sgr03_2027_data.json`, menukar waktu fardhu dan Dhuha
+kepada skema fallback 1, mengesahkan 365 hari, dan menulis
+`data/waktu-solat-fallback-2027.json`. Jika Node.js belum mengesan modul ES secara
+automatik (Node 18), tambah `--experimental-default-type=module` pada kedua-dua arahan.
+
 ## Ujian
 
 ```powershell
 node --test web-api-module/tests/web-api-module.test.mjs
 ```
+
+Pada Node 18, jalankan `node --experimental-default-type=module --test web-api-module/tests/web-api-module.test.mjs`.
 
 Demo pelayar tersedia di `http://localhost:8081/dev/web-api-module.html` selepas menjalankan
 `start.bat`.

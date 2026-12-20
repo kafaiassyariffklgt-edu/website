@@ -6,12 +6,17 @@
  * pelayar tanpa JavaScript dan robot enjin carian tidak nampak takwim sekolah.
  * Skrip ini menulis kad program terus ke dalam HTML (progressive enhancement).
  * JavaScript (js/modules/aktiviti.js) kemudian hanya menapis program yang sudah
- * berlalu dan menyerlahkan program terdekat.
+ * berlalu, menyerlahkan program terdekat dan menukar fasa mengikut tarikh hari ini.
+ *
+ * Markup kad mesti sepadan dengan renderCard() dalam js/modules/aktiviti.js:
+ * stub tarikh, pil fasa (akan-datang / sedang-berlangsung / selepas), penanda
+ * "Terdekat" dan kelas .program-card.
  *
  * Bahagian yang dijana (di antara penanda <!-- statik:NAMA:mula --> dan
  * <!-- statik:NAMA:tamat -->):
  *   program-seterusnya  index.html          4 program disahkan terdekat
  *   senarai-program     pages/program.html  semua program (terbaru dahulu)
+ *   jadual-takwim       pages/takwim.html   semua program mengikut tarikh (terawal dahulu)
  *
  * Penggunaan:
  *   node tools/bina-statik.mjs           tulis perubahan ke fail
@@ -31,6 +36,13 @@ const BULAN = [
   'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
   'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember',
 ];
+const BULAN_PENDEK = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+
+const FASA = {
+  'akan-datang': 'Akan datang',
+  'sedang-berlangsung': 'Sedang berlangsung',
+  selepas: 'Selepas program',
+};
 
 function esc(nilai = '') {
   return String(nilai).replace(/[&<>"']/g, (c) => (
@@ -42,9 +54,59 @@ function tarikhHariIni() {
   return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Kuala_Lumpur' });
 }
 
-function formatTarikh(iso) {
-  const [t, b, h] = String(iso).split('-').map(Number);
-  return `${h} ${BULAN[b - 1]} ${t}`;
+function pecahTarikh(iso) {
+  const [tahun, bulan, hari] = String(iso || '').split('-').map(Number);
+  if (!tahun || !bulan || !hari) return null;
+  return { tahun, bulan, hari };
+}
+
+function tarikhTamat(item) {
+  const mula = String(item?.tarikh || '');
+  const tamat = String(item?.tarikh_tamat || '');
+  return tamat && mula && tamat >= mula ? tamat : mula;
+}
+
+function formatTarikhJulat(mula, tamat) {
+  if (!mula) return 'Tarikh belum disahkan';
+  const a = pecahTarikh(mula);
+  const b = pecahTarikh(tamat || mula);
+  if (!a) return String(mula);
+  if (!b || (a.tahun === b.tahun && a.bulan === b.bulan && a.hari === b.hari)) {
+    return `${a.hari} ${BULAN[a.bulan - 1]} ${a.tahun}`;
+  }
+  if (a.tahun === b.tahun && a.bulan === b.bulan) {
+    return `${a.hari}–${b.hari} ${BULAN[b.bulan - 1]} ${b.tahun}`;
+  }
+  if (a.tahun === b.tahun) {
+    return `${a.hari} ${BULAN[a.bulan - 1]} – ${b.hari} ${BULAN[b.bulan - 1]} ${b.tahun}`;
+  }
+  return `${a.hari} ${BULAN[a.bulan - 1]} ${a.tahun} – ${b.hari} ${BULAN[b.bulan - 1]} ${b.tahun}`;
+}
+
+function stubTarikh(mula, tamat) {
+  const a = pecahTarikh(mula);
+  if (!a) return { hari: '—', bulan: 'Tarikh', tahun: 'belum' };
+  const b = pecahTarikh(tamat) || a;
+  let hari;
+  let bulan;
+  if (a.bulan === b.bulan && a.tahun === b.tahun) {
+    hari = a.hari === b.hari ? String(a.hari) : `${a.hari}–${b.hari}`;
+    bulan = BULAN_PENDEK[b.bulan - 1];
+  } else if (a.tahun === b.tahun) {
+    hari = `${a.hari}–${b.hari}`;
+    bulan = `${BULAN_PENDEK[a.bulan - 1]}–${BULAN_PENDEK[b.bulan - 1]}`;
+  } else {
+    hari = String(a.hari);
+    bulan = `${BULAN_PENDEK[a.bulan - 1]} ${String(a.tahun).slice(2)}`;
+  }
+  return { hari, bulan, tahun: String(b.tahun) };
+}
+
+function fasaProgram(item, hariIni = tarikhHariIni()) {
+  if (!item?.tarikh) return null;
+  if (hariIni < item.tarikh) return 'akan-datang';
+  if (hariIni <= tarikhTamat(item)) return 'sedang-berlangsung';
+  return 'selepas';
 }
 
 /** Imej tempatan sahaja; awalan laluan mengikut lokasi halaman. */
@@ -55,50 +117,79 @@ function imejTempatan(src, awalan) {
   return `${awalan}${laluan}`;
 }
 
-function kadProgram(item, { awalan, pautanProgram, terdekat }) {
+function pilFasa(item, hariIni, fasa) {
+  if (item.status !== 'disahkan') {
+    return '<span class="status-pill status-pill--draf">Cadangan</span>';
+  }
+  if (!fasa) return '';
+  return `<span class="phase-pill phase-pill--${fasa}">${esc(FASA[fasa])}</span>`;
+}
+
+function kadProgram(item, { awalan, pautanProgram, terdekat, hariIni }) {
   const slug = item.slug || item.id || '';
   const url = `${pautanProgram}?slug=${encodeURIComponent(slug)}`;
   const disahkan = item.status === 'disahkan';
+  const fasa = fasaProgram(item, hariIni);
+  const tamat = tarikhTamat(item);
+  const stub = stubTarikh(item.tarikh, tamat);
   const gambar = Array.isArray(item.gambar)
     ? item.gambar.find((g) => g && typeof g.src === 'string' && typeof g.alt === 'string')
     : null;
   const src = gambar ? imejTempatan(gambar.src, awalan) : '';
 
   const media = src
-    ? `
-    <div class="card__media activity-card__media">
+    ? `<div class="card__media program-card__media">
       <img src="${esc(src)}" alt="${esc(gambar.alt)}" loading="lazy" decoding="async">
     </div>`
     : '';
 
+  const flag = terdekat ? '<span class="program-card__flag">Terdekat</span>' : '';
   const tarikh = item.tarikh
-    ? `<time datetime="${esc(item.tarikh)}">${esc(formatTarikh(item.tarikh))}</time>`
+    ? `<time datetime="${esc(item.tarikh)}">${esc(formatTarikhJulat(item.tarikh, tamat))}</time>`
     : '<span>Tarikh belum disahkan</span>';
+  const dataFasa = disahkan && fasa ? ` data-fasa="${esc(fasa)}"` : '';
 
-  return `<article class="card activity-card${terdekat ? ' is-nearest' : ''}" data-tarikh="${esc(item.tarikh || '')}">${media}
-    <div class="card__body">
-      <div class="activity-card__meta">
-        ${tarikh}
-        ${item.kategori ? `<span class="card__tag">${esc(item.kategori)}</span>` : ''}
-        <span class="status-pill status-pill--${disahkan ? 'disahkan' : 'draf'}">${disahkan ? 'Disahkan' : 'Cadangan'}</span>
+  return `<article class="card program-card${terdekat ? ' is-nearest' : ''}" data-tarikh="${esc(item.tarikh || '')}" data-tamat="${esc(tamat || '')}"${dataFasa}>
+    ${flag}${media}
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">${esc(stub.hari)}</span>
+        <span class="program-card__month">${esc(stub.bulan)}</span>
+        <span class="program-card__year">${esc(stub.tahun)}</span>
       </div>
-      <h3 class="activity-card__title"><a href="${esc(url)}">${esc(item.tajuk || '')}</a></h3>
-      <p class="activity-card__summary">${esc(item.ringkas || '')}</p>${
-        item.lokasi ? `\n      <p class="activity-card__place">Lokasi: ${esc(item.lokasi)}</p>` : ''
-      }
-      <div class="activity-card__actions">
-        <a class="card__link" href="${esc(url)}">Lihat butiran</a>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          ${tarikh}
+          ${item.kategori ? `<span class="card__tag">${esc(item.kategori)}</span>` : ''}
+        </div>
+        <h3 class="program-card__title"><a href="${esc(url)}">${esc(item.tajuk || '')}</a></h3>
+        <p class="program-card__summary">${esc(item.ringkas || '')}</p>${
+          item.lokasi
+            ? `\n        <p class="program-card__place"><span class="visually-hidden">Lokasi: </span>${esc(item.lokasi)}</p>`
+            : ''
+        }
+        <div class="program-card__foot">
+          ${pilFasa(item, hariIni, fasa)}
+          <a class="card__link" href="${esc(url)}">Lihat butiran</a>
+        </div>
       </div>
     </div>
   </article>`;
 }
 
+function programAkanDatang(items, hariIni) {
+  return items
+    .filter(
+      (i) => i.status === 'disahkan' && i.tarikh && (tarikhTamat(i) || i.tarikh) >= hariIni
+    )
+    .sort((a, b) => a.tarikh.localeCompare(b.tarikh));
+}
+
 function janaSeterusnya(items, hariIni) {
-  const akan = items
-    .filter((i) => i.status === 'disahkan' && !i.sorotan && i.tarikh && i.tarikh >= hariIni)
-    .sort((a, b) => a.tarikh.localeCompare(b.tarikh))
+  const akan = programAkanDatang(items, hariIni)
+    .filter((i) => !i.sorotan)
     .slice(0, 4);
-  const pilihan = { awalan: '', pautanProgram: 'pages/program.html' };
+  const pilihan = { awalan: '', pautanProgram: 'pages/program.html', hariIni };
   if (!akan.length) {
     return '<p class="empty">Tiada program akan datang dalam data awam buat masa ini. ' +
       'Sila semak halaman <a href="pages/program.html">Program</a> untuk kalendar penuh.</p>';
@@ -108,13 +199,65 @@ function janaSeterusnya(items, hariIni) {
 
 function janaSenarai(items, hariIni) {
   const susunan = [...items].sort((a, b) => String(b.tarikh || '').localeCompare(String(a.tarikh || '')));
-  const terdekat = items
-    .filter((i) => i.status === 'disahkan' && !i.sorotan && i.tarikh && i.tarikh >= hariIni)
-    .sort((a, b) => a.tarikh.localeCompare(b.tarikh))[0];
-  const pilihan = { awalan: '../', pautanProgram: 'program.html' };
+  const terdekat = programAkanDatang(items, hariIni)[0];
+  const pilihan = { awalan: '../', pautanProgram: 'program.html', hariIni };
+  if (!susunan.length) return '<p class="empty">Belum ada program untuk dipaparkan.</p>';
   return susunan
-    .map((item) => kadProgram(item, { ...pilihan, terdekat: terdekat && item.id === terdekat.id }))
+    .map((item) => kadProgram(item, { ...pilihan, terdekat: Boolean(terdekat && item.id === terdekat.id) }))
     .join('\n          ');
+}
+
+/* --------------------------------------------------------------------------
+   Jadual takwim penuh (mesti sepadan dengan barisJadual() dalam
+   js/modules/takwim.js; JavaScript menggantikan baris ini dengan versi
+   yang menapis mengikut fasa dan kategori).
+   -------------------------------------------------------------------------- */
+
+function namaHari(iso) {
+  const t = pecahTarikh(iso);
+  if (!t) return '';
+  return ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'][
+    new Date(Date.UTC(t.tahun, t.bulan - 1, t.hari)).getUTCDay()
+  ] || '';
+}
+
+function barisJadual(item, hariIni) {
+  const fasa = item.status === 'disahkan' ? fasaProgram(item, hariIni) : 'draf';
+  const slug = item.slug || item.id || '';
+  const url = `program.html?slug=${encodeURIComponent(slug)}`;
+  const tamat = tarikhTamat(item) || item.tarikh;
+  const tarikhTeks = formatTarikhJulat(item.tarikh, tamat);
+  const hariTeks =
+    item.tarikh === tamat
+      ? namaHari(item.tarikh)
+      : `${namaHari(item.tarikh)} - ${namaHari(tamat)}`;
+  const masaHtml =
+    [item.masa, item.lokasi]
+      .filter((nilai) => typeof nilai === 'string' && nilai.trim())
+      .map((nilai) => esc(nilai))
+      .join('<br>') || '<span class="takwim-muted">Belum disahkan</span>';
+  return `<tr data-tarikh="${esc(item.tarikh)}" data-kategori="${esc(item.kategori || '')}" data-fasa="${esc(fasa)}">
+    <td data-label="Tarikh"><time datetime="${esc(item.tarikh)}">${esc(tarikhTeks)}</time></td>
+    <td data-label="Hari">${esc(hariTeks)}</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="${esc(url)}">${esc(item.tajuk || '')}</a>
+      ${item.ringkas ? `<span class="takwim-table__ringkas">${esc(item.ringkas)}</span>` : ''}
+    </td>
+    <td data-label="Kategori">${item.kategori ? `<span class="card__tag">${esc(item.kategori)}</span>` : '-'}</td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa">${masaHtml}</td>
+    <td data-label="Fasa">${pilFasa(item, hariIni, fasa)}</td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="${esc(url)}">Butiran<span class="visually-hidden"> ${esc(item.tajuk || '')}</span></a></td>
+  </tr>`;
+}
+
+function janaJadual(items, hariIni) {
+  const susunan = items
+    .filter((item) => item && item.tarikh)
+    .sort((a, b) => String(a.tarikh).localeCompare(String(b.tarikh)));
+  if (!susunan.length) {
+    return '<tr class="takwim-table__kosong"><td colspan="7">Tiada program sepadan dengan penapis yang dipilih.</td></tr>';
+  }
+  return susunan.map((item) => barisJadual(item, hariIni)).join('\n          ');
 }
 
 function gantiBahagian(html, nama, kandungan) {
@@ -140,6 +283,7 @@ async function utama() {
   const hasil = await Promise.all([
     proses('index.html', 'program-seterusnya', janaSeterusnya, items, hariIni),
     proses('pages/program.html', 'senarai-program', janaSenarai, items, hariIni),
+    proses('pages/takwim.html', 'jadual-takwim', janaJadual, items, hariIni),
   ]);
 
   const lapuk = hasil.filter((h) => h.berubah).map((h) => h.fail);

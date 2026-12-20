@@ -5,11 +5,18 @@ import { dapatkanKalendarHariIni } from './modules/kalendar.js';
 import { dapatkanMasaMalaysia, semakMasaPelayan } from './modules/masa-malaysia.js';
 import { dapatkanWaktuSolat } from './modules/waktu-solat.js';
 
-export { MODUL_VERSION, DEFAULT_CONFIG, binaKonfigurasi } from './config.js';
+export { MODUL_VERSION, DEFAULT_CONFIG, FALLBACK_URLS, binaKonfigurasi, urlFallbackTahun } from './config.js';
 export { RalatApi, dapatkanJSON } from './core/api-client.js';
 export { padamCache } from './core/cache.js';
 export { binaUrlESolat, ambilJadualESolat } from './providers/esolat.js';
 export { muatJadualFallback } from './providers/fallback-local.js';
+export {
+  RUJUKAN_URLS,
+  cariHariRujukan,
+  dapatkanHariRujukan,
+  muatRujukanTahun,
+  sahkanRujukanTahun,
+} from './providers/rujukan-lokal.js';
 export {
   dapatkanMasaMalaysia,
   formatMasa12Jam,

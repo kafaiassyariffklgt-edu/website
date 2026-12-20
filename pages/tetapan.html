@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tetapan Paparan | KAFAI As-Syariff Telok Datok (BYT1005)</title>
+  <title>Tetapan | KAFAI As-Syariff Telok Datok (BYT1005)</title>
   <meta name="description" content="Pilihan saiz teks dan gerakan untuk laman KAFA Integrasi As-Syariff Telok Datok. Pilihan disimpan pada peranti anda sahaja.">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#137a4a">
@@ -39,117 +39,132 @@
             <li><span aria-current="page">Tetapan</span></li>
           </ol>
         </nav>
-        <h1>Tetapan Paparan</h1>
-        <p>Saiz teks dan gerakan untuk keselesaan membaca. Pilihan kekal pada peranti ini.</p>
+        <h1>Tetapan</h1>
+        <p>Sesuaikan paparan laman ini mengikut keselesaan anda. Semua pilihan kekal pada peranti ini sahaja.</p>
       </div>
     </section>
 
-    <section class="container section" data-tetapan>
-      <div class="pilihan-grid">
-        <article class="pilihan-card">
-          <h2>Saiz teks</h2>
-          <p>Pilih saiz asas teks. Pilihan ini menukar skala tipografi seluruh laman.</p>
-          <div class="pilihan-group" role="group" aria-label="Pilih saiz teks">
-            <button type="button" class="pilihan-choice" data-teks="biasa" aria-pressed="true">
-              Biasa
-            </button>
-            <button type="button" class="pilihan-choice" data-teks="besar" aria-pressed="false">
-              Besar
-            </button>
-            <button type="button" class="pilihan-choice" data-teks="besaran" aria-pressed="false">
-              Besaran
-            </button>
-          </div>
-          <p class="pilihan-note">Saiz besar sesuai untuk bacaan mudah alih; saiz besaran
-            membantu pembaca yang memerlukan teks lebih besar.</p>
-        </article>
+    <section class="container section set" data-tetapan>
+      <nav class="set-nav" aria-label="Bahagian tetapan">
+        <a class="set-nav__link" href="#set-paparan" data-set-link aria-current="true"><span class="set-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Paparan</a>
+        <a class="set-nav__link" href="#set-teks" data-set-link><span class="set-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9.5 5 15 19M6 14.5h7"/><path d="M17 19l2.5-6 2.5 6M17.8 17h3.4"/></svg></span>Teks</a>
+        <a class="set-nav__link" href="#set-gerakan" data-set-link><span class="set-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>Gerakan</a>
+        <a class="set-nav__link" href="#set-akses" data-set-link><span class="set-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>Kebolehcapaian</a>
+        <a class="set-nav__link" href="#set-privasi" data-set-link><span class="set-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Privasi</a>
+        <a class="set-nav__link" href="#set-tentang" data-set-link><span class="set-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Tentang laman</a>
+      </nav>
 
-        <article class="pilihan-card">
-          <h2>Gerakan</h2>
-          <p>Kurangkan animasi, peralihan dan kesan gerakan pada laman.</p>
-          <button type="button" class="pilihan-switch" data-gerakan aria-pressed="false">
-            <span class="pilihan-switch__text">
-              <strong>Kurangkan gerakan</strong>
-              <span>Hentikan slaid automatik dan peralihan bila mungkin.</span>
-            </span>
-            <span class="pilihan-switch__track" aria-hidden="true"></span>
-          </button>
-          <p class="field__hint" style="margin-top:.75rem">
-            Status: <strong data-gerakan-label>Mati</strong>
-          </p>
-          <p class="pilihan-note">Pelayar juga menghormati tetapan “kurangkan gerakan” pada
-            sistem pengendalian anda.</p>
-        </article>
-
-        <article class="pilihan-card">
-          <h2>Ringkasan pilihan</h2>
-          <p>Semakan pantas tetapan yang sedang digunakan.</p>
-          <table class="pilihan-data">
-            <tbody>
-              <tr>
-                <th scope="row">Saiz teks</th>
-                <td data-semasa-teks>Biasa</td>
-              </tr>
-              <tr>
-                <th scope="row">Gerakan</th>
-                <td data-semasa-gerakan>Biasa</td>
-              </tr>
-              <tr>
-                <th scope="row">Simpanan</th>
-                <td>localStorage pelayar</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="pilihan-actions">
-            <button type="button" class="btn btn--ghost btn--sm" data-tetapan-reset>
-              Tetapkan semula
-            </button>
-            <a class="btn btn--sm" href="../index.html">Kembali ke utama</a>
+      <div class="set-main">
+        <article class="set-pane" id="set-paparan">
+          <header class="set-pane__head"><span class="set-ico set-ico--lg"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><h2>Paparan</h2><p>Pilih rupa laman: cerah, gelap, atau ikut tetapan peranti anda.</p></div></header>
+          <div class="set-group">
+            <div class="set-themes" role="group" aria-label="Pilih tema">
+              <button type="button" class="set-theme" data-tema="auto" aria-pressed="false">
+                <span class="set-theme__thumb set-theme__thumb--auto" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+                <span class="set-theme__label">Ikut sistem</span>
+              </button>
+              <button type="button" class="set-theme" data-tema="cerah" aria-pressed="false">
+                <span class="set-theme__thumb set-theme__thumb--cerah" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+                <span class="set-theme__label">Cerah</span>
+              </button>
+              <button type="button" class="set-theme" data-tema="gelap" aria-pressed="false">
+                <span class="set-theme__thumb set-theme__thumb--gelap" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+                <span class="set-theme__label">Gelap</span>
+              </button>
+            </div>
           </div>
         </article>
-      </div>
 
-      <p class="tetapan-status" data-tetapan-status role="status" aria-live="polite"></p>
+        <article class="set-pane" id="set-teks">
+          <header class="set-pane__head"><span class="set-ico set-ico--lg"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9.5 5 15 19M6 14.5h7"/><path d="M17 19l2.5-6 2.5 6M17.8 17h3.4"/></svg></span><div><h2>Saiz teks</h2><p>Menukar skala tipografi seluruh laman.</p></div></header>
+          <div class="set-group">
+            <div class="set-segment" role="group" aria-label="Pilih saiz teks">
+              <button type="button" data-teks="biasa" aria-pressed="false"><span style="font-size:.85rem">A</span>Biasa</button>
+              <button type="button" data-teks="besar" aria-pressed="false"><span style="font-size:1.05rem">A</span>Besar</button>
+              <button type="button" data-teks="besaran" aria-pressed="false"><span style="font-size:1.3rem">A</span>Besaran</button>
+            </div>
+            <p class="set-hint">Saiz besar sesuai untuk telefon; besaran membantu pembaca yang memerlukan teks lebih jelas.</p>
+          </div>
+        </article>
 
-      <div class="notice" role="note" style="margin-top:1.5rem">
-        <strong>Privasi.</strong> Pilihan disimpan pada peranti anda menggunakan kunci
-        <code>kafai:pilihan:v1</code>. Tiada nama, e-mel atau data murid dikumpul. Kosongkan
-        storan pelayar atau tekan “Tetapkan semula” untuk memadam pilihan.
-      </div>
+        <article class="set-pane" id="set-gerakan">
+          <header class="set-pane__head"><span class="set-ico set-ico--lg"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><div><h2>Gerakan</h2><p>Kurangkan animasi dan peralihan.</p></div></header>
+          <div class="set-group">
+            <div class="set-row">
+            <div class="set-row__text"><strong id="lbl-kurangkanGerakan">Kurangkan gerakan</strong><span>Henti slaid automatik, putaran lencana 3D dan peralihan bila mungkin.</span></div>
+            <button type="button" class="set-switch" role="switch" data-switch="kurangkanGerakan" aria-pressed="false" aria-labelledby="lbl-kurangkanGerakan"><span class="set-switch__knob"></span></button>
+          </div>
+          </div>
+          <p class="set-hint">Pelayar juga menghormati tetapan “kurangkan gerakan” pada sistem pengendalian anda.</p>
+        </article>
 
-      <div class="source-note">
-        <p><strong>Nota teknikal.</strong> Jika storan pelayar disekat, pilihan hanya kekal
-          untuk halaman semasa. Laman ini tidak menggunakan kuki atau analitik.</p>
-      </div>
-    </section>
+        <article class="set-pane" id="set-akses">
+          <header class="set-pane__head"><span class="set-ico set-ico--lg"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span><div><h2>Kebolehcapaian</h2><p>Bantuan untuk keterbacaan dan ruang skrin.</p></div></header>
+          <div class="set-group">
+            <div class="set-row">
+            <div class="set-row__text"><strong id="lbl-kontrasTinggi">Kontras tinggi</strong><span>Garis dan teks sekunder dipertegas.</span></div>
+            <button type="button" class="set-switch" role="switch" data-switch="kontrasTinggi" aria-pressed="false" aria-labelledby="lbl-kontrasTinggi"><span class="set-switch__knob"></span></button>
+          </div>
+            <div class="set-row">
+            <div class="set-row__text"><strong id="lbl-padat">Susun atur padat</strong><span>Kurangkan jarak supaya lebih banyak kandungan muat pada skrin.</span></div>
+            <button type="button" class="set-switch" role="switch" data-switch="padat" aria-pressed="false" aria-labelledby="lbl-padat"><span class="set-switch__knob"></span></button>
+          </div>
+          </div>
+        </article>
 
-    <section class="section section--alt" aria-labelledby="maklumat-laman-title">
-      <div class="container">
-        <h2 class="section__title" id="maklumat-laman-title">Maklumat laman</h2>
-        <div class="table-wrap">
-          <table class="data-table data-table--compact">
-            <caption>Maklumat ringkas laman web rasmi</caption>
-            <tbody>
-              <tr>
-                <th scope="row">Status penerbitan</th>
-                <td>Laman web rasmi sekolah · Kod BYT1005</td>
-              </tr>
-              <tr>
-                <th scope="row">Tarikh semakan data</th>
-                <td>16 November 2026</td>
-              </tr>
-              <tr>
-                <th scope="row">Sumber data awam</th>
-                <td>Profil sekolah, rekod guru dan kalendar program KAFA</td>
-              </tr>
-              <tr>
-                <th scope="row">Data murid</th>
-                <td>Tidak disimpan dalam laman awam</td>
-              </tr>
-            </tbody>
-          </table>
+        <article class="set-pane" id="set-privasi">
+          <header class="set-pane__head"><span class="set-ico set-ico--lg"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h2>Privasi</h2><p>Apa yang disimpan, dan di mana.</p></div></header>
+          <div class="set-group">
+            <dl class="set-list">
+              <div><dt>Lokasi simpanan</dt><dd>localStorage pelayar (kunci <code>kafai:pilihan:v1</code>)</dd></div>
+              <div><dt>Data peribadi</dt><dd>Tiada nama, e-mel atau data murid dikumpul</dd></div>
+              <div><dt>Kuki &amp; analitik</dt><dd>Tidak digunakan</dd></div>
+            </dl>
+          </div>
+          <p class="set-hint">Jika storan pelayar disekat, pilihan hanya kekal untuk halaman semasa.</p>
+        </article>
+
+        <article class="set-pane" id="set-tentang">
+          <header class="set-pane__head"><span class="set-ico set-ico--lg"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div><h2>Tentang laman</h2><p>Maklumat ringkas laman web rasmi.</p></div></header>
+          <div class="set-group">
+            <dl class="set-list">
+              <div><dt>Status penerbitan</dt><dd>Laman web rasmi sekolah · Kod BYT1005</dd></div>
+              <div><dt>Tarikh semakan data</dt><dd>16 November 2026</dd></div>
+              <div><dt>Sumber data awam</dt><dd>Profil sekolah, rekod guru dan kalendar program KAFA</dd></div>
+              <div><dt>Data murid</dt><dd>Tidak disimpan dalam laman awam</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="set-footer">
+          <button type="button" class="btn btn--ghost btn--sm" data-tetapan-reset>Tetapkan semula semua</button>
+          <a class="btn btn--sm" href="../index.html">Kembali ke utama</a>
         </div>
+        <p class="tetapan-status visually-hidden" data-tetapan-status role="status" aria-live="polite"></p>
       </div>
+
+      <aside class="set-preview" aria-label="Pratonton">
+        <h2 class="set-preview__title">Pratonton</h2>
+        <div class="set-device" aria-hidden="true">
+          <div class="set-device__bar"><i></i><i></i><i></i><span>kafai-as-syariff</span></div>
+          <div class="set-device__nav"><span class="logo-plaque set-device__logo"><img src="../assets/img/kafa-3d-soft-256.webp" alt="" width="20" height="20" decoding="async"></span><b>KAFAI</b><span>Utama</span><span class="on">Program</span></div>
+          <div class="set-device__body">
+            <p class="set-device__eyebrow">Laman web rasmi</p>
+            <h3>Ilmu Sinar Hidup</h3>
+            <p>Murid belajar Al-Quran, fardu ain dan akhlak setiap petang.</p>
+            <span class="set-device__btn">Pendaftaran</span>
+          </div>
+        </div>
+        <table class="set-summary">
+          <tbody>
+            <tr><th scope="row">Tema</th><td data-semasa="tema">Ikut sistem</td></tr>
+            <tr><th scope="row">Saiz teks</th><td data-semasa="teks">Biasa</td></tr>
+            <tr><th scope="row">Gerakan</th><td data-semasa="gerakan">Biasa</td></tr>
+            <tr><th scope="row">Kontras</th><td data-semasa="kontras">Biasa</td></tr>
+            <tr><th scope="row">Susun atur</th><td data-semasa="padat">Selesa</td></tr>
+          </tbody>
+        </table>
+      </aside>
     </section>
   </main>
 

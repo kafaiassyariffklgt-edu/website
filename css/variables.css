@@ -1,75 +1,242 @@
 /* ==========================================================================
-   variables.css — token reka bentuk KAFAI As-Syariff Telok Datok
-   Warna asas daripada identiti sekolah: hijau #137a4a, kuning #ffe600.
+   variables.css — Sistem Reka Bentuk KAFAI 2027 ("Lencana")
+   DNA: hijau zamrud (ilmu), emas (cahaya), merah (semangat) — tiga warna
+   sayap lencana. Permukaan neutral ala kertas/aluminium supaya warna jenama
+   hanya muncul di tempat yang bermakna.
+
+   Lapisan token:
+     1. Mentah     --ref-*     (nilai warna, jangan guna terus dalam komponen)
+     2. Semantik   --c-*       (latar, teks, garis, jenama — berubah ikut tema)
+     3. Bahan      --elev-*    (bayang berlapis + sorotan tepi = rasa fizikal)
+     4. Alias lama --c-primary-dark dsb. (supaya modul CSS lama terus berfungsi)
+
+   Tema dikawal oleh atribut pada <html>:
+     data-tema="auto|cerah|gelap"   data-kontras="tinggi"   data-padat="ya"
    ========================================================================== */
 
 :root {
-  /* Warna jenama */
-  --c-primary: #137a4a;
-  --c-primary-dark: #0d5c37;
-  --c-primary-light: #1b8650;
-  --c-primary-soft: #e8f5ee;
-  --c-accent: #137a4a;
-  --c-gold: #ffe600;
-  --c-brand: #1f9d5c;
+  color-scheme: light dark;
 
-  /* Permukaan */
-  --c-bg: #ffffff;
-  --c-bg-alt: #f5f8f5;
-  --c-text: #1d2a22;
-  --c-text-soft: #5b6b61;
-  --c-border: #dbe4dd;
-  --c-border-strong: #c9d8cb;
+  /* 1 ── Mentah ───────────────────────────────────────────────────────── */
+  --ref-emerald-50: #eaf6ef;
+  --ref-emerald-100: #cfeadb;
+  --ref-emerald-300: #5fd09a;
+  --ref-emerald-500: #17935a;
+  --ref-emerald-600: #0f7a4a;
+  --ref-emerald-700: #0a6039;
+  --ref-emerald-900: #06291a;
+  --ref-gold-300: #ffe46b;
+  --ref-gold-500: #f4c400;
+  --ref-gold-700: #a87f00;
+  --ref-red-500: #e5301f;
 
-  /* Teks di atas latar gelap (nav mudah alih, pembaca PDF) */
-  --c-on-dark: #e6f2ea;
+  /* 2 ── Semantik (cerah) ─────────────────────────────────────────────── */
+  --c-bg: #f5f5f7;
+  --c-bg-alt: #eceeed;
+  --c-surface: #ffffff;
+  --c-surface-2: #fbfbfd;
+  --c-surface-glass: rgba(255, 255, 255, 0.72);
+  --c-text: #1d1d1f;
+  --c-text-soft: #5f6368;
+  --c-text-faint: #86868b;
+  --c-border: rgba(20, 40, 30, 0.1);
+  --c-border-strong: rgba(20, 40, 30, 0.22);
+  --c-hairline: rgba(20, 40, 30, 0.07);
 
-  /* Topbar, masthead dan navigasi */
-  --c-topbar-bg: #f2f7f3;
-  --c-topbar-border: #d7e4da;
-  --c-masthead-bg: #ffffff;
-  --c-nav-bg: #10241a;
-  --c-nav-bg-alt: #081c12;
-  --c-nav-ink: #ffffff;
-  --c-nav-muted: #c9d2cc;
+  --c-primary: var(--ref-emerald-600);      /* isian butang (teks putih di atasnya) */
+  --c-primary-hover: var(--ref-emerald-700);
+  --c-primary-light: var(--ref-emerald-500);
+  --c-primary-ink: var(--ref-emerald-700);  /* pautan & teks beraksen */
+  --c-primary-soft: var(--ref-emerald-50);
+  --c-on-primary: #ffffff;
+  --c-gold: var(--ref-gold-500);
+  --c-gold-ink: var(--ref-gold-700);
+  --c-red: var(--ref-red-500);
+  --c-focus: #0071e3;
 
-  /* Footer */
-  --c-footer-bg: #06281a;
-  --c-footer-ink: #cfe0d5;
-  --c-footer-muted: #9dbfae;
+  /* Navigasi & footer */
+  --c-nav-bg: var(--c-surface-glass);
+  --c-nav-ink: var(--c-text);
+  --c-nav-muted: var(--c-text-soft);
+  --c-footer-bg: #0d1511;
+  --c-footer-ink: #d6e4db;
+  --c-footer-muted: #92a89b;
+  --c-on-dark: #eef6f1;
 
-  /* Notis draf */
-  --c-draft-bg: #fff8d6;
-  --c-draft-border: #e0c64a;
+  /* Pelbagai */
+  --c-draft-bg: #fff8dc;
+  --c-draft-border: #e8cf6a;
   --c-draft-text: #5c4a00;
+  --c-scrim: rgba(10, 20, 15, 0.45);
 
-  /* Tipografi */
-  --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-head: "Inter", "Segoe UI", system-ui, sans-serif;
+  /* 3 ── Bahan: bayang berlapis + sorotan atas (cahaya dari atas) ─────── */
+  --hi: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --elev-1: 0 1px 1px rgba(10, 30, 20, 0.04), 0 1px 3px rgba(10, 30, 20, 0.06);
+  --elev-2: 0 1px 2px rgba(10, 30, 20, 0.05), 0 4px 10px rgba(10, 30, 20, 0.06),
+    0 12px 28px rgba(10, 30, 20, 0.06);
+  --elev-3: 0 2px 4px rgba(10, 30, 20, 0.06), 0 10px 24px rgba(10, 30, 20, 0.1),
+    0 32px 64px rgba(10, 30, 20, 0.12);
+  --shadow: var(--elev-2);
+  --shadow-lg: var(--elev-3);
+  --ring: 0 0 0 1px var(--c-border);
+
+  /* Plak logo — bingkai porselin lembut (rujukan: pentas logo besar).
+     Latarnya kekal cerah dalam tema gelap, seperti pentas hero. */
+  --plaque-bg: radial-gradient(60% 50% at 50% 36%, #ffffff 0%, #f4f6f5 100%);
+  --plaque-ring: linear-gradient(
+    148deg,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.72) 36%,
+    rgba(10, 30, 20, 0.14) 100%
+  );
+  --elev-plaque:
+    0 1px 2px rgba(10, 30, 20, 0.08),
+    0 6px 14px -5px rgba(10, 30, 20, 0.2),
+    0 16px 28px -14px rgba(10, 60, 35, 0.32),
+    inset 0 1px 0 #ffffff;
+
+  /* Kepala chatbot — zamrud dalam, kekal gelap dalam kedua-dua tema. */
+  --c-chat-head: linear-gradient(140deg, #0f4a30 0%, #06291a 100%);
+
+  /* Tipografi — SF Pro di Apple, Inter (tempatan) di tempat lain */
+  --font: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI",
+    system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-head: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter",
+    "Segoe UI", system-ui, sans-serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
-  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --fs-h1: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
-  --fs-h2: clamp(1.45rem, 1.2rem + 1.1vw, 2.05rem);
-  --fs-h3: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --fs-base: clamp(1rem, 0.97rem + 0.18vw, 1.0625rem);
+  --fs-h1: clamp(2.2rem, 1.5rem + 3.4vw, 4rem);
+  --fs-h2: clamp(1.6rem, 1.25rem + 1.5vw, 2.5rem);
+  --fs-h3: clamp(1.15rem, 1.06rem + 0.4vw, 1.4rem);
   --fs-small: 0.85rem;
+  --track-tight: -0.022em;
 
-  /* Bentuk & bayang */
-  --radius: 10px;
-  --radius-lg: 18px;
-  --shadow: 0 4px 16px rgba(8, 51, 31, 0.12);
-  --shadow-lg: 0 18px 44px rgba(8, 51, 31, 0.18);
+  /* Bentuk */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
 
-  /* Jarak & susun atur */
-  --container: 1180px;
-  --topbar-h: 38px;
-  --nav-h: 52px;
-  --prayerbar-h: 54px;
+  /* Susun atur */
+  --container: 1120px;
+  --topbar-h: 0px;
+  --nav-h: 56px;
+  --prayerbar-h: 48px;
   --header-h: calc(var(--nav-h) + var(--prayerbar-h));
   --space: 1rem;
-  --section-y: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  --section-y: clamp(3rem, 2rem + 5vw, 6.5rem);
+  --pad-card: 1.5rem;
+  --tap: 44px;
 
-  /* Lain-lain */
   --ease: cubic-bezier(0.4, 0.1, 0.2, 1);
   --z-header: 60;
   --z-overlay: 100;
+
+  /* 4 ── Alias lama (modul CSS terdahulu masih merujuk nama ini) ───────── */
+  --c-accent: var(--c-primary-ink);
+  --c-brand: var(--c-primary-light);
+  --c-primary-dark: var(--c-primary-ink);   /* digunakan untuk tajuk & teks */
+  --c-masthead-bg: var(--c-surface);
+  --c-topbar-bg: var(--c-bg);
+  --c-topbar-border: var(--c-border);
+  --c-nav-bg-alt: var(--c-bg-alt);
+}
+
+/* ── Gelap: ikut sistem (auto) atau dipaksa ───────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="cerah"]) {
+    --c-bg: #0a0f0c;
+    --c-bg-alt: #101713;
+    --c-surface: #151c18;
+    --c-surface-2: #1a221d;
+    --c-surface-glass: rgba(18, 25, 21, 0.72);
+    --c-text: #f2f5f3;
+    --c-text-soft: #a7b3ac;
+    --c-text-faint: #78857e;
+    --c-border: rgba(220, 255, 235, 0.11);
+    --c-border-strong: rgba(220, 255, 235, 0.24);
+    --c-hairline: rgba(220, 255, 235, 0.07);
+    --c-primary: #12874f;
+    --c-primary-hover: #17a063;
+    --c-primary-light: #2fbf7a;
+    --c-primary-ink: #6fdca4;
+    --c-primary-soft: rgba(47, 191, 122, 0.14);
+    --c-gold-ink: #ffd84a;
+    --c-focus: #4da3ff;
+    --c-footer-bg: #060a08;
+    --c-draft-bg: #2a2410;
+    --c-draft-border: #6b5a1a;
+    --c-draft-text: #f1dc8a;
+    --c-scrim: rgba(0, 0, 0, 0.6);
+    --hi: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.35);
+    --elev-3: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 32px rgba(0, 0, 0, 0.45),
+      0 40px 80px rgba(0, 0, 0, 0.4);
+    --elev-plaque:
+      0 1px 2px rgba(0, 0, 0, 0.5),
+      0 6px 16px -4px rgba(0, 0, 0, 0.5),
+      0 18px 32px -14px rgba(0, 0, 0, 0.62),
+      0 0 22px -10px rgba(47, 191, 122, 0.28),
+      inset 0 1px 0 #ffffff;
+  }
+}
+
+:root[data-tema="gelap"] {
+  --c-bg: #0a0f0c;
+  --c-bg-alt: #101713;
+  --c-surface: #151c18;
+  --c-surface-2: #1a221d;
+  --c-surface-glass: rgba(18, 25, 21, 0.72);
+  --c-text: #f2f5f3;
+  --c-text-soft: #a7b3ac;
+  --c-text-faint: #78857e;
+  --c-border: rgba(220, 255, 235, 0.11);
+  --c-border-strong: rgba(220, 255, 235, 0.24);
+  --c-hairline: rgba(220, 255, 235, 0.07);
+  --c-primary: #12874f;
+  --c-primary-hover: #17a063;
+  --c-primary-light: #2fbf7a;
+  --c-primary-ink: #6fdca4;
+  --c-primary-soft: rgba(47, 191, 122, 0.14);
+  --c-gold-ink: #ffd84a;
+  --c-focus: #4da3ff;
+  --c-footer-bg: #060a08;
+  --c-draft-bg: #2a2410;
+  --c-draft-border: #6b5a1a;
+  --c-draft-text: #f1dc8a;
+  --c-scrim: rgba(0, 0, 0, 0.6);
+  --hi: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.35);
+  --elev-3: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 32px rgba(0, 0, 0, 0.45),
+    0 40px 80px rgba(0, 0, 0, 0.4);
+  --elev-plaque:
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 6px 16px -4px rgba(0, 0, 0, 0.5),
+    0 18px 32px -14px rgba(0, 0, 0, 0.62),
+    0 0 22px -10px rgba(47, 191, 122, 0.28),
+    inset 0 1px 0 #ffffff;
+  color-scheme: dark;
+}
+
+:root[data-tema="cerah"] {
+  color-scheme: light;
+}
+
+/* ── Kontras tinggi (kebolehcapaian) ──────────────────────────────────── */
+:root[data-kontras="tinggi"] {
+  --c-text-soft: color-mix(in srgb, var(--c-text) 86%, var(--c-bg));
+  --c-text-faint: color-mix(in srgb, var(--c-text) 72%, var(--c-bg));
+  --c-border: color-mix(in srgb, var(--c-text) 38%, transparent);
+  --c-border-strong: color-mix(in srgb, var(--c-text) 70%, transparent);
+  --c-hairline: color-mix(in srgb, var(--c-text) 24%, transparent);
+}
+
+/* ── Ketumpatan (padat = lebih banyak kandungan pada skrin) ───────────── */
+:root[data-padat="ya"] {
+  --section-y: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  --pad-card: 1.1rem;
+  --nav-h: 50px;
 }

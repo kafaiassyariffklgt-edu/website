@@ -1,0 +1,186 @@
+{
+  "slug": "ladap-guru-2026",
+  "tajuk": "LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027",
+  "tema": "Memperkasa Kompetensi, Menghargai Dedikasi",
+  "kategori": "Kursus",
+  "ringkas": "LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.",
+  "pengenalan": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFA Integrasi As-Syariff Telok Datok. Dua hari satu malam di Dash Box Hotel, Cyberjaya yang merangkumi team building, bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah, penyampaian anugerah guru dan penulisan azam 2027.",
+  "tarikh_mula": "2026-12-21",
+  "tarikh_tamat": "2026-12-22",
+  "masa": "21–22 Disember 2026 (Isnin & Selasa)",
+  "lokasi": "Dash Box Hotel, Cyberjaya",
+  "penganjur": "Urusetia LADAP Guru 2026, KAFAI As-Syariff",
+  "sasaran": "Semua guru KAFAI As-Syariff",
+  "status": "disahkan",
+  "tentatif_nota": "Semua aktiviti diadakan dalam bilik yang disediakan. Guru-guru dan semua peserta diharapkan dapat memberi kerjasama mengikut masa yang ditetapkan.",
+  "peserta": {
+    "jumlah": 27,
+    "ringkas": "27 orang peserta · Sekolah menanggung semua peserta.",
+    "senarai": [
+      { "nama": "Mufidah binti Masroni", "jawatan": "Guru Besar" },
+      { "nama": "Siti Hasma binti Sahrudin", "jawatan": "GPK 1" },
+      { "nama": "Nurul Ashikin binti Sa'doon", "jawatan": "GPK HEM" },
+      { "nama": "Murshidah binti Tahrrir", "jawatan": "Guru Tetap" },
+      { "nama": "Siti Nor Afiqah binti Molyan", "jawatan": "Guru Tetap" },
+      { "nama": "Tholhah bin Agung Biyadi", "jawatan": "Guru Tetap" },
+      { "nama": "Muhammad Aiman bin Muhammad Rafee", "jawatan": "Guru Ganti · Tahun 2 Mumtaz" }
+    ]
+  },
+  "slot": [
+    { "no": 1, "tajuk": "Acara santai bebas" },
+    { "no": 2, "tajuk": "Team building & Bengkel Canva bijak AI" },
+    { "no": 3, "tajuk": "Tazkirah", "catatan": "Penceramah: Ustaz Aiman" },
+    { "no": 4, "tajuk": "Terapi diri dan sukaneka" },
+    { "no": 5, "tajuk": "Ukir Ukhwah: Kad Penghargaan Rakan Guru" },
+    { "no": 6, "tajuk": "Release tension dan tukar hadiah" },
+    { "no": 7, "tajuk": "Penyampaian Anugerah kepada semua guru" },
+    { "no": 8, "tajuk": "Aktiviti santai: Menulis 10 Impian / azam 2027" }
+  ],
+  "tindakan": [
+    "Semua guru diwajibkan hadir — kecuali dengan sebab yang munasabah.",
+    "Rujuk tentatif yang diberi bagi melancarkan perjalanan program.",
+    "Setiap guru dimohon menyediakan 1 hadiah bernilai RM50.00 ke atas untuk aktiviti Cabutan Bertuah / Tukar Hadiah Sesama Guru.",
+    "Bawa HP / iPad / laptop untuk Bengkel Asas Grafik Menggunakan Canva.",
+    "Kerjasama dan komitmen semua guru amat diharapkan."
+  ],
+  "tentatif": [
+    {
+      "hari": 1,
+      "tarikh": "2026-12-21",
+      "tajuk": "Hari Pertama",
+      "item": [
+        {
+          "masa": "1.30 petang",
+          "tajuk": "Berkumpul di sekolah",
+          "butiran": ["Bacaan doa"],
+          "jenis": "rutin"
+        },
+        {
+          "masa": "2.00 petang",
+          "tajuk": "Bertolak ke Cyberjaya",
+          "jenis": "perjalanan"
+        },
+        {
+          "masa": "3.00 petang",
+          "tajuk": "Anggaran tiba di Cyberjaya",
+          "butiran": ["Check in bilik penginapan", "Solat Zuhur dan rehat"],
+          "jenis": "rutin"
+        },
+        {
+          "slot": 1,
+          "tajuk": "Acara santai bebas",
+          "jenis": "slot"
+        },
+        {
+          "masa": "4.30 petang",
+          "tajuk": "Solat Asar",
+          "jenis": "ibadah"
+        },
+        {
+          "masa": "5.00 petang",
+          "tajuk": "Persediaan program",
+          "jenis": "rutin"
+        },
+        {
+          "masa": "5.30 petang",
+          "tajuk": "Berkumpul di bilik program",
+          "jenis": "rutin"
+        },
+        {
+          "masa": "6.00 petang",
+          "slot": 2,
+          "tajuk": "Team building & Bengkel Canva bijak AI",
+          "jenis": "slot"
+        },
+        {
+          "masa": "7.00 malam",
+          "tajuk": "Solat Maghrib berjemaah",
+          "butiran": ["Imam: Us. Aiman"],
+          "jenis": "ibadah"
+        },
+        {
+          "slot": 3,
+          "tajuk": "Tazkirah",
+          "butiran": ["Penceramah: Ustaz Aiman"],
+          "jenis": "slot"
+        },
+        {
+          "masa": "8.30 malam",
+          "tajuk": "Solat Isyak berjemaah",
+          "butiran": ["Imam: Us. Tholhah"],
+          "jenis": "ibadah"
+        },
+        {
+          "tajuk": "Makan malam",
+          "jenis": "makan"
+        },
+        {
+          "masa": "9.00 malam",
+          "slot": 4,
+          "tajuk": "Terapi diri dan sukaneka",
+          "jenis": "slot"
+        },
+        {
+          "slot": 5,
+          "tajuk": "Ukir Ukhwah: Kad Penghargaan Rakan Guru",
+          "jenis": "slot"
+        },
+        {
+          "slot": 6,
+          "tajuk": "Release tension dan tukar hadiah",
+          "jenis": "slot"
+        },
+        {
+          "slot": 7,
+          "tajuk": "Penyampaian Anugerah kepada semua guru",
+          "jenis": "slot"
+        },
+        {
+          "tajuk": "Majlis penutup",
+          "jenis": "majlis"
+        },
+        {
+          "masa": "11.00 malam",
+          "tajuk": "Tidur dan rehat",
+          "jenis": "rutin"
+        }
+      ]
+    },
+    {
+      "hari": 2,
+      "tarikh": "2026-12-22",
+      "tajuk": "Hari Kedua",
+      "item": [
+        {
+          "masa": "7.30 pagi",
+          "tajuk": "Sarapan pagi",
+          "jenis": "makan"
+        },
+        {
+          "masa": "8.30 pagi",
+          "slot": 8,
+          "tajuk": "Aktiviti santai: Menulis 10 Impian / azam 2027",
+          "jenis": "slot"
+        },
+        {
+          "masa": "10.00 pagi",
+          "tajuk": "Persiapan pulang, membawa ilmu dan ukhwah",
+          "jenis": "rutin"
+        },
+        {
+          "masa": "11.00 pagi",
+          "tajuk": "Sesi bergambar dan video",
+          "jenis": "rutin"
+        },
+        {
+          "masa": "12.00 tengah hari",
+          "tajuk": "Check out dan bersurai",
+          "jenis": "majlis"
+        }
+      ]
+    }
+  ],
+  "nota": "Status kehadiran dan cuti guru tidak disiarkan di laman awam. Untuk urusan rasmi, sila hubungi pejabat sekolah.",
+  "dikemaskini": "2026-12-19",
+  "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026."
+}

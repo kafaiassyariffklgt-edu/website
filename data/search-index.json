@@ -17,8 +17,8 @@
     "tajuk": "Kepimpinan",
     "url": "pages/kepimpinan.html",
     "jenis": "Halaman",
-    "keterangan": "Guru Besar, JPK, guru, guru ganti dan jawatankuasa terdahulu 2012–2014.",
-    "kata_kunci": "kepimpinan guru besar pengetua jpk guru rakyat ganti ajk mufidah masroni siti hasma sahrudin nurul ashikin sa'doon tholhah agung biyadi murshidah tahrrir muhamad taqiyuddin aminuddin siti nor afiqah molyan muhammad aiman rafee zawalajam maryam rohaya haryati azhar khairul nizam suhaimy asiah aizul salim zalina ali fazliana yun hanimi abidin"
+    "keterangan": "Guru Besar, GPK, guru, guru ganti dan jawatankuasa terdahulu 2012–2014.",
+    "kata_kunci": "kepimpinan guru besar pengetua gpk guru rakyat ganti ajk mufidah masroni siti hasma sahrudin nurul ashikin sa'doon tholhah agung biyadi murshidah tahrrir muhamad taqiyuddin aminuddin siti nor afiqah molyan muhammad aiman rafee zawalajam maryam rohaya haryati azhar khairul nizam suhaimy asiah aizul salim zalina ali fazliana yun hanimi abidin"
   },
   {
     "tajuk": "Kurikulum",
@@ -33,6 +33,13 @@
     "jenis": "Halaman",
     "keterangan": "Kalendar program sekolah, termasuk majlis, kursus, jamuan akhir tahun, watikah pengawas dan HKM.",
     "kata_kunci": "program aktiviti kalendar majlis khatam psra uasa kursus pembugaran jamuan akhir tahun watikah pengawas hkm gotong royong lawatan hari terakhir persekolahan"
+  },
+  {
+    "tajuk": "Takwim Persekolahan",
+    "url": "pages/takwim.html",
+    "jenis": "Halaman",
+    "keterangan": "Kalendar 12 bulan, hari persekolahan Isnin hingga Jumaat dan jadual penuh semua program sekolah mengikut tarikh.",
+    "kata_kunci": "takwim kalendar persekolahan jadual program bulan hari persekolahan hujung minggu kiraan detik program seterusnya ladap guru"
   },
   {
     "tajuk": "Pendaftaran Murid & Maklumat Waris",

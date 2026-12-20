@@ -1,231 +1,291 @@
 /* ==========================================================================
-   hero.css — hero utama KAFAI As-Syariff
-   Tiada foto sekolah dalam data awam; identiti dibina daripada lencana,
-   motto dan fakta ringkas yang disahkan.
+   hero.css — Hero utama KAFAI 2027
+   Konsep "Studio": lencana 3D sebenar (video putar) di atas pentas putih
+   seperti produk di halaman Apple. Teks di kiri, objek di kanan.
    ========================================================================== */
 
 .hero-home {
   position: relative;
   overflow: hidden;
-  color: #fff;
   background:
-    radial-gradient(circle at 82% 18%, rgba(255, 230, 0, 0.22), transparent 34%),
-    radial-gradient(circle at 8% 92%, rgba(255, 255, 255, 0.10), transparent 38%),
-    linear-gradient(125deg, #082f1d 0%, var(--c-primary-dark) 42%, var(--c-primary) 100%);
-  border-top: 4px solid var(--c-gold);
-  border-bottom: 4px solid var(--c-gold);
-}
-
-.hero-home::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(45deg, rgba(255, 230, 0, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 230, 0, 0.06) 75%),
-    linear-gradient(45deg, rgba(255, 230, 0, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 230, 0, 0.06) 75%);
-  background-size: 72px 72px;
-  background-position: 0 0, 36px 36px;
-  opacity: 0.5;
-  pointer-events: none;
+    radial-gradient(900px 420px at 85% 10%, color-mix(in srgb, var(--c-primary-light) 16%, transparent), transparent 65%),
+    radial-gradient(600px 300px at 0% 100%, color-mix(in srgb, var(--c-gold) 12%, transparent), transparent 70%),
+    var(--c-bg);
 }
 
 .hero-home__inner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
-  gap: clamp(1.5rem, 3vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
   align-items: center;
-  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem);
 }
 
 .hero-home__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid rgba(255, 230, 0, 0.55);
+  gap: 0.55rem;
+  margin: 0 0 1.25rem;
+  padding: 0.38rem 0.9rem 0.38rem 0.7rem;
+  border: 1px solid var(--c-border);
   border-radius: 999px;
-  background: rgba(255, 230, 0, 0.10);
-  color: var(--c-gold);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  background: var(--c-surface);
+  box-shadow: var(--elev-1), var(--hi);
+  color: var(--c-text-soft);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.hero-home__eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-primary-light);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-primary-light) 25%, transparent);
 }
 
 .hero-home h1 {
-  color: #fff;
-  font-size: clamp(2rem, 1.45rem + 2.6vw, 3.35rem);
-  line-height: 1.12;
-  margin-bottom: 0.9rem;
-  max-width: 20ch;
+  max-width: 15ch;
+  margin-bottom: 1rem;
+  font-size: clamp(2.4rem, 1.5rem + 3.8vw, 4.2rem);
+  font-weight: 780;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .hero-home__motto {
   margin: 0;
-  color: var(--c-gold);
+  color: var(--c-primary-ink);
   font-family: var(--font-arabic);
-  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
-  line-height: 1.4;
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem);
+  line-height: 1.5;
 }
 
 .hero-home__rumi {
-  margin: 0 0 1rem;
-  color: #fff3a3;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  margin: 0 0 1.25rem;
+  color: var(--c-gold-ink);
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
 .hero-home__lead {
-  max-width: 62ch;
-  margin-bottom: 1.5rem;
-  color: #dcefe3;
-  font-size: clamp(1rem, 0.96rem + 0.25vw, 1.1rem);
+  max-width: 56ch;
+  margin-bottom: 0.5rem;
+  color: var(--c-text-soft);
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.22rem);
+  line-height: 1.55;
 }
 
-.hero-home .btn--light {
-  background: #fff;
-  color: var(--c-primary-dark);
-}
-
-.hero-home .btn--gold {
-  background: var(--c-gold);
-  color: #1d2a22;
-  border-color: var(--c-gold);
-}
-
+/* Fakta ringkas: lembaran spesifikasi */
 .hero-home__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1.75rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  max-width: 560px;
+  margin: 2.25rem 0 0;
   padding: 0;
   list-style: none;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  box-shadow: var(--elev-2), var(--hi);
+  overflow: hidden;
 }
 
 .hero-home__facts li {
   margin: 0;
-  padding: 0.4rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.16);
-  color: #e7f5ec;
-  font-size: 0.8rem;
+  padding: 0.85rem 1rem;
+  color: var(--c-text-soft);
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+.hero-home__facts li + li {
+  margin-top: 0;
+  border-left: 1px solid var(--c-hairline);
 }
 
 .hero-home__facts strong {
-  color: var(--c-gold);
+  display: block;
+  color: var(--c-text);
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
+
+/* --------------------------------------------------------------------------
+   Pentas: plat putih seperti aluminium, objek 3D di atasnya
+   -------------------------------------------------------------------------- */
 
 .hero-home__emblem {
   display: flex;
   justify-content: center;
   align-items: center;
+  perspective: 1200px;
 }
 
-.hero-home__emblem-inner {
+.hero-home__stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
   position: relative;
-  display: grid;
-  place-items: center;
-  width: min(100%, 330px);
+  width: min(100%, 460px);
   aspect-ratio: 1;
-  padding: 1.25rem;
-  border: 2px solid rgba(255, 230, 0, 0.75);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f2f8f4 62%, #e3efe7 100%);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(60% 50% at 50% 38%, #ffffff 0%, #f4f6f5 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 0 0 10px rgba(255, 230, 0, 0.14),
-    0 0 0 22px rgba(255, 230, 0, 0.06),
-    0 26px 60px rgba(0, 0, 0, 0.28);
+    0 0 0 1px rgba(10, 30, 20, 0.07),
+    0 2px 4px rgba(10, 30, 20, 0.06),
+    0 18px 36px -8px rgba(10, 30, 20, 0.2),
+    0 50px 90px -20px rgba(10, 60, 35, 0.35),
+    inset 0 1px 0 #fff;
+  overflow: hidden;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-out);
 }
 
-.hero-home__emblem img {
+/* Pantulan lantai di bawah objek */
+.hero-home__stage::after {
+  content: "";
   position: absolute;
-  inset: 1.25rem;
-  width: calc(100% - 2.5rem);
-  height: calc(100% - 2.5rem);
+  left: 18%;
+  right: 18%;
+  bottom: 7%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 40, 25, 0.22), transparent);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.hero-home__video,
+.hero-home__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.hero-home__still {
+  opacity: 0;
+}
+
+.reduce-motion .hero-home__video {
+  display: none;
+}
+
+.reduce-motion .hero-home__still {
+  opacity: 1;
 }
 
 .hero-home__emblem-caption {
   position: absolute;
-  bottom: -2.1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 90%;
+  left: 0;
+  right: 0;
+  bottom: 1.1rem;
+  z-index: 2;
   margin: 0;
-  color: #bfe0cb;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
+  color: #6b7a72;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
   text-align: center;
   text-transform: uppercase;
+}
+
+.hero-home__play {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(10, 30, 20, 0.1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #2a3a32;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(10, 30, 20, 0.15);
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-color) var(--ease-out);
+}
+
+.hero-home__play:hover {
+  background: #fff;
+}
+
+.hero-home__play:active {
+  transform: scale(var(--press-scale));
+}
+
+.hero-home__play svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.hero-home__play [data-icon="play"] {
+  display: none;
+}
+
+.hero-home__play[aria-pressed="true"] [data-icon="pause"] {
+  display: none;
+}
+
+.hero-home__play[aria-pressed="true"] [data-icon="play"] {
+  display: block;
 }
 
 .hero-home__scroll {
-  position: absolute;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: #cfe7d7;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hero-home__scroll span {
-  display: inline-block;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 50%;
-  text-align: center;
-  line-height: 1.45rem;
+  display: none;
 }
 
 @media (max-width: 900px) {
   .hero-home__inner {
     grid-template-columns: 1fr;
-    text-align: left;
   }
 
   .hero-home__emblem {
     order: -1;
-    justify-content: flex-start;
   }
 
-  .hero-home__emblem-inner {
-    width: 190px;
+  .hero-home__stage {
+    width: min(78vw, 340px);
   }
 
-  .hero-home__scroll {
-    display: none;
+  .hero-home h1 {
+    max-width: 18ch;
   }
 }
 
 @media (max-width: 520px) {
-  .hero-home__emblem-inner {
-    width: 148px;
+  .hero-home__facts {
+    grid-template-columns: 1fr 1fr;
   }
 
-  /* Kapsyen lambang dipendekkan kepada satu baris supaya tidak menembusi
-     bulatan lambang apabila saiznya dikecilkan. */
-  .hero-home__emblem-caption {
-    bottom: -1.75rem;
-    max-width: 220px;
-    font-size: 0.68rem;
-    letter-spacing: 0.09em;
+  .hero-home__facts li:nth-child(odd) {
+    border-left: 0;
   }
 
-  .hero-home__motto {
-    font-size: 1.5rem;
+  .hero-home__facts li:nth-child(n + 3) {
+    border-top: 1px solid var(--c-hairline);
   }
 }
+
+.hero-home__motto { text-align: left; }

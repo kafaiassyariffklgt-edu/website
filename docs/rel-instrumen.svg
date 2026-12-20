@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1360" viewBox="0 0 1500 1360" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Peta sistem Rel Instrumen — waktu solat dan sesi persekolahan</title>
+  <desc id="svg-desc">Aliran sumber data, modul enjin, paparan rel dan panel, keadaan buka-tutup, serta dua degupan kemas kini: waktu solat setiap satu saat dan sesi persekolahan setiap dua puluh saat.</desc>
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e8e1d2" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1c2b22" flood-opacity="0.07"/>
+    </filter>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f7a4a" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#0f7a4a" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#0f7a4a"/>
+    </marker>
+    <marker id="arrow-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#b7ad97"/>
+    </marker>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#a97e00"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#b3261e"/>
+    </marker>
+  </defs>
+
+  <style>
+    .eyebrow{font-family:'Segoe UI',system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:2.4px;fill:#0f7a4a}
+    .title{font-family:'Segoe UI',system-ui,sans-serif;font-size:52px;font-weight:800;letter-spacing:-1.8px;fill:#10231a}
+    .sub{font-family:'Segoe UI',system-ui,sans-serif;font-size:17px;font-weight:400;fill:#5b675f}
+    .legend{font-family:'Segoe UI',system-ui,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.4px;fill:#6d776f}
+    .band{font-family:'Segoe UI',system-ui,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:2.2px;fill:#59655d}
+    .group{fill:#fffdf7;fill-opacity:.58;stroke:#d9d2c1;stroke-width:1}
+    .card{fill:#fffdf8;stroke:#ddd6c6;stroke-width:1}
+    .card-title{font-family:'Cascadia Code','Consolas',monospace;font-size:15px;font-weight:700;fill:#0b5d3b}
+    .body{font-family:'Segoe UI',system-ui,sans-serif;font-size:12.5px;font-weight:400;fill:#4d5a52}
+    .body-b{font-family:'Segoe UI',system-ui,sans-serif;font-size:12.5px;font-weight:600;fill:#314038}
+    .micro{font-family:'Segoe UI',system-ui,sans-serif;font-size:8.6px;font-weight:700;letter-spacing:1.1px;fill:#8a928b}
+    .micro-em{font-family:'Segoe UI',system-ui,sans-serif;font-size:8.4px;font-weight:800;letter-spacing:1px;fill:#0b5d3b}
+    .micro-gold{font-family:'Segoe UI',system-ui,sans-serif;font-size:8.2px;font-weight:800;letter-spacing:.7px;fill:#7c5b00}
+    .mono{font-family:'Cascadia Code','Consolas',monospace;font-size:10px;font-weight:600;fill:#0b5d3b}
+    .code{font-family:'Cascadia Code','Consolas',monospace;font-size:9px;font-weight:600;fill:#31513f}
+    .desc{font-family:'Segoe UI',system-ui,sans-serif;font-size:10.5px;font-weight:500;fill:#536158}
+    .state-title{font-family:'Segoe UI',system-ui,sans-serif;font-size:15px;font-weight:800;letter-spacing:1.6px;fill:#173327}
+    .state-sub{font-family:'Cascadia Code','Consolas',monospace;font-size:9px;font-weight:500;fill:#6b7a70}
+    .arrow-label{font-family:'Segoe UI',system-ui,sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.3px;fill:#4d6b58}
+    .mini-time{font-family:'Segoe UI',system-ui,sans-serif;font-size:23px;font-weight:800;letter-spacing:-.6px;fill:#152a1f}
+    .mini-meta{font-family:'Segoe UI',system-ui,sans-serif;font-size:8.4px;font-weight:700;letter-spacing:.5px;fill:#0f7a4a}
+    .mini-label{font-family:'Segoe UI',system-ui,sans-serif;font-size:7px;font-weight:800;letter-spacing:.8px;fill:#8a928b}
+    .mini-cell-label{font-family:'Segoe UI',system-ui,sans-serif;font-size:6.4px;font-weight:800;letter-spacing:.4px;fill:#7d877f}
+    .mini-cell-time{font-family:'Segoe UI',system-ui,sans-serif;font-size:8.4px;font-weight:700;fill:#26352c}
+    .chip{fill:#f2efe6;stroke:#e0d9c8;stroke-width:1}
+    .flow-chip{fill:#fffdf8;stroke:#d8d1c0;stroke-width:1}
+    .flow-text{font-family:'Segoe UI',system-ui,sans-serif;font-size:10px;font-weight:700;fill:#38473e}
+    .foot{font-family:'Segoe UI',system-ui,sans-serif;font-size:9px;font-weight:700;letter-spacing:1.4px;fill:#7b857e}
+  </style>
+
+  <rect width="1500" height="1360" fill="#f6f2e8"/>
+  <rect width="1500" height="1360" fill="url(#grid)" opacity=".62"/>
+  <ellipse cx="1270" cy="70" rx="430" ry="250" fill="url(#glow)"/>
+
+  <!-- HEADER -->
+  <rect x="60" y="36" width="46" height="4" rx="2" fill="#f4c400"/>
+  <text x="60" y="64" class="eyebrow">KAFAI AS-SYARIFF · TELOK DATOK · DOKUMENTASI SISTEM</text>
+  <text x="58" y="124" class="title">REL INSTRUMEN</text>
+  <text x="60" y="153" class="sub">Macam mana waktu solat &amp; sesi persekolahan sampai ke skrin — tanpa data rekaan.</text>
+
+  <g>
+    <path d="M1080 54H1116" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="1128" y="58" class="legend">aliran data</text>
+    <path d="M1080 84H1116" stroke="#b7ad97" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow-soft)"/>
+    <text x="1128" y="88" class="legend">keadaan / isyarat</text>
+    <circle cx="1086" cy="114" r="4" fill="#0f7a4a"/>
+    <text x="1128" y="118" class="legend">interaksi pengguna</text>
+  </g>
+
+  <!-- BAND 01: SUMBER -->
+  <rect class="group" x="40" y="180" width="390" height="590" rx="18"/>
+  <rect x="60" y="196" width="9" height="9" rx="2" fill="#0f7a4a"/>
+  <text x="78" y="206" class="band">01 · SUMBER</text>
+
+  <rect class="card" x="60" y="224" width="350" height="90" rx="12" filter="url(#shadow)"/>
+  <text x="76" y="252" class="card-title">data/site.json</text>
+  <text x="76" y="276" class="body">mula 14:30 · tamat 17:30</text>
+  <text x="76" y="294" class="body">hari Isnin–Jumaat · nota sesi</text>
+  <text x="76" y="310" class="micro">SUMBER TETAPAN · DIBACA SEKALI</text>
+
+  <rect class="card" x="60" y="328" width="350" height="104" rx="12" filter="url(#shadow)"/>
+  <text x="76" y="356" class="card-title">Jam Malaysia</text>
+  <text x="76" y="380" class="body">Asia/Kuala_Lumpur</text>
+  <text x="76" y="398" class="body">Date + Intl.DateTimeFormat</text>
+  <text x="76" y="420" class="micro">ASAS SEMUA KIRAAN STATUS</text>
+
+  <rect class="card" x="60" y="446" width="350" height="304" rx="12" filter="url(#shadow)"/>
+  <text x="76" y="474" class="card-title">Waktu solat · zon SGR03</text>
+  <path d="M84 503V620" stroke="#cfc7b4" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="84" cy="497" r="9" fill="#e4f1e9" stroke="#8cc5a5"/>
+  <text x="84" y="500" text-anchor="middle" class="mono" style="font-size:8px">1</text>
+  <text x="102" y="501" class="body-b">Cache pelayar</text>
+  <text x="236" y="501" class="micro">LOCALSTORAGE · TTL</text>
+  <circle cx="84" cy="529" r="9" fill="#e4f1e9" stroke="#8cc5a5"/>
+  <text x="84" y="532" text-anchor="middle" class="mono" style="font-size:8px">2</text>
+  <text x="102" y="533" class="body-b">API e-Solat JAKIM</text>
+  <text x="236" y="533" class="micro">RANGKAIAN</text>
+  <circle cx="84" cy="561" r="9" fill="#f2efe6" stroke="#cfc7b4"/>
+  <text x="84" y="564" text-anchor="middle" class="mono" style="font-size:8px">3</text>
+  <text x="102" y="565" class="body-b">Cache luput</text>
+  <text x="236" y="565" class="micro">REKOD TERDAHULU</text>
+  <circle cx="84" cy="593" r="9" fill="#f2efe6" stroke="#cfc7b4"/>
+  <text x="84" y="596" text-anchor="middle" class="mono" style="font-size:8px">4</text>
+  <text x="102" y="597" class="body-b">Fallback JSON</text>
+  <text x="236" y="597" class="micro">2026 / 2027</text>
+  <circle cx="84" cy="625" r="9" fill="#fbe9e6" stroke="#e0a39d"/>
+  <text x="84" y="628" text-anchor="middle" class="mono" style="font-size:8px;fill:#b3261e">5</text>
+  <text x="102" y="629" class="body-b" style="fill:#8f231b">Ralat</text>
+  <text x="236" y="629" class="micro" style="fill:#b3261e">TIADA DATA REKAAN</text>
+  <text x="76" y="666" class="body">Urutan cubaan: cache → API → cache luput → fallback.</text>
+  <text x="76" y="684" class="body">Semua gagal → state=error, panel kekal boleh dibuka.</text>
+  <rect x="76" y="700" width="318" height="34" rx="8" fill="#fbf1cf" stroke="#eadb9e"/>
+  <text x="88" y="721" class="micro-gold">RALAT BUKAN JALAN BUNTU · CUBA SEMAK SEMULA</text>
+
+  <!-- BAND 02: ENJIN -->
+  <rect class="group" x="450" y="180" width="530" height="590" rx="18"/>
+  <rect x="470" y="196" width="9" height="9" rx="2" fill="#c69a00"/>
+  <text x="488" y="206" class="band">02 · ENJIN</text>
+
+  <rect class="card" x="470" y="224" width="490" height="80" rx="12" filter="url(#shadow)"/>
+  <text x="486" y="252" class="card-title">main.js</text>
+  <text x="486" y="274" class="body">DOMContentLoaded → jalankan(modul)</text>
+  <text x="486" y="294" class="micro">RALAT SATU MODUL ≠ SELURUH HALAMAN GAGAL</text>
+
+  <rect class="card" x="470" y="316" width="490" height="80" rx="12" filter="url(#shadow)"/>
+  <text x="486" y="344" class="card-title">components.js</text>
+  <text x="486" y="366" class="body">bina rel · 2 toggle · 2 panel</text>
+  <text x="486" y="386" class="micro">SUNTIK data-sesi-* DARI site.json</text>
+
+  <rect class="card" x="470" y="408" width="490" height="80" rx="12" filter="url(#shadow)"/>
+  <text x="486" y="436" class="card-title">masa-solat-ui.js</text>
+  <text x="486" y="458" class="body">muat data · solat seterusnya · countdown 1s</text>
+  <text x="486" y="478" class="micro">STATE: LOADING / OK / WARNING / ERROR</text>
+
+  <rect class="card" x="470" y="500" width="490" height="80" rx="12" filter="url(#shadow)"/>
+  <text x="486" y="528" class="card-title">sesi-sekolah.js</text>
+  <text x="486" y="550" class="body">7 hari dibina sekali · status dikira 20s</text>
+  <text x="486" y="570" class="micro">BUKA / SEBELUM / TAMAT / CUTI</text>
+
+  <rect class="card" x="470" y="592" width="490" height="80" rx="12" filter="url(#shadow)"/>
+  <text x="486" y="620" class="card-title">instrumen-bar.js</text>
+  <text x="486" y="642" class="body">satu state: data-open · aria-expanded</text>
+  <text x="486" y="662" class="micro">INERT · ESC · KLIK LUAR · PULIH FOKUS</text>
+
+  <text x="470" y="706" class="micro">SUSUNAN INIT</text>
+  <text x="470" y="724" class="mono" style="font-size:9.5px">components → instrumen-bar → masa-solat → sesi</text>
+
+  <!-- BAND 03: PAPARAN -->
+  <rect class="group" x="1000" y="180" width="440" height="590" rx="18"/>
+  <rect x="1020" y="196" width="9" height="9" rx="2" fill="#b3261e"/>
+  <text x="1038" y="206" class="band">03 · PAPARAN</text>
+
+  <rect class="card" x="1020" y="224" width="400" height="180" rx="12" filter="url(#shadow)"/>
+  <text x="1036" y="248" class="micro">REL TERTUTUP · SENTIASA KELIHATAN</text>
+  <rect x="1036" y="258" width="368" height="96" rx="14" fill="#fbfaf5" stroke="#d8d2c2"/>
+  <text x="1052" y="296" class="mini-time">6:10 PM</text>
+  <text x="1052" y="316" class="mini-meta">MAGHRIB · 7:11 PM · 1j 0m 20s</text>
+  <path d="M1240 270V342" stroke="#e1dbcd" stroke-width="1"/>
+  <circle cx="1256" cy="288" r="4" fill="#0f7a4a"/>
+  <text x="1268" y="291" class="mini-label">SESI PERSEKOLAHAN</text>
+  <text x="1268" y="310" class="desc" style="font-size:8px;font-weight:600;fill:#314038">Seterusnya Isnin 2:30 PM</text>
+  <circle cx="1390" cy="306" r="13" fill="#e4f1e9" stroke="#b9d9c7"/>
+  <path d="M1385 302L1390 307L1395 302" fill="none" stroke="#0b5d3b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1036" y="376" class="body">Melekit di bawah navigasi · tinggi 48px</text>
+  <text x="1036" y="394" class="body">Panel terapung — tidak menolak kandungan halaman.</text>
+
+  <rect class="card" x="1020" y="416" width="400" height="160" rx="12" filter="url(#shadow)"/>
+  <text x="1036" y="440" class="micro">PANEL SOLAT · DRAWER</text>
+  <rect x="1290" y="428" width="94" height="17" rx="8" fill="#e4f1e9" stroke="#b9d9c7"/>
+  <text x="1337" y="440" text-anchor="middle" class="code" style="font-size:7.4px;fill:#0b5d3b">data-open=solat</text>
+  <rect x="1036" y="450" width="368" height="108" rx="10" fill="#fbfaf5" stroke="#d8d2c2"/>
+  <text x="1048" y="468" class="mini-label">JADUAL HARIAN · WAKTU SOLAT</text>
+  <g>
+    <rect x="1044" y="476" width="86" height="34" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1087" y="490" text-anchor="middle" class="mini-cell-label">IMSAK</text>
+    <text x="1087" y="503" text-anchor="middle" class="mini-cell-time">5:50 AM</text>
+    <rect x="1134" y="476" width="86" height="34" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1177" y="490" text-anchor="middle" class="mini-cell-label">SUBUH</text>
+    <text x="1177" y="503" text-anchor="middle" class="mini-cell-time">6:00 AM</text>
+    <rect x="1224" y="476" width="86" height="34" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1267" y="490" text-anchor="middle" class="mini-cell-label">SYURUK</text>
+    <text x="1267" y="503" text-anchor="middle" class="mini-cell-time">7:11 AM</text>
+    <rect x="1314" y="476" width="86" height="34" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1357" y="490" text-anchor="middle" class="mini-cell-label">DHUHA</text>
+    <text x="1357" y="503" text-anchor="middle" class="mini-cell-time">7:36 AM</text>
+    <rect x="1044" y="514" width="86" height="34" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1087" y="528" text-anchor="middle" class="mini-cell-label">ZOHOR</text>
+    <text x="1087" y="541" text-anchor="middle" class="mini-cell-time">1:14 PM</text>
+    <rect x="1134" y="514" width="86" height="34" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1177" y="528" text-anchor="middle" class="mini-cell-label">ASAR</text>
+    <text x="1177" y="541" text-anchor="middle" class="mini-cell-time">4:37 PM</text>
+    <rect x="1224" y="514" width="86" height="34" rx="5" fill="#e4f1e9" stroke="#8cc5a5"/>
+    <rect x="1224" y="514" width="86" height="2" rx="1" fill="#0f7a4a"/>
+    <text x="1267" y="528" text-anchor="middle" class="mini-cell-label" style="fill:#0b5d3b">MAGHRIB</text>
+    <text x="1267" y="541" text-anchor="middle" class="mini-cell-time" style="fill:#0b5d3b">7:11 PM</text>
+    <rect x="1314" y="514" width="86" height="34" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1357" y="528" text-anchor="middle" class="mini-cell-label">ISYAK</text>
+    <text x="1357" y="541" text-anchor="middle" class="mini-cell-time">8:26 PM</text>
+  </g>
+  <text x="1036" y="570" class="body" style="font-size:10px">8 waktu · sel aktif = solat seterusnya</text>
+
+  <rect class="card" x="1020" y="588" width="400" height="168" rx="12" filter="url(#shadow)"/>
+  <text x="1036" y="612" class="micro">PANEL SESI · DRAWER</text>
+  <rect x="1290" y="600" width="94" height="17" rx="8" fill="#e4f1e9" stroke="#b9d9c7"/>
+  <text x="1337" y="612" text-anchor="middle" class="code" style="font-size:7.4px;fill:#0b5d3b">data-open=sesi</text>
+  <rect x="1036" y="622" width="368" height="116" rx="10" fill="#fbfaf5" stroke="#d8d2c2"/>
+  <rect x="1044" y="630" width="352" height="30" rx="7" fill="#e4f1e9" stroke="#b9d9c7"/>
+  <circle cx="1056" cy="645" r="3.5" fill="#0f7a4a"/>
+  <text x="1066" y="642" class="desc" style="font-size:8px;font-weight:700;fill:#0b5d3b">Sesi sedang berlangsung</text>
+  <text x="1066" y="653" class="desc" style="font-size:7.2px;fill:#4f6f5c">Tamat dalam 2 jam 30 minit</text>
+  <g>
+    <rect x="1044" y="668" width="46" height="50" rx="5" fill="#e4f1e9" stroke="#8cc5a5"/>
+    <rect x="1044" y="668" width="46" height="2" rx="1" fill="#0f7a4a"/>
+    <text x="1067" y="682" text-anchor="middle" class="mini-cell-label" style="fill:#0b5d3b">ISN</text>
+    <text x="1067" y="694" text-anchor="middle" class="mini-cell-time" style="font-size:6.6px;fill:#0b5d3b">2:30–5:30</text>
+    <rect x="1094" y="668" width="46" height="50" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1117" y="682" text-anchor="middle" class="mini-cell-label">SEL</text>
+    <text x="1117" y="694" text-anchor="middle" class="mini-cell-time" style="font-size:6.6px">2:30–5:30</text>
+    <rect x="1144" y="668" width="46" height="50" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1167" y="682" text-anchor="middle" class="mini-cell-label">RAB</text>
+    <text x="1167" y="694" text-anchor="middle" class="mini-cell-time" style="font-size:6.6px">2:30–5:30</text>
+    <rect x="1194" y="668" width="46" height="50" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1217" y="682" text-anchor="middle" class="mini-cell-label">KHA</text>
+    <text x="1217" y="694" text-anchor="middle" class="mini-cell-time" style="font-size:6.6px">2:30–5:30</text>
+    <rect x="1244" y="668" width="46" height="50" rx="5" fill="#fffdf8" stroke="#e5dfd0"/>
+    <text x="1267" y="682" text-anchor="middle" class="mini-cell-label">JUM</text>
+    <text x="1267" y="694" text-anchor="middle" class="mini-cell-time" style="font-size:6.6px">2:30–5:30</text>
+    <rect x="1294" y="668" width="46" height="50" rx="5" fill="#f4f1e9" stroke="#e2dbcb"/>
+    <text x="1317" y="682" text-anchor="middle" class="mini-cell-label" style="fill:#98a099">SAB</text>
+    <text x="1317" y="694" text-anchor="middle" class="mini-cell-time" style="font-size:7px;fill:#98a099">Tutup</text>
+    <rect x="1344" y="668" width="46" height="50" rx="5" fill="#f4f1e9" stroke="#e2dbcb"/>
+    <text x="1367" y="682" text-anchor="middle" class="mini-cell-label" style="fill:#98a099">AHD</text>
+    <text x="1367" y="694" text-anchor="middle" class="mini-cell-time" style="font-size:7px;fill:#98a099">Tutup</text>
+  </g>
+  <text x="1036" y="746" class="body" style="font-size:10px">7 hari · status langsung · tiada rangkaian tambahan</text>
+
+  <!-- CROSS-BAND ARROWS -->
+  <g opacity=".7">
+    <path d="M430 320H445" stroke="#b7ad97" stroke-width="1.4" marker-end="url(#arrow-soft)"/>
+    <path d="M430 520H445" stroke="#b7ad97" stroke-width="1.4" marker-end="url(#arrow-soft)"/>
+    <path d="M430 720H445" stroke="#b7ad97" stroke-width="1.4" marker-end="url(#arrow-soft)"/>
+    <path d="M980 320H995" stroke="#b7ad97" stroke-width="1.4" marker-end="url(#arrow-soft)"/>
+    <path d="M980 520H995" stroke="#b7ad97" stroke-width="1.4" marker-end="url(#arrow-soft)"/>
+    <path d="M980 720H995" stroke="#b7ad97" stroke-width="1.4" marker-end="url(#arrow-soft)"/>
+  </g>
+
+  <!-- BAND 04: STATE -->
+  <rect class="group" x="40" y="800" width="950" height="250" rx="18"/>
+  <rect x="60" y="816" width="9" height="9" rx="2" fill="#0f7a4a"/>
+  <text x="78" y="826" class="band">04 · KEADAAN PANEL</text>
+  <text x="60" y="850" class="body" style="font-size:11px">Satu atribut pada rel: <tspan class="mono" style="font-size:10px">[data-open]</tspan></text>
+
+  <rect x="410" y="862" width="210" height="70" rx="16" fill="#fbfaf5" stroke="#cfc7b4" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="515" y="893" text-anchor="middle" class="state-title">TERTUTUP</text>
+  <text x="515" y="911" text-anchor="middle" class="state-sub">(tiada data-open)</text>
+
+  <rect x="150" y="962" width="230" height="72" rx="16" fill="#e4f1e9" stroke="#8cc5a5" stroke-width="1.4"/>
+  <text x="265" y="993" text-anchor="middle" class="state-title">SOLAT</text>
+  <text x="265" y="1011" text-anchor="middle" class="state-sub">data-open="solat"</text>
+
+  <rect x="650" y="962" width="230" height="72" rx="16" fill="#e4f1e9" stroke="#8cc5a5" stroke-width="1.4"/>
+  <text x="765" y="993" text-anchor="middle" class="state-title">SESI</text>
+  <text x="765" y="1011" text-anchor="middle" class="state-sub">data-open="sesi"</text>
+
+  <path d="M445 932C400 950 350 956 295 960" fill="none" stroke="#0f7a4a" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M585 932C630 950 680 956 735 960" fill="none" stroke="#0f7a4a" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M382 998H648" fill="none" stroke="#0f7a4a" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="350" y="944" text-anchor="middle" class="arrow-label">klik solat</text>
+  <text x="680" y="944" text-anchor="middle" class="arrow-label">klik sesi</text>
+  <text x="515" y="990" text-anchor="middle" class="arrow-label">tukar panel</text>
+  <text x="515" y="1038" text-anchor="middle" class="desc" style="font-size:9.4px">TUTUP: klik toggle sama · Esc · klik luar — fokus dipulihkan ke toggle</text>
+
+  <rect class="card" x="1010" y="800" width="450" height="250" rx="12" filter="url(#shadow)"/>
+  <text x="1030" y="830" class="micro">SATU ATRIBUT · LIMA KESAN</text>
+
+  <rect x="1030" y="846" width="120" height="20" rx="5" class="chip"/>
+  <text x="1040" y="860" class="code">data-open</text>
+  <text x="1164" y="860" class="desc">menentukan panel yang aktif</text>
+
+  <rect x="1030" y="880" width="120" height="20" rx="5" class="chip"/>
+  <text x="1040" y="894" class="code">aria-expanded</text>
+  <text x="1164" y="894" class="desc">menanda toggle yang terbuka</text>
+
+  <rect x="1030" y="914" width="120" height="20" rx="5" class="chip"/>
+  <text x="1040" y="928" class="code">inert</text>
+  <text x="1164" y="928" class="desc">panel tertutup tidak boleh difokus</text>
+
+  <rect x="1030" y="948" width="120" height="20" rx="5" class="chip"/>
+  <text x="1040" y="962" class="code">label</text>
+  <text x="1164" y="962" class="desc">Buka… ↔ Tutup… untuk pembaca skrin</text>
+
+  <rect x="1030" y="982" width="120" height="20" rx="5" class="chip"/>
+  <text x="1040" y="996" class="code">focus</text>
+  <text x="1164" y="996" class="desc">dipulihkan selepas Escape</text>
+
+  <text x="1030" y="1028" class="micro">CSS HANYA MEMBACA data-open — TIADA KELAS BERGANDA</text>
+
+  <!-- BAND 05: SOLAT FLOW -->
+  <rect class="group" x="40" y="1080" width="700" height="220" rx="18"/>
+  <rect x="60" y="1096" width="9" height="9" rx="2" fill="#0f7a4a"/>
+  <text x="78" y="1106" class="band">05 · DEGUPAN SOLAT</text>
+  <text x="60" y="1130" class="body" style="font-size:11px">setiap 1 saat · waktu Malaysia</text>
+
+  <rect x="60" y="1146" width="120" height="38" rx="9" class="flow-chip"/>
+  <text x="120" y="1169" text-anchor="middle" class="flow-text">Jam MYT</text>
+  <path d="M182 1165H196" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="200" y="1146" width="170" height="38" rx="9" class="flow-chip"/>
+  <text x="285" y="1169" text-anchor="middle" class="flow-text">Solat seterusnya</text>
+  <path d="M372 1165H386" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="390" y="1146" width="140" height="38" rx="9" class="flow-chip"/>
+  <text x="460" y="1169" text-anchor="middle" class="flow-text">Kira countdown</text>
+  <path d="M532 1165H546" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <rect x="550" y="1146" width="150" height="38" rx="9" class="flow-chip"/>
+  <text x="625" y="1169" text-anchor="middle" class="flow-text">Render teks</text>
+
+  <text x="60" y="1212" class="micro">MUAT / SEMAK SEMULA</text>
+  <rect x="60" y="1222" width="90" height="34" rx="8" class="flow-chip"/>
+  <text x="105" y="1243" text-anchor="middle" class="flow-text">Cache</text>
+  <path d="M152 1239H162" stroke="#a97e00" stroke-width="1.4" marker-end="url(#arrow-gold)"/>
+  <rect x="164" y="1222" width="86" height="34" rx="8" class="flow-chip"/>
+  <text x="207" y="1243" text-anchor="middle" class="flow-text">API</text>
+  <path d="M252 1239H262" stroke="#a97e00" stroke-width="1.4" marker-end="url(#arrow-gold)"/>
+  <rect x="264" y="1222" width="110" height="34" rx="8" class="flow-chip"/>
+  <text x="319" y="1243" text-anchor="middle" class="flow-text">Cache luput</text>
+  <path d="M376 1239H386" stroke="#a97e00" stroke-width="1.4" marker-end="url(#arrow-gold)"/>
+  <rect x="388" y="1222" width="110" height="34" rx="8" class="flow-chip"/>
+  <text x="443" y="1243" text-anchor="middle" class="flow-text">Fallback</text>
+  <path d="M500 1239H510" stroke="#b3261e" stroke-width="1.4" marker-end="url(#arrow-red)"/>
+  <rect x="512" y="1222" width="80" height="34" rx="8" fill="#fbe9e6" stroke="#e0a39d"/>
+  <text x="552" y="1243" text-anchor="middle" class="flow-text" style="fill:#8f231b">Ralat</text>
+
+  <text x="60" y="1278" class="body" style="font-size:10px">Selepas Isyak: jadual esok dimuat dari cache/fallback.</text>
+  <text x="60" y="1294" class="body" style="font-size:10px">Ralat: state=error · panel kekal boleh dibuka · tiada data rekaan.</text>
+
+  <!-- BAND 06: SESI FLOW -->
+  <rect class="group" x="760" y="1080" width="700" height="220" rx="18"/>
+  <rect x="780" y="1096" width="9" height="9" rx="2" fill="#c69a00"/>
+  <text x="798" y="1106" class="band">06 · DEGUPAN SESI</text>
+  <text x="780" y="1130" class="body" style="font-size:11px">setiap 20 saat · waktu Malaysia</text>
+
+  <rect x="780" y="1146" width="160" height="38" rx="9" class="flow-chip"/>
+  <text x="860" y="1169" text-anchor="middle" class="flow-text">Hari + minit MYT</text>
+  <path d="M942 1165H956" stroke="#a97e00" stroke-width="1.4" marker-end="url(#arrow-gold)"/>
+  <rect x="960" y="1146" width="160" height="38" rx="9" class="flow-chip"/>
+  <text x="1040" y="1169" text-anchor="middle" class="flow-text">Kira status</text>
+  <path d="M1122 1165H1136" stroke="#a97e00" stroke-width="1.4" marker-end="url(#arrow-gold)"/>
+  <rect x="1140" y="1146" width="190" height="38" rx="9" class="flow-chip"/>
+  <text x="1235" y="1169" text-anchor="middle" class="flow-text">Teks + titik + hari ini</text>
+
+  <rect x="780" y="1214" width="100" height="32" rx="8" fill="#e4f1e9" stroke="#8cc5a5"/>
+  <circle cx="796" cy="1230" r="3.5" fill="#0f7a4a"/>
+  <text x="808" y="1234" class="flow-text" style="fill:#0b5d3b">buka</text>
+  <rect x="892" y="1214" width="110" height="32" rx="8" fill="#fbf1cf" stroke="#e3ce8a"/>
+  <circle cx="908" cy="1230" r="3.5" fill="#e6b800"/>
+  <text x="920" y="1234" class="flow-text" style="fill:#7c5b00">sebelum</text>
+  <rect x="1014" y="1214" width="100" height="32" rx="8" fill="#f2efe6" stroke="#d8d1c0"/>
+  <circle cx="1030" cy="1230" r="3.5" fill="#86868b"/>
+  <text x="1042" y="1234" class="flow-text" style="fill:#5f6368">tamat</text>
+  <rect x="1126" y="1214" width="100" height="32" rx="8" fill="#fffdf8" stroke="#cfc7b4"/>
+  <circle cx="1142" cy="1230" r="4" fill="none" stroke="#86868b" stroke-width="1.6"/>
+  <text x="1154" y="1234" class="flow-text" style="fill:#5f6368">cuti</text>
+  <text x="1240" y="1235" class="micro">WARNA TITIK &amp; TEKS</text>
+
+  <text x="780" y="1270" class="body" style="font-size:9.6px">buka = dalam sesi · sebelum = belum mula · tamat = sudah tamat · cuti = bukan hari sesi</text>
+  <text x="780" y="1290" class="body" style="font-size:10px">Config dari data-sesi-* · tiada rangkaian tambahan · dikira dari Jam Malaysia.</text>
+
+  <!-- FOOTER -->
+  <text x="60" y="1332" class="foot">SATU REL · DUA PANEL · SATU STATE · SIFAR DATA PERIBADI MURID</text>
+  <text x="1440" y="1332" text-anchor="end" class="foot">docs/rel-instrumen.svg · DIS 2026</text>
+</svg>

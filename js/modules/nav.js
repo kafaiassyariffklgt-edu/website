@@ -19,7 +19,17 @@ export function initNav() {
     document.body.classList.remove('nav-open');
   };
 
+  const tutupSubmenu = () => {
+    nav.querySelectorAll('.has-sub.open').forEach((li) => {
+      li.classList.remove('open');
+      li.querySelector('.nav__caret-btn')?.setAttribute('aria-expanded', 'false');
+    });
+  };
+
   const openMenu = () => {
+    // Medan carian inline dan menu mudah alih tidak pernah terbuka serentak.
+    document.dispatchEvent(new CustomEvent('kafai:carian-tutup'));
+
     const bar = nav.closest('.mainnav');
     if (bar) {
       const bottom = Math.round(bar.getBoundingClientRect().bottom);
@@ -35,6 +45,12 @@ export function initNav() {
 
   toggle?.addEventListener('click', () => {
     nav.classList.contains('is-open') ? closeMenu() : openMenu();
+  });
+
+  // Apabila carian navbar dibuka, tutup menu mudah alih dan submenu.
+  document.addEventListener('kafai:carian-buka', () => {
+    tutupSubmenu();
+    closeMenu();
   });
 
   // Submenu: butang buka/tutup (desktop guna hover, tetapi klik juga berfungsi)

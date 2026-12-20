@@ -1,0 +1,41 @@
+{
+  "slug": "slug-program",
+  "tajuk": "Tajuk penuh program",
+  "tema": "Tema atau slogan program (pilihan)",
+  "kategori": "Kursus",
+  "ringkas": "Satu ayat ringkas untuk kad program dan carian.",
+  "pengenalan": "Perenggan pengenalan untuk halaman butiran program.",
+  "tarikh_mula": "2027-01-01",
+  "tarikh_tamat": "2027-01-01",
+  "masa": "1 Januari 2027 (Jumaat)",
+  "lokasi": "Nama tempat, bandar",
+  "penganjur": "Unit atau urus setia penganjur",
+  "sasaran": "Kumpulan sasaran peserta",
+  "status": "disahkan",
+  "tentatif_nota": "Nota tambahan tentang tentatif (pilihan).",
+  "peserta": {
+    "jumlah": 0,
+    "ringkas": "",
+    "senarai": []
+  },
+  "slot": [],
+  "tindakan": [],
+  "tentatif": [
+    {
+      "hari": 1,
+      "tarikh": "2027-01-01",
+      "tajuk": "Hari Pertama",
+      "item": [
+        {
+          "masa": "8.00 pagi",
+          "tajuk": "Pendaftaran peserta",
+          "butiran": [],
+          "jenis": "rutin"
+        }
+      ]
+    }
+  ],
+  "nota": "Nota privasi atau makluman awam (pilihan).",
+  "dikemaskini": "2027-01-01",
+  "sumber": "Sumber tentatif atau dokumen rujukan."
+}

@@ -1,92 +1,78 @@
 /* ==========================================================================
-   sesi-sekolah.css — segmen kedua bar waktu solat: status sesi persekolahan
+   sesi-sekolah.css — ruang sesi persekolahan pada rel instrumen
+   DNA: satu segmen kanan yang tenang (titik status · label · status · chevron)
+   dan satu panel jadual mingguan. Keadaan (buka / sebelum / tamat / cuti)
+   dibaca daripada [data-state] pada .sessionbar, bukan kelas berganda.
    ========================================================================== */
 
-.prayerbar__bar {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 0;
-  min-width: 0;
-}
-
-.prayerbar__bar .prayerbar__summary {
-  flex: 0 1 auto;
-  min-width: 0;
-}
-
-.prayerbar__bar .prayerbar__toggle {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: auto;
-  max-width: 100%;
-  gap: clamp(0.65rem, 0.45rem + 0.55vw, 1rem);
-}
-
-.prayerbar__bar .prayerbar__next {
-  align-items: flex-start;
-  text-align: left;
-}
-
-.prayerbar__bar .prayerbar__toggle-icon {
-  flex: 0 0 auto;
-}
+/* --------------------------------------------------------------------------
+   Segmen kanan rel
+   -------------------------------------------------------------------------- */
 
 .sessionbar {
+  --sesi-ink: var(--c-text-soft);
+  --sesi-dot: var(--c-text-faint);
   display: flex;
-  flex: 0 0 auto;
-  align-items: center;
+  align-items: stretch;
   min-width: 0;
+}
+
+.sessionbar[data-state="buka"] {
+  --sesi-ink: var(--c-primary-ink);
+  --sesi-dot: var(--c-primary);
+}
+
+.sessionbar[data-state="sebelum"] {
+  --sesi-ink: color-mix(in srgb, var(--c-gold-ink) 78%, var(--c-text));
+  --sesi-dot: var(--c-gold);
+}
+
+.sessionbar[data-state="loading"] .sessionbar__dot {
+  opacity: 0.5;
 }
 
 .sessionbar::before {
   content: "";
   align-self: center;
+  flex: 0 0 auto;
   width: 1px;
-  height: 28px;
-  margin-inline: clamp(0.35rem, 0.2rem + 0.5vw, 0.8rem);
-  background: rgba(19, 122, 74, 0.16);
+  height: 24px;
+  margin-inline: clamp(0.35rem, 0.15rem + 0.6vw, 0.85rem);
+  background: var(--c-border);
 }
 
 .sessionbar__toggle {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.55rem;
   min-width: 0;
-  min-height: 48px;
-  padding: 0.2rem 0;
+  min-height: calc(var(--prayerbar-h) - 1px);
+  padding: 0.2rem 0.15rem;
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--c-text);
-  font: inherit;
   text-align: left;
-  cursor: pointer;
   transition: background-color var(--t-color) var(--ease-out);
 }
 
 .sessionbar__dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--c-primary);
-  box-shadow: 0 0 0 4px rgba(19, 122, 74, 0.12);
+  background: var(--sesi-dot);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sesi-dot) 16%, transparent);
   transition:
     background-color var(--t-color) var(--ease-out),
-    box-shadow var(--t-color) var(--ease-out);
+    box-shadow var(--t-color) var(--ease-out),
+    opacity var(--t-color) var(--ease-out);
 }
 
-.sessionbar[data-state="sebelum"] .sessionbar__dot {
-  background: #c9971a;
-  box-shadow: 0 0 0 4px rgba(201, 151, 26, 0.16);
-}
-
-.sessionbar[data-state="tamat"] .sessionbar__dot,
+/* Cuti: cincin kosong — tiada sesi, bukan sekadar tamat. */
 .sessionbar[data-state="cuti"] .sessionbar__dot {
-  background: #9aa8a0;
-  box-shadow: 0 0 0 4px rgba(154, 168, 160, 0.16);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--sesi-dot);
 }
 
 .sessionbar__text {
@@ -102,157 +88,213 @@
   letter-spacing: 0.1em;
   line-height: 1.2;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sessionbar__label-short {
+  display: none;
 }
 
 .sessionbar__status {
   display: block;
   margin-top: 0.1rem;
   overflow: hidden;
-  color: var(--c-primary-dark);
+  color: var(--sesi-ink);
   font-size: 0.78rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: color var(--t-color) var(--ease-out);
 }
 
 .sessionbar__status--short {
   display: none;
 }
 
-.sessionbar[data-state="tamat"] .sessionbar__status,
-.sessionbar[data-state="cuti"] .sessionbar__status {
-  color: var(--c-text-soft);
-}
-
-.sessionbar__caret {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 auto;
-}
-
-.sessionbar__toggle[aria-expanded="true"] .prayerbar__toggle-icon::before {
-  transform: translateY(2px) rotate(225deg);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .sessionbar__toggle:hover {
-    background: rgba(232, 243, 234, 0.42);
-  }
-
-  .sessionbar__toggle:hover .sessionbar__caret {
-    background: var(--c-primary-dark);
-    box-shadow:
-      0 6px 18px rgba(19, 122, 74, 0.38),
-      0 2px 5px rgba(8, 51, 31, 0.2);
-    transform: translateY(-1px) scale(1.04);
-  }
-}
-
-.sessionbar__toggle:active .sessionbar__caret {
-  transform: scale(var(--press-scale-sm));
-}
-
-/* Panel butiran — corak sama seperti senarai waktu solat ------------------ */
-
-.sessionbar__details[hidden] {
-  display: none;
-}
-
-.sessionbar__details {
-  position: relative;
-  padding: 1rem 0 1.05rem;
-  border-top: 1px solid rgba(19, 122, 74, 0.1);
-}
-
-.sessionbar__details:not([hidden]) {
-  animation: prayer-details-in var(--t-base) var(--ease-out) both;
-}
-
-.sessionbar__details .prayerbar__details-head {
-  justify-content: space-between;
-  gap: 1rem;
-}
+/* --------------------------------------------------------------------------
+   Panel sesi: status langsung + jalur minggu Isnin–Ahad
+   -------------------------------------------------------------------------- */
 
 .sessionbar__details-meta {
   margin: 0;
   color: var(--c-text-soft);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.35;
   text-align: right;
+}
+
+.sessionbar__state {
+  --state-ink: var(--c-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.62rem;
+  margin-bottom: 0.75rem;
+  padding: 0.62rem 0.8rem 0.66rem;
+  border: 1px solid color-mix(in srgb, var(--state-ink) 26%, var(--c-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--state-ink) 6%, var(--c-surface));
+}
+
+.sessionbar__state[data-state="sebelum"] {
+  --state-ink: var(--c-gold-ink);
+}
+
+.sessionbar__state[data-state="tamat"],
+.sessionbar__state[data-state="cuti"] {
+  --state-ink: var(--c-text-soft);
+}
+
+.sessionbar__state-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.34rem;
+  border-radius: 50%;
+  background: var(--state-ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--state-ink) 14%, transparent);
+}
+
+.sessionbar__state[data-state="cuti"] .sessionbar__state-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--state-ink);
+}
+
+.sessionbar__state-text {
+  min-width: 0;
 }
 
 .sessionbar__headline {
   margin: 0;
-  color: var(--c-primary-dark);
-  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
-  font-weight: 700;
-  line-height: 1.3;
+  color: color-mix(in srgb, var(--state-ink) 74%, var(--c-text));
+  font-family: var(--font-head);
+  font-size: clamp(0.9rem, 0.86rem + 0.2vw, 1rem);
+  font-weight: 720;
+  font-variation-settings: "wght" 720;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 .sessionbar__countdown {
-  margin: 0.18rem 0 0;
+  margin: 0.14rem 0 0;
   color: var(--c-text-soft);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }
 
 .sessionbar__week {
-  margin-top: 0.9rem;
-  padding: 0;
-  list-style: none;
   grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
 .sessionbar__day {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 0.22rem;
-  min-height: 78px;
-  padding: 0.62rem 0.4rem;
+  gap: 0.3rem;
+  min-height: 76px;
+  padding: 0.66rem 0.3rem 0.6rem;
 }
 
 .sessionbar__day-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.22rem;
   color: var(--c-text-soft);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.075em;
+  font-size: 0.6rem;
+  font-weight: 750;
+  font-variation-settings: "wght" 750;
+  letter-spacing: 0.08em;
   line-height: 1.2;
   text-transform: uppercase;
 }
 
+.sessionbar__day-name-short {
+  display: none;
+}
+
 .sessionbar__day-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.18rem;
   color: var(--c-text);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.69rem;
+  font-weight: 680;
+  font-variation-settings: "wght" 680;
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
   text-align: center;
 }
 
-.sessionbar__day[data-buka="false"] .sessionbar__day-time {
-  color: var(--c-text-soft);
+.sessionbar__day-sep {
+  color: var(--c-text-faint);
   font-weight: 500;
 }
 
-.sessionbar__day.is-today {
-  border-color: rgba(19, 122, 74, 0.42);
-  background:
-    linear-gradient(145deg, rgba(236, 248, 238, 0.98), rgba(218, 239, 222, 0.92));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 10px 28px rgba(19, 122, 74, 0.14);
+.sessionbar__day-time > span {
+  white-space: nowrap;
 }
 
-.sessionbar__day.is-today .sessionbar__day-name {
-  color: var(--c-primary-dark);
+/* Hari tanpa sesi: sel malap supaya jalur minggu kekal satu irama. */
+.sessionbar__day[data-buka="false"] {
+  background: color-mix(in srgb, var(--c-bg-alt) 55%, var(--c-surface));
 }
+
+.sessionbar__day[data-buka="false"] .sessionbar__day-name {
+  color: var(--c-text-faint);
+}
+
+.sessionbar__day[data-buka="false"] .sessionbar__day-time {
+  color: var(--c-text-faint);
+  font-weight: 550;
+}
+
+.sessionbar__day.is-today .sessionbar__day-name,
+.sessionbar__day.is-today .sessionbar__day-time {
+  color: var(--c-primary-ink);
+}
+
+/* Hari ini tanpa sesi: penanda neutral, bukan hijau aktif. */
+.sessionbar__day.is-today[data-buka="false"] {
+  background: color-mix(in srgb, var(--c-bg-alt) 82%, var(--c-surface));
+}
+
+.sessionbar__day.is-today[data-buka="false"]::before {
+  background: var(--c-text-soft);
+}
+
+.sessionbar__day.is-today[data-buka="false"]::after {
+  background: var(--c-text-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-text-soft) 14%, transparent);
+}
+
+.sessionbar__day.is-today[data-buka="false"] .sessionbar__day-name {
+  color: var(--c-text-soft);
+}
+
+.sessionbar__day.is-today[data-buka="false"] .sessionbar__day-time {
+  color: var(--c-text-faint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sessionbar__day[data-buka="false"]:hover {
+    background: color-mix(in srgb, var(--c-bg-alt) 75%, var(--c-surface));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsif
+   -------------------------------------------------------------------------- */
 
 @media (max-width: 900px) {
-  .sessionbar__label {
+  .sessionbar__label-full {
     display: none;
+  }
+
+  .sessionbar__label-short {
+    display: inline;
   }
 
   .sessionbar__status {
@@ -261,54 +303,147 @@
 
   .sessionbar__status--short {
     display: block;
-    margin-top: 0;
-    font-size: 0.72rem;
+    margin-top: 0.08rem;
   }
 }
 
 @media (max-width: 720px) {
-  .prayerbar__bar .prayerbar__next-meta {
-    justify-content: flex-start;
-  }
-
-  .sessionbar__caret {
-    width: 32px;
-    height: 32px;
-  }
-
-  .sessionbar__week {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .sessionbar__day {
-    min-height: 68px;
+    min-height: 72px;
+    gap: 0.24rem;
+    padding: 0.58rem 0.12rem 0.5rem;
+  }
+
+  .sessionbar__day-name-full {
+    display: none;
+  }
+
+  .sessionbar__day-name-short {
+    display: inline;
+  }
+
+  .sessionbar__day-name {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+  }
+
+  .sessionbar__day-time {
+    flex-direction: column;
+    gap: 0;
+    font-size: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .sessionbar__day-sep {
+    display: none;
+  }
+
+  .sessionbar__day.is-today::after {
+    top: 0.3rem;
+    right: 0.3rem;
+    width: 4px;
+    height: 4px;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-primary) 15%, transparent);
   }
 }
 
 @media (max-width: 560px) {
-  .sessionbar__details .prayerbar__details-head {
-    align-items: flex-start;
+  .sessionbar::before {
+    margin-inline: 0.35rem;
+  }
+
+  .sessionbar__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sessionbar__toggle {
+    gap: 0.42rem;
+    padding: 0.2rem 0.1rem;
+  }
+
+  .sessionbar__dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .sessionbar__status--short {
+    margin-top: 0;
+    font-size: 0.74rem;
+  }
+
+  .sessionbar__panel .prayerbar__panel-head {
     flex-direction: column;
-    gap: 0.15rem;
-    margin-bottom: 0.7rem;
+    align-items: flex-start;
+    gap: 0.18rem;
   }
 
   .sessionbar__details-meta {
     text-align: left;
   }
+
+  .sessionbar__state {
+    margin-bottom: 0.62rem;
+    padding: 0.52rem 0.68rem 0.56rem;
+  }
 }
 
 @media (max-width: 420px) {
-  .sessionbar__text {
-    display: none;
+  .sessionbar::before {
+    margin-inline: 0.28rem;
   }
 
   .sessionbar__toggle {
-    gap: 0.35rem;
+    gap: 0.32rem;
+    padding: 0.15rem 0.05rem;
   }
 
-  .sessionbar__caret {
-    width: 30px;
-    height: 30px;
+  .sessionbar__status--short {
+    font-size: 0.7rem;
+  }
+
+  .sessionbar__day {
+    min-height: 68px;
+    padding: 0.52rem 0.05rem 0.46rem;
+  }
+
+  .sessionbar__day-time {
+    font-size: 0.56rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+@media (max-width: 340px) {
+  .sessionbar__day-name {
+    font-size: 0.52rem;
+    letter-spacing: 0.02em;
+  }
+
+  .sessionbar__day-time {
+    font-size: 0.51rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Kurangkan gerakan
+   -------------------------------------------------------------------------- */
+
+html.reduce-motion .sessionbar__toggle,
+html.reduce-motion .sessionbar__dot,
+html.reduce-motion .sessionbar__status {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sessionbar__toggle,
+  .sessionbar__dot,
+  .sessionbar__status {
+    transition: none;
   }
 }

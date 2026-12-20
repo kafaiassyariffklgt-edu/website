@@ -1,6 +1,6 @@
 {
   "versi": "1.1",
-  "dikemas_kini": "2026-11-03",
+  "dikemas_kini": "2026-12-19",
   "prinsip": [
     "Satu gerakan per tindakan.",
     "Hanya transform dan opacity untuk gerakan; warna dan sempadan untuk isyarat.",
@@ -90,39 +90,83 @@
       "pemilih": ".nav-search",
       "picu": ["hover", "tekan", "fokus"],
       "gerakan": {
-        "hover": "latar lembut, 160ms",
-        "tekan": "skala 0.97"
+        "hover": "kapsul kaca cerah + bayang naik, 160ms",
+        "tekan": "skala 0.98, 90ms"
       },
-      "kurang_gerakan": "warna sahaja",
+      "kurang_gerakan": "warna sahaja, tiada skala",
       "sasaran_px": 44,
-      "status": "menunggu"
+      "status": "siap"
     },
     {
-      "id": "carian-dialog",
+      "id": "carian-inline",
       "keluarga": "Carian",
-      "komponen": "Dialog carian",
-      "pemilih": ".search-dialog",
+      "komponen": "Medan carian mengembang inline dalam navbar",
+      "pemilih": ".nav-cari__form",
+      "picu": ["buka", "tutup", "fokus"],
+      "gerakan": {
+        "buka": "mengembang dari kanan ke tengah navbar (76px ke 40rem), 380ms lengkung Apple; pudar 160ms",
+        "tutup": "mengecil semula ke kanan, 380ms; pautan menu kembali berperingkat",
+        "fokus": "sempadan & cincin fokus hijau lembut, 160ms"
+      },
+      "kurang_gerakan": "medan muncul serta-merta tanpa perkembangan, pudar atau skala",
+      "sasaran_px": 44,
+      "status": "siap"
+    },
+    {
+      "id": "carian-panel",
+      "keluarga": "Carian",
+      "komponen": "Panel cadangan & hasil carian (bukan modal)",
+      "pemilih": ".nav-cari__panel",
       "picu": ["buka", "tutup"],
       "gerakan": {
-        "buka": "pudar + naik 8px, 240ms, @starting-style",
+        "buka": "pudar + turun 8px + skala 0.985 ke 1, 240ms",
         "tutup": "pudar 160ms"
       },
-      "kurang_gerakan": "pudar sahaja, tiada anjakan",
+      "kurang_gerakan": "muncul serta-merta tanpa anjakan",
       "sasaran_px": 44,
-      "status": "menunggu"
+      "status": "siap"
+    },
+    {
+      "id": "carian-menu",
+      "keluarga": "Carian",
+      "komponen": "Pautan menu navbar menyerap semasa carian terbuka",
+      "pemilih": ".mainnav.is-carian .nav > li",
+      "picu": ["buka", "tutup"],
+      "gerakan": {
+        "buka": "pudar + luncur 14px ke kanan + skala 0.96, 240ms berperingkat 16ms",
+        "tutup": "kembali ke tempat asal, 240ms"
+      },
+      "kurang_gerakan": "pudar serta-merta tanpa anjakan atau skala",
+      "sasaran_px": 44,
+      "status": "siap"
     },
     {
       "id": "carian-medan",
       "keluarga": "Carian",
-      "komponen": "Medan carian",
-      "pemilih": ".search-dialog__field",
+      "komponen": "Input carian & butang tutup",
+      "pemilih": ".nav-cari__input",
       "picu": ["fokus", "taip"],
       "gerakan": {
-        "fokus": "sempadan bertukar hijau, 160ms"
+        "fokus": "ikon carian membesar 1.08 dan bertukar hijau, 160ms",
+        "tekan": "butang tutup mengecil 0.97, 90ms"
       },
-      "kurang_gerakan": "perubahan warna sahaja",
+      "kurang_gerakan": "perubahan warna sahaja, tiada skala",
       "sasaran_px": 44,
-      "status": "menunggu"
+      "status": "siap"
+    },
+    {
+      "id": "carian-cadangan",
+      "keluarga": "Carian",
+      "komponen": "Cip cadangan carian",
+      "pemilih": ".nav-cari__chip",
+      "picu": ["hover", "tekan", "fokus"],
+      "gerakan": {
+        "hover": "latar hijau lembut 8%, sempadan hijau, 160ms",
+        "tekan": "skala 0.97, 90ms"
+      },
+      "kurang_gerakan": "warna sahaja, tiada skala",
+      "sasaran_px": 44,
+      "status": "siap"
     },
     {
       "id": "carian-hasil",
@@ -131,12 +175,12 @@
       "pemilih": ".search-result",
       "picu": ["hover", "fokus", "masuk"],
       "gerakan": {
-        "masuk": "pudar + naik 4px, berturutan 20ms",
-        "hover": "latar lembut"
+        "masuk": "pudar + naik 4px, berturutan 18ms",
+        "hover": "latar lembut, 160ms"
       },
-      "kurang_gerakan": "muncul terus tanpa turutan",
+      "kurang_gerakan": "muncul terus tanpa turutan atau anjakan",
       "sasaran_px": 44,
-      "status": "menunggu"
+      "status": "siap"
     },
     {
       "id": "butang-utama",
@@ -447,29 +491,31 @@
     {
       "id": "bar-waktu-solat",
       "keluarga": "Maklumat",
-      "komponen": "Togol dan muat semula bar waktu solat",
-      "pemilih": ".prayerbar__toggle, .prayerbar__refresh",
+      "komponen": "Togol panel dan muat semula rel instrumen (waktu solat + sesi)",
+      "pemilih": ".prayerbar__toggle, .sessionbar__toggle, .prayerbar__refresh",
       "picu": ["hover", "tekan", "fokus", "buka", "tutup"],
       "gerakan": {
-        "tekan": "skala 0.98, 90ms",
-        "buka": "ikon anak panah berputar 180 darjah, 160ms"
+        "hover": "latar zamrud lembut + bulatan pemegang menyala, 160ms",
+        "tekan": "bulatan mengecil 0.98, 90ms",
+        "buka": "panel menarik keluar dari belakang rel: pudar + turun 14px, 240ms; anak panah berpusing 180°, 240ms",
+        "tutup": "panel menarik balik ke belakang rel: pudar + naik 14px, 240ms"
       },
-      "kurang_gerakan": "warna dan pertukaran ikon serta-merta",
+      "kurang_gerakan": "panel dan anak panah bertukar serta-merta; warna kekal",
       "sasaran_px": 44,
       "status": "siap"
     },
     {
       "id": "kad-waktu-solat",
       "keluarga": "Maklumat",
-      "komponen": "Kad waktu solat fluid dan penanda waktu seterusnya",
+      "komponen": "Sel matriks waktu solat dan jalur minggu sesi",
       "pemilih": ".prayerbar__time",
-      "picu": ["masuk", "hover", "semasa"],
+      "picu": ["hover", "tukar", "semasa"],
       "gerakan": {
-        "masuk": "pudar + naik 7px secara berturutan, 240ms",
-        "hover": "naik 3px + skala 1.012, 160ms",
-        "semasa": "titik status muncul sekali, 380ms"
+        "hover": "sel bertukar rona hijau 5%, tiada anjakan atau skala",
+        "tukar": "warna latar dan teks 160ms",
+        "semasa": "sel waktu seterusnya / hari ini bermandikan hijau lembut, garis atas 2px dan titik status"
       },
-      "kurang_gerakan": "kad muncul serta-merta; warna dan sempadan kekal",
+      "kurang_gerakan": "warna dan garis penanda kekal; tiada peralihan",
       "sasaran_px": 0,
       "status": "siap"
     },
@@ -510,6 +556,120 @@
         "fokus": "cincin 2px + offset 3px, 120ms"
       },
       "kurang_gerakan": "sama",
+      "sasaran_px": 0,
+      "status": "siap"
+    },
+    {
+      "id": "segmen-program-seterusnya",
+      "keluarga": "Maklumat",
+      "komponen": "Segmen Program Seterusnya pada rel instrumen (butang dan panel)",
+      "pemilih": ".programbar__toggle",
+      "picu": ["hover", "tekan", "fokus", "buka", "tutup"],
+      "gerakan": {
+        "hover": "latar zamrud lembut 4% + bulatan pemegang menyala, 160ms",
+        "tekan": "bulatan mengecil 0.98, 90ms",
+        "buka": "panel turun dari bawah rel: pudar + turun 14px, 240ms; anak panah berpusing 180 darjah, 240ms",
+        "tutup": "panel naik semula ke rel: pudar + naik 14px, 240ms"
+      },
+      "kurang_gerakan": "panel, titik dan anak panah bertukar serta-merta; warna kekal",
+      "sasaran_px": 44,
+      "status": "siap"
+    },
+    {
+      "id": "item-program-seterusnya",
+      "keluarga": "Maklumat",
+      "komponen": "Baris program akan datang dalam panel rel instrumen",
+      "pemilih": ".programbar__item",
+      "picu": ["hover", "fokus"],
+      "gerakan": {
+        "hover": "latar bertukar hijau lembut, tiada anjakan",
+        "fokus": "cincin fokus 3px pada pautan tajuk"
+      },
+      "kurang_gerakan": "warna sahaja, tiada peralihan",
+      "sasaran_px": 44,
+      "status": "siap"
+    },
+    {
+      "id": "butang-program-seterusnya",
+      "keluarga": "Maklumat",
+      "komponen": "Butang buka butiran program dalam panel rel",
+      "pemilih": ".programbar__cta",
+      "picu": ["hover", "fokus", "tekan"],
+      "gerakan": {
+        "hover": "latar zamrud lembut + sempadan hijau 34%, 160ms",
+        "tekan": "warna sahaja"
+      },
+      "kurang_gerakan": "warna kekal tanpa peralihan",
+      "sasaran_px": 44,
+      "status": "siap"
+    },
+    {
+      "id": "takwim-butang",
+      "keluarga": "Takwim",
+      "komponen": "Butang kawalan takwim (sebelum, seterusnya, hari ini)",
+      "pemilih": ".takwim-btn",
+      "picu": ["hover", "tekan", "fokus"],
+      "gerakan": {
+        "hover": "latar zamrud lembut + sempadan hijau 40%, 160ms",
+        "tekan": "skala 0.98, 90ms"
+      },
+      "kurang_gerakan": "warna sahaja; tiada skala atau peralihan",
+      "sasaran_px": 44,
+      "status": "siap"
+    },
+    {
+      "id": "takwim-jalur-bulan",
+      "keluarga": "Takwim",
+      "komponen": "Butang 12 bulan di jalur bulan takwim",
+      "pemilih": ".takwim-month",
+      "picu": ["hover", "tekan", "pilih", "fokus"],
+      "gerakan": {
+        "hover": "latar zamrud lembut, 160ms",
+        "tekan": "skala 0.98, 90ms",
+        "pilih": "hijau penuh + teks putih serta bayang, 160ms"
+      },
+      "kurang_gerakan": "warna kekal; tiada skala atau peralihan",
+      "sasaran_px": 44,
+      "status": "siap"
+    },
+    {
+      "id": "takwim-sel-hari",
+      "keluarga": "Takwim",
+      "komponen": "Sel hari dalam kalendar bulanan takwim",
+      "pemilih": ".takwim-day",
+      "picu": ["hover", "tekan", "pilih", "fokus"],
+      "gerakan": {
+        "hover": "sempadan dan latar zamrud lembut, 160ms",
+        "tekan": "skala 0.97, 90ms",
+        "pilih": "sempadan hijau + cincin 2px, 160ms"
+      },
+      "kurang_gerakan": "warna dan cincin kekal; tiada skala atau peralihan",
+      "sasaran_px": 44,
+      "status": "siap"
+    },
+    {
+      "id": "takwim-item-senarai",
+      "keluarga": "Takwim",
+      "komponen": "Kad program dalam panel hari dan senarai bulan takwim",
+      "pemilih": ".takwim-bulan-item",
+      "picu": ["hover", "fokus"],
+      "gerakan": {
+        "hover": "latar bertukar hijau lembut, 160ms"
+      },
+      "kurang_gerakan": "warna sahaja, tiada peralihan",
+      "sasaran_px": 44,
+      "status": "siap"
+    },
+    {
+      "id": "takwim-baris-jadual",
+      "keluarga": "Takwim",
+      "komponen": "Baris jadual penuh program takwim",
+      "pemilih": ".takwim-table tbody tr",
+      "picu": ["hover"],
+      "gerakan": {
+        "hover": "latar baris bertukar hijau 4%, 160ms"
+      },
+      "kurang_gerakan": "warna kekal tanpa peralihan",
       "sasaran_px": 0,
       "status": "siap"
     }

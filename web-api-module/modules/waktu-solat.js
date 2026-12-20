@@ -1,6 +1,6 @@
 /** Orkestrasi waktu solat: cache -> API e-Solat -> cache lama -> JSON fallback. */
 
-import { binaKonfigurasi } from '../config.js';
+import { binaKonfigurasi, urlFallbackTahun } from '../config.js';
 import { bacaCache, binaKunciCache, tulisCache } from '../core/cache.js';
 import { ambilJadualESolat } from '../providers/esolat.js';
 import { muatJadualFallback } from '../providers/fallback-local.js';
@@ -126,20 +126,25 @@ export async function dapatkanWaktuSolat(pilihan = {}) {
     );
   }
 
-  if (pilihan.gunakanFallback !== false && config.fallbackUrl) {
+  const fallbackUrl = pilihan.urlFallback || urlFallbackTahun(tarikh.slice(0, 4), config);
+  if (pilihan.gunakanFallback !== false && fallbackUrl) {
     try {
       const jadual = await muatJadualFallback({
-        url: config.fallbackUrl,
+        url: fallbackUrl,
         fetchImpl: pilihan.fetchImplFallback || globalThis.fetch,
         signal: pilihan.signal,
       });
       if (jadual.zon !== zon) throw new Error(`Fallback tersedia untuk ${jadual.zon}, bukan ${zon}.`);
       const rekod = cariRekod(jadual, tarikh);
       if (!rekod) throw new Error(`Fallback tidak mempunyai rekod ${tarikh}.`);
+      const penyedia =
+        jadual.pembekal === 'takwim-waktu-solat-selangor'
+          ? 'Takwim Waktu Solat Negeri Selangor'
+          : 'e-Solat JAKIM';
       return hasil(
         ringkaskan(jadual, rekod),
         'fallback-json',
-        ['Jadual JSON setempat digunakan; semak tarikh kemas kini sebelum penerbitan.'],
+        [`Jadual setempat ${tarikh.slice(0, 4)} digunakan (${penyedia}); sahkan takwim rasmi jika perlu.`],
         ralat
       );
     } catch (error) {

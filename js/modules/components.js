@@ -1,22 +1,36 @@
 /**
- * components.js — topbar, masthead, navigasi dan footer dikongsi semua halaman.
+ * components.js — topbar, bar navigasi (jenama + menu + carian) dan footer dikongsi semua halaman.
  * Data hubungan dan media sosial diambil daripada data/site.json.
  */
 
 import { siteHref, siteUrl } from '../paths.js';
 import { formatMasa12Jam } from '../../web-api-module/index.js';
 
+// Menu utama diringkaskan kepada 8 kategori. Halaman lain (Kurikulum,
+// Kokurikulum, Prasarana, Pencapaian, Hubungi) dan Tetapan (kekal di footer)
+// disusun sebagai submenu di bawah kategori yang berkaitan.
 const BASE_MENU = [
   { label: 'Utama', href: '/' },
   {
     label: 'Tentang',
     href: '/pages/tentang.html',
     sub: [
-      { label: 'Profil & sejarah', href: '/pages/tentang.html' },
-      { label: 'Kurikulum', href: '/pages/kurikulum.html' },
-      { label: 'Kokurikulum', href: '/pages/kokurikulum.html' },
-      { label: 'Prasarana', href: '/pages/prasarana.html' },
-      { label: 'Pencapaian', href: '/pages/pencapaian.html' },
+      {
+        group: 'Profil sekolah',
+        items: [
+          { label: 'Profil & sejarah', href: '/pages/tentang.html' },
+          { label: 'Statistik sekolah', href: '/pages/tentang.html#statistik' },
+          { label: 'Prasarana', href: '/pages/prasarana.html' },
+        ],
+      },
+      {
+        group: 'Akademik',
+        items: [
+          { label: 'Kurikulum', href: '/pages/kurikulum.html' },
+          { label: 'Kokurikulum', href: '/pages/kokurikulum.html' },
+          { label: 'Pencapaian', href: '/pages/pencapaian.html' },
+        ],
+      },
     ],
   },
   {
@@ -32,6 +46,7 @@ const BASE_MENU = [
     href: '/pages/program.html',
     sub: [
       { label: 'Semua program', href: '/pages/program.html' },
+      { label: 'Takwim persekolahan', href: '/pages/takwim.html' },
       { label: 'Tapis mengikut kategori', href: '/pages/program.html#aktiviti-filter' },
       { label: 'Program seterusnya', href: '/#program-seterusnya' },
     ],
@@ -49,23 +64,30 @@ const BASE_MENU = [
     label: 'Bahan Bacaan',
     href: '/pages/bahan-bacaan.html',
     sub: [
-      { label: 'Rak buku', href: '/pages/bahan-bacaan.html' },
-      { label: 'Dokumen tersedia', href: '/pages/bahan-bacaan.html#bookshelf' },
+      { label: 'Rujukan rasmi', href: '/pages/bahan-bacaan.html' },
+      { label: 'Rak buku digital', href: '/pages/bahan-bacaan.html#bookshelf' },
     ],
   },
-  { label: 'Jaringan', href: '/pages/jaringan.html' },
-  { label: 'Berita', href: '/pages/berita.html' },
   {
-    label: 'Hubungi',
-    href: '/pages/hubungi.html',
+    label: 'Jaringan',
+    href: '/pages/jaringan.html',
     sub: [
-      { label: 'Maklumat sekolah', href: '/pages/hubungi.html' },
-      { label: 'Borang mesej', href: '/pages/hubungi.html#mesej' },
-      { label: 'Lokasi di peta', href: '/pages/hubungi.html#lokasi' },
-      { label: 'Media sosial rasmi', href: '/pages/hubungi.html#media-sosial' },
+      {
+        group: 'Rujukan',
+        items: [{ label: 'Agensi & rujukan', href: '/pages/jaringan.html' }],
+      },
+      {
+        group: 'Hubungi sekolah',
+        items: [
+          { label: 'Maklumat hubungan', href: '/pages/hubungi.html' },
+          { label: 'Borang pertanyaan', href: '/pages/hubungi.html#mesej' },
+          { label: 'Lokasi & peta', href: '/pages/hubungi.html#lokasi' },
+          { label: 'Media sosial rasmi', href: '/pages/hubungi.html#media-sosial' },
+        ],
+      },
     ],
   },
-  { label: 'Tetapan', href: '/pages/tetapan.html' },
+  { label: 'Berita', href: '/pages/berita.html' },
 ];
 
 export const MENU = BASE_MENU;
@@ -76,6 +98,7 @@ const FOOTER_LINKS = [
   { label: 'Kepimpinan', href: '/pages/kepimpinan.html' },
   { label: 'Kurikulum', href: '/pages/kurikulum.html' },
   { label: 'Program', href: '/pages/program.html' },
+  { label: 'Takwim', href: '/pages/takwim.html' },
   { label: 'Pendaftaran', href: '/pages/pendaftaran.html' },
   { label: 'Bahan bacaan', href: '/pages/bahan-bacaan.html' },
   { label: 'Jaringan', href: '/pages/jaringan.html' },
@@ -191,6 +214,16 @@ function isCurrent(href) {
 
 const caret = '<span class="nav__caret" aria-hidden="true"></span>';
 
+function subLink(child) {
+  return `<li><a href="${siteHref(child.href)}"${
+    isCurrent(child.href) ? ' aria-current="page"' : ''
+  }>${child.label}</a></li>`;
+}
+
+function subItems(item) {
+  return (item.sub || []).flatMap((entry) => (entry.items ? entry.items : [entry]));
+}
+
 function menuItem(item) {
   if (!item.sub) {
     const current = isCurrent(item.href);
@@ -200,15 +233,18 @@ function menuItem(item) {
   }
 
   const children = item.sub
-    .map(
-      (child) =>
-        `<li><a href="${siteHref(child.href)}"${
-          isCurrent(child.href) ? ' aria-current="page"' : ''
-        }>${child.label}</a></li>`
-    )
+    .map((entry) => {
+      if (entry.items) {
+        return [
+          `<li class="sub__label" role="presentation">${esc(entry.group)}</li>`,
+          ...entry.items.map(subLink),
+        ].join('');
+      }
+      return subLink(entry);
+    })
     .join('');
 
-  const active = item.sub.some((child) => isCurrent(child.href));
+  const active = subItems(item).some((child) => isCurrent(child.href));
   const current = isCurrent(item.href);
 
   // Corak "split button": label ialah pautan ke halaman, anak panah membuka
@@ -284,28 +320,6 @@ function socialItems(site, className = 'social-link') {
         )}</span></a></li>`;
     })
     .join('');
-}
-
-function mastheadContact(site) {
-  const c = site.hubungi || {};
-  const address = (c.alamat || []).map(esc).join('<br>');
-  return `
-    <div class="masthead__contact" aria-label="Maklumat pejabat">
-      <p class="masthead__contact-row">
-        <span class="masthead__contact-icon">${svg(CONTACT_ICON.pin, '0 0 16 16')}</span>
-        <span>${address}</span>
-      </p>
-      <p class="masthead__contact-row">
-        <span class="masthead__contact-icon">${svg(CONTACT_ICON.phone, '0 0 16 16')}</span>
-        <span>
-          ${
-            c.telefon_pejabat
-              ? `<a href="tel:${esc(c.telefon_pejabat_href || '')}">${esc(c.telefon_pejabat)}</a> · `
-              : ''
-          }<a href="tel:${esc(c.telefon_href || '')}">${esc(c.telefon || '')}</a>
-        </span>
-      </p>
-    </div>`;
 }
 
 function footerContact(site) {
@@ -390,89 +404,143 @@ export async function mountHeaderFooter() {
         </div>
       </div>
 
-      <header class="masthead">
-        <div class="container masthead__inner">
-          <a class="masthead__brand" href="${siteHref('index.html')}" aria-label="${esc(org.nama)} — Utama">
-            <img class="masthead__logo" src="${siteHref('assets/img/logo-kafa-180.png')}"
-                 alt="Lencana KAFAI As-Syariff" width="82" height="82" decoding="async">
-            <span class="masthead__wordmark">
-              <span class="masthead__org">${esc(org.nama_penuh)}</span>
-              <span class="masthead__arabic" lang="ar" dir="rtl">${esc(org.motto || '')}</span>
-              <span class="masthead__eng">${esc(org.motto_rumi || '')} · ${esc(org.nama_inggeris)}</span>
-              <span class="masthead__branch">${esc(org.cawangan)}</span>
-            </span>
-          </a>
-          ${mastheadContact(site)}
-        </div>
-      </header>
-
       <nav class="mainnav" aria-label="Navigasi utama">
         <div class="container mainnav__inner">
+          <a class="mainnav__brand" href="${siteHref('index.html')}" aria-label="${esc(org.nama)} - Utama">
+            <span class="logo-plaque mainnav__brand-plaque">
+              <img class="mainnav__logo" src="${siteHref('assets/img/kafa-3d-soft-256.webp')}"
+                   alt="" width="40" height="40" decoding="async">
+            </span>
+            <span class="mainnav__brand-text">
+              <strong>KAFAI As-Syariff</strong>
+              <small>Telok Datok · ${esc(org.kod || 'BYT1005')}</small>
+            </span>
+          </a>
+          <div class="mainnav__navslot">
+            <ul class="nav" id="primary-nav">
+              ${MENU.map(menuItem).join('')}
+            </ul>
+            <div class="nav-cari" id="nav-cari">
+              <button type="button" class="nav-search" id="search-open"
+                      aria-expanded="false" aria-controls="nav-cari-form"
+                      aria-label="Cari di laman ini" aria-keyshortcuts="/ Control+K Meta+K">
+                ${svg(ICON.search, '0 0 24 24', 'icon icon--search')}
+                <span class="nav-search__text">Cari</span>
+              </button>
+              <form class="nav-cari__form" id="nav-cari-form" role="search" aria-label="Carian laman" inert>
+                <span class="nav-cari__icon" aria-hidden="true">
+                  ${svg(ICON.search, '0 0 24 24', 'icon icon--search')}
+                </span>
+                <label class="visually-hidden" for="search-input">Kata kunci carian</label>
+                <input class="nav-cari__input" id="search-input" type="search" name="q"
+                       autocomplete="off" spellcheck="false" enterkeyhint="search"
+                       placeholder="Cari halaman, program atau maklumat…">
+                <button class="nav-cari__close" id="search-close" type="button" aria-label="Tutup carian">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </form>
+              <div class="nav-cari__panel" id="nav-cari-panel" inert>
+                <p class="nav-cari__hint" id="search-hint"><span class="nav-cari__hint-label">Cadangan</span>
+                  <button type="button" class="nav-cari__chip" data-cari="kurikulum">kurikulum</button>
+                  <button type="button" class="nav-cari__chip" data-cari="program">program</button>
+                  <button type="button" class="nav-cari__chip" data-cari="telefon">telefon</button>
+                </p>
+                <p class="nav-cari__status" id="search-status" role="status" aria-live="polite"></p>
+                <ul class="search-results" id="search-results" aria-label="Hasil carian"></ul>
+              </div>
+            </div>
+          </div>
           <button type="button" class="nav-toggle" id="nav-toggle"
                   aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu">
             <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
             <span class="nav-toggle__text">Menu</span>
           </button>
-          <ul class="nav" id="primary-nav">
-            ${MENU.map(menuItem).join('')}
-          </ul>
-          <button type="button" class="nav-search" id="search-open"
-                  aria-haspopup="dialog" aria-controls="site-search" aria-expanded="false"
-                  aria-label="Cari di laman ini">
-            ${svg(ICON.search, '0 0 24 24', 'icon icon--search')}
-            <span class="nav-search__text">Cari</span>
-          </button>
         </div>
       </nav>
 
       <section class="prayerbar" data-prayerbar data-state="loading" aria-busy="true"
-               aria-label="Waktu solat dan sesi persekolahan"
+               aria-label="Waktu solat, sesi persekolahan dan program seterusnya"
                data-sesi-mula="${esc(sesiMula)}"
                data-sesi-tamat="${esc(sesiTamat)}"
                data-sesi-hari="${sesiHari.join(',')}">
         <div class="container prayerbar__inner">
           <div class="prayerbar__bar">
-          <div class="prayerbar__summary">
-            <button class="prayerbar__toggle m-focus" type="button"
-                    aria-expanded="false" aria-controls="prayerbar-details"
-                    data-prayer-toggle
-                    aria-label="Buka senarai waktu solat. Memuatkan waktu solat.">
-              <span class="prayerbar__next" data-prayer-next>
-                <time class="prayerbar__next-time" datetime="${initialTime}" data-system-time>${initialTimeLabel}</time>
-                <span class="prayerbar__next-meta">
-                  <span class="prayerbar__next-name" data-prayer-next-name>Memuatkan waktu solat…</span>
-                  <span class="prayerbar__next-azan" data-prayer-next-azan hidden></span>
-                  <span class="prayerbar__countdown" data-prayer-countdown hidden aria-hidden="true">
-                    <span>lagi</span> <strong>--</strong>
+            <div class="prayerbar__summary">
+              <button class="prayerbar__toggle m-focus" type="button"
+                      data-panel-toggle="solat"
+                      data-label-open="Buka butiran waktu solat"
+                      data-label-close="Tutup butiran waktu solat"
+                      aria-expanded="false" aria-controls="prayerbar-details">
+                <span class="prayerbar__next" data-prayer-next>
+                  <time class="prayerbar__next-time" datetime="${initialTime}" data-system-time>${initialTimeLabel}</time>
+                  <span class="prayerbar__next-meta">
+                    <span class="prayerbar__next-name is-mesej" data-prayer-next-name>Memuatkan waktu solat…</span>
+                    <span class="prayerbar__next-azan" data-prayer-next-azan hidden></span>
+                    <span class="prayerbar__countdown" data-prayer-countdown hidden aria-hidden="true">
+                      <span>lagi</span> <strong>--</strong>
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span class="visually-hidden" data-prayer-toggle-label>Lihat semua</span>
-              <span class="prayerbar__toggle-icon" aria-hidden="true"></span>
-            </button>
-          </div>
-
-          <div class="sessionbar" data-sessionbar data-state="loading">
-            <button class="sessionbar__toggle m-focus" type="button"
-                    data-session-toggle aria-expanded="false"
-                    aria-controls="sessionbar-details"
-                    aria-label="Status sesi persekolahan. Memuatkan.">
-              <span class="sessionbar__dot" aria-hidden="true"></span>
-              <span class="sessionbar__text">
-                <span class="sessionbar__label">Sesi persekolahan</span>
-                <span class="sessionbar__status" data-session-status>${labelSesi}</span>
-                <span class="sessionbar__status sessionbar__status--short"
-                      data-session-status-short>${labelSesi}</span>
-              </span>
-              <span class="prayerbar__toggle-icon sessionbar__caret" aria-hidden="true"></span>
-            </button>
-          </div>
-          </div>
-
-          <div class="prayerbar__details" id="prayerbar-details" data-prayer-details hidden>
-            <div class="prayerbar__details-head">
-              <h2 class="prayerbar__details-title" id="prayerbar-title">Waktu solat</h2>
+                <span class="visually-hidden" data-toggle-action>Buka butiran waktu solat</span>
+                <span class="prayerbar__toggle-icon" aria-hidden="true"></span>
+              </button>
             </div>
+
+            <div class="sessionbar" data-sessionbar data-state="loading">
+              <button class="sessionbar__toggle m-focus" type="button"
+                      data-panel-toggle="sesi"
+                      data-label-open="Buka jadual sesi persekolahan"
+                      data-label-close="Tutup jadual sesi persekolahan"
+                      aria-expanded="false" aria-controls="sessionbar-details">
+                <span class="sessionbar__dot" aria-hidden="true"></span>
+                <span class="sessionbar__text">
+                  <span class="sessionbar__label">
+                    <span class="sessionbar__label-full">Sesi persekolahan</span>
+                    <span class="sessionbar__label-short">Sesi</span>
+                  </span>
+                  <span class="sessionbar__status" data-session-status>${labelSesi}</span>
+                  <span class="sessionbar__status sessionbar__status--short"
+                        data-session-status-short>${labelSesi}</span>
+                </span>
+                <span class="visually-hidden" data-toggle-action>Buka jadual sesi persekolahan</span>
+                <span class="prayerbar__toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="programbar" data-programbar data-state="loading">
+              <button class="programbar__toggle m-focus" type="button"
+                      data-panel-toggle="program"
+                      data-label-open="Buka program seterusnya"
+                      data-label-close="Tutup program seterusnya"
+                      aria-expanded="false" aria-controls="programbar-details">
+                <span class="programbar__dot" aria-hidden="true"></span>
+                <span class="programbar__text">
+                  <span class="programbar__label">
+                    <span class="programbar__label-full">Program seterusnya</span>
+                    <span class="programbar__label-short">Program</span>
+                  </span>
+                  <span class="programbar__status" data-program-status>Memuatkan program...</span>
+                  <span class="programbar__status programbar__status--short"
+                        data-program-status-short>Memuatkan...</span>
+                </span>
+                <span class="visually-hidden" data-toggle-action>Buka program seterusnya</span>
+                <span class="prayerbar__toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="prayerbar__panel" id="prayerbar-details" data-panel="solat"
+               role="region" aria-labelledby="prayerbar-title" inert>
+            <header class="prayerbar__panel-head">
+              <div>
+                <p class="prayerbar__panel-eyebrow">Jadual harian</p>
+                <h2 class="prayerbar__details-title" id="prayerbar-title">Waktu solat</h2>
+              </div>
+              <p class="prayerbar__panel-context">Waktu Malaysia (MYT)</p>
+            </header>
             <div class="prayerbar__mobile-date" aria-label="Tarikh Malaysia">
               <time datetime="${initialDate}" data-gregorian-date>${esc(initialDateLabel)}</time>
               <span aria-hidden="true">·</span>
@@ -507,10 +575,11 @@ export async function mountHeaderFooter() {
               </div>
             </dl>
             <div class="prayerbar__meta">
-              <p>
+              <p class="prayerbar__source">
+                <span>Sumber:</span>
                 <a href="https://www.e-solat.gov.my/" target="_blank"
-                   rel="noopener noreferrer">Sumber: e-Solat JAKIM</a>
-                <span aria-hidden="true"> · </span>
+                   rel="noopener noreferrer">e-Solat JAKIM</a>
+                <span aria-hidden="true">·</span>
                 <span data-prayer-source>Menunggu data</span>
               </p>
               <button class="prayerbar__refresh m-focus" type="button" data-prayer-refresh>
@@ -520,36 +589,59 @@ export async function mountHeaderFooter() {
             <p class="prayerbar__status" data-prayer-status role="status" hidden></p>
           </div>
 
-          <div class="sessionbar__details" id="sessionbar-details" data-session-details hidden>
-            <div class="prayerbar__details-head">
-              <h2 class="prayerbar__details-title" id="sessionbar-title">Sesi persekolahan</h2>
+          <div class="prayerbar__panel sessionbar__panel" id="sessionbar-details" data-panel="sesi"
+               role="region" aria-labelledby="sessionbar-title" inert>
+            <header class="prayerbar__panel-head">
+              <div>
+                <p class="prayerbar__panel-eyebrow">Jadual mingguan</p>
+                <h2 class="prayerbar__details-title" id="sessionbar-title">Sesi persekolahan</h2>
+              </div>
               <p class="sessionbar__details-meta">${esc(sesi.nota || 'Isnin – Jumaat')}</p>
+            </header>
+            <div class="sessionbar__state" data-session-state>
+              <span class="sessionbar__state-dot" aria-hidden="true"></span>
+              <div class="sessionbar__state-text">
+                <p class="sessionbar__headline" data-session-headline aria-live="polite">Memuatkan status sesi…</p>
+                <p class="sessionbar__countdown" data-session-countdown></p>
+              </div>
             </div>
-            <p class="sessionbar__headline" data-session-headline aria-live="polite">Memuatkan status sesi…</p>
-            <p class="sessionbar__countdown" data-session-countdown></p>
             <ul class="prayerbar__times sessionbar__week" data-session-week
                 aria-label="Jadual sesi persekolahan mingguan"></ul>
             <div class="prayerbar__meta">
-              <p>Waktu Malaysia (MYT) · <span data-session-source>Jadual sekolah</span></p>
+              <p>Waktu Malaysia (MYT) <span aria-hidden="true">·</span> <span data-session-source>Jadual sekolah</span></p>
+            </div>
+          </div>
+
+          <div class="prayerbar__panel programbar__panel" id="programbar-details" data-panel="program"
+               role="region" aria-labelledby="programbar-title" inert>
+            <header class="prayerbar__panel-head">
+              <div>
+                <p class="prayerbar__panel-eyebrow">Program akan datang</p>
+                <h2 class="prayerbar__details-title" id="programbar-title">Program seterusnya</h2>
+              </div>
+              <p class="programbar__details-meta">Sumber: kalendar program sekolah</p>
+            </header>
+            <div class="programbar__state" data-program-state data-state="loading">
+              <span class="programbar__state-dot" aria-hidden="true"></span>
+              <div class="programbar__state-text">
+                <p class="programbar__headline" data-program-headline>Memuatkan program seterusnya.</p>
+                <p class="programbar__countdown" data-program-countdown></p>
+                <p class="programbar__when" data-program-when></p>
+              </div>
+            </div>
+            <p class="visually-hidden" data-program-announce role="status" aria-live="polite"></p>
+            <a class="programbar__cta m-focus" data-program-link
+               href="${siteHref('pages/program.html')}" hidden>Buka butiran program</a>
+            <ul class="programbar__list" data-program-list aria-label="Senarai program akan datang">
+              <li class="programbar__empty">Memuatkan senarai program...</li>
+            </ul>
+            <div class="prayerbar__meta">
+              <p>Program disahkan sahaja <span aria-hidden="true">·</span>
+                <a href="${siteHref('pages/takwim.html')}">Takwim penuh</a></p>
             </div>
           </div>
         </div>
-      </section>
-
-      <dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
-        <form method="dialog" class="search-dialog__head">
-          <h2 id="search-title">Cari di laman ini</h2>
-          <button class="search-dialog__close" value="close" aria-label="Tutup carian">×</button>
-        </form>
-        <div class="search-dialog__field">
-          <label class="visually-hidden" for="search-input">Kata kunci</label>
-          <input id="search-input" type="search" name="q" autocomplete="off"
-                 placeholder="Cari halaman, program atau maklumat…">
-        </div>
-        <p class="search-dialog__hint">Contoh: kurikulum, kepimpinan, program, telefon.</p>
-        <ul class="search-results" id="search-results"></ul>
-        <p class="search-dialog__status" id="search-status" role="status" aria-live="polite"></p>
-      </dialog>`;
+      </section>`;
   }
 
   if (footer) {
@@ -564,8 +656,10 @@ export async function mountHeaderFooter() {
           <div class="footer__top">
             <div class="footer__brand">
               <a class="footer__brand-link" href="${siteHref('index.html')}">
-                <img src="${siteHref('assets/img/logo-kafa-128.png')}" alt="" width="54" height="54">
-                <span>
+                <span class="logo-plaque footer__brand-plaque">
+                  <img src="${siteHref('assets/img/kafa-3d-soft-256.webp')}" alt="" width="54" height="54" decoding="async">
+                </span>
+                <span class="footer__brand-text">
                   <strong>${esc(org.nama_penuh)}</strong>
                   <span>${esc(org.nama_inggeris)}</span>
                   <em>${esc(org.cawangan)}</em>

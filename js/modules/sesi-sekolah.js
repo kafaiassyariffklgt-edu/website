@@ -1,9 +1,15 @@
 /**
- * sesi-sekolah.js — segmen kanan bar waktu solat: status sesi persekolahan.
+ * sesi-sekolah.js — data dan status segmen sesi persekolahan di bar instrumen.
  *
  * Waktu sesi dibaca daripada atribut data-sesi-* yang dijana components.js
  * daripada data/site.json, jadi tiada permintaan rangkaian tambahan.
- * Panel butiran mengikut corak yang sama seperti senarai waktu solat.
+ * Modul ini hanya mengisi kandungan; buka/tutup panel dikawal instrumen-bar.js.
+ *
+ * Keadaan sesi (dikira setiap 20 saat, waktu Malaysia):
+ *   buka    — hari sesi, masa dalam [mula, tamat)
+ *   sebelum — hari sesi, masa sebelum mula
+ *   tamat   — hari sesi, masa sudah melepasi tamat
+ *   cuti    — hari bukan hari sesi
  */
 
 import {
@@ -12,6 +18,7 @@ import {
 } from '../../web-api-module/index.js';
 
 const NAMA_HARI = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+const NAMA_HARI_PENDEK = ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'];
 const SUSUNAN_MINGGU = [1, 2, 3, 4, 5, 6, 0];
 
 function masa12(nilai, sandaran = nilai) {
@@ -66,7 +73,7 @@ function kiraStatus(masa, cfg) {
       negeri: 'buka',
       hari,
       headline: 'Sesi sedang berlangsung',
-      ringkas: jamTamat,
+      ringkas: `Tamat ${jamTamat}`,
       panjang: `Berlangsung · tamat ${jamTamat}`,
       kiraan: `Tamat dalam ${tempoh(tamat - sekarang)}`,
     };
@@ -77,7 +84,7 @@ function kiraStatus(masa, cfg) {
       negeri: 'sebelum',
       hari,
       headline: 'Sesi belum bermula',
-      ringkas: jamMula,
+      ringkas: `Bermula ${jamMula}`,
       panjang: `Bermula ${jamMula} · lagi ${tempoh(mula - sekarang)}`,
       kiraan: `Bermula dalam ${tempoh(mula - sekarang)}`,
     };
@@ -94,14 +101,16 @@ function kiraStatus(masa, cfg) {
     }
   }
 
-  const namaHari = offset === 1 ? 'esok' : NAMA_HARI[hariSeterusnya];
-  const bila = `${namaHari} ${jamMula}`;
+  const bila = `${offset === 1 ? 'esok' : NAMA_HARI[hariSeterusnya]} ${jamMula}`;
+  const bilaRingkas =
+    offset === 1 ? `Esok ${jamMula}` : `${NAMA_HARI[hariSeterusnya]} ${jamMula}`;
+  const negeri = hariIniSesi ? 'tamat' : 'cuti';
 
   return {
-    negeri: hariIniSesi ? 'tamat' : 'cuti',
+    negeri,
     hari,
     headline: hariIniSesi ? 'Sesi hari ini telah tamat' : 'Hari ini tiada sesi',
-    ringkas: offset === 1 ? `Esok ${jamMula}` : `${NAMA_HARI[hariSeterusnya]} ${jamMula}`,
+    ringkas: bilaRingkas,
     panjang: `Seterusnya ${bila}`,
     kiraan: `Sesi seterusnya ${bila}`,
   };
@@ -111,7 +120,9 @@ function binaMinggu(bar, cfg) {
   const senarai = bar.querySelector('[data-session-week]');
   if (!senarai || senarai.childElementCount) return;
 
-  const julat = `${masa12(cfg.mula)} – ${masa12(cfg.tamat)}`;
+  const jamMula = masa12(cfg.mula);
+  const jamTamat = masa12(cfg.tamat);
+
   for (const hari of SUSUNAN_MINGGU) {
     const buka = cfg.hari.includes(hari);
     const item = document.createElement('li');
@@ -121,71 +132,63 @@ function binaMinggu(bar, cfg) {
 
     const nama = document.createElement('span');
     nama.className = 'sessionbar__day-name';
-    nama.textContent = NAMA_HARI[hari];
+    const namaPenuh = document.createElement('span');
+    namaPenuh.className = 'sessionbar__day-name-full';
+    namaPenuh.textContent = NAMA_HARI[hari];
+    const namaPendek = document.createElement('span');
+    namaPendek.className = 'sessionbar__day-name-short';
+    namaPendek.textContent = NAMA_HARI_PENDEK[hari];
+    nama.append(namaPenuh, namaPendek);
 
     const waktu = document.createElement('span');
     waktu.className = 'sessionbar__day-time';
-    waktu.textContent = buka ? julat : 'Tutup';
+    if (buka) {
+      const mula = document.createElement('span');
+      mula.textContent = jamMula;
+      const pisah = document.createElement('span');
+      pisah.className = 'sessionbar__day-sep';
+      pisah.textContent = '–';
+      const tamat = document.createElement('span');
+      tamat.textContent = jamTamat;
+      waktu.append(mula, pisah, tamat);
+    } else {
+      waktu.textContent = 'Tutup';
+    }
 
+    item.setAttribute(
+      'aria-label',
+      buka
+        ? `${NAMA_HARI[hari]}: sesi ${jamMula} hingga ${jamTamat}`
+        : `${NAMA_HARI[hari]}: tiada sesi`
+    );
     item.append(nama, waktu);
     senarai.append(item);
   }
 }
 
+function setTeks(elemen, teks) {
+  if (elemen && elemen.textContent !== teks) elemen.textContent = teks;
+}
+
 function render(host, bar, status) {
-  host.dataset.state = status.negeri;
+  if (host.dataset.state !== status.negeri) host.dataset.state = status.negeri;
 
-  const panjang = host.querySelector('[data-session-status]');
-  const ringkas = host.querySelector('[data-session-status-short]');
-  const headline = bar.querySelector('[data-session-headline]');
-  const kiraan = bar.querySelector('[data-session-countdown]');
-  const butang = host.querySelector('[data-session-toggle]');
+  const kotakStatus = bar.querySelector('[data-session-state]');
+  if (kotakStatus && kotakStatus.dataset.state !== status.negeri) {
+    kotakStatus.dataset.state = status.negeri;
+  }
 
-  if (panjang) panjang.textContent = status.panjang;
-  if (ringkas) ringkas.textContent = status.ringkas;
-  if (headline) headline.textContent = status.headline;
-  if (kiraan) kiraan.textContent = status.kiraan;
+  setTeks(host.querySelector('[data-session-status]'), status.panjang);
+  setTeks(host.querySelector('[data-session-status-short]'), status.ringkas);
+  setTeks(bar.querySelector('[data-session-headline]'), status.headline);
+  setTeks(bar.querySelector('[data-session-countdown]'), status.kiraan);
 
   for (const item of bar.querySelectorAll('[data-session-hari]')) {
-    item.classList.toggle('is-today', Number(item.dataset.sessionHari) === status.hari);
-    if (Number(item.dataset.sessionHari) === status.hari) {
-      item.setAttribute('aria-current', 'date');
-    } else {
-      item.removeAttribute('aria-current');
-    }
+    const hariIni = Number(item.dataset.sessionHari) === status.hari;
+    item.classList.toggle('is-today', hariIni);
+    if (hariIni) item.setAttribute('aria-current', 'date');
+    else item.removeAttribute('aria-current');
   }
-
-  if (butang) {
-    butang.setAttribute(
-      'aria-label',
-      `Sesi persekolahan: ${status.headline.toLowerCase()}. ${status.panjang}. Tekan untuk jadual mingguan.`
-    );
-  }
-}
-
-function tutupSolat(bar) {
-  bar.classList.remove('is-open');
-  const butang = bar.querySelector('[data-prayer-toggle]');
-  const butiran = bar.querySelector('[data-prayer-details]');
-  const label = bar.querySelector('[data-prayer-toggle-label]');
-  if (butang) {
-    butang.setAttribute('aria-expanded', 'false');
-    butang.setAttribute(
-      'aria-label',
-      `Buka senarai waktu solat. ${bar.dataset.nextAria || ''}`.trim()
-    );
-  }
-  if (butiran) butiran.hidden = true;
-  if (label) label.textContent = 'Lihat semua';
-}
-
-function setTerbuka(bar, host, terbuka) {
-  const butang = host.querySelector('[data-session-toggle]');
-  const butiran = bar.querySelector('[data-session-details]');
-  if (!butang || !butiran) return;
-  butang.setAttribute('aria-expanded', String(terbuka));
-  butiran.hidden = !terbuka;
-  host.classList.toggle('is-open', terbuka);
 }
 
 export function initSesiSekolah() {
@@ -194,18 +197,10 @@ export function initSesiSekolah() {
   if (!bar || !host) return () => {};
 
   const cfg = bacaKonfigurasi(bar);
-  const butang = host.querySelector('[data-session-toggle]');
-
   binaMinggu(bar, cfg);
 
   const kemasKini = (masa) => render(host, bar, kiraStatus(masa, cfg));
   const hentikan = mulakanJamMalaysia(kemasKini, { selangMs: 20000 });
-
-  butang?.addEventListener('click', () => {
-    const buka = butang.getAttribute('aria-expanded') !== 'true';
-    if (buka) tutupSolat(bar);
-    setTerbuka(bar, host, buka);
-  });
 
   const bersihkan = () => hentikan();
   window.addEventListener('pagehide', bersihkan, { once: true });

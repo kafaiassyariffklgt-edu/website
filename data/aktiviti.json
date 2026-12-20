@@ -8,7 +8,8 @@
     "status": "disahkan",
     "ringkas": "Raptai persiapan Majlis Khatam sekolah.",
     "caption": "Program raptai persiapan Majlis Khatam. Butiran masa dan tempat belum disahkan dalam data awam.",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "raptai-khatam-2026"
   },
   {
     "id": 2,
@@ -28,7 +29,8 @@
         "kapsyen": "Poster grafik Majlis Khatam 2026 — KAFAI As-Syariff Telok Datok."
       }
     ],
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "majlis-khatam-2026"
   },
   {
     "id": 3,
@@ -39,7 +41,8 @@
     "status": "disahkan",
     "ringkas": "Mesyuarat guru kali ketiga bagi sesi 2026.",
     "caption": "Mesyuarat dalaman guru. Butiran agenda dan minit mesyuarat tidak disiarkan di laman awam.",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "mesyuarat-guru-kali-3-2026"
   },
   {
     "id": 4,
@@ -50,7 +53,8 @@
     "status": "disahkan",
     "ringkas": "PSRA Umum mengikut kalendar pentaksiran sekolah.",
     "caption": "Pentaksiran PSRA Umum. Tiada markah atau maklumat murid dipaparkan di laman awam.",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "psra-umum-2026"
   },
   {
     "id": 5,
@@ -62,7 +66,8 @@
     "ringkas": "Majlis penyerahan keputusan PSRA kepada pihak berkaitan.",
     "caption": "Majlis penyerahan keputusan PSRA. Keputusan individu murid tidak disiarkan di laman awam.",
     "anyflipUrl": "https://anyflip.com/tcxuc/tzrm/",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "majlis-penyerahan-keputusan-psra-2026"
   },
   {
     "id": 6,
@@ -73,7 +78,8 @@
     "status": "disahkan",
     "ringkas": "Kursus pembugaran guru, siri pertama.",
     "caption": "Kursus pembugaran untuk guru. Butiran penceramah dan tempat belum disahkan dalam data awam.",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "kursus-pembugaran-1-2026"
   },
   {
     "id": 8,
@@ -84,7 +90,8 @@
     "status": "disahkan",
     "ringkas": "Penyerahan laporan UASA 2026 kepada ibu bapa atau penjaga.",
     "caption": "Hari komunikasi antara sekolah dan ibu bapa / penjaga bagi penyerahan laporan UASA 2026. Laporan individu tidak disiarkan di laman awam. Tarikh dikemas kini kepada 23 November 2026 mengikut jadual terkini sekolah.",
-    "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026)."
+    "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026).",
+    "folder": "hari-komunikasi-uasa-2026"
   },
   {
     "id": 7,
@@ -95,7 +102,8 @@
     "status": "disahkan",
     "ringkas": "Kursus pembugaran guru, siri kedua.",
     "caption": "Kursus pembugaran untuk guru. Butiran penceramah dan tempat belum disahkan dalam data awam.",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "kursus-pembugaran-2-2026"
   },
   {
     "id": 9,
@@ -106,7 +114,8 @@
     "status": "disahkan",
     "ringkas": "Jamuan akhir tahun sekolah.",
     "caption": "Jamuan akhir tahun mengikut jadual terkini sekolah. Butiran masa dan dewan akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook).",
-    "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026)."
+    "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026).",
+    "folder": "jamuan-akhir-tahun-2026"
   },
   {
     "id": 14,
@@ -117,7 +126,8 @@
     "status": "disahkan",
     "ringkas": "Penyerahan watikah pengawas sekolah.",
     "caption": "Program watikah pengawas mengikut jadual terkini sekolah. Butiran masa dan tempat akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook).",
-    "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026)."
+    "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026).",
+    "folder": "watikah-pengawas-2026"
   },
   {
     "id": 15,
@@ -128,7 +138,8 @@
     "status": "disahkan",
     "ringkas": "Raptai persiapan program HKM.",
     "caption": "Raptai persiapan program HKM mengikut jadual terkini sekolah. Butiran masa dan tempat akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook).",
-    "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026)."
+    "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026).",
+    "folder": "raptai-hkm-2026"
   },
   {
     "id": 10,
@@ -139,7 +150,8 @@
     "status": "disahkan",
     "ringkas": "Program HKM mengikut kalendar sekolah.",
     "caption": "Program HKM. Butiran penuh belum disahkan dalam data awam.",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "hkm-2026"
   },
   {
     "id": 11,
@@ -150,7 +162,8 @@
     "status": "disahkan",
     "ringkas": "Aktiviti gotong-royong sekolah.",
     "caption": "Aktiviti gotong-royong. Butiran masa dan lokasi belum disahkan dalam data awam.",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "gotong-royong-2026"
   },
   {
     "id": 12,
@@ -161,7 +174,8 @@
     "status": "disahkan",
     "ringkas": "Hari terakhir persekolahan bagi sesi 2026.",
     "caption": "Hari terakhir persekolahan mengikut kalendar sekolah.",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "hari-terakhir-persekolahan-2026"
   },
   {
     "id": 13,
@@ -172,6 +186,22 @@
     "status": "disahkan",
     "ringkas": "Lawatan sekolah mengikut kalendar program.",
     "caption": "Program lawatan. Destinasi dan butiran lain belum disahkan dalam data awam.",
-    "sumber": "Kalendar program sekolah (data awam)."
+    "sumber": "Kalendar program sekolah (data awam).",
+    "folder": "lawatan-2026"
+  },
+  {
+    "id": 16,
+    "slug": "ladap-guru-2026",
+    "tarikh": "2026-12-21",
+    "tajuk": "LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027",
+    "kategori": "Kursus",
+    "status": "disahkan",
+    "folder": "ladap-guru-2026",
+    "tarikh_tamat": "2026-12-22",
+    "masa": "21–22 Disember 2026 (Isnin & Selasa)",
+    "lokasi": "Dash Box Hotel, Cyberjaya",
+    "ringkas": "LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.",
+    "caption": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFAI As-Syariff pada 21–22 Disember 2026 di Dash Box Hotel, Cyberjaya. Aturcara merangkumi team building dan bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah (kad penghargaan rakan guru), penyampaian anugerah guru dan penulisan azam 2027.",
+    "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026."
   }
 ]

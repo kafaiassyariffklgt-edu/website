@@ -1,0 +1,565 @@
+/* ==========================================================================
+   programbar.css - segmen ketiga rel instrumen: Program Seterusnya
+   DNA: satu segmen kanan yang tenang (titik keadaan · label · status · chevron)
+   dan satu panel senarai program akan datang dengan kiraan detik hidup.
+   Keadaan dibaca daripada [data-state] pada .programbar:
+     loading / akan / semasa / tiada / ralat
+   ========================================================================== */
+
+:root {
+  /* Tinggi baris kedua rel pada skrin kecil (label + status + padding; 45px
+     supaya butang 44px + garis atas 1px). */
+  --programbar-row-h: 2.8125rem;
+}
+
+/* Rel tiga ruang: solat (fleksibel) | sesi | program */
+.prayerbar__bar {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+/* --------------------------------------------------------------------------
+   Segmen kanan rel
+   -------------------------------------------------------------------------- */
+
+.programbar {
+  --program-ink: var(--c-primary-ink);
+  --program-dot: var(--c-primary);
+  display: flex;
+  align-items: stretch;
+  width: clamp(12.5rem, 30vw, 24rem);
+  min-width: 0;
+}
+
+.programbar[data-state="semasa"] {
+  --program-ink: color-mix(in srgb, var(--c-gold-ink) 78%, var(--c-text));
+  --program-dot: var(--c-gold);
+}
+
+.programbar[data-state="tiada"],
+.programbar[data-state="ralat"] {
+  --program-ink: var(--c-text-soft);
+  --program-dot: var(--c-text-faint);
+}
+
+.programbar[data-state="loading"] .programbar__dot {
+  opacity: 0.5;
+}
+
+.programbar::before {
+  content: "";
+  align-self: center;
+  flex: 0 0 auto;
+  width: 1px;
+  height: 24px;
+  margin-inline: clamp(0.35rem, 0.15rem + 0.6vw, 0.85rem);
+  background: var(--c-border);
+}
+
+.programbar__toggle {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  min-height: calc(var(--prayerbar-h) - 1px);
+  padding: 0.2rem 0.15rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-color) var(--ease-out);
+}
+
+.programbar__toggle::after {
+  content: "";
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0;
+  left: 0.35rem;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--c-primary);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition:
+    opacity var(--t-color) var(--ease-out),
+    transform var(--t-base) var(--ease-out);
+}
+
+.programbar__toggle[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--c-primary) 6%, transparent);
+}
+
+.programbar__toggle[aria-expanded="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.programbar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--program-dot);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--program-dot) 16%, transparent);
+  transition:
+    background-color var(--t-color) var(--ease-out),
+    box-shadow var(--t-color) var(--ease-out),
+    opacity var(--t-color) var(--ease-out);
+}
+
+.programbar__text {
+  display: block;
+  min-width: 0;
+}
+
+.programbar__label {
+  display: block;
+  color: var(--c-text-soft);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.programbar__label-short {
+  display: none;
+}
+
+.programbar__status {
+  display: block;
+  margin-top: 0.1rem;
+  overflow: hidden;
+  color: var(--program-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--t-color) var(--ease-out);
+}
+
+.programbar__status--short {
+  display: none;
+}
+
+.programbar__toggle[aria-expanded="true"] .prayerbar__toggle-icon {
+  border-color: transparent;
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--c-primary) 32%, transparent);
+}
+
+.programbar__toggle[aria-expanded="true"] .prayerbar__toggle-icon::before {
+  transform: translateY(1.5px) rotate(225deg);
+}
+
+.programbar__toggle:active .prayerbar__toggle-icon {
+  transform: scale(var(--press-scale-sm));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .programbar__toggle:hover {
+    background: color-mix(in srgb, var(--c-primary) 4%, transparent);
+  }
+
+  .programbar__toggle:hover .prayerbar__toggle-icon {
+    border-color: color-mix(in srgb, var(--c-primary) 34%, var(--c-border));
+    background: var(--c-primary-soft);
+    color: var(--c-primary-ink);
+  }
+
+  .programbar__toggle[aria-expanded="true"]:hover .prayerbar__toggle-icon {
+    background: var(--c-primary-hover);
+    color: var(--c-on-primary);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Panel program: keadaan terdekat + senarai program akan datang
+   -------------------------------------------------------------------------- */
+
+.prayerbar[data-open="program"] .prayerbar__panel[data-panel="program"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity var(--t-base) var(--ease-out),
+    transform var(--t-panel) var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.programbar__details-meta {
+  margin: 0;
+  color: var(--c-text-soft);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.programbar__state {
+  --state-ink: var(--c-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.75rem;
+  padding: 0.68rem 0.82rem 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--state-ink) 26%, var(--c-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--state-ink) 6%, var(--c-surface));
+}
+
+.programbar__state[data-state="semasa"] {
+  --state-ink: var(--c-gold-ink);
+}
+
+.programbar__state[data-state="tiada"],
+.programbar__state[data-state="ralat"] {
+  --state-ink: var(--c-text-soft);
+}
+
+.programbar__state-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--state-ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--state-ink) 14%, transparent);
+}
+
+.programbar__state-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.programbar__headline {
+  margin: 0;
+  color: color-mix(in srgb, var(--state-ink) 74%, var(--c-text));
+  font-family: var(--font-head);
+  font-size: clamp(0.9rem, 0.86rem + 0.2vw, 1rem);
+  font-weight: 720;
+  font-variation-settings: "wght" 720;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.programbar__countdown {
+  margin: 0.12rem 0 0;
+  color: var(--c-primary-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.programbar__state[data-state="semasa"] .programbar__countdown {
+  color: var(--c-gold-ink);
+}
+
+.programbar__when {
+  margin: 0.1rem 0 0;
+  color: var(--c-text-soft);
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.programbar__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  margin-bottom: 0.7rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-primary-ink);
+  font-size: 0.74rem;
+  font-weight: 680;
+  text-decoration: none;
+  box-shadow: var(--elev-1), var(--hi);
+  transition:
+    background-color var(--t-color) var(--ease-out),
+    border-color var(--t-color) var(--ease-out),
+    color var(--t-color) var(--ease-out);
+}
+
+.programbar__cta[hidden] {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .programbar__cta:hover {
+    border-color: color-mix(in srgb, var(--c-primary) 34%, var(--c-border));
+    background: var(--c-primary-soft);
+    text-decoration: none;
+  }
+}
+
+.programbar__list {
+  display: grid;
+  gap: 0.42rem;
+  max-height: 14rem;
+  margin: 0;
+  padding: 0 0.1rem 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.programbar__list > li + li {
+  margin-top: 0;
+}
+
+.programbar__empty {
+  margin: 0;
+  padding: 0.45rem 0.15rem;
+  color: var(--c-text-faint);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.programbar__empty a {
+  color: var(--c-primary-ink);
+  font-weight: 650;
+}
+
+.programbar__item-flag {
+  padding: 0.06rem 0.42rem;
+  border-radius: 999px;
+  background: var(--c-primary-soft);
+  color: var(--c-primary-ink);
+  font-size: 0.54rem;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.programbar__item {
+  --fasa-ink: var(--c-primary);
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.55rem 0.65rem 0.6rem 0.7rem;
+  border: 1px solid var(--c-hairline);
+  border-left: 3px solid var(--fasa-ink);
+  border-radius: 10px;
+  background: var(--c-surface-2);
+  transition: background-color var(--t-color) var(--ease-out);
+}
+
+.programbar__item[data-fasa="sedang-berlangsung"] {
+  --fasa-ink: var(--c-gold);
+}
+
+.programbar__item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.programbar__item-date {
+  color: var(--c-text-soft);
+  font-size: 0.62rem;
+  font-weight: 720;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.programbar__item-title {
+  color: var(--c-text);
+  font-size: 0.82rem;
+  font-weight: 680;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.programbar__item-ringkas {
+  color: var(--c-text-soft);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .programbar__item:hover {
+    background: color-mix(in srgb, var(--c-primary-soft) 45%, var(--c-surface));
+  }
+
+  .programbar__item-title:hover {
+    color: var(--c-primary-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsif
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .programbar__label-full {
+    display: none;
+  }
+
+  .programbar__label-short {
+    display: inline;
+  }
+
+  .programbar__status {
+    display: none;
+  }
+
+  .programbar__status--short {
+    display: block;
+    margin-top: 0.08rem;
+  }
+}
+
+/* Skrin kecil: program dapat baris kedua sendiri supaya kiraan detik hidup
+   kelihatan penuh dan rel tidak sesak dengan tiga ruang. */
+@media (max-width: 720px) {
+  :root {
+    --header-h: calc(var(--nav-h) + var(--prayerbar-h) + var(--programbar-row-h));
+  }
+
+  .prayerbar__bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .programbar {
+    grid-column: 1 / -1;
+    width: auto;
+    border-top: 1px solid var(--c-hairline);
+  }
+
+  .programbar::before {
+    display: none;
+  }
+
+  .programbar__toggle {
+    gap: 0.5rem;
+    min-height: calc(var(--programbar-row-h) - 1px);
+    padding: 0.28rem 0.35rem 0.3rem 0.1rem;
+  }
+
+  .programbar__label {
+    font-size: 0.55rem;
+  }
+
+  .programbar__label-full {
+    display: inline;
+  }
+
+  .programbar__label-short {
+    display: none;
+  }
+
+  .programbar__dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .programbar__status {
+    display: block;
+    margin-top: 0.06rem;
+    font-size: 0.72rem;
+  }
+
+  .programbar__status--short {
+    display: none;
+  }
+
+  .programbar__toggle .prayerbar__toggle-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .programbar__details-meta {
+    text-align: left;
+  }
+
+  .prayerbar__panel {
+    max-height: calc(100vh - var(--nav-h) - var(--prayerbar-h) - var(--programbar-row-h) - 0.75rem);
+    max-height: calc(100dvh - var(--nav-h) - var(--prayerbar-h) - var(--programbar-row-h) - 0.75rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .programbar__toggle {
+    gap: 0.42rem;
+    padding: 0.26rem 0.2rem 0.28rem 0.08rem;
+  }
+
+  .programbar__toggle .prayerbar__toggle-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .programbar__panel .prayerbar__panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18rem;
+  }
+
+  .programbar__state {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 0.6rem 0.7rem 0.66rem;
+  }
+
+  .programbar__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .programbar__list {
+    max-height: 12rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .programbar__toggle {
+    gap: 0.34rem;
+  }
+
+  .programbar__status {
+    font-size: 0.68rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Kurangkan gerakan
+   -------------------------------------------------------------------------- */
+
+html.reduce-motion .programbar__toggle,
+html.reduce-motion .programbar__toggle::after,
+html.reduce-motion .programbar__dot,
+html.reduce-motion .programbar__status,
+html.reduce-motion .programbar__item,
+html.reduce-motion .programbar__cta {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .programbar__toggle,
+  .programbar__toggle::after,
+  .programbar__dot,
+  .programbar__status,
+  .programbar__item,
+  .programbar__cta {
+    transition: none;
+  }
+}

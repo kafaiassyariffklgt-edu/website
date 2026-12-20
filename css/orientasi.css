@@ -142,20 +142,20 @@ body {
   }
 
   .asyabot__head {
-    padding: 0.4rem 0.55rem;
+    padding: 0.75rem 0.55rem 0.45rem;
     gap: 0.45rem;
-    border-bottom-width: 2px;
+  }
+
+  .asyabot__grip {
+    top: 0.24rem;
+    width: 26px;
+    height: 2.5px;
+    margin-left: -13px;
   }
 
   .asyabot__logo {
     width: 32px;
     height: 32px;
-    padding: 2px;
-  }
-
-  .asyabot__logo img {
-    width: 26px;
-    height: 26px;
   }
 
   .asyabot__title {
@@ -167,24 +167,23 @@ body {
   }
 
   .asyabot__menu-toggle {
-    padding: 0.22rem 0.45rem;
-    font-size: 0.62rem;
+    width: 28px;
+    height: 28px;
   }
 
   .asyabot__close {
-    width: 26px;
-    height: 26px;
-    font-size: 1.15rem;
+    width: 28px;
+    height: 28px;
+    font-size: 1.2rem;
   }
 
   .asyabot__log {
     padding: 0.5rem 0.6rem;
   }
 
-  /* Menu menjadi jalur mendatar dua baris — menjimatkan tinggi. */
+  /* Menu menjadi jalur cadangan melintang yang padat - menjimatkan tinggi. */
   .asyabot__menu {
-    max-height: none;
-    padding: 0.35rem 0.55rem 0.4rem;
+    padding: 0.3rem 0 0.35rem;
   }
 
   .asyabot__menu-title {
@@ -192,24 +191,21 @@ body {
   }
 
   .asyabot__menu-list {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(2, minmax(0, auto));
-    grid-auto-columns: minmax(140px, 1fr);
-    gap: 0.3rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
-    padding-bottom: 0.15rem;
+    gap: 0.35rem;
+    padding: 0.05rem 0.55rem 0.15rem;
+    scroll-padding-inline: 0.55rem;
   }
 
   .asyabot__menu-item {
-    min-height: 30px;
-    padding: 0.25rem 0.4rem;
-    font-size: 0.66rem;
-    scroll-snap-align: start;
+    min-height: 40px;
+    padding: 0.25rem 0.55rem 0.25rem 0.7rem;
+    font-size: 0.68rem;
+  }
+
+  .asyabot__menu-arrow {
+    width: 1.2rem;
+    height: 1.2rem;
+    font-size: 0.68rem;
   }
 
   .asyabot__form {
@@ -238,22 +234,21 @@ body {
   }
 
   .asyabot-launcher {
-    bottom: max(0.6rem, env(safe-area-inset-bottom));
-    padding: 0.3rem 0.75rem 0.3rem 0.32rem;
+    width: 48px;
+    height: 48px;
   }
 
   .asyabot-launcher__logo {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
   }
 
-  .asyabot-launcher__logo img {
-    width: 28px;
-    height: 28px;
-  }
-
-  .asyabot-launcher__text {
-    font-size: 0.7rem;
+  .asyabot-launcher__status {
+    top: 4px;
+    right: 4px;
+    width: 9px;
+    height: 9px;
   }
 }
 
@@ -273,10 +268,6 @@ body {
 
   .asyabot__note {
     display: none;
-  }
-
-  .asyabot__menu {
-    max-height: 76px;
   }
 }
 

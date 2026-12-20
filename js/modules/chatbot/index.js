@@ -13,11 +13,20 @@ import { siteHref } from '../../paths.js';
 import { ChatError, hantarMesej, muatKonfigurasi, tentukanEndpoint } from './api.js';
 import { el, renderRichText } from './render.js';
 
-const LOGO = 'assets/img/logo-kafa-64.png';
+const LOGO = 'assets/img/kafa-3d-soft-256.webp';
 const MAX_HISTORY = 8;
 const MAX_INPUT = 1000;
 const TIMEOUT_MS = 90_000;
 const ID_DIALOG = 'asyabot-dialog';
+const KUNCI_KEDUDUKAN = 'kafai:asyabot:kedudukan:v1';
+const JARAK_TEPI = 12;
+const JARAK_PANEL = 8;
+const LAMA_TEKAN = 380;
+const AMBANG_BATAL = 10;
+const AMBANG_SERET = 5;
+const LANGKAH_ALIH = 12;
+
+const clamp = (nilai, min, maks) => Math.min(Math.max(nilai, min), maks);
 
 let widget;
 
@@ -30,6 +39,7 @@ export async function initChatbot() {
 
     widget = binaWidget(konfigurasi);
     document.body.append(widget.launcher, widget.dialog);
+    widget.sediakan();
 
     const params = new URLSearchParams(location.search);
     if (params.get('chat') === '1') {
@@ -71,26 +81,48 @@ function binaWidget(konfigurasi) {
   const telegram = String(konfigurasi.telegram || '');
   const menu = Array.isArray(konfigurasi.menu) ? konfigurasi.menu.filter((i) => i?.soalan) : [];
 
+  // Kedudukan pelancar disimpan sebagai pecahan ruang bebas (0-1) supaya
+  // kekal di sudut yang sama selepas putaran skrin atau saiz tetingkap berubah.
+  const kedudukan = { rx: null, ry: null };
+  let posPanel = null;
+  let abaikanKlik = false;
+  let pemasaKlik = 0;
+  let abaikanLatar = false;
+  let inset = { atas: 0, kanan: 0, bawah: 0, kiri: 0 };
+
   // ---------- Butang terapung ----------
   const launcher = el('button', 'asyabot-launcher');
   launcher.type = 'button';
   launcher.setAttribute('aria-haspopup', 'dialog');
   launcher.setAttribute('aria-controls', ID_DIALOG);
   launcher.setAttribute('aria-expanded', 'false');
-  launcher.setAttribute('aria-label', `Buka ${nama}`);
+  launcher.setAttribute(
+    'aria-label',
+    `Buka ${nama}. Tekan dan tahan untuk menyeret, atau guna kekunci anak panah untuk mengalih.`
+  );
+  if (!endpoint) launcher.classList.add('is-offline');
 
-  const launcherLogo = el('span', 'asyabot-launcher__logo');
+  const launcherLogo = el('span', 'logo-plaque asyabot-launcher__logo');
   const launcherImg = document.createElement('img');
   launcherImg.src = siteHref(LOGO);
   launcherImg.alt = '';
-  launcherImg.width = 34;
-  launcherImg.height = 34;
+  launcherImg.width = 42;
+  launcherImg.height = 42;
   launcherImg.decoding = 'async';
+  launcherImg.draggable = false;
   launcherLogo.append(launcherImg);
 
-  const launcherText = el('span', 'asyabot-launcher__text');
-  launcherText.append(el('strong', '', 'TANYA KAFAI'), el('span', '', 'AS-SYARIFF'));
-  launcher.append(launcherLogo, launcherText);
+  const launcherStatus = el('span', 'asyabot-launcher__status');
+  launcherStatus.setAttribute('aria-hidden', 'true');
+
+  const launcherTip = el('span', 'asyabot-launcher__tip');
+  launcherTip.setAttribute('aria-hidden', 'true');
+  launcherTip.append(
+    el('strong', '', 'Tanya KAFAI'),
+    el('span', '', 'Klik untuk buka · Tekan & tahan untuk seret')
+  );
+
+  launcher.append(launcherLogo, launcherStatus, launcherTip);
 
   // ---------- Dialog ----------
   const dialog = document.createElement('dialog');
@@ -100,12 +132,12 @@ function binaWidget(konfigurasi) {
 
   const head = el('header', 'asyabot__head');
 
-  const headLogo = el('span', 'asyabot__logo');
+  const headLogo = el('span', 'logo-plaque asyabot__logo');
   const headImg = document.createElement('img');
   headImg.src = siteHref(LOGO);
   headImg.alt = '';
-  headImg.width = 32;
-  headImg.height = 32;
+  headImg.width = 40;
+  headImg.height = 40;
   headImg.decoding = 'async';
   headLogo.append(headImg);
 
@@ -119,17 +151,25 @@ function binaWidget(konfigurasi) {
   if (!endpoint) status.classList.add('is-offline');
   ident.append(title, status);
 
-  const menuToggle = el('button', 'asyabot__menu-toggle', 'Menu');
+  const menuToggle = el('button', 'asyabot__menu-toggle');
   menuToggle.type = 'button';
-  menuToggle.setAttribute('aria-label', konfigurasi.menu_tajuk || 'Menu soalan');
+  menuToggle.title = konfigurasi.menu_tajuk || 'Menu soalan';
+  menuToggle.setAttribute('aria-label', `Tunjuk atau sembunyi ${konfigurasi.menu_tajuk || 'menu soalan'}`);
   menuToggle.setAttribute('aria-expanded', 'true');
   menuToggle.setAttribute('aria-controls', 'asyabot-menu');
+  menuToggle.innerHTML =
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<path d="M5 7h14M5 12h9M5 17h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+    '</svg>';
 
   const closeButton = el('button', 'asyabot__close', '×');
   closeButton.type = 'button';
   closeButton.setAttribute('aria-label', 'Tutup chatbot');
 
-  head.append(headLogo, ident, menuToggle, closeButton);
+  const grip = el('span', 'asyabot__grip');
+  grip.setAttribute('aria-hidden', 'true');
+
+  head.append(grip, headLogo, ident, menuToggle, closeButton);
 
   // ---------- Log perbualan ----------
   const log = el('div', 'asyabot__log');
@@ -220,6 +260,431 @@ function binaWidget(konfigurasi) {
 
   dialog.append(head, log, menuSection, form, note);
 
+  // ---------- Kedudukan: pelancar boleh diseret + panel menghampiri pelancar ----------
+  function ukurInset() {
+    const probe = document.createElement('div');
+    probe.style.cssText =
+      'position:fixed;inset:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) ' +
+      'env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);';
+    document.body.append(probe);
+    const gaya = getComputedStyle(probe);
+    inset = {
+      atas: parseFloat(gaya.paddingTop) || 0,
+      kanan: parseFloat(gaya.paddingRight) || 0,
+      bawah: parseFloat(gaya.paddingBottom) || 0,
+      kiri: parseFloat(gaya.paddingLeft) || 0,
+    };
+    probe.remove();
+  }
+
+  function skrinPenuhChat() {
+    return (
+      window.matchMedia('(max-width: 520px)').matches &&
+      !window.matchMedia('(orientation: landscape) and (max-height: 560px)').matches
+    );
+  }
+
+  function ukuranLauncher() {
+    const w = launcher.offsetWidth;
+    if (w) return { w, h: launcher.offsetHeight || w };
+    let saiz = 56;
+    if (window.matchMedia('(max-width: 520px)').matches) saiz = 52;
+    if (window.matchMedia('(orientation: landscape) and (max-height: 560px)').matches) saiz = 48;
+    return { w: saiz, h: saiz };
+  }
+
+  function sempadanLauncher() {
+    const { w, h } = ukuranLauncher();
+    const minX = JARAK_TEPI + inset.kiri;
+    const minY = JARAK_TEPI + inset.atas;
+    const maxX = Math.max(minX, window.innerWidth - w - JARAK_TEPI - inset.kanan);
+    const maxY = Math.max(minY, window.innerHeight - h - JARAK_TEPI - inset.bawah);
+    return { minX, minY, maxX, maxY };
+  }
+
+  function gunaKedudukan(x, y, { simpan = false, tip = true } = {}) {
+    const s = sempadanLauncher();
+    const px = clamp(x, s.minX, s.maxX);
+    const py = clamp(y, s.minY, s.maxY);
+    launcher.style.left = `${px}px`;
+    launcher.style.top = `${py}px`;
+    launcher.style.right = 'auto';
+    launcher.style.bottom = 'auto';
+    const julatX = s.maxX - s.minX;
+    const julatY = s.maxY - s.minY;
+    kedudukan.rx = julatX > 0 ? clamp((px - s.minX) / julatX, 0, 1) : 0;
+    kedudukan.ry = julatY > 0 ? clamp((py - s.minY) / julatY, 0, 1) : 0;
+    if (tip) kemasTip();
+    if (simpan) simpanKedudukan();
+    return { x: px, y: py };
+  }
+
+  function dariPecahan() {
+    const s = sempadanLauncher();
+    return {
+      x: s.minX + (kedudukan.rx ?? 1) * (s.maxX - s.minX),
+      y: s.minY + (kedudukan.ry ?? 1) * (s.maxY - s.minY),
+    };
+  }
+
+  function bacaKedudukan() {
+    try {
+      const mentah = localStorage.getItem(KUNCI_KEDUDUKAN);
+      if (!mentah) return null;
+      const data = JSON.parse(mentah);
+      if (!data || !Number.isFinite(data.rx) || !Number.isFinite(data.ry)) return null;
+      return { rx: clamp(data.rx, 0, 1), ry: clamp(data.ry, 0, 1) };
+    } catch {
+      return null;
+    }
+  }
+
+  function simpanKedudukan() {
+    if (kedudukan.rx === null || kedudukan.ry === null) return;
+    try {
+      localStorage.setItem(
+        KUNCI_KEDUDUKAN,
+        JSON.stringify({
+          rx: Number(kedudukan.rx.toFixed(4)),
+          ry: Number(kedudukan.ry.toFixed(4)),
+        })
+      );
+    } catch {
+      // Storan boleh disekat (mod peribadi); widget tetap boleh diseret.
+    }
+  }
+
+  function kemasTip() {
+    if (launcher.hidden) return;
+    const lebarTip = launcherTip.offsetWidth;
+    const tinggiTip = launcherTip.offsetHeight;
+    if (!lebarTip) return;
+    const rect = launcher.getBoundingClientRect();
+    const tepi = 8;
+    const tengahKiri = rect.left + rect.width / 2 - lebarTip / 2;
+    let x = '';
+    if (tengahKiri < tepi) x = 'kiri';
+    else if (tengahKiri + lebarTip > window.innerWidth - tepi) x = 'kanan';
+    if (x === 'kiri' && rect.left + lebarTip > window.innerWidth - tepi) x = 'kanan';
+    if (x === 'kanan' && rect.right - lebarTip < tepi) x = '';
+    if (x) launcher.dataset.tipX = x;
+    else delete launcher.dataset.tipX;
+    if (rect.top < tinggiTip + 20) launcher.dataset.tipY = 'bawah';
+    else delete launcher.dataset.tipY;
+  }
+
+  function rectLauncher() {
+    if (!launcher.hidden) {
+      const r = launcher.getBoundingClientRect();
+      if (r.width && r.height) {
+        return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+      }
+    }
+    const { w, h } = ukuranLauncher();
+    let kiri;
+    let atas;
+    if (kedudukan.rx !== null && kedudukan.ry !== null) {
+      const p = dariPecahan();
+      kiri = p.x;
+      atas = p.y;
+    } else {
+      kiri = window.innerWidth - inset.kanan - JARAK_TEPI - w;
+      atas = window.innerHeight - inset.bawah - JARAK_TEPI - h;
+    }
+    return { left: kiri, top: atas, right: kiri + w, bottom: atas + h, width: w, height: h };
+  }
+
+  function kosongkanGayaPanel() {
+    for (const prop of ['left', 'top', 'right', 'bottom']) dialog.style.removeProperty(prop);
+  }
+
+  function letakPanel(kiri, atas) {
+    const w = dialog.offsetWidth || 388;
+    const h = dialog.offsetHeight || 560;
+    const padKiri = JARAK_PANEL + inset.kiri;
+    const padKanan = JARAK_PANEL + inset.kanan;
+    const padAtas = JARAK_PANEL + inset.atas;
+    const padBawah = JARAK_PANEL + inset.bawah;
+    const x = clamp(kiri, padKiri, Math.max(padKiri, window.innerWidth - w - padKanan));
+    const y = clamp(atas, padAtas, Math.max(padAtas, window.innerHeight - h - padBawah));
+    dialog.style.left = `${x}px`;
+    dialog.style.top = `${y}px`;
+    dialog.style.right = 'auto';
+    dialog.style.bottom = 'auto';
+    posPanel = { left: x, top: y };
+    return { x, y };
+  }
+
+  function tempatkanPanel() {
+    if (skrinPenuhChat()) {
+      kosongkanGayaPanel();
+      posPanel = null;
+      return;
+    }
+    const w = dialog.offsetWidth || Math.min(388, window.innerWidth - JARAK_TEPI * 2);
+    const h = dialog.offsetHeight || Math.min(560, window.innerHeight - 44);
+    const r = rectLauncher();
+    const sela = 10;
+    const padKiri = JARAK_PANEL + inset.kiri;
+    const padKanan = JARAK_PANEL + inset.kanan;
+    const padAtas = JARAK_PANEL + inset.atas;
+    const padBawah = JARAK_PANEL + inset.bawah;
+    const maksKiri = Math.max(padKiri, window.innerWidth - w - padKanan);
+    const maksAtas = Math.max(padAtas, window.innerHeight - h - padBawah);
+    let kiri = r.left + r.width / 2 <= window.innerWidth / 2 ? r.left : r.right - w;
+    kiri = clamp(kiri, padKiri, maksKiri);
+    const ruangAtas = r.top - sela - padAtas;
+    const ruangBawah = window.innerHeight - r.bottom - sela - padBawah;
+    let atas = h <= ruangAtas || ruangAtas >= ruangBawah ? r.top - sela - h : r.bottom + sela;
+    atas = clamp(atas, padAtas, maksAtas);
+    letakPanel(kiri, atas);
+  }
+
+  function padaUbahSaiz() {
+    ukurInset();
+    if (kedudukan.rx !== null && kedudukan.ry !== null) {
+      const p = dariPecahan();
+      gunaKedudukan(p.x, p.y);
+    } else if (!launcher.hidden) {
+      kemasTip();
+    }
+    if (dialog.open) {
+      if (skrinPenuhChat()) {
+        kosongkanGayaPanel();
+        posPanel = null;
+      } else if (posPanel) {
+        letakPanel(posPanel.left, posPanel.top);
+      } else {
+        tempatkanPanel();
+      }
+    }
+  }
+
+  function bolehSeretPanel() {
+    return dialog.open && !skrinPenuhChat() && window.innerWidth > 520;
+  }
+
+  function pasangSeretPanel() {
+    let seret = null;
+
+    const tamat = (event) => {
+      if (!seret || event.pointerId !== seret.id) return;
+      const bergerak = seret.bergerak;
+      const id = seret.id;
+      seret = null;
+      dialog.classList.remove('is-dragging');
+      try {
+        if (head.hasPointerCapture(id)) head.releasePointerCapture(id);
+      } catch {}
+      if (bergerak) {
+        abaikanLatar = true;
+        window.setTimeout(() => {
+          abaikanLatar = false;
+        }, 350);
+      }
+    };
+
+    head.addEventListener('pointerdown', (event) => {
+      if (seret || !bolehSeretPanel()) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (event.target.closest('button, a, input, textarea, select')) return;
+      const rect = dialog.getBoundingClientRect();
+      let kiri0 = parseFloat(dialog.style.left);
+      let atas0 = parseFloat(dialog.style.top);
+      if (!Number.isFinite(kiri0)) kiri0 = rect.left;
+      if (!Number.isFinite(atas0)) atas0 = rect.top;
+      seret = {
+        id: event.pointerId,
+        x0: event.clientX,
+        y0: event.clientY,
+        kiri0,
+        atas0,
+        bergerak: false,
+      };
+      try {
+        head.setPointerCapture(event.pointerId);
+      } catch {}
+    });
+
+    head.addEventListener('pointermove', (event) => {
+      if (!seret || event.pointerId !== seret.id) return;
+      const dx = event.clientX - seret.x0;
+      const dy = event.clientY - seret.y0;
+      if (!seret.bergerak) {
+        if (Math.hypot(dx, dy) < AMBANG_SERET) return;
+        seret.bergerak = true;
+        dialog.classList.add('is-dragging');
+      }
+      event.preventDefault();
+      letakPanel(seret.kiri0 + dx, seret.atas0 + dy);
+    });
+
+    head.addEventListener('pointerup', tamat);
+    head.addEventListener('pointercancel', tamat);
+    head.addEventListener('lostpointercapture', tamat);
+    head.addEventListener('dragstart', (event) => event.preventDefault());
+  }
+
+  function pasangSeretPelancar() {
+    let tekan = null;
+
+    const hentikanPemasa = (t) => {
+      if (t?.pemasa) {
+        window.clearTimeout(t.pemasa);
+        t.pemasa = 0;
+      }
+    };
+
+    const abaikanKlikSementara = () => {
+      abaikanKlik = true;
+      window.clearTimeout(pemasaKlik);
+      pemasaKlik = window.setTimeout(() => {
+        abaikanKlik = false;
+      }, 350);
+    };
+
+    const aktifkanSeret = () => {
+      if (!tekan) return;
+      tekan.pemasa = 0;
+      tekan.sedia = true;
+      launcher.classList.remove('is-menekan');
+      launcher.classList.add('is-sedia-seret');
+      try {
+        navigator.vibrate?.(12);
+      } catch {
+        // Peranti tanpa sokongan getaran — abaikan.
+      }
+    };
+
+    const tamatTekan = (event) => {
+      if (!tekan || event.pointerId !== tekan.id) return;
+      const t = tekan;
+      tekan = null;
+      hentikanPemasa(t);
+      try {
+        if (launcher.hasPointerCapture(t.id)) launcher.releasePointerCapture(t.id);
+      } catch {}
+      launcher.classList.remove('is-menekan', 'is-sedia-seret', 'is-dragging');
+      if (t.sedia || t.batal || t.bergerak) {
+        abaikanKlikSementara();
+      }
+      if (t.bergerak && kedudukan.rx !== null) {
+        simpanKedudukan();
+        kemasTip();
+      } else if (t.sedia) {
+        kemasTip();
+      }
+    };
+
+    launcher.addEventListener('pointerdown', (event) => {
+      if (tekan) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      window.clearTimeout(pemasaKlik);
+      abaikanKlik = false;
+      const gaya = getComputedStyle(launcher);
+      const rect = launcher.getBoundingClientRect();
+      let kiri0 = parseFloat(gaya.left);
+      let atas0 = parseFloat(gaya.top);
+      if (!Number.isFinite(kiri0)) kiri0 = rect.left;
+      if (!Number.isFinite(atas0)) atas0 = rect.top;
+      tekan = {
+        id: event.pointerId,
+        x0: event.clientX,
+        y0: event.clientY,
+        kiri0,
+        atas0,
+        pemasa: window.setTimeout(aktifkanSeret, LAMA_TEKAN),
+        sedia: false,
+        bergerak: false,
+        batal: false,
+      };
+      launcher.classList.add('is-menekan');
+      try {
+        launcher.setPointerCapture(event.pointerId);
+      } catch {}
+    });
+
+    launcher.addEventListener('pointermove', (event) => {
+      if (!tekan || event.pointerId !== tekan.id) return;
+      const dx = event.clientX - tekan.x0;
+      const dy = event.clientY - tekan.y0;
+      if (!tekan.sedia) {
+        if (Math.hypot(dx, dy) > AMBANG_BATAL) {
+          hentikanPemasa(tekan);
+          tekan.batal = true;
+          launcher.classList.remove('is-menekan');
+        }
+        return;
+      }
+      if (!tekan.bergerak) {
+        tekan.bergerak = true;
+        launcher.classList.remove('is-sedia-seret');
+        launcher.classList.add('is-dragging');
+      }
+      event.preventDefault();
+      gunaKedudukan(tekan.kiri0 + dx, tekan.atas0 + dy, { tip: false });
+    });
+
+    launcher.addEventListener('pointerup', tamatTekan);
+    launcher.addEventListener('pointercancel', tamatTekan);
+    launcher.addEventListener('lostpointercapture', tamatTekan);
+    launcher.addEventListener('contextmenu', (event) => event.preventDefault());
+    launcher.addEventListener('dragstart', (event) => event.preventDefault());
+
+    launcher.addEventListener('click', (event) => {
+      if (abaikanKlik) {
+        abaikanKlik = false;
+        window.clearTimeout(pemasaKlik);
+        event.preventDefault();
+        return;
+      }
+      buka();
+    });
+
+    launcher.addEventListener('keydown', (event) => {
+      const arah = {
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+      }[event.key];
+      if (!arah || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      const gaya = getComputedStyle(launcher);
+      let kiri = parseFloat(gaya.left);
+      let atas = parseFloat(gaya.top);
+      if (!Number.isFinite(kiri) || !Number.isFinite(atas)) {
+        const rect = launcher.getBoundingClientRect();
+        kiri = rect.left;
+        atas = rect.top;
+      }
+      gunaKedudukan(kiri + arah[0] * LANGKAH_ALIH, atas + arah[1] * LANGKAH_ALIH, {
+        simpan: true,
+      });
+    });
+  }
+
+  function sediakan() {
+    ukurInset();
+    const awal = bacaKedudukan();
+    if (awal) {
+      kedudukan.rx = awal.rx;
+      kedudukan.ry = awal.ry;
+      const p = dariPecahan();
+      gunaKedudukan(p.x, p.y);
+    } else {
+      kemasTip();
+    }
+    pasangSeretPelancar();
+    pasangSeretPanel();
+    window.addEventListener('resize', padaUbahSaiz, { passive: true });
+    window.addEventListener('orientationchange', padaUbahSaiz);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', padaUbahSaiz, { passive: true });
+    }
+  }
+
   // ---------- Bantuan ----------
   function skrol(paksa = false) {
     const dekatBawah = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
@@ -227,7 +692,9 @@ function binaWidget(konfigurasi) {
   }
 
   function tambahMesej(peranan, teks = '') {
-    const baris = el('div', `asyabot-msg asyabot-msg--${peranan}`);
+    const kelas =
+      peranan === 'user' ? 'asyabot-msg asyabot-msg--user' : 'asyabot-msg asyabot-msg--bot';
+    const baris = el('div', kelas);
     const buih = el('div', 'asyabot-msg__bubble');
     if (teks) renderRichText(buih, teks);
     baris.append(buih);
@@ -341,8 +808,10 @@ function binaWidget(konfigurasi) {
 
   function buka() {
     if (!dialog.open) {
+      posPanel = null;
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
+      tempatkanPanel();
     }
     launcher.hidden = true;
     launcher.setAttribute('aria-expanded', 'true');
@@ -363,15 +832,27 @@ function binaWidget(konfigurasi) {
     document.body.classList.remove('asyabot-open');
     launcher.hidden = false;
     launcher.setAttribute('aria-expanded', 'false');
+    posPanel = null;
+    dialog.classList.remove('is-dragging');
+    kemasTip();
     launcher.focus();
   }
 
   // ---------- Peristiwa ----------
-  launcher.addEventListener('click', buka);
   closeButton.addEventListener('click', tutup);
 
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) tutup();
+    if (event.target !== dialog) return;
+    if (abaikanLatar) {
+      abaikanLatar = false;
+      return;
+    }
+    tutup();
+  });
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    tutup();
   });
 
   dialog.addEventListener('close', () => {
@@ -379,6 +860,9 @@ function binaWidget(konfigurasi) {
     document.body.classList.remove('asyabot-open');
     launcher.hidden = false;
     launcher.setAttribute('aria-expanded', 'false');
+    posPanel = null;
+    dialog.classList.remove('is-dragging');
+    kemasTip();
     launcher.focus();
   });
 
@@ -387,6 +871,18 @@ function binaWidget(konfigurasi) {
     menuSection.hidden = !state.menuTerbuka;
     menuToggle.setAttribute('aria-expanded', state.menuTerbuka ? 'true' : 'false');
   });
+
+  // Roda tetikus menegak -> jalur cadangan melintang.
+  menuList.addEventListener(
+    'wheel',
+    (event) => {
+      if (menuList.scrollWidth <= menuList.clientWidth) return;
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      event.preventDefault();
+      menuList.scrollLeft += event.deltaY;
+    },
+    { passive: false }
+  );
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -415,5 +911,5 @@ function binaWidget(konfigurasi) {
   // Jangan biarkan papan kekunci maya menutup ruang input pada telefon.
   input.addEventListener('focus', () => window.setTimeout(() => skrol(true), 250));
 
-  return { launcher, dialog, buka, tutup, tanya, state, endpoint };
+  return { launcher, dialog, buka, tutup, tanya, sediakan, state, endpoint };
 }

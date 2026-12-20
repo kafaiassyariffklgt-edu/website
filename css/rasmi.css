@@ -11,14 +11,14 @@
 .activity-card.is-nearest {
   position: relative;
   border-color: var(--c-gold);
-  box-shadow: 0 0 0 2px var(--c-gold), var(--shadow);
+  box-shadow: 0 0 0 2px var(--c-gold), var(--elev-2);
 }
 
 .activity-card.is-nearest::before {
   content: "Terdekat";
   position: absolute;
-  top: -0.7rem;
-  right: 1rem;
+  top: 0.75rem;
+  right: 0.75rem;
   padding: 0.12rem 0.65rem;
   border-radius: 999px;
   background: var(--c-gold);
@@ -59,7 +59,7 @@
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--c-surface);
   box-shadow: var(--shadow);
 }
 
@@ -116,7 +116,7 @@
   padding: 0.85rem 1rem;
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--c-surface);
 }
 
 .doc-checklist li::before {

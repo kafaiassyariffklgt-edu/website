@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Takwim Persekolahan | KAFAI As-Syariff Telok Datok (BYT1005)</title>
+  <meta name="description" content="Takwim persekolahan penuh KAFA Integrasi As-Syariff Telok Datok: kalendar 12 bulan, jadual semua program sekolah, hari persekolahan dan kiraan detik program seterusnya.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#137a4a">
+  <link rel="icon" href="../assets/img/favicon-kafa.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/logo-kafa-180.png">
+  <link rel="canonical" href="https://kafaiassyariffklgt-edu.github.io/website/pages/takwim.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KAFAI As-Syariff Telok Datok">
+  <meta property="og:locale" content="ms_MY">
+  <meta property="og:title" content="Takwim Persekolahan | KAFAI As-Syariff">
+  <meta property="og:description" content="Kalendar penuh persekolahan dan program KAFA Integrasi As-Syariff Telok Datok, termasuk kiraan detik program seterusnya.">
+  <meta property="og:url" content="https://kafaiassyariffklgt-edu.github.io/website/pages/takwim.html">
+  <meta property="og:image" content="https://kafaiassyariffklgt-edu.github.io/website/assets/img/og-sekolah.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Papan tanda KAFA Integrasi As-Syariff Telok Datok">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('kafai:pilihan:v1')||'{}'),r=document.documentElement;
+if(p.tema==='cerah'||p.tema==='gelap')r.setAttribute('data-tema',p.tema);
+if(p.teks==='besar')r.classList.add('teks-besar');else if(p.teks==='besaran')r.classList.add('teks-besaran');
+if(p.kurangkanGerakan===true)r.classList.add('reduce-motion');
+if(p.kontrasTinggi===true)r.setAttribute('data-kontras','tinggi');
+if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body class="page-takwim">
+  <a class="skip-link" href="#main">Langkau ke kandungan</a>
+
+  <aside class="draft-banner" role="note" aria-label="Notis draf">
+    <div class="container draft-banner__inner">
+      <strong>Draf</strong>
+      <span>Takwim ini masih dalam semakan sekolah. Tarikh program diambil daripada data awam dan boleh dikemas kini dari semasa ke semasa.</span>
+      <a href="program.html">Senarai program</a>
+    </div>
+  </aside>
+
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero page-hero--takwim">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Jejak navigasi">
+          <ol>
+            <li><a href="../index.html">Utama</a></li>
+            <li><a href="program.html">Program</a></li>
+            <li><span aria-current="page">Takwim</span></li>
+          </ol>
+        </nav>
+        <p class="takwim-hero__eyebrow">Kalendar penuh sistem</p>
+        <h1>Takwim Persekolahan</h1>
+        <p class="takwim-hero__lead">Kalendar penuh sesi persekolahan dan program KAFA Integrasi
+          As-Syariff Telok Datok. Hari persekolahan Isnin hingga Jumaat (2.30 - 5.30 petang);
+          Sabtu dan Ahad ditutup. Semua program yang disahkan dipaparkan mengikut tarikh dan
+          fasa semasa.</p>
+
+        <div class="takwim-hero__grid">
+          <div class="takwim-hero__next" data-takwim-seterusnya>
+            <p class="takwim-hero__next-label">Program seterusnya</p>
+            <a class="takwim-hero__next-title" href="program.html" data-takwim-seterusnya-tajuk>Memuatkan takwim...</a>
+            <p class="takwim-hero__next-meta">
+              <span data-takwim-seterusnya-tarikh>Tarikh belum dimuatkan</span>
+              <span class="takwim-hero__sep" aria-hidden="true"></span>
+              <span class="takwim-hero__next-kira" data-takwim-seterusnya-kiraan>Kiraan detik -</span>
+            </p>
+          </div>
+          <dl class="takwim-hero__stats" aria-label="Ringkasan takwim">
+            <div>
+              <dt>Program direkod</dt>
+              <dd data-takwim-stat="jumlah">-</dd>
+            </div>
+            <div>
+              <dt>Akan datang</dt>
+              <dd data-takwim-stat="akan">-</dd>
+            </div>
+            <div>
+              <dt>Sesi persekolahan</dt>
+              <dd data-takwim-stat="sesi">Isnin - Jumaat</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="takwim-hero__actions">
+          <a class="btn" href="#jadual-penuh">
+            <span>Jadual penuh</span>
+          </a>
+          <a class="btn btn--ghost" href="program.html">Senarai program</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section takwim-app" data-takwim aria-label="Kalendar takwim persekolahan" aria-busy="true">
+      <div class="notice takwim-notice" role="note">
+        <strong>Kalendar berkurasi.</strong> Tarikh program diambil daripada data awam sekolah dan
+        status fasa dikira automatik mengikut tarikh hari ini (waktu Malaysia). Hari persekolahan
+        Isnin - Jumaat berdasarkan data sesi sekolah; cuti umum, cuti pengganti dan cuti penggal
+        belum disahkan dalam data awam.
+      </div>
+
+      <div class="takwim-shell">
+        <header class="takwim-toolbar">
+          <div class="takwim-toolbar__nav">
+            <button type="button" class="takwim-btn takwim-btn--icon m-focus" data-takwim-prev
+                    aria-label="Bulan sebelumnya">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="takwim-toolbar__title-wrap">
+              <p class="takwim-toolbar__eyebrow">Kalendar bulanan</p>
+              <h2 class="takwim-toolbar__title" id="takwim-bulan-tajuk" data-takwim-label aria-live="polite">-</h2>
+            </div>
+            <button type="button" class="takwim-btn takwim-btn--icon m-focus" data-takwim-next
+                    aria-label="Bulan seterusnya">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="takwim-toolbar__jump">
+            <label class="takwim-select">
+              <span class="visually-hidden">Pilih bulan</span>
+              <select data-takwim-bulan aria-label="Pilih bulan"></select>
+            </label>
+            <label class="takwim-select">
+              <span class="visually-hidden">Pilih tahun</span>
+              <select data-takwim-tahun aria-label="Pilih tahun"></select>
+            </label>
+            <button type="button" class="takwim-btn takwim-btn--today m-focus" data-takwim-hari-ini>Hari ini</button>
+          </div>
+        </header>
+
+        <div class="takwim-legend" role="group" aria-label="Petunjuk kalendar">
+          <span class="takwim-legend__item">
+            <i class="takwim-legend__swatch takwim-legend__swatch--school" aria-hidden="true"></i>Hari persekolahan
+          </span>
+          <span class="takwim-legend__item">
+            <i class="takwim-legend__swatch takwim-legend__swatch--weekend" aria-hidden="true"></i>Sabtu / Ahad (tutup)
+          </span>
+          <span class="takwim-legend__item">
+            <i class="takwim-legend__swatch takwim-legend__swatch--today" aria-hidden="true"></i>Hari ini
+          </span>
+          <span class="takwim-legend__item">
+            <i class="takwim-legend__dot takwim-legend__dot--akan" aria-hidden="true"></i>Akan datang
+          </span>
+          <span class="takwim-legend__item">
+            <i class="takwim-legend__dot takwim-legend__dot--semasa" aria-hidden="true"></i>Sedang berlangsung
+          </span>
+          <span class="takwim-legend__item">
+            <i class="takwim-legend__dot takwim-legend__dot--lepas" aria-hidden="true"></i>Selesai
+          </span>
+        </div>
+
+        <div class="takwim-months" data-takwim-bulan-pil role="group"
+             aria-label="Dua belas bulan dalam tahun yang dipilih"></div>
+
+        <div class="takwim-layout">
+          <div class="takwim-calendar">
+            <div class="takwim-weekdays" aria-hidden="true">
+              <span>Isnin</span>
+              <span>Selasa</span>
+              <span>Rabu</span>
+              <span>Khamis</span>
+              <span>Jumaat</span>
+              <span class="is-weekend">Sabtu</span>
+              <span class="is-weekend">Ahad</span>
+            </div>
+            <div class="takwim-grid" data-takwim-grid role="group"
+                 aria-labelledby="takwim-bulan-tajuk">
+              <p class="takwim-loading">Memuatkan kalendar...</p>
+            </div>
+          </div>
+
+          <aside class="takwim-daypanel" aria-label="Butiran hari dan program bulan ini">
+            <div class="takwim-daypanel__block">
+              <p class="takwim-daypanel__eyebrow">Hari dipilih</p>
+              <p class="takwim-daypanel__date" data-takwim-pilihan-tarikh>Pilih tarikh pada kalendar</p>
+              <p class="takwim-daypanel__status" data-takwim-pilihan-status>-</p>
+              <ul class="takwim-daypanel__list" data-takwim-pilihan-senarai></ul>
+            </div>
+            <div class="takwim-daypanel__block">
+              <p class="takwim-daypanel__eyebrow">Program pada bulan ini</p>
+              <ul class="takwim-bulan-list" data-takwim-senarai-bulan
+                  aria-label="Program dalam bulan yang dipaparkan">
+                <li class="takwim-kosong">Memuatkan program...</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="jadual-penuh" aria-labelledby="jadual-penuh-tajuk">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="takwim-kicker">Jadual penuh</p>
+            <h2 class="section__title" id="jadual-penuh-tajuk">Jadual takwim persekolahan</h2>
+            <p class="section__lead">Semua program sekolah yang direkodkan dalam sistem,
+              diurutkan mengikut tarikh. Tapis mengikut fasa atau kategori untuk mencari
+              program tertentu.</p>
+          </div>
+        </div>
+
+        <div class="takwim-jadual__kawalan">
+          <div class="chips" data-takwim-fasa role="group" aria-label="Tapis mengikut fasa program"></div>
+          <label class="takwim-select takwim-select--kategori">
+            <span class="visually-hidden">Tapis mengikut kategori</span>
+            <select data-takwim-kategori aria-label="Tapis mengikut kategori">
+              <option value="Semua">Semua kategori</option>
+            </select>
+          </label>
+        </div>
+        <p class="card__meta" data-takwim-kiraan aria-live="polite">Memuatkan jadual...</p>
+
+        <div class="takwim-table-wrap">
+          <table class="takwim-table">
+            <caption class="visually-hidden">Jadual penuh takwim persekolahan mengikut tarikh</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tarikh</th>
+                <th scope="col">Hari</th>
+                <th scope="col">Program</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Masa &amp; lokasi</th>
+                <th scope="col">Fasa</th>
+                <th scope="col"><span class="visually-hidden">Butiran</span></th>
+              </tr>
+            </thead>
+            <tbody data-takwim-jadual>
+          <!-- statik:jadual-takwim:mula -->
+          <tr data-tarikh="2026-11-16" data-kategori="Majlis" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-16">16 November 2026</time></td>
+    <td data-label="Hari">Isnin</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=raptai-khatam-2026">Raptai Khatam</a>
+      <span class="takwim-table__ringkas">Raptai persiapan Majlis Khatam sekolah.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Majlis</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=raptai-khatam-2026">Butiran<span class="visually-hidden"> Raptai Khatam</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-11-17" data-kategori="Majlis" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-17">17 November 2026</time></td>
+    <td data-label="Hari">Selasa</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=majlis-khatam-2026">Majlis Khatam</a>
+      <span class="takwim-table__ringkas">Majlis khatam bacaan Al-Quran murid, selepas raptai pada 16 November 2026.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Majlis</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=majlis-khatam-2026">Butiran<span class="visually-hidden"> Majlis Khatam</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-11-18" data-kategori="Mesyuarat" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-18">18 November 2026</time></td>
+    <td data-label="Hari">Rabu</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=mesyuarat-guru-kali-3-2026">Mesyuarat Guru Kali Ke-3</a>
+      <span class="takwim-table__ringkas">Mesyuarat guru kali ketiga bagi sesi 2026.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Mesyuarat</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=mesyuarat-guru-kali-3-2026">Butiran<span class="visually-hidden"> Mesyuarat Guru Kali Ke-3</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-11-19" data-kategori="Peperiksaan" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-19">19 November 2026</time></td>
+    <td data-label="Hari">Khamis</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=psra-umum-2026">PSRA Umum</a>
+      <span class="takwim-table__ringkas">PSRA Umum mengikut kalendar pentaksiran sekolah.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Peperiksaan</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=psra-umum-2026">Butiran<span class="visually-hidden"> PSRA Umum</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-11-20" data-kategori="Majlis" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-20">20 November 2026</time></td>
+    <td data-label="Hari">Jumaat</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=majlis-penyerahan-keputusan-psra-2026">Majlis Penyerahan Keputusan PSRA</a>
+      <span class="takwim-table__ringkas">Majlis penyerahan keputusan PSRA kepada pihak berkaitan.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Majlis</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=majlis-penyerahan-keputusan-psra-2026">Butiran<span class="visually-hidden"> Majlis Penyerahan Keputusan PSRA</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-11-23" data-kategori="Kursus" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-23">23 November 2026</time></td>
+    <td data-label="Hari">Isnin</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=kursus-pembugaran-1-2026">Kursus Pembugaran 1</a>
+      <span class="takwim-table__ringkas">Kursus pembugaran guru, siri pertama.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Kursus</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=kursus-pembugaran-1-2026">Butiran<span class="visually-hidden"> Kursus Pembugaran 1</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-11-23" data-kategori="Murid &amp; Ibu Bapa" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-23">23 November 2026</time></td>
+    <td data-label="Hari">Isnin</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=hari-komunikasi-uasa-2026">Hari Komunikasi UASA</a>
+      <span class="takwim-table__ringkas">Penyerahan laporan UASA 2026 kepada ibu bapa atau penjaga.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Murid &amp; Ibu Bapa</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=hari-komunikasi-uasa-2026">Butiran<span class="visually-hidden"> Hari Komunikasi UASA</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-11-24" data-kategori="Kursus" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-24">24 November 2026</time></td>
+    <td data-label="Hari">Selasa</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=kursus-pembugaran-2-2026">Kursus Pembugaran 2</a>
+      <span class="takwim-table__ringkas">Kursus pembugaran guru, siri kedua.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Kursus</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=kursus-pembugaran-2-2026">Butiran<span class="visually-hidden"> Kursus Pembugaran 2</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-11-27" data-kategori="Majlis" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-27">27 November 2026</time></td>
+    <td data-label="Hari">Jumaat</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=jamuan-akhir-tahun-2026">Jamuan Akhir Tahun</a>
+      <span class="takwim-table__ringkas">Jamuan akhir tahun sekolah.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Majlis</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=jamuan-akhir-tahun-2026">Butiran<span class="visually-hidden"> Jamuan Akhir Tahun</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-11-30" data-kategori="Majlis" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-11-30">30 November 2026</time></td>
+    <td data-label="Hari">Isnin</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=watikah-pengawas-2026">Watikah Pengawas</a>
+      <span class="takwim-table__ringkas">Penyerahan watikah pengawas sekolah.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Majlis</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=watikah-pengawas-2026">Butiran<span class="visually-hidden"> Watikah Pengawas</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-12-01" data-kategori="Majlis" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-12-01">1 Disember 2026</time></td>
+    <td data-label="Hari">Selasa</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=raptai-hkm-2026">Raptai HKM</a>
+      <span class="takwim-table__ringkas">Raptai persiapan program HKM.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Majlis</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=raptai-hkm-2026">Butiran<span class="visually-hidden"> Raptai HKM</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-12-02" data-kategori="Majlis" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-12-02">2 Disember 2026</time></td>
+    <td data-label="Hari">Rabu</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=hkm-2026">HKM</a>
+      <span class="takwim-table__ringkas">Program HKM mengikut kalendar sekolah.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Majlis</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=hkm-2026">Butiran<span class="visually-hidden"> HKM</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-12-03" data-kategori="Aktiviti" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-12-03">3 Disember 2026</time></td>
+    <td data-label="Hari">Khamis</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=gotong-royong-2026">Gotong-royong</a>
+      <span class="takwim-table__ringkas">Aktiviti gotong-royong sekolah.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Aktiviti</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=gotong-royong-2026">Butiran<span class="visually-hidden"> Gotong-royong</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-12-04" data-kategori="Sekolah" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-12-04">4 Disember 2026</time></td>
+    <td data-label="Hari">Jumaat</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=hari-terakhir-persekolahan-2026">Hari Terakhir Persekolahan</a>
+      <span class="takwim-table__ringkas">Hari terakhir persekolahan bagi sesi 2026.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Sekolah</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=hari-terakhir-persekolahan-2026">Butiran<span class="visually-hidden"> Hari Terakhir Persekolahan</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-12-07" data-kategori="Aktiviti" data-fasa="selepas">
+    <td data-label="Tarikh"><time datetime="2026-12-07">7 Disember 2026</time></td>
+    <td data-label="Hari">Isnin</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=lawatan-2026">Lawatan</a>
+      <span class="takwim-table__ringkas">Lawatan sekolah mengikut kalendar program.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Aktiviti</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa"><span class="takwim-muted">Belum disahkan</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=lawatan-2026">Butiran<span class="visually-hidden"> Lawatan</span></a></td>
+  </tr>
+          <tr data-tarikh="2026-12-21" data-kategori="Kursus" data-fasa="akan-datang">
+    <td data-label="Tarikh"><time datetime="2026-12-21">21–22 Disember 2026</time></td>
+    <td data-label="Hari">Isnin - Selasa</td>
+    <td data-label="Program">
+      <a class="takwim-table__link" href="program.html?slug=ladap-guru-2026">LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027</a>
+      <span class="takwim-table__ringkas">LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.</span>
+    </td>
+    <td data-label="Kategori"><span class="card__tag">Kursus</span></td>
+    <td data-label="Masa &amp; lokasi" class="takwim-table__masa">21–22 Disember 2026 (Isnin &amp; Selasa)<br>Dash Box Hotel, Cyberjaya</td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--akan-datang">Akan datang</span></td>
+    <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=ladap-guru-2026">Butiran<span class="visually-hidden"> LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027</span></a></td>
+  </tr>
+          <!-- statik:jadual-takwim:tamat -->
+            </tbody>
+          </table>
+        </div>
+        <noscript>
+          <p class="note-small">JavaScript diperlukan untuk kalendar interaktif dan penapis.
+            Jadual di atas mengandungi senarai program yang dijana secara statik daripada data awam.</p>
+        </noscript>
+
+        <div class="notice takwim-notice" role="note">
+          <strong>Nota &amp; privasi.</strong> Tiada nama murid, markah atau data peribadi
+          dipaparkan di halaman ini. Cuti umum, cuti pengganti dan perubahan tarikh rasmi akan
+          dimaklumkan melalui saluran rasmi sekolah (Linktree dan Facebook). Rujuk halaman
+          <a href="program.html">Program</a> untuk butiran penuh setiap program.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

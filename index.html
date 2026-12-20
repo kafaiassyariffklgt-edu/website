@@ -99,6 +99,12 @@
   }
   </script>
 
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('kafai:pilihan:v1')||'{}'),r=document.documentElement;
+if(p.tema==='cerah'||p.tema==='gelap')r.setAttribute('data-tema',p.tema);
+if(p.teks==='besar')r.classList.add('teks-besar');else if(p.teks==='besaran')r.classList.add('teks-besaran');
+if(p.kurangkanGerakan===true)r.classList.add('reduce-motion');
+if(p.kontrasTinggi===true)r.setAttribute('data-kontras','tinggi');
+if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -122,27 +128,35 @@
           </p>
           <div class="btn-row">
             <a class="btn btn--gold" href="pages/pendaftaran.html">Pendaftaran murid</a>
-            <a class="btn btn--light" href="pages/tentang.html">Kenali sekolah</a>
-            <a class="btn btn--light" href="pages/program.html">Kalendar program</a>
+            <a class="btn btn--ghost" href="pages/tentang.html">Kenali sekolah</a>
+            <a class="btn btn--ghost" href="pages/program.html">Kalendar program</a>
+            <a class="btn btn--ghost" href="pages/takwim.html">Takwim persekolahan</a>
           </div>
           <ul class="hero-home__facts">
             <li><strong data-bind="statistik.kodJakim">BYT1005</strong> kod JAKIM</li>
-            <li>Sesi <strong>petang</strong></li>
+            <li><strong>Petang</strong> sesi</li>
             <li><strong data-bind="statistik.kelas">6</strong> kelas</li>
             <li><strong data-bind="statistik.murid.jumlah">181</strong> murid berdaftar</li>
           </ul>
         </div>
         <div class="hero-home__emblem">
-          <div class="hero-home__emblem-inner">
-            <img src="assets/img/logo-kafa.png"
-                 alt="Lencana KAFA Integrasi As-Syariff Telok Datok"
-                 width="328" height="420" fetchpriority="high" decoding="async">
+          <div class="hero-home__stage" data-stage>
+            <video class="hero-home__video" data-hero-video autoplay muted loop playsinline
+                   preload="metadata" poster="assets/video/logo-kafa-3d-poster.webp"
+                   aria-label="Lencana KAFA Integrasi As-Syariff berputar dalam 3D">
+              <source src="assets/video/logo-kafa-3d.mp4" type="video/mp4">
+            </video>
+            <img class="hero-home__still" src="assets/img/kafa-3d-soft-1024.webp" width="1024" height="1024"
+                 alt="Lencana 3D KAFA Integrasi As-Syariff Telok Datok" decoding="async" fetchpriority="high">
+            <button type="button" class="hero-home__play" data-hero-play aria-pressed="false"
+                    aria-label="Jeda animasi lencana">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path data-icon="pause" d="M2 1h3v10H2zM7 1h3v10H7z"/><path data-icon="play" d="M2.5 1l8 5-8 5z"/></svg>
+            </button>
             <p class="hero-home__emblem-caption">KAFAI As-Syariff</p>
           </div>
         </div>
       </div>
     </section>
-
     <section class="contact-strip" aria-label="Maklumat sekolah">
       <div class="container contact-strip__inner">
         <div class="contact-strip__item">
@@ -363,7 +377,7 @@
           <div class="card__body">
             <span class="card__tag">Kepimpinan</span>
             <h3>Guru &amp; jawatankuasa</h3>
-            <p>Guru Besar, JPK, guru, guru ganti dan rekod AJK terdahulu 2012–2014.</p>
+            <p>Guru Besar, GPK, guru, guru ganti dan rekod AJK terdahulu 2012–2014.</p>
             <a class="card__link" href="pages/kepimpinan.html">Kenali kepimpinan</a>
           </div>
         </article>
@@ -393,8 +407,9 @@
         <div class="section__head">
           <div>
             <h2 class="section__title" id="program-title">Program seterusnya</h2>
-            <p class="section__lead">Program yang telah disahkan dan belum berlalu, mengikut
-              kalendar sekolah.</p>
+            <p class="section__lead">Program yang telah disahkan dan belum tamat, mengikut
+              kalendar sekolah. Program yang sedang berlangsung turut dipaparkan bersama fasa
+              semasanya.</p>
           </div>
           <a class="btn btn--ghost btn--sm" href="pages/program.html">Semua program</a>
         </div>
@@ -405,66 +420,33 @@
              program terdekat. Jangan sunting antara penanda tanpa menjalankan skrip. -->
         <div class="activity-grid" id="program-seterusnya-list" aria-busy="false">
           <!-- statik:program-seterusnya:mula -->
-          <article class="card activity-card is-nearest" data-tarikh="2026-11-24">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-24">24 November 2026</time>
-                <span class="card__tag">Kursus</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="pages/program.html?slug=kursus-pembugaran-2-2026">Kursus Pembugaran 2</a></h3>
-              <p class="activity-card__summary">Kursus pembugaran guru, siri kedua.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="pages/program.html?slug=kursus-pembugaran-2-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-27">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-27">27 November 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="pages/program.html?slug=jamuan-akhir-tahun-2026">Jamuan Akhir Tahun</a></h3>
-              <p class="activity-card__summary">Jamuan akhir tahun sekolah.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="pages/program.html?slug=jamuan-akhir-tahun-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-30">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-30">30 November 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="pages/program.html?slug=watikah-pengawas-2026">Watikah Pengawas</a></h3>
-              <p class="activity-card__summary">Penyerahan watikah pengawas sekolah.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="pages/program.html?slug=watikah-pengawas-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-12-01">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-12-01">1 Disember 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="pages/program.html?slug=raptai-hkm-2026">Raptai HKM</a></h3>
-              <p class="activity-card__summary">Raptai persiapan program HKM.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="pages/program.html?slug=raptai-hkm-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
+          <article class="card program-card is-nearest" data-tarikh="2026-12-21" data-tamat="2026-12-22" data-fasa="akan-datang">
+    <span class="program-card__flag">Terdekat</span>
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">21–22</span>
+        <span class="program-card__month">Dis</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-12-21">21–22 Disember 2026</time>
+          <span class="card__tag">Kursus</span>
+        </div>
+        <h3 class="program-card__title"><a href="pages/program.html?slug=ladap-guru-2026">LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027</a></h3>
+        <p class="program-card__summary">LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.</p>
+        <p class="program-card__place"><span class="visually-hidden">Lokasi: </span>Dash Box Hotel, Cyberjaya</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--akan-datang">Akan datang</span>
+          <a class="card__link" href="pages/program.html?slug=ladap-guru-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
           <!-- statik:program-seterusnya:tamat -->
         </div>
-        <p class="note-small" id="program-status-nota">Maklumat masa dan dewan akan dimaklumkan
-          menerusi saluran rasmi
+        <p class="note-small" id="program-status-nota">Maklumat masa, lokasi dan sebarang
+          perubahan program akan dimaklumkan menerusi saluran rasmi
           <a href="https://linktr.ee/KAFAIASTD" target="_blank" rel="noopener noreferrer">Linktree</a>
           dan
           <a href="https://www.facebook.com/kafai.assyariff/" target="_blank" rel="noopener noreferrer">Facebook</a>

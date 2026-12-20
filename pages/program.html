@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Program Sekolah | KAFAI As-Syariff Telok Datok (BYT1005)</title>
-  <meta name="description" content="Kalendar program dan aktiviti KAFA Integrasi As-Syariff Telok Datok: majlis, mesyuarat, kursus, peperiksaan dan aktiviti sekolah.">
+  <meta name="description" content="Kalendar dan kitaran hayat program KAFA Integrasi As-Syariff Telok Datok: persediaan program akan datang, laporan semasa dan penilaian selepas program.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#137a4a">
   <link rel="icon" href="../assets/img/favicon-kafa.png" sizes="64x64" type="image/png">
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="KAFAI As-Syariff Telok Datok">
   <meta property="og:locale" content="ms_MY">
   <meta property="og:title" content="Program Sekolah | KAFAI As-Syariff">
-  <meta property="og:description" content="Kalendar program dan aktiviti KAFA Integrasi As-Syariff Telok Datok: majlis, mesyuarat, kursus, peperiksaan dan aktiviti sekolah.">
+  <meta property="og:description" content="Kalendar dan kitaran hayat program KAFA Integrasi As-Syariff Telok Datok: persediaan, laporan semasa dan penilaian selepas program.">
   <meta property="og:url" content="https://kafaiassyariffklgt-edu.github.io/website/pages/program.html">
   <meta property="og:image" content="https://kafaiassyariffklgt-edu.github.io/website/assets/img/og-sekolah.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -22,6 +22,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Papan tanda KAFA Integrasi As-Syariff Telok Datok">
   <meta name="twitter:card" content="summary_large_image">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('kafai:pilihan:v1')||'{}'),r=document.documentElement;
+if(p.tema==='cerah'||p.tema==='gelap')r.setAttribute('data-tema',p.tema);
+if(p.teks==='besar')r.classList.add('teks-besar');else if(p.teks==='besaran')r.classList.add('teks-besaran');
+if(p.kurangkanGerakan===true)r.classList.add('reduce-motion');
+if(p.kontrasTinggi===true)r.setAttribute('data-kontras','tinggi');
+if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/style.css">
   <script type="module" src="../js/main.js"></script>
 </head>
@@ -31,7 +37,7 @@
   <div id="site-header"></div>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero page-hero--program">
       <div class="container">
         <nav class="breadcrumb" aria-label="Jejak navigasi">
           <ol>
@@ -39,21 +45,55 @@
             <li><span aria-current="page">Program</span></li>
           </ol>
         </nav>
+        <p class="program-hero__eyebrow">Kalendar &amp; kitaran hayat program</p>
         <h1>Program Sekolah</h1>
-        <p>Kalendar majlis, mesyuarat, kursus, peperiksaan dan aktiviti sepanjang sesi.</p>
+        <p class="program-hero__lead">Setiap program direkod mengikut tiga fasa: persediaan sebelum
+          bermula, laporan semasa berlangsung, dan laporan penilaian selepas program tamat.</p>
+        <ol class="lifecycle-strip" aria-label="Fasa kitaran hayat program">
+          <li class="lifecycle-step" data-fasa="akan-datang">
+            <div class="lifecycle-step__top">
+              <span class="lifecycle-step__no">01 · Akan datang</span>
+              <span class="lifecycle-step__count" data-fasa-count="akan-datang">0 program</span>
+            </div>
+            <span class="lifecycle-step__name">Persediaan &amp; tentatif</span>
+            <span class="lifecycle-step__desc">Maklumat program, tindakan wajib dan aturcara penuh.</span>
+          </li>
+          <li class="lifecycle-step" data-fasa="sedang-berlangsung">
+            <div class="lifecycle-step__top">
+              <span class="lifecycle-step__no">02 · Sedang berlangsung</span>
+              <span class="lifecycle-step__count" data-fasa-count="sedang-berlangsung">0 program</span>
+            </div>
+            <span class="lifecycle-step__name">Laporan semasa &amp; ikut aturcara</span>
+            <span class="lifecycle-step__desc">Kemas kini langsung dan status setiap slot.</span>
+          </li>
+          <li class="lifecycle-step" data-fasa="selepas">
+            <div class="lifecycle-step__top">
+              <span class="lifecycle-step__no">03 · Selepas program</span>
+              <span class="lifecycle-step__count" data-fasa-count="selepas">0 program</span>
+            </div>
+            <span class="lifecycle-step__name">Laporan &amp; penilaian</span>
+            <span class="lifecycle-step__desc">Hasil, dokumentasi, rumusan, kelebihan dan penambahbaikan.</span>
+          </li>
+        </ol>
+        <div class="btn-row">
+          <a class="btn btn--ghost" href="takwim.html">Takwim penuh 12 bulan</a>
+        </div>
       </div>
     </section>
 
     <section class="container section">
       <div class="notice" role="note">
-        <strong>Kalendar berkurasi.</strong> Program disusun daripada kalendar sekolah dalam
-        data awam. Halaman ini tidak menyimpan senarai kehadiran atau maklumat peribadi murid.
+        <strong>Kalendar berkurasi.</strong> Setiap program melalui tiga fasa kitaran hayat dan
+        fasanya dikira automatik daripada tarikh hari ini (waktu Malaysia). Halaman ini tidak
+        menyimpan senarai kehadiran atau maklumat peribadi murid.
       </div>
 
       <div id="aktiviti-index">
-        <h2 class="section__title">Senarai program</h2>
-        <p class="section__lead">Tapis mengikut kategori atau buka butiran program untuk
-          keterangan penuh.</p>
+        <div class="program-index__head">
+          <h2 class="section__title">Senarai program</h2>
+          <p class="section__lead">Tapis mengikut kategori atau buka butiran program untuk melihat
+            fasa, tentatif, laporan dan dokumentasi.</p>
+        </div>
 
         <div class="chips" id="aktiviti-filter" aria-label="Penapis kategori program"></div>
         <p class="card__meta" data-aktiviti-count aria-live="polite"></p>
@@ -62,239 +102,380 @@
              membaca takwim. JavaScript menggantikannya dengan senarai yang boleh ditapis. -->
         <div class="activity-grid" id="aktiviti-list" aria-busy="false">
           <!-- statik:senarai-program:mula -->
-          <article class="card activity-card" data-tarikh="2026-12-07">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-12-07">7 Disember 2026</time>
-                <span class="card__tag">Aktiviti</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=lawatan-2026">Lawatan</a></h3>
-              <p class="activity-card__summary">Lawatan sekolah mengikut kalendar program.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=lawatan-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-12-04">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-12-04">4 Disember 2026</time>
-                <span class="card__tag">Sekolah</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=hari-terakhir-persekolahan-2026">Hari Terakhir Persekolahan</a></h3>
-              <p class="activity-card__summary">Hari terakhir persekolahan bagi sesi 2026.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=hari-terakhir-persekolahan-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-12-03">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-12-03">3 Disember 2026</time>
-                <span class="card__tag">Aktiviti</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=gotong-royong-2026">Gotong-royong</a></h3>
-              <p class="activity-card__summary">Aktiviti gotong-royong sekolah.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=gotong-royong-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-12-02">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-12-02">2 Disember 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=hkm-2026">HKM</a></h3>
-              <p class="activity-card__summary">Program HKM mengikut kalendar sekolah.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=hkm-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-12-01">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-12-01">1 Disember 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=raptai-hkm-2026">Raptai HKM</a></h3>
-              <p class="activity-card__summary">Raptai persiapan program HKM.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=raptai-hkm-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-30">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-30">30 November 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=watikah-pengawas-2026">Watikah Pengawas</a></h3>
-              <p class="activity-card__summary">Penyerahan watikah pengawas sekolah.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=watikah-pengawas-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-27">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-27">27 November 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=jamuan-akhir-tahun-2026">Jamuan Akhir Tahun</a></h3>
-              <p class="activity-card__summary">Jamuan akhir tahun sekolah.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=jamuan-akhir-tahun-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card is-nearest" data-tarikh="2026-11-24">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-24">24 November 2026</time>
-                <span class="card__tag">Kursus</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=kursus-pembugaran-2-2026">Kursus Pembugaran 2</a></h3>
-              <p class="activity-card__summary">Kursus pembugaran guru, siri kedua.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=kursus-pembugaran-2-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-23">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-23">23 November 2026</time>
-                <span class="card__tag">Kursus</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=kursus-pembugaran-1-2026">Kursus Pembugaran 1</a></h3>
-              <p class="activity-card__summary">Kursus pembugaran guru, siri pertama.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=kursus-pembugaran-1-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-23">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-23">23 November 2026</time>
-                <span class="card__tag">Murid &amp; Ibu Bapa</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=hari-komunikasi-uasa-2026">Hari Komunikasi UASA</a></h3>
-              <p class="activity-card__summary">Penyerahan laporan UASA 2026 kepada ibu bapa atau penjaga.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=hari-komunikasi-uasa-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-20">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-20">20 November 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=majlis-penyerahan-keputusan-psra-2026">Majlis Penyerahan Keputusan PSRA</a></h3>
-              <p class="activity-card__summary">Majlis penyerahan keputusan PSRA kepada pihak berkaitan.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=majlis-penyerahan-keputusan-psra-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-19">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-19">19 November 2026</time>
-                <span class="card__tag">Peperiksaan</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=psra-umum-2026">PSRA Umum</a></h3>
-              <p class="activity-card__summary">PSRA Umum mengikut kalendar pentaksiran sekolah.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=psra-umum-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-18">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-18">18 November 2026</time>
-                <span class="card__tag">Mesyuarat</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=mesyuarat-guru-kali-3-2026">Mesyuarat Guru Kali Ke-3</a></h3>
-              <p class="activity-card__summary">Mesyuarat guru kali ketiga bagi sesi 2026.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=mesyuarat-guru-kali-3-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-17">
-            <div class="card__media activity-card__media">
-              <img src="../assets/img/sorotan/majlis-khatam-2026.svg" alt="Poster grafik Majlis Khatam 2026 dengan lencana KAFAI As-Syariff Telok Datok." loading="lazy" decoding="async">
-            </div>
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-17">17 November 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=majlis-khatam-2026">Majlis Khatam</a></h3>
-              <p class="activity-card__summary">Majlis khatam bacaan Al-Quran murid, selepas raptai pada 16 November 2026.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=majlis-khatam-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
-          <article class="card activity-card" data-tarikh="2026-11-16">
-            <div class="card__body">
-              <div class="activity-card__meta">
-                <time datetime="2026-11-16">16 November 2026</time>
-                <span class="card__tag">Majlis</span>
-                <span class="status-pill status-pill--disahkan">Disahkan</span>
-              </div>
-              <h3 class="activity-card__title"><a href="program.html?slug=raptai-khatam-2026">Raptai Khatam</a></h3>
-              <p class="activity-card__summary">Raptai persiapan Majlis Khatam sekolah.</p>
-              <div class="activity-card__actions">
-                <a class="card__link" href="program.html?slug=raptai-khatam-2026">Lihat butiran</a>
-              </div>
-            </div>
-          </article>
+          <article class="card program-card is-nearest" data-tarikh="2026-12-21" data-tamat="2026-12-22" data-fasa="akan-datang">
+    <span class="program-card__flag">Terdekat</span>
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">21–22</span>
+        <span class="program-card__month">Dis</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-12-21">21–22 Disember 2026</time>
+          <span class="card__tag">Kursus</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=ladap-guru-2026">LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027</a></h3>
+        <p class="program-card__summary">LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.</p>
+        <p class="program-card__place"><span class="visually-hidden">Lokasi: </span>Dash Box Hotel, Cyberjaya</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--akan-datang">Akan datang</span>
+          <a class="card__link" href="program.html?slug=ladap-guru-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-12-07" data-tamat="2026-12-07" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">7</span>
+        <span class="program-card__month">Dis</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-12-07">7 Disember 2026</time>
+          <span class="card__tag">Aktiviti</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=lawatan-2026">Lawatan</a></h3>
+        <p class="program-card__summary">Lawatan sekolah mengikut kalendar program.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=lawatan-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-12-04" data-tamat="2026-12-04" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">4</span>
+        <span class="program-card__month">Dis</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-12-04">4 Disember 2026</time>
+          <span class="card__tag">Sekolah</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=hari-terakhir-persekolahan-2026">Hari Terakhir Persekolahan</a></h3>
+        <p class="program-card__summary">Hari terakhir persekolahan bagi sesi 2026.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=hari-terakhir-persekolahan-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-12-03" data-tamat="2026-12-03" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">3</span>
+        <span class="program-card__month">Dis</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-12-03">3 Disember 2026</time>
+          <span class="card__tag">Aktiviti</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=gotong-royong-2026">Gotong-royong</a></h3>
+        <p class="program-card__summary">Aktiviti gotong-royong sekolah.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=gotong-royong-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-12-02" data-tamat="2026-12-02" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">2</span>
+        <span class="program-card__month">Dis</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-12-02">2 Disember 2026</time>
+          <span class="card__tag">Majlis</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=hkm-2026">HKM</a></h3>
+        <p class="program-card__summary">Program HKM mengikut kalendar sekolah.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=hkm-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-12-01" data-tamat="2026-12-01" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">1</span>
+        <span class="program-card__month">Dis</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-12-01">1 Disember 2026</time>
+          <span class="card__tag">Majlis</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=raptai-hkm-2026">Raptai HKM</a></h3>
+        <p class="program-card__summary">Raptai persiapan program HKM.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=raptai-hkm-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-30" data-tamat="2026-11-30" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">30</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-30">30 November 2026</time>
+          <span class="card__tag">Majlis</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=watikah-pengawas-2026">Watikah Pengawas</a></h3>
+        <p class="program-card__summary">Penyerahan watikah pengawas sekolah.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=watikah-pengawas-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-27" data-tamat="2026-11-27" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">27</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-27">27 November 2026</time>
+          <span class="card__tag">Majlis</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=jamuan-akhir-tahun-2026">Jamuan Akhir Tahun</a></h3>
+        <p class="program-card__summary">Jamuan akhir tahun sekolah.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=jamuan-akhir-tahun-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-24" data-tamat="2026-11-24" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">24</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-24">24 November 2026</time>
+          <span class="card__tag">Kursus</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=kursus-pembugaran-2-2026">Kursus Pembugaran 2</a></h3>
+        <p class="program-card__summary">Kursus pembugaran guru, siri kedua.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=kursus-pembugaran-2-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-23" data-tamat="2026-11-23" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">23</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-23">23 November 2026</time>
+          <span class="card__tag">Kursus</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=kursus-pembugaran-1-2026">Kursus Pembugaran 1</a></h3>
+        <p class="program-card__summary">Kursus pembugaran guru, siri pertama.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=kursus-pembugaran-1-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-23" data-tamat="2026-11-23" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">23</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-23">23 November 2026</time>
+          <span class="card__tag">Murid &amp; Ibu Bapa</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=hari-komunikasi-uasa-2026">Hari Komunikasi UASA</a></h3>
+        <p class="program-card__summary">Penyerahan laporan UASA 2026 kepada ibu bapa atau penjaga.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=hari-komunikasi-uasa-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-20" data-tamat="2026-11-20" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">20</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-20">20 November 2026</time>
+          <span class="card__tag">Majlis</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=majlis-penyerahan-keputusan-psra-2026">Majlis Penyerahan Keputusan PSRA</a></h3>
+        <p class="program-card__summary">Majlis penyerahan keputusan PSRA kepada pihak berkaitan.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=majlis-penyerahan-keputusan-psra-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-19" data-tamat="2026-11-19" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">19</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-19">19 November 2026</time>
+          <span class="card__tag">Peperiksaan</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=psra-umum-2026">PSRA Umum</a></h3>
+        <p class="program-card__summary">PSRA Umum mengikut kalendar pentaksiran sekolah.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=psra-umum-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-18" data-tamat="2026-11-18" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">18</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-18">18 November 2026</time>
+          <span class="card__tag">Mesyuarat</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=mesyuarat-guru-kali-3-2026">Mesyuarat Guru Kali Ke-3</a></h3>
+        <p class="program-card__summary">Mesyuarat guru kali ketiga bagi sesi 2026.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=mesyuarat-guru-kali-3-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-17" data-tamat="2026-11-17" data-fasa="selepas">
+    <div class="card__media program-card__media">
+      <img src="../assets/img/sorotan/majlis-khatam-2026.svg" alt="Poster grafik Majlis Khatam 2026 dengan lencana KAFAI As-Syariff Telok Datok." loading="lazy" decoding="async">
+    </div>
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">17</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-17">17 November 2026</time>
+          <span class="card__tag">Majlis</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=majlis-khatam-2026">Majlis Khatam</a></h3>
+        <p class="program-card__summary">Majlis khatam bacaan Al-Quran murid, selepas raptai pada 16 November 2026.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=majlis-khatam-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
+          <article class="card program-card" data-tarikh="2026-11-16" data-tamat="2026-11-16" data-fasa="selepas">
+    
+    <div class="program-card__row">
+      <div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">16</span>
+        <span class="program-card__month">Nov</span>
+        <span class="program-card__year">2026</span>
+      </div>
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          <time datetime="2026-11-16">16 November 2026</time>
+          <span class="card__tag">Majlis</span>
+        </div>
+        <h3 class="program-card__title"><a href="program.html?slug=raptai-khatam-2026">Raptai Khatam</a></h3>
+        <p class="program-card__summary">Raptai persiapan Majlis Khatam sekolah.</p>
+        <div class="program-card__foot">
+          <span class="phase-pill phase-pill--selepas">Selepas program</span>
+          <a class="card__link" href="program.html?slug=raptai-khatam-2026">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>
           <!-- statik:senarai-program:tamat -->
         </div>
-        <p class="activity-note" id="program-status-nota">Maklumat masa dan dewan akan dimaklumkan
-          menerusi saluran rasmi
+        <p class="activity-note" id="program-status-nota">Maklumat masa, lokasi dan sebarang
+          perubahan program akan dimaklumkan menerusi saluran rasmi
           <a href="https://linktr.ee/KAFAIASTD" target="_blank" rel="noopener noreferrer">Linktree</a>
           dan
           <a href="https://www.facebook.com/kafai.assyariff/" target="_blank" rel="noopener noreferrer">Facebook</a>
           sekolah.</p>
         <noscript>
           <p class="note-small">Senarai di atas dipaparkan daripada kalendar semasa penerbitan.
-            Aktifkan JavaScript untuk menapis mengikut kategori.</p>
+            Aktifkan JavaScript untuk menapis mengikut kategori dan membuka butiran program.</p>
         </noscript>
+        <div class="source-note">
+          <p><strong>Sumber.</strong> Kalendar program sekolah (data awam). Program yang belum
+            disahkan ditandakan sebagai cadangan dan tidak boleh dianggap sebagai acara rasmi.</p>
+        </div>
       </div>
 
-      <div id="aktiviti-detail" hidden></div>
-
-      <div class="source-note">
-        <p><strong>Sumber.</strong> Kalendar program sekolah (data awam). Program yang belum
-          disahkan ditandakan sebagai cadangan dan tidak boleh dianggap sebagai acara rasmi.</p>
-      </div>
+      <div id="aktiviti-detail" aria-busy="false" hidden></div>
     </section>
   </main>
 

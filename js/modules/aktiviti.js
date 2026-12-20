@@ -1,9 +1,18 @@
 /**
- * aktiviti.js — kalendar program sekolah daripada data/aktiviti.json.
+ * aktiviti.js — program sekolah berfasa (akan datang → sedang berlangsung → selepas program).
+ *
+ * Sumber:
+ *   data/aktiviti.json                     senarai kalendar semua program
+ *   program/<slug>/program.json            identiti, tentatif, peserta, tindakan wajib
+ *   program/<slug>/semasa.json             kemas kini semasa program berlangsung
+ *   program/<slug>/laporan.json            laporan akhir: hasil, dokumentasi, rumusan, kelebihan, penambahbaikan
+ *
+ * Fasa ditentukan daripada tarikh hari ini (Asia/Kuala_Lumpur) dan julat tarikh
+ * program. Tiada kandungan rekaan diisi untuk fasa yang belum berlaku; ruang
+ * yang belum lengkap dipaparkan sebagai "belum tersedia".
  *
  * Modul ini digunakan oleh halaman Program (senarai + butiran) dan bahagian
- * "Program seterusnya" di halaman utama. Tarikh, kategori dan butiran program
- * diambil daripada data awam sekolah; tiada data murid dipaparkan.
+ * "Program seterusnya" di halaman utama.
  */
 
 import { siteHref } from '../paths.js';
@@ -11,31 +20,40 @@ import { esc, formatDate, getJSON } from './utils.js';
 
 let itemsPromise;
 
-function loadItems() {
-  if (!itemsPromise) {
-    itemsPromise = getJSON('/data/aktiviti.json').then((data) => {
-      if (!Array.isArray(data)) {
-        throw new Error('data/aktiviti.json mesti mengandungi senarai JSON.');
-      }
-      return data.filter((item) => item && item.status !== 'ditarik');
-    });
-  }
-  return itemsPromise;
-}
+const BULAN = [
+  'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+  'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember',
+];
+const BULAN_PENDEK = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+const HARI = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
 
-function detailUrl(item) {
-  const url = new URL(siteHref('pages/program.html'));
-  url.searchParams.set('slug', item.slug || item.id || '');
-  return url.href;
-}
+const FASA = {
+  'akan-datang': {
+    label: 'Akan datang',
+    keterangan: 'Persediaan & tentatif',
+  },
+  'sedang-berlangsung': {
+    label: 'Sedang berlangsung',
+    keterangan: 'Laporan semasa & ikut aturcara',
+  },
+  selepas: {
+    label: 'Selepas program',
+    keterangan: 'Laporan & penilaian',
+  },
+};
 
-function sorted(items) {
-  return [...items].sort((a, b) => String(b.tarikh || '').localeCompare(String(a.tarikh || '')));
-}
+const URUTAN_FASA = ['akan-datang', 'sedang-berlangsung', 'selepas'];
 
-function sortedAscending(items) {
-  return [...items].sort((a, b) => String(a.tarikh || '').localeCompare(String(b.tarikh || '')));
-}
+const LABEL_SLOT = {
+  dijadualkan: 'Dijadualkan',
+  semasa: 'Sedang berlangsung',
+  selesai: 'Selesai',
+  ditunda: 'Ditunda',
+};
+
+/* --------------------------------------------------------------------------
+   Tarikh & fasa
+   -------------------------------------------------------------------------- */
 
 function todayISO() {
   try {
@@ -54,31 +72,218 @@ function todayISO() {
   }
 }
 
-function statusMeta(item) {
-  const confirmed = item.status === 'disahkan';
-  return `<span class="status-pill status-pill--${confirmed ? 'disahkan' : 'draf'}">${
-    confirmed ? 'Disahkan' : 'Cadangan'
-  }</span>`;
+function pecahTarikh(iso) {
+  const [tahun, bulan, hari] = String(iso || '').split('-').map(Number);
+  if (!tahun || !bulan || !hari) return null;
+  return { tahun, bulan, hari };
 }
 
-function itemMeta(item) {
-  const date = item.tarikh ? formatDate(item.tarikh) : 'Tarikh belum disahkan';
-  return `<div class="activity-card__meta">
-    ${
-      item.tarikh
-        ? `<time datetime="${esc(item.tarikh)}">${esc(date)}</time>`
-        : `<span>${esc(date)}</span>`
-    }
-    ${item.kategori ? `<span class="card__tag">${esc(item.kategori)}</span>` : ''}
-    ${statusMeta(item)}
-  </div>`;
+function bezaHari(dariISO, keISO) {
+  const a = pecahTarikh(dariISO);
+  const b = pecahTarikh(keISO);
+  if (!a || !b) return 0;
+  const ms = Date.UTC(b.tahun, b.bulan - 1, b.hari) - Date.UTC(a.tahun, a.bulan - 1, a.hari);
+  return Math.round(ms / 86400000);
+}
+
+function namaHari(iso) {
+  const t = pecahTarikh(iso);
+  if (!t) return '';
+  return HARI[new Date(t.tahun, t.bulan - 1, t.hari).getDay()];
+}
+
+function formatTarikhJulat(mula, tamat) {
+  if (!mula) return 'Tarikh belum disahkan';
+  const a = pecahTarikh(mula);
+  const b = pecahTarikh(tamat || mula);
+  if (!a) return esc(mula);
+  if (!b || (a.tahun === b.tahun && a.bulan === b.bulan && a.hari === b.hari)) {
+    return formatDate(mula);
+  }
+  if (a.tahun === b.tahun && a.bulan === b.bulan) {
+    return `${a.hari}–${b.hari} ${BULAN[b.bulan - 1]} ${b.tahun}`;
+  }
+  if (a.tahun === b.tahun) {
+    return `${a.hari} ${BULAN[a.bulan - 1]} – ${b.hari} ${BULAN[b.bulan - 1]} ${b.tahun}`;
+  }
+  return `${a.hari} ${BULAN[a.bulan - 1]} ${a.tahun} – ${b.hari} ${BULAN[b.bulan - 1]} ${b.tahun}`;
+}
+
+function hariJulat(mula, tamat) {
+  if (!mula) return '';
+  const h1 = namaHari(mula);
+  const h2 = namaHari(tamat || mula);
+  if (!h1) return '';
+  return h1 === h2 ? h1 : `${h1} & ${h2}`;
+}
+
+function stubTarikh(mula, tamat) {
+  const a = pecahTarikh(mula);
+  if (!a) return { hari: '—', bulan: 'Tarikh', tahun: 'belum' };
+  const b = pecahTarikh(tamat) || a;
+  let hari;
+  let bulan;
+  if (a.bulan === b.bulan && a.tahun === b.tahun) {
+    hari = a.hari === b.hari ? String(a.hari) : `${a.hari}–${b.hari}`;
+    bulan = BULAN_PENDEK[b.bulan - 1];
+  } else if (a.tahun === b.tahun) {
+    hari = `${a.hari}–${b.hari}`;
+    bulan = `${BULAN_PENDEK[a.bulan - 1]}–${BULAN_PENDEK[b.bulan - 1]}`;
+  } else {
+    hari = String(a.hari);
+    bulan = `${BULAN_PENDEK[a.bulan - 1]} ${String(a.tahun).slice(2)}`;
+  }
+  return { hari, bulan, tahun: String(b.tahun) };
+}
+
+function ringkasModel(item) {
+  const tarikh = String(item?.tarikh || item?.tarikh_mula || '');
+  const mentahTamat = String(item?.tarikh_tamat || item?.tarikh_mula || tarikh || '');
+  const tamat = mentahTamat && tarikh && mentahTamat >= tarikh ? mentahTamat : tarikh;
+  return { ...item, tarikh, tarikh_tamat: tamat };
+}
+
+function fasaProgram(item, today = todayISO()) {
+  if (!item?.tarikh) return null;
+  if (today < item.tarikh) return 'akan-datang';
+  if (today <= (item.tarikh_tamat || item.tarikh)) return 'sedang-berlangsung';
+  return 'selepas';
+}
+
+function notaFasa(item, today = todayISO()) {
+  const fasa = fasaProgram(item, today);
+  if (!fasa) return 'Tarikh program belum disahkan.';
+  if (fasa === 'akan-datang') {
+    const hari = bezaHari(today, item.tarikh);
+    if (hari === 1) return `Program bermula esok, ${formatDate(item.tarikh)}.`;
+    return `Program bermula dalam ${hari} hari (${formatDate(item.tarikh)}).`;
+  }
+  if (fasa === 'sedang-berlangsung') {
+    const hariKe = bezaHari(item.tarikh, today) + 1;
+    const jumlah = bezaHari(item.tarikh, item.tarikh_tamat || item.tarikh) + 1;
+    return `Hari ke-${hariKe} daripada ${jumlah} hari program.`;
+  }
+  return `Program telah tamat pada ${formatDate(item.tarikh_tamat || item.tarikh)}.`;
+}
+
+/* --------------------------------------------------------------------------
+   Muat data
+   -------------------------------------------------------------------------- */
+
+function loadItems() {
+  if (!itemsPromise) {
+    itemsPromise = getJSON('/data/aktiviti.json').then((data) => {
+      if (!Array.isArray(data)) {
+        throw new Error('data/aktiviti.json mesti mengandungi senarai JSON.');
+      }
+      return data.filter((item) => item && item.status !== 'ditarik').map(ringkasModel);
+    });
+  }
+  return itemsPromise;
+}
+
+function slugFolderSelamat(folder) {
+  return typeof folder === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(folder) ? folder : '';
+}
+
+async function loadFolderProgram(folder) {
+  const slug = slugFolderSelamat(folder);
+  if (!slug) return null;
+  const base = `program/${slug}`;
+  try {
+    const program = await getJSON(`${base}/program.json`);
+    if (!program || typeof program !== 'object' || Array.isArray(program)) return null;
+    const [semasa, laporan] = await Promise.all([
+      getJSON(`${base}/semasa.json`).catch(() => null),
+      getJSON(`${base}/laporan.json`).catch(() => null),
+    ]);
+    return {
+      program,
+      semasa: semasa && typeof semasa === 'object' && !Array.isArray(semasa) ? semasa : null,
+      laporan: laporan && typeof laporan === 'object' && !Array.isArray(laporan) ? laporan : null,
+    };
+  } catch (error) {
+    console.warn(`Program: folder "${slug}" tidak dapat dimuatkan -`, error.message);
+    return null;
+  }
+}
+
+function binaModel(item, folder) {
+  const p = folder?.program && typeof folder.program === 'object' ? folder.program : {};
+  const tarikh = String(p.tarikh_mula || item.tarikh || '');
+  const mentahTamat = String(p.tarikh_tamat || item.tarikh_tamat || tarikh);
+  const tarikh_tamat = mentahTamat && tarikh && mentahTamat >= tarikh ? mentahTamat : tarikh;
+  const gambarItem = Array.isArray(item.gambar) ? item.gambar : [];
+
+  return {
+    item,
+    adaFolder: Boolean(folder?.program),
+    slug: item.slug || p.slug || item.id || '',
+    tajuk: p.tajuk || item.tajuk || '',
+    tema: p.tema || '',
+    kategori: p.kategori || item.kategori || '',
+    status: item.status || p.status || '',
+    sorotan: item.sorotan,
+    ringkas: p.ringkas || item.ringkas || '',
+    pengenalan: p.pengenalan || (typeof item.caption === 'string' ? item.caption.trim() : '') || item.ringkas || '',
+    tarikh,
+    tarikh_tamat,
+    masa: p.masa || item.masa || '',
+    lokasi: p.lokasi || item.lokasi || '',
+    penganjur: p.penganjur || '',
+    sasaran: p.sasaran || '',
+    peserta: p.peserta && typeof p.peserta === 'object' ? p.peserta : null,
+    slot: Array.isArray(p.slot) ? p.slot.filter((s) => s && s.tajuk) : [],
+    tindakan: Array.isArray(p.tindakan) ? p.tindakan.filter((t) => typeof t === 'string' && t.trim()) : [],
+    tentatif: Array.isArray(p.tentatif) ? p.tentatif.filter((d) => d && Array.isArray(d.item)) : [],
+    tentatifNota: p.tentatif_nota || '',
+    nota: p.nota || '',
+    sumber: p.sumber || item.sumber || 'Kalendar program sekolah (data awam).',
+    caption: typeof item.caption === 'string' ? item.caption.trim() : '',
+    gambar: gambarItem,
+    anyflipUrl: item.anyflipUrl || '',
+    anyflipKapsyen: item.anyflipKapsyen || '',
+    semasa: folder?.semasa || null,
+    laporan: folder?.laporan || null,
+    dikemaskini: p.dikemaskini || '',
+  };
+}
+
+/* --------------------------------------------------------------------------
+   Kad program (senarai & program seterusnya)
+   -------------------------------------------------------------------------- */
+
+function detailUrl(item) {
+  const url = new URL(siteHref('pages/program.html'));
+  url.searchParams.set('slug', item.slug || item.id || '');
+  return url.href;
+}
+
+function sorted(items) {
+  return [...items].sort((a, b) => String(b.tarikh || '').localeCompare(String(a.tarikh || '')));
+}
+
+function sortedAscending(items) {
+  return [...items].sort((a, b) => String(a.tarikh || '').localeCompare(String(b.tarikh || '')));
+}
+
+/** Program disahkan, bukan sorotan, belum tamat (termasuk yang sedang berlangsung) — terdekat dahulu. */
+function akanDatangItems(items, today = todayISO(), termasukSorotan = false) {
+  return sortedAscending(
+    items.filter(
+      (item) =>
+        item.status === 'disahkan' &&
+        (termasukSorotan || !item.sorotan) &&
+        item.tarikh &&
+        (item.tarikh_tamat || item.tarikh) >= today
+    )
+  );
 }
 
 function imageItems(item) {
   return Array.isArray(item.gambar)
     ? item.gambar.filter(
-        (image) =>
-          image && typeof image.src === 'string' && typeof image.alt === 'string'
+        (image) => image && typeof image.src === 'string' && typeof image.alt === 'string'
       )
     : [];
 }
@@ -90,13 +295,272 @@ function localImageUrl(value) {
   return siteHref(path);
 }
 
+function pillFasa(item, today = todayISO()) {
+  if (item.status !== 'disahkan') {
+    return '<span class="status-pill status-pill--draf">Cadangan</span>';
+  }
+  const fasa = fasaProgram(item, today);
+  if (!fasa) return '';
+  return `<span class="phase-pill phase-pill--${fasa}">${esc(FASA[fasa].label)}</span>`;
+}
+
 function cardMedia(item) {
   const image = imageItems(item)[0];
   const src = image ? localImageUrl(image.src) : '';
   if (!image || !src) return '';
-  return `<div class="card__media activity-card__media">
-    <img src="${esc(src)}" alt="${esc(image.alt)}"
-      loading="lazy" decoding="async">
+  return `<div class="card__media program-card__media">
+      <img src="${esc(src)}" alt="${esc(image.alt)}" loading="lazy" decoding="async">
+    </div>`;
+}
+
+function renderCard(item, options = {}) {
+  const today = options.today || todayISO();
+  const url = detailUrl(item);
+  const fasa = fasaProgram(item, today);
+  const fasaAktif = item.status === 'disahkan' && fasa ? fasa : '';
+  const stub = stubTarikh(item.tarikh, item.tarikh_tamat);
+  const tarikhTeks = formatTarikhJulat(item.tarikh, item.tarikh_tamat);
+  const nearest = options.nearest ? ' is-nearest' : '';
+  const flag = options.nearest ? '<span class="program-card__flag">Terdekat</span>' : '';
+
+  const tarikhHtml = item.tarikh
+    ? `<time datetime="${esc(item.tarikh)}">${esc(tarikhTeks)}</time>`
+    : '<span>Tarikh belum disahkan</span>';
+
+  const stubHtml = `<div class="program-card__stub" aria-hidden="true">
+        <span class="program-card__day">${esc(stub.hari)}</span>
+        <span class="program-card__month">${esc(stub.bulan)}</span>
+        <span class="program-card__year">${esc(stub.tahun)}</span>
+      </div>`;
+
+  return `<article class="card program-card${nearest}" data-tarikh="${esc(item.tarikh || '')}" data-tamat="${esc(item.tarikh_tamat || '')}"${fasaAktif ? ` data-fasa="${esc(fasaAktif)}"` : ''}>
+    ${flag}${cardMedia(item)}
+    <div class="program-card__row">
+      ${stubHtml}
+      <div class="card__body program-card__body">
+        <div class="program-card__meta">
+          ${tarikhHtml}
+          ${item.kategori ? `<span class="card__tag">${esc(item.kategori)}</span>` : ''}
+        </div>
+        <h3 class="program-card__title"><a href="${esc(url)}">${esc(item.tajuk || '')}</a></h3>
+        <p class="program-card__summary">${esc(item.ringkas || '')}</p>
+        ${item.lokasi ? `<p class="program-card__place"><span class="visually-hidden">Lokasi: </span>${esc(item.lokasi)}</p>` : ''}
+        <div class="program-card__foot">
+          ${pillFasa(item, today)}
+          <a class="card__link" href="${esc(url)}">Lihat butiran</a>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function paintLifecycleCounts(items, today = todayISO()) {
+  const counts = { 'akan-datang': 0, 'sedang-berlangsung': 0, selepas: 0 };
+  items.forEach((item) => {
+    const fasa = fasaProgram(item, today);
+    if (fasa) counts[fasa] += 1;
+  });
+  document.querySelectorAll('[data-fasa-count]').forEach((el) => {
+    const kunci = el.dataset.fasaCount || '';
+    if (kunci in counts) el.textContent = `${counts[kunci]} program`;
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Butiran program — bahagian kitaran hayat
+   -------------------------------------------------------------------------- */
+
+function stateChip(text, tone = 'pending') {
+  return `<span class="section-state section-state--${esc(tone)}">${esc(text)}</span>`;
+}
+
+function phaseHead(no, label, title, lead, extra = '') {
+  return `<header class="program-phase__head">
+    <p class="program-phase__eyebrow">${esc(no)} · ${esc(label)}</p>
+    <div class="program-phase__title-row">
+      <h2 class="program-phase__title">${esc(title)}</h2>
+      ${extra}
+    </div>
+    ${lead ? `<p class="program-phase__lead">${esc(lead)}</p>` : ''}
+  </header>`;
+}
+
+function renderPhaseRail(model, today) {
+  const fasa = fasaProgram(model, today) || 'akan-datang';
+  const indeks = Math.max(URUTAN_FASA.indexOf(fasa), 0);
+  const anchor = {
+    'akan-datang': 'fasa-persediaan',
+    'sedang-berlangsung': 'fasa-semasa',
+    selepas: 'fasa-selepas',
+  };
+
+  const senarai = URUTAN_FASA.map((kunci, i) => {
+    const status = i < indeks ? 'is-past' : i === indeks ? 'is-current' : 'is-next';
+    const tag = i < indeks ? 'Selesai' : i === indeks ? 'Fasa semasa' : 'Seterusnya';
+    const current = i === indeks ? ' aria-current="step"' : '';
+    return `<li class="phase-rail__item ${status}" data-fasa="${kunci}">
+      <a href="#${anchor[kunci]}"${current}>
+        <span class="phase-rail__no">0${i + 1} · ${tag}</span>
+        <span class="phase-rail__label">${esc(FASA[kunci].label)}</span>
+        <span class="phase-rail__sub">${esc(FASA[kunci].keterangan)}</span>
+      </a>
+    </li>`;
+  }).join('');
+
+  return `<nav class="phase-rail" aria-label="Kitaran hayat program">
+    <ol class="phase-rail__list">${senarai}</ol>
+    <p class="phase-rail__note"><strong>Fasa semasa:</strong> ${esc(FASA[fasa].label)} · ${esc(notaFasa(model, today))}</p>
+  </nav>`;
+}
+
+function pillsDetail(model, today) {
+  const keluar = [];
+  if (model.kategori) keluar.push(`<span class="card__tag">${esc(model.kategori)}</span>`);
+  keluar.push(
+    model.status === 'disahkan'
+      ? '<span class="status-pill status-pill--disahkan">Disahkan</span>'
+      : '<span class="status-pill status-pill--draf">Cadangan</span>'
+  );
+  const fasa = fasaProgram(model, today);
+  if (fasa) {
+    keluar.push(`<span class="phase-pill phase-pill--${fasa}">${esc(FASA[fasa].label)}</span>`);
+    if (fasa === 'akan-datang') {
+      const hari = bezaHari(today, model.tarikh);
+      keluar.push(`<span class="countdown-chip">${hari <= 1 ? 'Esok' : `${hari} hari lagi`}</span>`);
+    } else if (fasa === 'sedang-berlangsung') {
+      const hariKe = bezaHari(model.tarikh, today) + 1;
+      const jumlah = bezaHari(model.tarikh, model.tarikh_tamat) + 1;
+      keluar.push(`<span class="countdown-chip countdown-chip--aktif">Hari ke-${hariKe} / ${jumlah}</span>`);
+    }
+  }
+  return keluar.join('');
+}
+
+function renderFacts(model, today) {
+  const stub = stubTarikh(model.tarikh, model.tarikh_tamat);
+  const tarikhTeks = formatTarikhJulat(model.tarikh, model.tarikh_tamat);
+  const hariTeks = hariJulat(model.tarikh, model.tarikh_tamat);
+  const pesertaTeks =
+    (model.peserta && typeof model.peserta.ringkas === 'string' && model.peserta.ringkas.trim()) ||
+    (model.peserta && Number(model.peserta.jumlah) > 0 ? `${model.peserta.jumlah} orang peserta` : '') ||
+    model.sasaran ||
+    '';
+
+  const fakta = [];
+  fakta.push(`<div class="program-facts__item program-facts__item--wide">
+      <dt>Tarikh</dt>
+      <dd>${model.tarikh ? `<time datetime="${esc(model.tarikh)}">${esc(tarikhTeks)}</time>${hariTeks ? ` · ${esc(hariTeks)}` : ''}` : 'Belum disahkan'}</dd>
+    </div>`);
+  if (model.lokasi) {
+    fakta.push(`<div class="program-facts__item"><dt>Lokasi</dt><dd>${esc(model.lokasi)}</dd></div>`);
+  }
+  if (model.penganjur) {
+    fakta.push(`<div class="program-facts__item"><dt>Penganjur</dt><dd>${esc(model.penganjur)}</dd></div>`);
+  }
+  if (pesertaTeks) {
+    fakta.push(`<div class="program-facts__item"><dt>Peserta</dt><dd>${esc(pesertaTeks)}</dd></div>`);
+  }
+  if (model.tema) {
+    fakta.push(`<div class="program-facts__item program-facts__item--wide"><dt>Tema</dt><dd>${esc(model.tema)}</dd></div>`);
+  }
+
+  return `<section class="program-facts" aria-label="Fakta program">
+    <div class="program-facts__date" aria-hidden="true">
+      <span class="program-facts__day">${esc(stub.hari)}</span>
+      <span class="program-facts__month">${esc(stub.bulan)}</span>
+      <span class="program-facts__year">${esc(stub.tahun)}</span>
+    </div>
+    <div class="program-facts__main">
+      <div class="program-facts__pills">${pillsDetail(model, today)}</div>
+      <dl class="program-facts__grid">${fakta.join('')}</dl>
+    </div>
+  </section>`;
+}
+
+function renderAgenda(tentatif) {
+  const hari = tentatif
+    .map((day, index) => {
+      const tarikh = typeof day.tarikh === 'string' ? day.tarikh : '';
+      const nama = tarikh ? namaHari(tarikh) : '';
+      const tarikhPenuh = tarikh ? formatDate(tarikh) : '';
+      const item = Array.isArray(day.item) ? day.item : [];
+      const baris = item
+        .map((row) => {
+          if (!row || typeof row.tajuk !== 'string' || !row.tajuk.trim()) return '';
+          const adaMasa = typeof row.masa === 'string' && row.masa.trim();
+          const slotNo = Number.isInteger(row.slot) ? String(row.slot).padStart(2, '0') : '';
+          const butiran = Array.isArray(row.butiran)
+            ? row.butiran.filter((b) => typeof b === 'string' && b.trim())
+            : [];
+          const jenis = typeof row.jenis === 'string' && row.jenis.trim() ? row.jenis : 'rutin';
+          return `<li class="agenda__row" data-jenis="${esc(jenis)}">
+            ${
+              adaMasa
+                ? `<span class="agenda__time">${esc(row.masa)}</span>`
+                : '<span class="agenda__time agenda__time--kosong" aria-hidden="true"></span>'
+            }
+            <div class="agenda__body">
+              <p class="agenda__title">${slotNo ? `<span class="agenda__slot">Slot ${esc(slotNo)}</span>` : ''}<span>${esc(row.tajuk)}</span></p>
+              ${
+                butiran.length
+                  ? `<ul class="agenda__notes">${butiran.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
+                  : ''
+              }
+            </div>
+          </li>`;
+        })
+        .filter(Boolean)
+        .join('');
+
+      const labelHari = [nama, tarikhPenuh].filter(Boolean).join(', ');
+      return `<section class="agenda-day" aria-label="${esc(day.tajuk || `Hari ${index + 1}`)}">
+        <header class="agenda-day__head">
+          <span class="agenda-day__no">Hari ${esc(String(day.hari || index + 1))}</span>
+          ${labelHari ? `<span class="agenda-day__date">${esc(labelHari)}</span>` : ''}
+        </header>
+        <ol class="agenda">${
+          baris ||
+          '<li class="agenda__row"><span class="agenda__time agenda__time--kosong" aria-hidden="true"></span><div class="agenda__body"><p class="agenda__title">Tentatif belum disahkan.</p></div></li>'
+        }</ol>
+      </section>`;
+    })
+    .join('');
+
+  return `<div class="agenda-days">${hari}</div>`;
+}
+
+function detailGallery(gambar) {
+  const images = (Array.isArray(gambar) ? gambar : [])
+    .map((image) =>
+      image && typeof image.src === 'string' && typeof image.alt === 'string'
+        ? { ...image, url: localImageUrl(image.src) }
+        : null
+    )
+    .filter((image) => image && image.url);
+  if (!images.length) return '';
+
+  return `<div class="activity-gallery">
+    ${images
+      .map(
+        (image, index) => `<figure>
+          <img src="${esc(image.url)}" alt="${esc(image.alt)}"
+            loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
+          ${image.kapsyen ? `<figcaption>${esc(image.kapsyen)}</figcaption>` : ''}
+        </figure>`
+      )
+      .join('')}
+  </div>`;
+}
+
+function anyflipButton(model) {
+  if (!model.anyflipUrl) return '';
+  const kapsyen = model.anyflipKapsyen || 'Buku program dalam pembaca AnyFlip.';
+  return `<div class="activity-detail__anyflip">
+    <a class="btn btn--gold btn--icon" href="${esc(model.anyflipUrl)}" target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">📖</span>
+      <span>Buka Buku AnyFlip</span>
+    </a>
+    <p class="activity-detail__anyflip-hint">${esc(kapsyen)}</p>
   </div>`;
 }
 
@@ -105,111 +569,555 @@ const NOTA_SALURAN =
   '<a href="https://linktr.ee/KAFAIASTD" target="_blank" rel="noopener noreferrer">Linktree</a> ' +
   'dan <a href="https://www.facebook.com/kafai.assyariff/" target="_blank" rel="noopener noreferrer">Facebook</a> sekolah.';
 
-/** Program disahkan, bukan sorotan, belum berlalu — terdekat dahulu. */
-function upcomingItems(items) {
-  const today = todayISO();
-  return sortedAscending(
-    items.filter(
-      (item) =>
-        item.status === 'disahkan' && !item.sorotan && item.tarikh && item.tarikh >= today
-    )
-  );
-}
-
-/** Nota untuk program akan datang yang masa atau tempatnya belum dimuktamadkan. */
-function statusNote(item) {
-  const upcoming = item.tarikh && item.tarikh >= todayISO();
-  if (!upcoming || (item.masa && item.lokasi)) return '';
+function statusNote(model, today) {
+  const fasa = fasaProgram(model, today);
+  if (fasa !== 'akan-datang' || (model.masa && model.lokasi)) return '';
   return `<p class="activity-note">${NOTA_SALURAN}</p>`;
 }
 
-function renderCard(item, options = {}) {
-  const localUrl = detailUrl(item);
-  const nearest = options.nearest ? ' is-nearest' : '';
+/* ---------- 01 · Persediaan ---------- */
 
-  return `<article class="card activity-card${nearest}" data-tarikh="${esc(item.tarikh || '')}">
-    ${cardMedia(item)}
-    <div class="card__body">
-      ${itemMeta(item)}
-      <h3 class="activity-card__title"><a href="${esc(localUrl)}">${esc(
-        item.tajuk || ''
-      )}</a></h3>
-      <p class="activity-card__summary">${esc(item.ringkas || '')}</p>
-      ${item.lokasi ? `<p class="activity-card__place">Lokasi: ${esc(item.lokasi)}</p>` : ''}
-      <div class="activity-card__actions">
-        <a class="card__link" href="${esc(localUrl)}">Lihat butiran</a>
+function renderPersediaan(model, today) {
+  const fasa = fasaProgram(model, today);
+  let chip = '';
+  if (fasa === 'akan-datang') chip = stateChip('Fasa semasa', 'current');
+  else if (fasa === 'sedang-berlangsung' || fasa === 'selepas') chip = stateChip('Selesai', 'done');
+
+  const bahagian = [];
+
+  if (!model.adaFolder) {
+    const ringkas = model.ringkas || model.pengenalan;
+    bahagian.push(phaseHead('01', 'Maklumat program', 'Maklumat program', ringkas, chip));
+    if (model.lokasi) {
+      bahagian.push(`<p class="program-inline-fact"><strong>Lokasi:</strong> ${esc(model.lokasi)}</p>`);
+    }
+    bahagian.push(statusNote(model, today));
+    if (model.caption) {
+      bahagian.push(`<div class="activity-caption">${esc(model.caption)}</div>`);
+    }
+    if (model.gambar.length) {
+      bahagian.push(`<h3 class="program-subhead">Gambar program</h3>${detailGallery(model.gambar)}`);
+    }
+    bahagian.push(anyflipButton(model));
+    return `<section class="program-phase" id="fasa-persediaan" aria-label="Maklumat dan persediaan program">${bahagian.join('')}</section>`;
+  }
+
+  bahagian.push(phaseHead('01', 'Akan datang', 'Persediaan & tentatif', model.pengenalan, chip));
+
+  if (model.tindakan.length) {
+    bahagian.push(`<h3 class="program-subhead">Tindakan wajib &amp; makluman penting</h3>
+      <div class="brief-panel">
+        <ol class="brief-list">${model.tindakan.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
+      </div>`);
+  }
+
+  if (model.slot.length) {
+    bahagian.push(`<h3 class="program-subhead">Slot utama</h3>
+      <ol class="slot-grid">
+        ${model.slot
+          .map(
+            (s) => `<li class="slot-card">
+              <span class="slot-card__no">${esc(String(s.no ?? '').padStart(2, '0'))}</span>
+              <div>
+                <p class="slot-card__title">${esc(s.tajuk || '')}</p>
+                ${s.catatan ? `<p class="slot-card__note">${esc(s.catatan)}</p>` : ''}
+              </div>
+            </li>`
+          )
+          .join('')}
+      </ol>`);
+  }
+
+  if (model.tentatif.length) {
+    bahagian.push(`<h3 class="program-subhead">Tentatif program</h3>
+      ${renderAgenda(model.tentatif)}
+      ${model.tentatifNota ? `<p class="program-note">${esc(model.tentatifNota)}</p>` : ''}`);
+  }
+
+  const peserta = model.peserta;
+  if (peserta) {
+    const senarai = Array.isArray(peserta.senarai)
+      ? peserta.senarai.filter((p) => p && typeof p.nama === 'string' && p.nama.trim())
+      : [];
+    bahagian.push(`<h3 class="program-subhead">Peserta</h3>
+      ${peserta.ringkas ? `<p class="program-subsection-lead">${esc(peserta.ringkas)}</p>` : ''}
+      ${
+        senarai.length
+          ? `<ul class="people-grid">${senarai
+              .map(
+                (p) => `<li class="person">
+                  <span class="person__name">${esc(p.nama)}</span>
+                  ${p.jawatan ? `<span class="person__role">${esc(p.jawatan)}</span>` : ''}
+                </li>`
+              )
+              .join('')}</ul>`
+          : ''
+      }
+      ${model.nota ? `<p class="note-small">${esc(model.nota)}</p>` : ''}`);
+  } else if (model.nota) {
+    bahagian.push(`<p class="note-small">${esc(model.nota)}</p>`);
+  }
+
+  if (model.gambar.length) {
+    bahagian.push(`<h3 class="program-subhead">Gambar program</h3>${detailGallery(model.gambar)}`);
+  }
+  bahagian.push(anyflipButton(model));
+
+  return `<section class="program-phase" id="fasa-persediaan" aria-label="Persediaan dan tentatif program">${bahagian.join('')}</section>`;
+}
+
+/* ---------- 02 · Sedang berlangsung ---------- */
+
+function renderSemasa(model, today) {
+  const fasa = fasaProgram(model, today);
+  const semasa = model.semasa || {};
+  const status = typeof semasa.status === 'string' ? semasa.status : 'belum_mula';
+  const updates = Array.isArray(semasa.kemas_kini)
+    ? semasa.kemas_kini.filter((u) => u && typeof u.tajuk === 'string' && u.tajuk.trim())
+    : [];
+
+  let chip;
+  if (fasa === 'sedang-berlangsung') chip = stateChip('Fasa semasa', 'current');
+  else if (fasa === 'selepas') chip = stateChip('Selesai', 'done');
+  else if (status === 'aktif') chip = stateChip('Aktif', 'current');
+  else chip = stateChip('Belum bermula', 'pending');
+
+  const lead =
+    fasa === 'akan-datang'
+      ? 'Ruang laporan semasa dan status slot sepanjang program berlangsung. Kemas kini diterbitkan oleh urus setia.'
+      : fasa === 'sedang-berlangsung'
+        ? 'Kemas kini terkini dan status pelaksanaan slot sepanjang program berlangsung.'
+        : 'Rekod laporan semasa dan status slot sepanjang program.';
+
+  const bahagian = [phaseHead('02', 'Sedang berlangsung', 'Laporan semasa & ikut aturcara', lead, chip)];
+
+  if (typeof semasa.ringkasan === 'string' && semasa.ringkasan.trim()) {
+    bahagian.push(`<p class="program-subsection-lead">${esc(semasa.ringkasan)}</p>`);
+  }
+
+  if (updates.length) {
+    bahagian.push(`<h3 class="program-subhead">Kemas kini semasa</h3>
+      <ol class="live-feed">
+        ${updates
+          .map(
+            (u) => `<li class="live-feed__item">
+              ${u.masa ? `<span class="live-feed__time">${esc(u.masa)}</span>` : '<span class="live-feed__time" aria-hidden="true"></span>'}
+              <div class="live-feed__body">
+                <p class="live-feed__title">${
+                  u.slot ? `<span class="agenda__slot">Slot ${esc(String(u.slot).padStart(2, '0'))}</span>` : ''
+                }<span>${esc(u.tajuk)}</span></p>
+                ${u.teks ? `<p class="live-feed__text">${esc(u.teks)}</p>` : ''}
+              </div>
+            </li>`
+          )
+          .join('')}
+      </ol>`);
+  } else {
+    let tajuk = 'Belum bermula';
+    let teks = semasa.catatan || '';
+    if (fasa === 'sedang-berlangsung') {
+      tajuk = 'Menunggu kemas kini';
+      teks =
+        (status === 'aktif' && semasa.catatan) ||
+        'Program sedang berlangsung. Kemas kini pertama belum dimuat naik.';
+    } else if (fasa === 'selepas') {
+      tajuk = 'Tiada kemas kini direkodkan';
+      teks = teks || 'Tiada kemas kini semasa disimpan untuk program ini.';
+    } else if (!teks) {
+      teks = model.tarikh
+        ? `Kemas kini semasa akan diterbitkan mulai ${formatDate(model.tarikh)}.`
+        : 'Kemas kini semasa akan diterbitkan semasa program berlangsung.';
+    }
+    const setem = fasa === 'akan-datang' ? 'Belum mula' : 'Tiada';
+    bahagian.push(`<div class="pending-panel">
+      <span class="pending-stamp">${esc(setem)}</span>
+      <div><strong>${esc(tajuk)}</strong><p>${esc(teks)}</p></div>
+    </div>`);
+  }
+
+  if (model.slot.length) {
+    const statusSlot = Array.isArray(semasa.slot) ? semasa.slot : [];
+    const baris = model.slot
+      .map((s) => {
+        const jumpa = statusSlot.find((x) => x && Number(x.no) === Number(s.no));
+        const st = jumpa && LABEL_SLOT[jumpa.status] ? jumpa.status : 'dijadualkan';
+        return `<li class="slot-progress__row" data-status="${esc(st)}">
+          <span class="slot-progress__no">${esc(String(s.no ?? '').padStart(2, '0'))}</span>
+          <span class="slot-progress__title">${esc(s.tajuk || '')}${
+            jumpa && typeof jumpa.catatan === 'string' && jumpa.catatan.trim()
+              ? ` <span class="slot-progress__catatan">· ${esc(jumpa.catatan)}</span>`
+              : ''
+          }</span>
+          <span class="slot-progress__state">${esc(LABEL_SLOT[st])}</span>
+        </li>`;
+      })
+      .join('');
+    bahagian.push(`<h3 class="program-subhead">Status slot</h3><ol class="slot-progress">${baris}</ol>`);
+  }
+
+  return `<section class="program-phase" id="fasa-semasa" aria-label="Laporan semasa dan ikut aturcara">${bahagian.join('')}</section>`;
+}
+
+/* ---------- 03 · Selepas program ---------- */
+
+function adaIsi(nilai) {
+  return nilai !== undefined && nilai !== null && String(nilai).trim() !== '';
+}
+
+function senaraiTeks(nilai) {
+  if (!Array.isArray(nilai)) return [];
+  return nilai.filter(
+    (v) =>
+      (typeof v === 'string' && v.trim()) ||
+      (v && typeof v === 'object' && ((typeof v.tajuk === 'string' && v.tajuk.trim()) || (typeof v.huraian === 'string' && v.huraian.trim())))
+  );
+}
+
+function renderItemSenarai(v, jenis = 'arrow') {
+  if (typeof v === 'string') {
+    return `<li class="report-list__item report-list__item--${jenis}">${esc(v)}</li>`;
+  }
+  if (v && typeof v === 'object') {
+    const tajuk = typeof v.tajuk === 'string' && v.tajuk.trim() ? `<strong>${esc(v.tajuk)}</strong>` : '';
+    const huraian = typeof v.huraian === 'string' && v.huraian.trim() ? esc(v.huraian) : '';
+    return `<li class="report-list__item report-list__item--${jenis}">${tajuk}${
+      tajuk && huraian ? '<span class="report-list__sep"> — </span>' : ''
+    }${huraian}</li>`;
+  }
+  return '';
+}
+
+function laporanKosong(laporan) {
+  if (!laporan || typeof laporan !== 'object') return true;
+  const lap = laporan.laporan && typeof laporan.laporan === 'object' ? laporan.laporan : {};
+  const dok = laporan.dokumentasi && typeof laporan.dokumentasi === 'object' ? laporan.dokumentasi : {};
+  const rum = laporan.rumusan && typeof laporan.rumusan === 'object' ? laporan.rumusan : {};
+  const petikan = rum.petikan && typeof rum.petikan === 'object' ? rum.petikan : {};
+  return !(
+    (typeof lap.ringkasan === 'string' && lap.ringkasan.trim()) ||
+    (Array.isArray(lap.metrik) && lap.metrik.some((m) => m && (adaIsi(m.label) || adaIsi(m.nilai)))) ||
+    senaraiTeks(lap.hasil).length ||
+    senaraiTeks(lap.dapatan).length ||
+    (typeof dok.ringkasan === 'string' && dok.ringkasan.trim()) ||
+    (Array.isArray(dok.gambar) && dok.gambar.some((g) => g && typeof g.src === 'string' && typeof g.alt === 'string')) ||
+    (Array.isArray(rum.perenggan) && rum.perenggan.some((p) => typeof p === 'string' && p.trim())) ||
+    (typeof petikan.teks === 'string' && petikan.teks.trim()) ||
+    senaraiTeks(laporan.kelebihan).length ||
+    senaraiTeks(laporan.penambahbaikan).length ||
+    senaraiTeks(laporan.tindakan_susulan).length
+  );
+}
+
+function renderSelepas(model, today) {
+  const fasa = fasaProgram(model, today);
+  const laporan = model.laporan && typeof model.laporan === 'object' ? model.laporan : {};
+  const statusLaporan = ['belum', 'draf', 'disahkan'].includes(laporan.status) ? laporan.status : 'belum';
+  const kosong = laporanKosong(laporan);
+
+  let chip;
+  if (!model.adaFolder) chip = stateChip('Tiada laporan terperinci', 'pending');
+  else if (statusLaporan === 'disahkan' && !kosong) chip = stateChip('Disahkan', 'done');
+  else if (statusLaporan === 'draf' && !kosong) chip = stateChip('Draf', 'draft');
+  else if (fasa === 'selepas') chip = stateChip('Belum diterbitkan', 'pending');
+  else if (fasa === 'sedang-berlangsung') chip = stateChip('Dalam pelaksanaan', 'pending');
+  else chip = stateChip('Selepas program', 'pending');
+
+  const lead =
+    'Laporan penutup program merangkumi hasil dan dapatan, dokumentasi, rumusan, kelebihan serta cadangan penambahbaikan.';
+
+  const bahagian = [phaseHead('03', 'Selepas program', 'Laporan, penilaian & penambahbaikan', lead, chip)];
+
+  if (!model.adaFolder) {
+    const teks =
+      fasa === 'selepas'
+        ? 'Program ini tiada laporan terperinci dalam data awam. Hanya maklumat asas kalendar dipaparkan.'
+        : fasa === 'sedang-berlangsung'
+          ? 'Program sedang berlangsung. Laporan terperinci tidak tersedia untuk rekod ini.'
+          : 'Program ini belum mempunyai folder laporan terperinci.';
+    bahagian.push(`<div class="pending-panel">
+      <span class="pending-stamp">Tiada laporan</span>
+      <div><strong>Laporan &amp; penilaian belum tersedia</strong><p>${esc(teks)}</p></div>
+    </div>`);
+    return `<section class="program-phase" id="fasa-selepas" aria-label="Laporan dan penilaian selepas program">${bahagian.join('')}</section>`;
+  }
+
+  const lap = laporan.laporan && typeof laporan.laporan === 'object' ? laporan.laporan : {};
+  const dok = laporan.dokumentasi && typeof laporan.dokumentasi === 'object' ? laporan.dokumentasi : {};
+  const rum = laporan.rumusan && typeof laporan.rumusan === 'object' ? laporan.rumusan : {};
+  const petikan = rum.petikan && typeof rum.petikan === 'object' ? rum.petikan : {};
+
+  /* 01 Laporan & hasil / dapatan */
+  const metrik = Array.isArray(lap.metrik)
+    ? lap.metrik.filter((m) => m && (adaIsi(m.label) || adaIsi(m.nilai)))
+    : [];
+  const hasil = senaraiTeks(lap.hasil);
+  const dapatan = senaraiTeks(lap.dapatan);
+  const adaHasil = Boolean(
+    (typeof lap.ringkasan === 'string' && lap.ringkasan.trim()) ||
+      metrik.length ||
+      hasil.length ||
+      dapatan.length
+  );
+  const badanHasil = [
+    metrik.length
+      ? `<div class="report-metrics">${metrik
+          .map(
+            (m) => `<div class="report-metric">
+              <div class="report-metric__value">${esc(String(m.nilai ?? ''))}</div>
+              <div class="report-metric__label">${esc(String(m.label ?? ''))}</div>
+            </div>`
+          )
+          .join('')}</div>`
+      : '',
+    typeof lap.ringkasan === 'string' && lap.ringkasan.trim()
+      ? `<p class="report-text">${esc(lap.ringkasan)}</p>`
+      : '',
+    hasil.length
+      ? `<h4 class="report-subtitle">Hasil</h4><ul class="report-list">${hasil
+          .map((h) => renderItemSenarai(h, 'tick'))
+          .join('')}</ul>`
+      : '',
+    dapatan.length
+      ? `<h4 class="report-subtitle">Dapatan</h4><ul class="report-list">${dapatan
+          .map((d) => renderItemSenarai(d, 'tick'))
+          .join('')}</ul>`
+      : '',
+  ].join('');
+
+  /* 02 Dokumentasi */
+  const gambar = (Array.isArray(dok.gambar) ? dok.gambar : [])
+    .map((g) =>
+      g && typeof g.src === 'string' && typeof g.alt === 'string'
+        ? { ...g, url: localImageUrl(g.src) }
+        : null
+    )
+    .filter((g) => g && g.url);
+  const adaDok = Boolean(
+    (typeof dok.ringkasan === 'string' && dok.ringkasan.trim()) || gambar.length
+  );
+  const badanDok = [
+    typeof dok.ringkasan === 'string' && dok.ringkasan.trim()
+      ? `<p class="report-text">${esc(dok.ringkasan)}</p>`
+      : '',
+    gambar.length
+      ? `<div class="activity-gallery report-gallery">${gambar
+          .map(
+            (g) => `<figure>
+              <img src="${esc(g.url)}" alt="${esc(g.alt)}" loading="lazy" decoding="async">
+              ${g.kapsyen ? `<figcaption>${esc(g.kapsyen)}</figcaption>` : ''}
+            </figure>`
+          )
+          .join('')}</div>`
+      : '',
+  ].join('');
+
+  /* 03 Rumusan */
+  const perenggan = Array.isArray(rum.perenggan)
+    ? rum.perenggan.filter((p) => typeof p === 'string' && p.trim())
+    : [];
+  const adaPetikan = typeof petikan.teks === 'string' && petikan.teks.trim();
+  const adaRumusan = Boolean(perenggan.length || adaPetikan);
+  const badanRumusan = [
+    ...perenggan.map((p) => `<p class="report-text">${esc(p)}</p>`),
+    adaPetikan
+      ? `<blockquote class="report-quote"><p>${esc(petikan.teks)}</p>${
+          typeof petikan.oleh === 'string' && petikan.oleh.trim()
+            ? `<cite>${esc(petikan.oleh)}</cite>`
+            : ''
+        }</blockquote>`
+      : '',
+  ].join('');
+
+  /* 04 Kelebihan */
+  const kelebihan = senaraiTeks(laporan.kelebihan);
+  const badanKelebihan = kelebihan.length
+    ? `<ul class="report-list">${kelebihan.map((k) => renderItemSenarai(k, 'tick')).join('')}</ul>`
+    : '';
+
+  /* 05 Penambahbaikan */
+  const penambahbaikan = senaraiTeks(laporan.penambahbaikan);
+  const badanPenambahbaikan = penambahbaikan.length
+    ? `<ul class="report-list">${penambahbaikan.map((p) => renderItemSenarai(p, 'arrow')).join('')}</ul>`
+    : '';
+
+  const seksyen = [
+    {
+      no: '01',
+      tajuk: 'Laporan & hasil / dapatan',
+      ringkas: 'Ringkasan pelaksanaan, hasil yang dicapai dan dapatan utama program.',
+      ada: adaHasil,
+      badan: badanHasil,
+    },
+    {
+      no: '02',
+      tajuk: 'Dokumentasi',
+      ringkas: 'Galeri gambar dan bahan dokumentasi sepanjang program.',
+      ada: adaDok,
+      badan: badanDok,
+    },
+    {
+      no: '03',
+      tajuk: 'Rumusan',
+      ringkas: 'Rumusan keseluruhan program dan pengajaran utama.',
+      ada: adaRumusan,
+      badan: badanRumusan,
+    },
+    {
+      no: '04',
+      tajuk: 'Kelebihan',
+      ringkas: 'Kekuatan dan perkara yang berjalan dengan baik.',
+      ada: kelebihan.length > 0,
+      badan: badanKelebihan,
+    },
+    {
+      no: '05',
+      tajuk: 'Penambahbaikan',
+      ringkas: 'Cadangan penambahbaikan untuk program akan datang.',
+      ada: penambahbaikan.length > 0,
+      badan: badanPenambahbaikan,
+    },
+  ];
+
+  const statusDraf = statusLaporan === 'draf' && !kosong;
+  const semuaKosong = seksyen.every((s) => !s.ada);
+
+  if (semuaKosong) {
+    const tamatTeks = model.tarikh_tamat ? ` pada ${formatDate(model.tarikh_tamat)}` : '';
+    let teks;
+    if (statusLaporan === 'draf') {
+      teks = 'Laporan masih dalam draf dan belum mempunyai kandungan yang lengkap.';
+    } else if (fasa === 'sedang-berlangsung') {
+      teks =
+        (typeof laporan.catatan === 'string' && laporan.catatan.trim()) ||
+        `Program sedang berlangsung. Laporan akhir akan diterbitkan selepas program tamat${tamatTeks}.`;
+    } else if (fasa === 'selepas') {
+      teks =
+        (typeof laporan.catatan === 'string' && laporan.catatan.trim()) ||
+        'Program telah tamat. Laporan akhir belum diterbitkan oleh urus setia.';
+    } else {
+      teks =
+        (typeof laporan.catatan === 'string' && laporan.catatan.trim()) ||
+        `Laporan akhir, dokumentasi dan penilaian akan diisi selepas program tamat${tamatTeks}.`;
+    }
+    const setem = fasa === 'akan-datang' ? 'Belum mula' : 'Belum lengkap';
+    bahagian.push(`<div class="pending-panel">
+      <span class="pending-stamp">${esc(setem)}</span>
+      <div><strong>Laporan akhir belum diterbitkan</strong><p>${esc(teks)}</p></div>
+    </div>`);
+  } else if (statusDraf) {
+    bahagian.push(`<p class="report-meta">Laporan masih dalam <strong>draf</strong> dan belum disahkan untuk penerbitan akhir.${
+      laporan.dikemaskini ? ` Dikemas kini ${esc(formatDate(laporan.dikemaskini))}.` : ''
+    }</p>`);
+  } else if (laporan.dikemaskini) {
+    bahagian.push(`<p class="report-meta">Laporan disahkan · Dikemas kini ${esc(formatDate(laporan.dikemaskini))}.</p>`);
+  }
+
+  const kad = seksyen
+    .map((s) => {
+      const stateKey = s.ada ? (statusDraf ? 'draf' : 'ada') : 'kosong';
+      const stateLabel = s.ada ? (statusDraf ? 'Draf' : 'Tersedia') : 'Belum tersedia';
+      return `<section class="dossier-card${s.ada ? ' dossier-card--ada' : ''}" data-state="${stateKey}">
+        <div class="dossier-card__top">
+          <span class="dossier-card__no">${s.no}</span>
+          <span class="dossier-card__state" data-state="${stateKey}">${stateLabel}</span>
+        </div>
+        <h3>${esc(s.tajuk)}</h3>
+        ${s.ada ? `<div class="dossier-card__content">${s.badan}</div>` : `<p>${esc(s.ringkas)}</p>`}
+      </section>`;
+    })
+    .join('');
+
+  bahagian.push(`<div class="dossier-grid">${kad}</div>`);
+
+  const susulan = senaraiTeks(laporan.tindakan_susulan);
+  if (susulan.length) {
+    bahagian.push(`<section class="dossier-card dossier-card--ada dossier-card--susulan" data-state="ada">
+      <div class="dossier-card__top">
+        <span class="dossier-card__no">06</span>
+        <span class="dossier-card__state" data-state="ada">Tindakan susulan</span>
       </div>
-    </div>
-  </article>`;
+      <h3>Tindakan susulan</h3>
+      <div class="dossier-card__content">
+        <ul class="report-list">${susulan.map((s) => renderItemSenarai(s, 'arrow')).join('')}</ul>
+      </div>
+    </section>`);
+  }
+
+  return `<section class="program-phase" id="fasa-selepas" aria-label="Laporan dan penilaian selepas program">${bahagian.join('')}</section>`;
 }
 
-function detailGallery(item) {
-  const images = imageItems(item)
-    .map((image) => ({ ...image, url: localImageUrl(image.src) }))
-    .filter((image) => image.url);
-  if (!images.length) return '';
-
-  return `<section class="activity-detail__gallery" aria-labelledby="activity-gallery-title">
-    <h3 id="activity-gallery-title">Gambar program</h3>
-    <div class="activity-gallery">
-      ${images
-        .map(
-          (image, index) => `<figure>
-            <img src="${esc(image.url)}" alt="${esc(image.alt)}"
-              loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
-            ${image.kapsyen ? `<figcaption>${esc(image.kapsyen)}</figcaption>` : ''}
-          </figure>`
-        )
-        .join('')}
-    </div>
-  </section>`;
+function tarikhKemaskini(model) {
+  const calon = [
+    model.dikemaskini,
+    model.laporan?.dikemaskini,
+    model.semasa?.dikemaskini,
+  ].filter((v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v));
+  if (!calon.length) return '';
+  return calon.sort().at(-1);
 }
 
-function fullCaption(item) {
-  const caption = typeof item.caption === 'string' ? item.caption.trim() : '';
-  if (!caption) return '';
-  return `<section class="activity-detail__caption" aria-labelledby="activity-caption-title">
-    <h3 id="activity-caption-title">Keterangan program</h3>
-    <div class="activity-caption">${esc(caption)}</div>
-  </section>`;
-}
+function renderDetail(model) {
+  const today = todayISO();
+  const dikemaskini = tarikhKemaskini(model);
+  const sumber = model.sumber || 'Kalendar program sekolah (data awam).';
 
-function anyflipButton(item) {
-  if (!item.anyflipUrl) return '';
-  return `<div class="activity-detail__anyflip">
-    <a class="btn btn--gold btn--icon" href="${esc(item.anyflipUrl)}" target="_blank" rel="noopener noreferrer">
-      <span aria-hidden="true">📖</span>
-      <span>Buka Buku AnyFlip</span>
-    </a>
-    <p class="activity-detail__anyflip-hint">Buku kenangan Majlis Penyerahan Keputusan PSRA 2026 (Darjah 6)</p>
-  </div>`;
-}
-
-function renderDetail(item) {
-  return `<article class="activity-detail">
-    <p class="activity-detail__back"><a href="${esc(
-      siteHref('pages/program.html')
-    )}">Kembali ke semua program</a></p>
-    ${itemMeta(item)}
-    <h2 class="activity-detail__title" tabindex="-1">${esc(item.tajuk || '')}</h2>
-    <p class="activity-detail__lead">${esc(item.ringkas || '')}</p>
-    ${item.lokasi ? `<p class="activity-detail__place"><strong>Lokasi:</strong> ${esc(item.lokasi)}</p>` : ''}
-    ${statusNote(item)}
-    ${detailGallery(item)}
-    ${fullCaption(item)}
-    ${anyflipButton(item)}
+  return `<article class="program-detail">
+    <p class="program-detail__back"><a href="${esc(siteHref('pages/program.html'))}">Kembali ke semua program</a></p>
+    ${renderPhaseRail(model, today)}
+    ${renderFacts(model, today)}
+    ${renderPersediaan(model, today)}
+    ${renderSemasa(model, today)}
+    ${renderSelepas(model, today)}
     <div class="source-note">
-      <p><strong>Sumber:</strong> ${esc(
-        item.sumber || 'Kalendar program sekolah (data awam).'
-      )}. Butiran yang belum disahkan tidak dianggap sebagai kenyataan rasmi.</p>
+      <p><strong>Sumber:</strong> ${esc(sumber)}${dikemaskini ? ` Kemas kini terakhir: ${esc(formatDate(dikemaskini))}.` : ''} Program yang belum disahkan tidak dianggap sebagai kenyataan rasmi.</p>
     </div>
   </article>`;
 }
+
+function kemasKiniHero(model) {
+  const hero = document.querySelector('.page-hero');
+  document.title = `${model.tajuk} | Program | KAFAI As-Syariff Telok Datok (BYT1005)`;
+
+  const description = document.querySelector('meta[name="description"]');
+  if (description && model.ringkas) {
+    description.setAttribute('content', `${model.tajuk} — ${model.ringkas}`);
+  }
+
+  const eyebrow = hero?.querySelector('.program-hero__eyebrow');
+  if (eyebrow) {
+    eyebrow.textContent = model.kategori ? `Butiran program · ${model.kategori}` : 'Butiran program';
+  }
+  const h1 = hero?.querySelector('h1');
+  if (h1) h1.textContent = model.tajuk;
+  const lead = hero?.querySelector('.program-hero__lead');
+  if (lead) lead.textContent = model.ringkas || model.pengenalan || '';
+  const strip = hero?.querySelector('.lifecycle-strip');
+  if (strip) strip.hidden = true;
+
+  const crumb = hero?.querySelector('.breadcrumb ol');
+  if (crumb) {
+    crumb.querySelectorAll('li[data-dinamik]').forEach((li) => li.remove());
+    const semasa = crumb.querySelector('[aria-current="page"]');
+    if (semasa) {
+      semasa.removeAttribute('aria-current');
+      semasa.innerHTML = `<a href="${esc(siteHref('pages/program.html'))}">Program</a>`;
+    }
+    const li = document.createElement('li');
+    li.dataset.dinamik = 'true';
+    li.innerHTML = `<span aria-current="page">${esc(model.tajuk)}</span>`;
+    crumb.appendChild(li);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Senarai program
+   -------------------------------------------------------------------------- */
 
 function renderList(items, list, filter, count) {
+  const today = todayISO();
   const categories = ['Semua', ...new Set(items.map((item) => item.kategori).filter(Boolean))];
   let active = 'Semua';
-  const nearestId = upcomingItems(items)[0]?.id;
+  const nearestId = akanDatangItems(items, today, true)[0]?.id;
 
   const paint = () => {
     const shown = sorted(
@@ -217,7 +1125,9 @@ function renderList(items, list, filter, count) {
     );
 
     list.innerHTML = shown.length
-      ? shown.map((item) => renderCard(item, { nearest: item.id === nearestId })).join('')
+      ? shown
+          .map((item) => renderCard(item, { today, nearest: item.id === nearestId }))
+          .join('')
       : '<p class="empty">Belum ada program untuk dipaparkan.</p>';
 
     if (count) {
@@ -266,15 +1176,18 @@ export async function initAktiviti() {
     return;
   }
 
+  paintLifecycleCounts(items);
+
   const requestedSlug = new URLSearchParams(location.search).get('slug');
   if (requestedSlug) {
     const item = items.find(
-      (entry) => entry.slug === requestedSlug || entry.id === requestedSlug
+      (entry) => entry.slug === requestedSlug || String(entry.id) === requestedSlug
     );
     index.hidden = true;
     detail.hidden = false;
 
     if (!item) {
+      detail.setAttribute('aria-busy', 'false');
       detail.innerHTML = `<div class="empty">
         <p>Program yang diminta tidak ditemui.</p>
         <p><a href="${esc(siteHref('pages/program.html'))}">Kembali ke semua program</a></p>
@@ -282,9 +1195,13 @@ export async function initAktiviti() {
       return;
     }
 
-    detail.innerHTML = renderDetail(item);
-    document.title = `${item.tajuk} | Program | KAFAI As-Syariff Telok Datok (BYT1005)`;
-    detail.querySelector('.activity-detail__title')?.focus();
+    detail.setAttribute('aria-busy', 'true');
+    detail.innerHTML = '<p class="program-loading" role="status">Memuatkan butiran program…</p>';
+    const folder = item.folder ? await loadFolderProgram(item.folder) : null;
+    const model = binaModel(item, folder);
+    detail.innerHTML = renderDetail(model);
+    kemasKiniHero(model);
+    detail.setAttribute('aria-busy', 'false');
     return;
   }
 
@@ -300,7 +1217,7 @@ export async function initAktiviti() {
  * Senarai program akan datang untuk halaman utama.
  * Senarai statik dalam HTML (dijana oleh tools/bina-statik.mjs) dipaparkan
  * dahulu supaya pelayar tanpa JavaScript dan enjin carian boleh membacanya.
- * Modul ini hanya menapis program yang sudah berlalu dan menyerlahkan yang
+ * Modul ini hanya menapis program yang sudah tamat dan menyerlahkan yang
  * terdekat. Program sorotan dikecualikan kerana ia sudah ada dalam bahagian
  * Sorotan, dan program yang belum disahkan tidak dimasukkan.
  */
@@ -311,8 +1228,9 @@ export async function initProgramSeterusnya() {
   const count = document.querySelector('[data-program-count]');
 
   try {
+    host.setAttribute('aria-busy', 'true');
     const items = await loadItems();
-    const upcoming = upcomingItems(items).slice(0, 4);
+    const upcoming = akanDatangItems(items).slice(0, 4);
 
     if (!upcoming.length) {
       host.innerHTML =
@@ -321,7 +1239,6 @@ export async function initProgramSeterusnya() {
         esc(siteHref('pages/program.html')) +
         '">Program</a> untuk kalendar penuh.</p>';
       if (count) count.textContent = 'Tiada program akan datang.';
-      host.setAttribute('aria-busy', 'false');
       return;
     }
 
@@ -329,7 +1246,7 @@ export async function initProgramSeterusnya() {
       .map((item, index) => renderCard(item, { nearest: index === 0 }))
       .join('');
     if (count) {
-      count.textContent = `${upcoming.length} program akan datang dipaparkan.`;
+      count.textContent = `${upcoming.length} program dipaparkan.`;
     }
   } catch (error) {
     // Senarai statik daripada HTML dikekalkan apabila data gagal dimuat.

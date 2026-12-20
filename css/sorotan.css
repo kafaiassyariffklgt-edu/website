@@ -30,7 +30,7 @@
   padding: clamp(1.2rem, 1rem + 0.8vw, 1.7rem);
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--c-surface);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
 }
 
@@ -60,7 +60,7 @@
   padding: 0 0.4rem;
   border: 1px solid var(--c-border);
   border-radius: 999px;
-  background: #fff;
+  background: var(--c-surface);
   color: var(--c-text-soft);
   font: inherit;
   font-size: 0.62rem;
@@ -204,7 +204,7 @@ html.js-ready .sorotan__actions {
   padding: 0;
   border: 1px solid var(--c-border);
   border-radius: 999px;
-  background: #fff;
+  background: var(--c-surface);
   color: var(--c-primary-dark);
   font: inherit;
   font-size: 0.72rem;
@@ -352,7 +352,7 @@ html.js-ready .sorotan.is-open .sorotan__details {
   overflow: hidden;
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--c-surface);
   box-shadow: var(--shadow);
   opacity: 0;
   visibility: hidden;
@@ -440,7 +440,7 @@ html.js-ready .sorotan__controls {
   padding: 0;
   border: 1px solid var(--c-border);
   border-radius: 999px;
-  background: #fff;
+  background: var(--c-surface);
   color: var(--c-primary-dark);
   box-shadow: var(--shadow);
   font: inherit;
@@ -592,7 +592,7 @@ html.js-ready .sorotan__controls {
 .anyflip-card {
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--c-surface);
   box-shadow: var(--shadow);
   overflow: hidden;
   transition: transform var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out);

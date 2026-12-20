@@ -1,36 +1,80 @@
 /* ==========================================================================
    chatbot.css — widget ASY-SYARIFF BOT
-   Butang terapung minimalis di bawah kanan, panel perbualan dan menu soalan.
+   Butang terapung padat (boleh diseret bebas) + panel perbualan modular.
    ========================================================================== */
 
+/* ---------- Butang terapung ---------- */
 .asyabot-launcher {
   position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: calc(env(safe-area-inset-right, 0px) + 0.75rem);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
   left: auto;
+  top: auto;
   z-index: 950;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.38rem 0.95rem 0.38rem 0.42rem;
-  border: 1px solid var(--c-border);
-  border-radius: 999px;
-  background: #ffffff;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--c-border-strong) 60%, transparent);
+  border-radius: 50%;
+  background: var(--c-surface-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
   color: var(--c-text);
-  box-shadow: 0 10px 28px rgba(8, 51, 31, 0.18);
+  box-shadow:
+    0 2px 4px rgba(10, 30, 20, 0.06),
+    0 14px 30px -12px color-mix(in srgb, var(--c-primary) 50%, transparent),
+    var(--elev-2),
+    var(--hi);
   cursor: pointer;
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease),
-    border-color 0.18s var(--ease);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    transform var(--t-hover) var(--ease-press),
+    border-color var(--t-hover) var(--ease),
+    box-shadow var(--t-hover) var(--ease);
 }
 
-.asyabot-launcher:hover {
-  transform: translateY(-2px);
-  border-color: var(--c-primary);
-  box-shadow: 0 14px 34px rgba(8, 51, 31, 0.24);
+/* Ditekan: belum cukup lama untuk masuk mod seret. */
+.asyabot-launcher.is-menekan {
+  transform: scale(0.955);
+  border-color: color-mix(in srgb, var(--c-primary) 55%, var(--c-border));
+  box-shadow:
+    0 1px 2px rgba(10, 30, 20, 0.08),
+    0 8px 18px -10px color-mix(in srgb, var(--c-primary) 48%, transparent),
+    var(--elev-1),
+    var(--hi);
+}
+
+/* Tekan & tahan selesai: mod seret aktif. */
+.asyabot-launcher.is-sedia-seret {
+  cursor: grab;
+  transform: scale(1.06);
+  border-color: color-mix(in srgb, var(--c-gold) 70%, var(--c-primary));
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--c-primary) 20%, transparent),
+    0 4px 8px rgba(10, 30, 20, 0.08),
+    0 18px 36px -12px color-mix(in srgb, var(--c-primary) 62%, transparent),
+    var(--elev-3),
+    var(--hi);
+}
+
+.asyabot-launcher.is-dragging {
+  cursor: grabbing;
+  transform: scale(1.06);
+  transition: none;
+  border-color: color-mix(in srgb, var(--c-primary) 65%, var(--c-border));
+}
+
+.asyabot-launcher:active {
+  transform: scale(var(--press-scale));
 }
 
 .asyabot-launcher:focus-visible {
-  outline: 3px solid rgba(19, 122, 74, 0.35);
+  outline: 3px solid color-mix(in srgb, var(--c-focus) 55%, transparent);
   outline-offset: 3px;
 }
 
@@ -39,77 +83,148 @@
 }
 
 .asyabot-launcher__logo {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  pointer-events: none;
+}
+
+.asyabot-launcher__status {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 1px solid var(--c-primary-soft);
-  overflow: hidden;
-  flex: none;
+  background: var(--c-primary-light);
+  box-shadow: 0 0 0 2px var(--c-surface), 0 1px 3px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
 }
 
-.asyabot-launcher__logo img {
-  width: 34px;
-  height: 34px;
-  display: block;
+.asyabot-launcher.is-offline .asyabot-launcher__status {
+  background: var(--c-gold);
 }
 
-.asyabot-launcher__text {
+.asyabot-launcher__tip {
+  --tip-tx: -50%;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.65rem);
   display: flex;
-  align-items: baseline;
-  gap: 0.28rem;
-  font-size: 0.76rem;
-  line-height: 1;
-  letter-spacing: 0.07em;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--c-footer-bg) 94%, transparent);
+  color: var(--c-on-dark);
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.5);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-align: left;
   white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(var(--tip-tx), 4px);
+  transition:
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-hover) var(--ease-out);
 }
 
-.asyabot-launcher__text strong {
+.asyabot-launcher__tip strong {
+  color: var(--c-on-dark);
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--c-nav-bg);
+  letter-spacing: 0.03em;
 }
 
-.asyabot-launcher__text span {
-  font-weight: 700;
-  color: var(--c-primary);
+.asyabot-launcher__tip span {
+  color: var(--c-footer-muted);
+  font-size: 0.6rem;
+}
+
+.asyabot-launcher[data-tip-x="kiri"] .asyabot-launcher__tip {
+  left: 0;
+  --tip-tx: 0%;
+}
+
+.asyabot-launcher[data-tip-x="kanan"] .asyabot-launcher__tip {
+  left: auto;
+  right: 0;
+  --tip-tx: 0%;
+}
+
+.asyabot-launcher[data-tip-y="bawah"] .asyabot-launcher__tip {
+  top: calc(100% + 0.65rem);
+  bottom: auto;
+  transform: translate(var(--tip-tx), -4px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .asyabot-launcher:not(.is-menekan):not(.is-sedia-seret):not(.is-dragging):hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: color-mix(in srgb, var(--c-primary) 55%, var(--c-border));
+    box-shadow:
+      0 4px 8px rgba(10, 30, 20, 0.08),
+      0 18px 36px -12px color-mix(in srgb, var(--c-primary) 62%, transparent),
+      var(--elev-3),
+      var(--hi);
+  }
+
+  .asyabot-launcher:hover:not(.is-dragging) .asyabot-launcher__tip,
+  .asyabot-launcher:focus-visible .asyabot-launcher__tip {
+    opacity: 1;
+    transform: translate(var(--tip-tx), 0);
+  }
+
+  .asyabot-launcher.is-dragging .asyabot-launcher__tip {
+    opacity: 0;
+  }
 }
 
 /* ---------- Panel ---------- */
 .asyabot {
   position: fixed;
-  inset: auto max(1rem, env(safe-area-inset-right)) 5.2rem auto;
+  inset: auto calc(env(safe-area-inset-right, 0px) + 1rem)
+    calc(env(safe-area-inset-bottom, 0px) + 5.25rem) auto;
   margin: 0;
-  width: min(400px, calc(100vw - 2rem));
-  height: min(620px, calc(100dvh - 7rem));
+  width: min(24.25rem, calc(100vw - 1.5rem));
+  height: min(35rem, calc(100dvh - 2.75rem));
   max-width: none;
   max-height: none;
   padding: 0;
-  border: 0;
-  border-radius: 20px;
+  border: 1px solid var(--c-border);
+  border-radius: 22px;
   overflow: hidden;
   background: var(--c-bg);
   color: var(--c-text);
-  box-shadow: 0 26px 70px rgba(6, 40, 26, 0.3);
+  box-shadow:
+    var(--elev-3),
+    0 28px 64px -24px color-mix(in srgb, var(--c-footer-bg) 65%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .asyabot[open] {
   display: flex;
   flex-direction: column;
-  animation: asyabot-masuk 0.2s var(--ease);
+  animation: asyabot-masuk var(--t-base) var(--ease-out);
+}
+
+.asyabot.is-dragging {
+  animation: none;
 }
 
 .asyabot::backdrop {
-  background: rgba(6, 40, 26, 0.28);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--c-scrim) 65%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 
 @keyframes asyabot-masuk {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(10px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -119,45 +234,70 @@
 
 /* ---------- Kepala ---------- */
 .asyabot__head {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.7rem 0.75rem 0.7rem 0.7rem;
-  background: var(--c-nav-bg);
-  color: var(--c-nav-ink);
-  border-bottom: 3px solid var(--c-gold);
+  gap: 0.65rem;
   flex: none;
+  padding: 0.9rem 0.7rem 0.75rem 0.75rem;
+  background:
+    radial-gradient(120% 160% at 100% 0%, rgba(255, 255, 255, 0.12), transparent 46%),
+    var(--c-chat-head);
+  color: var(--c-on-dark);
+  border-bottom: 1px solid color-mix(in srgb, var(--c-gold) 55%, transparent);
+}
+
+.asyabot__grip {
+  display: none;
+}
+
+@media (min-width: 521px) {
+  .asyabot__grip {
+    display: block;
+    position: absolute;
+    top: 0.4rem;
+    left: 50%;
+    width: 32px;
+    height: 3px;
+    margin-left: -16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.26);
+    pointer-events: none;
+  }
+
+  .asyabot__head {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .asyabot.is-dragging .asyabot__head {
+    cursor: grabbing;
+  }
 }
 
 .asyabot__logo {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #ffffff;
-  padding: 3px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   flex: none;
-}
-
-.asyabot__logo img {
-  width: 32px;
-  height: 32px;
-  display: block;
 }
 
 .asyabot__ident {
   display: flex;
   flex-direction: column;
-  gap: 0.18rem;
+  gap: 0.16rem;
   min-width: 0;
   flex: 1;
 }
 
 .asyabot__title {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: var(--font-head);
+  font-size: 0.84rem;
+  font-weight: 750;
+  letter-spacing: 0.055em;
+  color: var(--c-on-dark);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -166,65 +306,73 @@
 .asyabot__status {
   display: flex;
   align-items: center;
-  gap: 0.32rem;
-  font-size: 0.65rem;
-  color: var(--c-nav-muted);
+  gap: 0.35rem;
+  color: color-mix(in srgb, var(--c-on-dark) 68%, transparent);
+  font-size: 0.64rem;
+  letter-spacing: 0.01em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .asyabot__status-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #6ee7a0;
-  box-shadow: 0 0 0 3px rgba(110, 231, 160, 0.16);
+  background: var(--c-primary-light);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-primary-light) 22%, transparent);
   flex: none;
 }
 
 .asyabot__status.is-offline .asyabot__status-dot {
-  background: #f2b84b;
-  box-shadow: 0 0 0 3px rgba(242, 184, 75, 0.16);
+  background: var(--c-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-gold) 20%, transparent);
 }
 
-.asyabot__menu-toggle {
-  padding: 0.3rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--c-nav-ink);
-  font: inherit;
-  font-size: 0.68rem;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  flex: none;
-}
-
-.asyabot__menu-toggle:hover,
-.asyabot__menu-toggle:focus-visible {
-  background: rgba(255, 255, 255, 0.12);
-  outline: none;
-}
-
+.asyabot__menu-toggle,
 .asyabot__close {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 50%;
-  background: transparent;
-  color: var(--c-nav-ink);
-  font-size: 1.35rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--c-on-dark);
+  font: inherit;
   line-height: 1;
   cursor: pointer;
   flex: none;
+  transition:
+    background-color var(--t-hover) var(--ease),
+    border-color var(--t-hover) var(--ease),
+    transform var(--t-press) var(--ease-press);
 }
 
-.asyabot__close:hover,
-.asyabot__close:focus-visible {
+.asyabot__close {
+  font-size: 1.3rem;
+}
+
+.asyabot__menu-toggle[hidden] {
+  display: none;
+}
+
+.asyabot__menu-toggle:hover,
+.asyabot__close:hover {
   background: rgba(255, 255, 255, 0.14);
-  outline: none;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.asyabot__menu-toggle:active,
+.asyabot__close:active {
+  transform: scale(var(--press-scale));
+}
+
+.asyabot__menu-toggle:focus-visible,
+.asyabot__close:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 2px;
 }
 
 /* ---------- Log ---------- */
@@ -233,15 +381,21 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0.9rem 0.8rem;
-  background: #f7faf8;
+  padding: 1rem 0.85rem 0.9rem;
+  background:
+    radial-gradient(
+      120% 60% at 50% 0%,
+      color-mix(in srgb, var(--c-surface) 55%, transparent),
+      transparent 62%
+    ),
+    var(--c-bg-alt);
   scrollbar-width: thin;
-  scrollbar-color: var(--c-border) transparent;
+  scrollbar-color: var(--c-border-strong) transparent;
 }
 
 .asyabot-msg {
   display: flex;
-  margin-bottom: 0.62rem;
+  margin-bottom: 0.7rem;
 }
 
 .asyabot-msg:last-child {
@@ -258,24 +412,25 @@
 
 .asyabot-msg__bubble {
   max-width: 86%;
-  padding: 0.55rem 0.72rem;
-  border-radius: 14px;
+  padding: 0.62rem 0.8rem;
+  border-radius: 16px;
   font-size: 0.84rem;
-  line-height: 1.48;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .asyabot-msg--bot .asyabot-msg__bubble {
-  background: #ffffff;
+  background: var(--c-surface);
   border: 1px solid var(--c-border);
-  border-bottom-left-radius: 4px;
-  box-shadow: 0 1px 2px rgba(8, 51, 31, 0.04);
+  border-bottom-left-radius: 5px;
+  box-shadow: var(--elev-1);
 }
 
 .asyabot-msg--user .asyabot-msg__bubble {
   background: var(--c-primary);
-  color: #ffffff;
-  border-bottom-right-radius: 4px;
+  color: var(--c-on-primary);
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--c-primary) 75%, transparent);
 }
 
 .asyabot-msg__bubble p {
@@ -297,13 +452,13 @@
 }
 
 .asyabot-msg__bubble a {
-  color: var(--c-primary-dark);
+  color: var(--c-primary-ink);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .asyabot-msg--user .asyabot-msg__bubble a {
-  color: #ffffff;
+  color: var(--c-on-primary);
 }
 
 .asyabot-msg__bubble strong {
@@ -320,46 +475,48 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 0.2rem 0;
+  padding: 0.3rem 0;
 }
 
 .asyabot-typing span {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--c-text-soft);
-  animation: asyabot-taip 1.1s infinite ease-in-out;
+  background: var(--c-primary-ink);
+  opacity: 0.4;
+  animation: asyabot-taip var(--t-panel) var(--ease-in-out) infinite alternate;
 }
 
 .asyabot-typing span:nth-child(2) {
-  animation-delay: 0.15s;
+  animation-delay: -120ms;
 }
 
 .asyabot-typing span:nth-child(3) {
-  animation-delay: 0.3s;
+  animation-delay: -240ms;
 }
 
 @keyframes asyabot-taip {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.45;
+  from {
+    transform: translateY(1px);
+    opacity: 0.35;
   }
-  30% {
-    transform: translateY(-3px);
+  to {
+    transform: translateY(-2px);
     opacity: 1;
   }
 }
 
-/* ---------- Menu soalan ---------- */
+/* ---------- Menu soalan: jalur cadangan melintang ---------- */
 .asyabot__menu {
   flex: none;
-  max-height: 34%;
-  overflow-y: auto;
-  padding: 0.55rem 0.7rem 0.62rem;
-  border-top: 1px solid var(--c-border);
-  background: #ffffff;
+  padding: 0.6rem 0 0.55rem;
+  border-top: 1px solid var(--c-hairline);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--c-surface) 86%, transparent),
+      color-mix(in srgb, var(--c-surface) 68%, transparent)
+    );
 }
 
 .asyabot__menu[hidden] {
@@ -367,44 +524,90 @@
 }
 
 .asyabot__menu-title {
-  margin: 0 0 0.38rem;
-  font-size: 0.62rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.45rem;
+  padding: 0 0.85rem;
+  color: var(--c-text-faint);
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--c-text-soft);
+}
+
+.asyabot__menu-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--c-hairline), transparent);
 }
 
 .asyabot__menu-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.34rem;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.45rem;
+  padding: 0.1rem 0.85rem 0.3rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.85rem;
+  scrollbar-width: none;
+}
+
+.asyabot__menu-list::-webkit-scrollbar {
+  display: none;
 }
 
 .asyabot__menu-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.35rem;
-  min-height: 34px;
-  padding: 0.35rem 0.48rem;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem 0.45rem 0.9rem;
   border: 1px solid var(--c-border);
-  border-radius: 9px;
-  background: #ffffff;
+  border-radius: 999px;
+  background: var(--c-surface);
+  box-shadow: var(--elev-1);
   color: var(--c-text);
   font: inherit;
-  font-size: 0.71rem;
+  font-size: 0.74rem;
+  font-weight: 570;
   line-height: 1.25;
   text-align: left;
+  white-space: nowrap;
+  scroll-snap-align: start;
   cursor: pointer;
-  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+  transition:
+    border-color var(--t-hover) var(--ease),
+    background-color var(--t-hover) var(--ease),
+    color var(--t-hover) var(--ease),
+    box-shadow var(--t-hover) var(--ease),
+    transform var(--t-press) var(--ease-press);
 }
 
-.asyabot__menu-item:hover,
-.asyabot__menu-item:focus-visible {
-  border-color: var(--c-primary);
+.asyabot__menu-item:hover {
+  border-color: color-mix(in srgb, var(--c-primary) 45%, var(--c-border));
   background: var(--c-primary-soft);
-  outline: none;
+  box-shadow: var(--elev-2);
+  color: var(--c-primary-ink);
+}
+
+.asyabot__menu-item:focus-visible {
+  border-color: color-mix(in srgb, var(--c-primary) 55%, var(--c-border));
+  background: var(--c-primary-soft);
+  color: var(--c-primary-ink);
+  outline: 2px solid color-mix(in srgb, var(--c-focus) 55%, transparent);
+  outline-offset: 1px;
+}
+
+.asyabot__menu-item:active {
+  transform: scale(0.975);
 }
 
 .asyabot__menu-item:disabled {
@@ -417,72 +620,99 @@
 }
 
 .asyabot__menu-arrow {
-  color: var(--c-primary);
-  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c-primary) 10%, transparent);
+  color: var(--c-primary-ink);
+  font-size: 0.74rem;
+  line-height: 1;
   flex: none;
+  transition:
+    transform var(--t-hover) var(--ease-press),
+    background-color var(--t-hover) var(--ease);
+}
+
+.asyabot__menu-item:hover .asyabot__menu-arrow {
+  background: color-mix(in srgb, var(--c-primary) 18%, transparent);
+  transform: translateX(2px);
 }
 
 /* ---------- Borang ---------- */
 .asyabot__form {
   display: flex;
   align-items: flex-end;
-  gap: 0.42rem;
+  gap: 0.5rem;
   flex: none;
-  padding: 0.55rem 0.7rem;
-  border-top: 1px solid var(--c-border);
-  background: #ffffff;
+  padding: 0.65rem 0.8rem 0.6rem;
+  border-top: 1px solid var(--c-hairline);
+  background: var(--c-surface);
 }
 
 .asyabot__input {
   flex: 1;
   min-width: 0;
-  min-height: 40px;
+  min-height: 42px;
   max-height: 132px;
-  padding: 0.55rem 0.68rem;
+  padding: 0.62rem 0.75rem;
   border: 1px solid var(--c-border);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--c-bg-alt);
   color: var(--c-text);
   font: inherit;
   font-size: 0.84rem;
-  line-height: 1.4;
+  line-height: 1.42;
   resize: none;
   overflow-y: auto;
+  transition:
+    border-color var(--t-hover) var(--ease),
+    background-color var(--t-hover) var(--ease),
+    box-shadow var(--t-hover) var(--ease);
 }
 
 .asyabot__input:focus {
-  outline: 2px solid rgba(19, 122, 74, 0.28);
-  outline-offset: 1px;
-  border-color: var(--c-primary);
-  background: #ffffff;
+  outline: none;
+  border-color: color-mix(in srgb, var(--c-primary) 65%, var(--c-border));
+  background: var(--c-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-primary) 18%, transparent);
 }
 
 .asyabot__input::placeholder {
-  color: var(--c-text-soft);
+  color: var(--c-text-faint);
 }
 
 .asyabot__send {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: var(--c-primary);
-  color: #ffffff;
+  color: var(--c-on-primary);
   cursor: pointer;
   flex: none;
-  transition: background 0.15s var(--ease), transform 0.15s var(--ease);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--c-primary) 80%, transparent);
+  transition:
+    background-color var(--t-hover) var(--ease),
+    transform var(--t-press) var(--ease-press),
+    box-shadow var(--t-hover) var(--ease);
 }
 
 .asyabot__send:hover {
-  background: var(--c-primary-dark);
+  background: var(--c-primary-hover);
   transform: translateY(-1px);
 }
 
+.asyabot__send:active {
+  transform: scale(var(--press-scale));
+}
+
 .asyabot__send:focus-visible {
-  outline: 3px solid rgba(19, 122, 74, 0.3);
+  outline: 3px solid color-mix(in srgb, var(--c-focus) 50%, transparent);
   outline-offset: 2px;
 }
 
@@ -500,34 +730,54 @@
   justify-content: space-between;
   gap: 0.25rem 0.6rem;
   margin: 0;
-  padding: 0.38rem 0.8rem calc(0.48rem + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--c-border);
-  background: #ffffff;
-  color: var(--c-text-soft);
+  padding: 0.42rem 0.85rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--c-hairline);
+  background: var(--c-surface);
+  color: var(--c-text-faint);
   font-size: 0.62rem;
-  line-height: 1.4;
+  line-height: 1.42;
   flex: none;
 }
 
 .asyabot__note-links {
   display: inline-flex;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .asyabot__note-links a {
-  color: var(--c-primary-dark);
-  font-weight: 600;
+  color: var(--c-primary-ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.asyabot__note-links a:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 /* ---------- Telefon ---------- */
 @media (max-width: 520px) {
+  .asyabot-launcher {
+    width: 52px;
+    height: 52px;
+  }
+
+  .asyabot-launcher__logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .asyabot-launcher__status {
+    top: 5px;
+    right: 5px;
+  }
+
   .asyabot {
     inset: 0;
     width: 100%;
     height: 100dvh;
-    max-height: none;
+    border: 0;
     border-radius: 0;
   }
 
@@ -536,29 +786,49 @@
   }
 
   .asyabot__head {
-    padding-top: calc(0.7rem + env(safe-area-inset-top));
+    padding-top: calc(0.8rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0.7rem;
+  }
+
+  .asyabot__logo {
+    width: 38px;
+    height: 38px;
   }
 
   .asyabot__menu {
-    max-height: 32%;
+    padding: 0.55rem 0 0.45rem;
   }
 
-  .asyabot-launcher__text {
-    font-size: 0.72rem;
-  }
-}
-
-@media (max-width: 340px) {
-  .asyabot__menu-list {
-    grid-template-columns: 1fr;
+  .asyabot__menu-title {
+    margin-bottom: 0.35rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .asyabot-launcher,
+  .asyabot-launcher__tip,
+  .asyabot__menu-toggle,
+  .asyabot__close,
   .asyabot__menu-item,
+  .asyabot__menu-arrow,
+  .asyabot__input,
   .asyabot__send {
     transition: none;
+  }
+
+  .asyabot-launcher:hover,
+  .asyabot-launcher:active,
+  .asyabot-launcher.is-menekan,
+  .asyabot-launcher.is-sedia-seret,
+  .asyabot-launcher.is-dragging,
+  .asyabot__menu-toggle:active,
+  .asyabot__close:active,
+  .asyabot__menu-item:active,
+  .asyabot__menu-item:hover .asyabot__menu-arrow,
+  .asyabot__menu-arrow,
+  .asyabot__send:hover,
+  .asyabot__send:active {
+    transform: none;
   }
 
   .asyabot[open] {
@@ -568,6 +838,7 @@
   .asyabot-typing span {
     animation: none;
     opacity: 0.7;
+    transform: none;
   }
 
   .asyabot__log {

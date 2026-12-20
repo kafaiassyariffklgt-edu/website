@@ -10,6 +10,7 @@
 
 import { mountHeaderFooter } from './modules/components.js';
 import { initNav } from './modules/nav.js';
+import { initInstrumenBar } from './modules/instrumen-bar.js';
 import { initKepimpinan } from './modules/kepimpinan.js';
 import { initBerita } from './modules/berita.js';
 import { initAktiviti, initProgramSeterusnya } from './modules/aktiviti.js';
@@ -21,10 +22,13 @@ import { initTicker } from './modules/ticker.js';
 import { initSorotan } from './modules/sorotan.js';
 import { initMasaSolatUI } from './modules/masa-solat-ui.js';
 import { initSesiSekolah } from './modules/sesi-sekolah.js';
+import { initProgramCountdown } from './modules/program-countdown.js';
+import { initTakwim } from './modules/takwim.js';
 import { initTetapan } from './modules/tetapan.js';
 import { initChatbot } from './modules/chatbot/index.js';
 import { initDataBind } from './modules/data-bind.js';
 import { initGaleri } from './modules/galeri.js';
+import { initStage } from './modules/stage.js';
 
 document.documentElement.classList.add('js-ready');
 
@@ -53,8 +57,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   await jalankan('header-footer', mountHeaderFooter);
   await jalankan('nav', initNav);
+  await jalankan('bar-instrumen', initInstrumenBar);
   await jalankan('masa-solat', initMasaSolatUI);
   await jalankan('sesi-sekolah', initSesiSekolah);
+  await jalankan('program-seterusnya', initProgramCountdown);
   await jalankan('carian', initSearch);
   await jalankan('borang', initForms);
   await jalankan('butang-peta', initMapButtons);
@@ -62,9 +68,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   await jalankan('sorotan', initSorotan);
   await jalankan('chatbot', initChatbot);
 
+  await jikaWujud('[data-stage]', 'pentas-3d', initStage);
   await jikaWujud('#kepimpinan-grid', 'kepimpinan', initKepimpinan);
   await jikaWujud('#berita-list', 'berita', initBerita);
   await jikaWujud('#aktiviti-list', 'aktiviti', initAktiviti);
   await jikaWujud('#program-seterusnya-list', 'program-seterusnya', initProgramSeterusnya);
+  await jikaWujud('[data-takwim]', 'takwim', initTakwim);
   await jikaWujud('#bookshelf', 'perpustakaan', initLibrary);
 });

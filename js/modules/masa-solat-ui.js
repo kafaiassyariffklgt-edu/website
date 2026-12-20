@@ -75,29 +75,6 @@ function renderHijrah(hijrah) {
   }
 }
 
-function setButiranTerbuka(host, terbuka) {
-  const button = host.querySelector('[data-prayer-toggle]');
-  const details = host.querySelector('[data-prayer-details]');
-  const label = host.querySelector('[data-prayer-toggle-label]');
-  if (!button || !details) return;
-  button.setAttribute('aria-expanded', String(terbuka));
-  details.hidden = !terbuka;
-  host.classList.toggle('is-open', terbuka);
-  if (label) label.textContent = terbuka ? 'Tutup' : 'Lihat semua';
-  const tindakan = terbuka ? 'Tutup senarai waktu solat.' : 'Buka senarai waktu solat.';
-  button.setAttribute('aria-label', `${tindakan} ${host.dataset.nextAria || ''}`.trim());
-}
-
-function tutupSesi(host) {
-  const sesi = host.querySelector('[data-sessionbar]');
-  if (!sesi) return;
-  const butang = sesi.querySelector('[data-session-toggle]');
-  const butiran = host.querySelector('[data-session-details]');
-  if (butang) butang.setAttribute('aria-expanded', 'false');
-  if (butiran) butiran.hidden = true;
-  sesi.classList.remove('is-open');
-}
-
 function kosongkanWaktu(host) {
   for (const elem of host.querySelectorAll('[data-prayer-time]')) {
     elem.textContent = '—';
@@ -127,11 +104,25 @@ function renderWaktu12Jam(elem, nilai) {
 function renderRingkasanSolat(host, nama, waktu = '') {
   const name = host.querySelector('[data-prayer-next-name]');
   const azan = host.querySelector('[data-prayer-next-azan]');
-  if (name) name.textContent = nama;
+  if (name) {
+    name.textContent = nama;
+    name.classList.toggle('is-mesej', !waktu);
+  }
   if (azan) {
     azan.hidden = !waktu;
     azan.textContent = waktu ? `(${waktu})` : '';
   }
+}
+
+function ringkasTempoh(jumlahSaat) {
+  const jam = Math.floor(jumlahSaat / 3600);
+  const minit = Math.floor((jumlahSaat % 3600) / 60);
+  const saat = jumlahSaat % 60;
+  const bahagian = [];
+  if (jam > 0) bahagian.push(`${jam}j`);
+  if (jam > 0 || minit > 0) bahagian.push(`${minit}m`);
+  bahagian.push(`${saat}s`);
+  return bahagian.join(' ');
 }
 
 function renderCountdown(host, sekarang = new Date()) {
@@ -153,20 +144,12 @@ function renderCountdown(host, sekarang = new Date()) {
   }
 
   const jumlahSaat = Math.floor(bakiMs / 1000);
-  const jam = Math.floor(jumlahSaat / 3600);
-  const minit = Math.floor((jumlahSaat % 3600) / 60);
-  const saat = jumlahSaat % 60;
-  const bahagian = [];
-  if (jam > 0) bahagian.push(`${jam} jam`);
-  if (jam > 0 || minit > 0) bahagian.push(`${minit} minit`);
-  bahagian.push(`${saat} saat`);
   label.textContent = 'lagi';
-  value.textContent = bahagian.join(' ');
+  value.textContent = ringkasTempoh(jumlahSaat);
 }
 
 function renderSolatSeterusnya(host, waktu, masa, solatEsok = null) {
   const output = host.querySelector('[data-prayer-next]');
-  const button = host.querySelector('[data-prayer-toggle]');
   for (const item of host.querySelectorAll('[data-prayer-item]')) {
     item.classList.remove('is-next');
     item.removeAttribute('aria-current');
@@ -190,12 +173,7 @@ function renderSolatSeterusnya(host, waktu, masa, solatEsok = null) {
   if (!seterusnya || seterusnya.selesai) {
     renderRingkasanSolat(host, 'Semua waktu solat hari ini telah selesai');
     delete host.dataset.prayerTarget;
-    host.dataset.nextAria = 'Semua waktu solat hari ini telah selesai.';
     renderCountdown(host);
-    if (button) {
-      const terbuka = button.getAttribute('aria-expanded') === 'true';
-      setButiranTerbuka(host, terbuka);
-    }
     return;
   }
 
@@ -203,17 +181,12 @@ function renderSolatSeterusnya(host, waktu, masa, solatEsok = null) {
   const waktuLabel = formatMasa12Jam(seterusnya.waktu);
   renderRingkasanSolat(host, nama, waktuLabel);
   host.dataset.prayerTarget = `${tarikhSasaran}T${seterusnya.waktu}:00+08:00`;
-  host.dataset.nextAria = `Solat ${nama} pada ${waktuLabel}.`;
   renderCountdown(host);
 
   if (!esok) {
     const item = host.querySelector(`[data-prayer-item="${seterusnya.id}"]`);
     item?.classList.add('is-next');
     item?.setAttribute('aria-current', 'time');
-  }
-  if (button) {
-    const terbuka = button.getAttribute('aria-expanded') === 'true';
-    setButiranTerbuka(host, terbuka);
   }
 }
 
@@ -249,14 +222,12 @@ function renderData(host, data, masaSemasa, solatEsok = null) {
     kosongkanWaktu(host);
     renderRingkasanSolat(host, 'Waktu solat tidak tersedia');
     delete host.dataset.prayerTarget;
-    host.dataset.nextAria = 'Waktu solat tidak tersedia.';
     renderCountdown(host);
     if (source) source.textContent = 'Tidak tersedia';
     if (status) {
       status.hidden = false;
       status.textContent = 'Data tidak dapat dimuatkan. Semak sambungan dan cuba semula.';
     }
-    setButiranTerbuka(host, true);
     if (solat.ralat?.length) console.error('Waktu solat:', solat.ralat.join(' | '));
     return;
   }
@@ -281,7 +252,6 @@ export function initMasaSolatUI() {
   const host = document.querySelector('[data-prayerbar]');
   if (!host) return () => {};
 
-  const toggle = host.querySelector('[data-prayer-toggle]');
   const refresh = host.querySelector('[data-prayer-refresh]');
   let dataSemasa = null;
   let solatEsok = null;
@@ -338,7 +308,10 @@ export function initMasaSolatUI() {
     if (!dataSemasa) {
       renderRingkasanSolat(host, 'Memuatkan waktu solat…');
     }
-    if (refresh) refresh.disabled = true;
+    if (refresh) {
+      refresh.disabled = true;
+      refresh.textContent = 'Menyemak…';
+    }
 
     permintaan = (async () => {
       try {
@@ -357,18 +330,20 @@ export function initMasaSolatUI() {
       } catch (error) {
         host.dataset.state = 'error';
         const status = host.querySelector('[data-prayer-status]');
+        kosongkanWaktu(host);
         renderRingkasanSolat(host, 'Waktu solat tidak tersedia');
         delete host.dataset.prayerTarget;
-        host.dataset.nextAria = 'Waktu solat tidak tersedia.';
         renderCountdown(host);
         if (status) {
           status.hidden = false;
           status.textContent = 'Modul masa dan waktu solat gagal dimulakan.';
         }
-        setButiranTerbuka(host, true);
         console.error('Modul masa/solat:', error);
       } finally {
-        if (refresh) refresh.disabled = false;
+        if (refresh) {
+          refresh.disabled = false;
+          refresh.textContent = 'Semak semula';
+        }
         host.setAttribute('aria-busy', 'false');
         permintaan = null;
       }
@@ -377,11 +352,6 @@ export function initMasaSolatUI() {
     return permintaan;
   }
 
-  toggle?.addEventListener('click', () => {
-    const buka = toggle.getAttribute('aria-expanded') !== 'true';
-    if (buka) tutupSesi(host);
-    setButiranTerbuka(host, buka);
-  });
   refresh?.addEventListener('click', () => void muatData(true));
 
   const semakApabilaAktif = () => {

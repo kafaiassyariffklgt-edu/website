@@ -231,7 +231,7 @@ node --input-type=module --check < js/main.js
   statistik agregat, program dan nama guru/AJK yang disahkan.
 - **Tiada data peringkat murid**: nama, nombor kad pengenalan, markah, kehadiran, rekod
   disiplin atau komunikasi tidak disimpan dalam folder awam.
-- Nama Guru Besar, JPK, guru dan guru ganti diambil daripada papan pergerakan guru serta
+- Nama Guru Besar, GPK, guru dan guru ganti diambil daripada papan pergerakan guru serta
   rekod sekolah. Status kehadiran, cuti dan maklumat peribadi guru tidak disiarkan. Senarai
   AJK 2012–2014 ialah rekod sejarah daripada blog Masjid As-Syarif dan bukan struktur semasa.
 - Tarikh penubuhan “sekitar 2000” dan bangunan sendiri “2007” masih memerlukan pengesahan
@@ -254,6 +254,8 @@ Skrip `push.js` / `push.bat` dan fail `.env` dikekalkan untuk aliran kerja sedia
 - Profil sekolah SIMPENI (kod JAKIM `BYT1005`) dan rekod sekolah.
 - `laman-kafa/data`: kurikulum, program dan profil awam.
 - Blog Masjid As-Syarif untuk rekod sejarah AJK 2012–2014.
-- e-Solat JAKIM (zon `SGR03`) untuk waktu solat.
+- e-Solat JAKIM (zon `SGR03`) untuk waktu solat langsung; Takwim Waktu Solat Negeri
+  Selangor 2027/1448–1449H (Jabatan Mufti Negeri Selangor, Daerah Kuala Langat) untuk
+  rujukan serta fallback 2027.
 
 Tiada kandungan, aset atau data PERKIM digunakan dalam laman ini.

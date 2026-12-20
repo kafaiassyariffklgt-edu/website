@@ -5,16 +5,37 @@
  * pelayar dan oleh itu mestilah selamat untuk diterbitkan di GitHub Pages.
  */
 
-export const MODUL_VERSION = '1.2.0';
+export const MODUL_VERSION = '1.3.0';
 export const ZON_MASA_MALAYSIA = 'Asia/Kuala_Lumpur';
 export const ZON_ESOLAT_KUALA_LANGAT = 'SGR03';
 
 const FALLBACK_URL = new URL('./data/waktu-solat-fallback.json', import.meta.url).href;
+const FALLBACK_URL_2027 = new URL('./data/waktu-solat-fallback-2027.json', import.meta.url).href;
+
+/** Peta fail fallback setempat mengikut tahun takwim Masihi. */
+export const FALLBACK_URLS = Object.freeze({
+  2026: FALLBACK_URL,
+  2027: FALLBACK_URL_2027,
+});
+
+/**
+ * Pilih URL fallback bagi tahun tarikh yang diminta.
+ * Peta tahun diutamakan; `fallbackUrl` berfungsi sebagai override lama.
+ */
+export function urlFallbackTahun(
+  tahun,
+  { fallbackUrls = FALLBACK_URLS, fallbackUrl = null } = {}
+) {
+  const kunci = String(tahun ?? '');
+  if (fallbackUrls && Object.hasOwn(fallbackUrls, kunci)) return fallbackUrls[kunci];
+  return fallbackUrl || null;
+}
 
 export const DEFAULT_CONFIG = Object.freeze({
   locale: 'ms-MY',
   zonMasa: ZON_MASA_MALAYSIA,
   fallbackUrl: FALLBACK_URL,
+  fallbackUrls: FALLBACK_URLS,
   eSolat: Object.freeze({
     endpoint: 'https://www.e-solat.gov.my/index.php',
     zon: ZON_ESOLAT_KUALA_LANGAT,
@@ -52,9 +73,20 @@ export function binaKonfigurasi(pilihan = {}) {
   nomborBukanNegatif(eSolat.percubaanSemula, 'percubaanSemula');
   nomborBukanNegatif(eSolat.cacheMs, 'cacheMs');
 
+  const fallbackUrl =
+    pilihan.fallbackUrl !== undefined ? pilihan.fallbackUrl : DEFAULT_CONFIG.fallbackUrl;
+  let fallbackUrls = DEFAULT_CONFIG.fallbackUrls;
+  if (pilihan.fallbackUrls !== undefined) {
+    fallbackUrls = Object.freeze({ ...(pilihan.fallbackUrls || {}) });
+  } else if (pilihan.fallbackUrl !== undefined) {
+    fallbackUrls = Object.freeze({});
+  }
+
   const config = {
     ...DEFAULT_CONFIG,
     ...pilihan,
+    fallbackUrl,
+    fallbackUrls,
     eSolat: Object.freeze(eSolat),
   };
 

@@ -20,11 +20,13 @@ from __future__ import annotations
 import json
 import re
 import sys
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
+PROGRAM_DIR = ROOT / "program"
 PUBLIC_PAGES = [ROOT / "index.html"] + sorted((ROOT / "pages").glob("*.html"))
 INTERNAL_PAGES = sorted((ROOT / "dev").glob("*.html"))
 ALL_PAGES = PUBLIC_PAGES + INTERNAL_PAGES
@@ -224,6 +226,7 @@ def check_json() -> None:
     global checked_json
     json_files = sorted((ROOT / "data").glob("*.json"))
     json_files += sorted((ROOT / "web-api-module").rglob("*.json"))
+    json_files += sorted(PROGRAM_DIR.rglob("*.json")) if PROGRAM_DIR.exists() else []
     parsed: dict[Path, object] = {}
 
     for path in json_files:
@@ -260,6 +263,207 @@ def check_json() -> None:
             if not target.exists():
                 errors.append(f"data/sitemap.json: url tidak wujud: {url}")
 
+    check_programs(parsed)
+
+
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+PROGRAM_SEMASA_STATUS = {"belum_mula", "aktif", "selesai"}
+PROGRAM_SLOT_STATUS = {"dijadualkan", "semasa", "selesai", "ditunda"}
+PROGRAM_LAPORAN_STATUS = {"belum", "draf", "disahkan"}
+PROGRAM_FIELDS = (
+    ("tajuk", "tajuk"),
+    ("kategori", "kategori"),
+    ("ringkas", "ringkas"),
+    ("masa", "masa"),
+    ("lokasi", "lokasi"),
+    ("tarikh_mula", "tarikh"),
+    ("tarikh_tamat", "tarikh_tamat"),
+)
+
+
+def valid_iso_date(value: object) -> bool:
+    if not isinstance(value, str) or not ISO_DATE_RE.fullmatch(value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def check_program_image(source: str, image: object) -> None:
+    if not isinstance(image, dict):
+        errors.append(f"{source}: gambar mesti objek {{src, alt}}")
+        return
+    alt = image.get("alt")
+    if not isinstance(alt, str) or not alt.strip():
+        errors.append(f"{source}: gambar tanpa alt: {image.get('src')!r}")
+    src = image.get("src")
+    if not isinstance(src, str) or not src.strip():
+        errors.append(f"{source}: gambar tanpa src")
+        return
+    value = src.strip()
+    if value.startswith(("http://", "https://", "//")):
+        return
+    laluan = value.replace("\\", "/")
+    if laluan.startswith("/") or ".." in laluan.split("/") or re.match(r"^[a-z][a-z0-9+.-]*:", laluan, re.I):
+        errors.append(f"{source}: laluan gambar mesti relatif kepada akar laman: {value}")
+        return
+    if not (ROOT / laluan).resolve().exists():
+        errors.append(f"{source}: gambar tidak wujud: {value}")
+
+
+def check_programs(parsed: dict[Path, object]) -> None:
+    """Sahkan folder program/** dan kongruensinya dengan data/aktiviti.json."""
+    if not PROGRAM_DIR.exists():
+        return
+
+    templat = PROGRAM_DIR / "_templat"
+    if templat.is_dir():
+        for name in ("program.json", "semasa.json", "laporan.json"):
+            if not (templat / name).exists():
+                errors.append(f"program/_templat/{name}: templat tidak wujud")
+
+    aktiviti = parsed.get(ROOT / "data" / "aktiviti.json")
+    entries = [e for e in aktiviti if isinstance(e, dict)] if isinstance(aktiviti, list) else []
+    by_slug = {e["slug"]: e for e in entries if isinstance(e.get("slug"), str) and e["slug"]}
+
+    for slug, entry in by_slug.items():
+        folder = entry.get("folder")
+        if folder is None:
+            continue
+        if not isinstance(folder, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", folder):
+            errors.append(f"data/aktiviti.json: medan folder tidak sah bagi '{slug}': {folder!r}")
+            continue
+        if not (PROGRAM_DIR / folder / "program.json").exists():
+            errors.append(f"data/aktiviti.json: folder program/{folder} tiada program.json")
+        if folder != slug:
+            errors.append(f"data/aktiviti.json: folder '{folder}' mesti sama dengan slug '{slug}'")
+
+    for folder in sorted(p for p in PROGRAM_DIR.iterdir() if p.is_dir()):
+        if folder.name.startswith(("_", ".")):
+            continue
+        slug = folder.name
+        base = f"program/{slug}"
+        files: dict[str, dict] = {}
+        for name in ("program.json", "semasa.json", "laporan.json"):
+            path = folder / name
+            if not path.exists():
+                errors.append(f"{base}/{name}: fail tidak wujud")
+                continue
+            data = parsed.get(path)
+            if isinstance(data, dict):
+                files[name] = data
+            elif path in parsed:
+                errors.append(f"{base}/{name}: kandungan mesti objek JSON")
+
+        if slug not in by_slug:
+            errors.append(f"{base}: tiada entri sepadan dalam data/aktiviti.json (slug: {slug})")
+
+        program = files.get("program.json")
+        if program is not None:
+            if program.get("slug") != slug:
+                errors.append(f"{base}/program.json: slug mesti '{slug}'")
+            for field in ("tajuk", "ringkas", "kategori", "tarikh_mula"):
+                if not isinstance(program.get(field), str) or not program.get(field, "").strip():
+                    errors.append(f"{base}/program.json: medan '{field}' wajib diisi")
+            for field in ("tarikh_mula", "tarikh_tamat", "dikemaskini"):
+                value = program.get(field)
+                if value not in (None, "") and not valid_iso_date(value):
+                    errors.append(f"{base}/program.json: '{field}' mesti tarikh YYYY-MM-DD yang sah: {value!r}")
+            mula = program.get("tarikh_mula")
+            tamat = program.get("tarikh_tamat")
+            if valid_iso_date(mula) and tamat not in (None, ""):
+                if not valid_iso_date(tamat) or tamat < mula:
+                    errors.append(f"{base}/program.json: tarikh_tamat mesti sama atau selepas tarikh_mula")
+            gambar = program.get("gambar")
+            if gambar is not None:
+                if not isinstance(gambar, list):
+                    errors.append(f"{base}/program.json: 'gambar' mesti senarai")
+                else:
+                    for img in gambar:
+                        check_program_image(f"{base}/program.json", img)
+            tentatif = program.get("tentatif")
+            if tentatif is not None:
+                if not isinstance(tentatif, list):
+                    errors.append(f"{base}/program.json: 'tentatif' mesti senarai")
+                else:
+                    for day in tentatif:
+                        if not isinstance(day, dict) or not isinstance(day.get("item"), list):
+                            errors.append(f"{base}/program.json: setiap hari tentatif mesti ada senarai 'item'")
+            entry = by_slug.get(slug)
+            if entry is not None:
+                for pfield, efield in PROGRAM_FIELDS:
+                    pv = program.get(pfield)
+                    ev = entry.get(efield)
+                    if isinstance(pv, str) and pv.strip() and isinstance(ev, str) and pv.strip() != ev.strip():
+                        errors.append(
+                            f"{base}/program.json: '{pfield}' tidak sepadan dengan data/aktiviti.json '{efield}'"
+                        )
+                if entry.get("folder") != slug:
+                    errors.append(f"data/aktiviti.json: entri '{slug}' mesti mempunyai folder '{slug}'")
+
+        semasa = files.get("semasa.json")
+        if semasa is not None:
+            if "status" in semasa and semasa["status"] not in PROGRAM_SEMASA_STATUS:
+                errors.append(f"{base}/semasa.json: status tidak sah: {semasa['status']!r}")
+            if semasa.get("dikemaskini") not in (None, "") and not valid_iso_date(semasa.get("dikemaskini")):
+                errors.append(f"{base}/semasa.json: 'dikemaskini' mesti tarikh YYYY-MM-DD yang sah")
+            kemas_kini = semasa.get("kemas_kini")
+            if kemas_kini is not None:
+                if not isinstance(kemas_kini, list):
+                    errors.append(f"{base}/semasa.json: 'kemas_kini' mesti senarai")
+                else:
+                    for update in kemas_kini:
+                        if not isinstance(update, dict) or not isinstance(update.get("tajuk"), str) or not update["tajuk"].strip():
+                            errors.append(f"{base}/semasa.json: setiap kemas_kini mesti ada 'tajuk'")
+            slot = semasa.get("slot")
+            if slot is not None:
+                if not isinstance(slot, list):
+                    errors.append(f"{base}/semasa.json: 'slot' mesti senarai")
+                else:
+                    for item in slot:
+                        if not isinstance(item, dict) or not isinstance(item.get("no"), int):
+                            errors.append(f"{base}/semasa.json: setiap slot mesti ada nombor 'no'")
+                            continue
+                        if item.get("status") not in PROGRAM_SLOT_STATUS:
+                            errors.append(
+                                f"{base}/semasa.json: status slot {item.get('no')} tidak sah: {item.get('status')!r}"
+                            )
+
+        laporan = files.get("laporan.json")
+        if laporan is not None:
+            if laporan.get("status") not in PROGRAM_LAPORAN_STATUS:
+                errors.append(f"{base}/laporan.json: status tidak sah: {laporan.get('status')!r}")
+            if laporan.get("dikemaskini") not in (None, "") and not valid_iso_date(laporan.get("dikemaskini")):
+                errors.append(f"{base}/laporan.json: 'dikemaskini' mesti tarikh YYYY-MM-DD yang sah")
+            for key in ("laporan", "dokumentasi", "rumusan"):
+                if key in laporan and not isinstance(laporan[key], dict):
+                    errors.append(f"{base}/laporan.json: '{key}' mesti objek")
+            for key in ("kelebihan", "penambahbaikan", "tindakan_susulan"):
+                if key in laporan and not isinstance(laporan[key], list):
+                    errors.append(f"{base}/laporan.json: '{key}' mesti senarai")
+            lap = laporan.get("laporan") if isinstance(laporan.get("laporan"), dict) else {}
+            for key in ("metrik", "hasil", "dapatan"):
+                if key in lap and not isinstance(lap[key], list):
+                    errors.append(f"{base}/laporan.json: laporan.{key} mesti senarai")
+                if key == "metrik" and isinstance(lap.get(key), list):
+                    for metric in lap[key]:
+                        if not isinstance(metric, dict):
+                            errors.append(f"{base}/laporan.json: metrik mesti objek {{label, nilai}}")
+            dok = laporan.get("dokumentasi") if isinstance(laporan.get("dokumentasi"), dict) else {}
+            if "gambar" in dok:
+                if not isinstance(dok["gambar"], list):
+                    errors.append(f"{base}/laporan.json: dokumentasi.gambar mesti senarai")
+                else:
+                    for img in dok["gambar"]:
+                        check_program_image(f"{base}/laporan.json", img)
+            rum = laporan.get("rumusan") if isinstance(laporan.get("rumusan"), dict) else {}
+            if "perenggan" in rum and not isinstance(rum["perenggan"], list):
+                errors.append(f"{base}/laporan.json: rumusan.perenggan mesti senarai")
+            if "petikan" in rum and not isinstance(rum["petikan"], dict):
+                errors.append(f"{base}/laporan.json: rumusan.petikan mesti objek")
+
 
 PRIVATE_REF_RE = re.compile(r"kafa[-_]db", re.IGNORECASE)
 IC_RE = re.compile(r"\b\d{6}-\d{2}-\d{4}\b")
@@ -274,6 +478,8 @@ def scan_public_text() -> None:
     files += PUBLIC_PAGES
     files += INTERNAL_PAGES
     files += sorted((ROOT / "data").glob("*.json"))
+    files += sorted((ROOT / "program").rglob("*.json"))
+    files += sorted((ROOT / "program").rglob("*.md"))
     files += [p for p in sorted((ROOT / "js").rglob("*.js")) if "vendor" not in p.parts]
     files += sorted((ROOT / "dev").glob("*.js"))
     files += sorted((ROOT / "css").rglob("*.css"))
