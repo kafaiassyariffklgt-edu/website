@@ -339,6 +339,8 @@ def check_programs(parsed: dict[Path, object]) -> None:
             errors.append(f"data/aktiviti.json: folder program/{folder} tiada program.json")
         if folder != slug:
             errors.append(f"data/aktiviti.json: folder '{folder}' mesti sama dengan slug '{slug}'")
+        if entry.get("anyflipQr") is not None:
+            check_program_image(f"data/aktiviti.json ({slug})", entry["anyflipQr"])
 
     for folder in sorted(p for p in PROGRAM_DIR.iterdir() if p.is_dir()):
         if folder.name.startswith(("_", ".")):

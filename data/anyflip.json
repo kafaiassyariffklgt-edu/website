@@ -9,7 +9,18 @@
       "date": "2026-11-17",
       "tags": ["PSRA", "Darjah 6", "Majlis Rasmi"],
       "featured": true,
-      "showInSlider": true
+      "showInSlider": false
+    },
+    {
+      "id": "apresiasi-2026",
+      "title": "Buku Program Apresiasi Kecemerlangan 2026",
+      "subtitle": "Majlis Hari Anugerah Kecemerlangan dan Graduasi 2026",
+      "anyflipUrl": "https://anyflip.com/tcxuc/movo/",
+      "coverImage": "assets/img/program/hkm-2026/sampul-buku-program-apresiasi-2026.webp",
+      "date": "2026-12-02",
+      "tags": ["Buku Program", "Apresiasi", "Graduasi"],
+      "featured": true,
+      "showInSlider": false
     }
   ]
 }

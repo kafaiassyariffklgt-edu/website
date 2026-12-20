@@ -151,6 +151,13 @@
     "laporan": "pages/program.html?slug=hkm-2026",
     "ringkas": "Program HKM mengikut kalendar sekolah.",
     "caption": "Program HKM. Butiran penuh belum disahkan dalam data awam.",
+    "anyflipUrl": "https://anyflip.com/tcxuc/movo/",
+    "anyflipKapsyen": "Buku Program Majlis Apresiasi Kecemerlangan 2026 (42 halaman) dalam pembaca AnyFlip.",
+    "anyflipQr": {
+      "src": "assets/img/program/hkm-2026/qr-buku-program-apresiasi-2026.jpeg",
+      "alt": "Kod QR Buku Program Majlis Apresiasi Kecemerlangan 2026 - KAFAI As-Syariff Telok Datok.",
+      "kapsyen": "Imbas kod QR untuk membuka Buku Program Majlis Apresiasi Kecemerlangan 2026 di AnyFlip."
+    },
     "gambar": [
       {
         "src": "assets/img/sorotan/hkm-2026.svg",

@@ -243,6 +243,7 @@ function binaModel(item, folder) {
     gambar: gambarItem,
     anyflipUrl: item.anyflipUrl || '',
     anyflipKapsyen: item.anyflipKapsyen || '',
+    anyflipQr: item.anyflipQr && typeof item.anyflipQr === 'object' && typeof item.anyflipQr.src === 'string' && typeof item.anyflipQr.alt === 'string' ? item.anyflipQr : null,
     semasa: folder?.semasa || null,
     laporan: folder?.laporan || null,
     dikemaskini: p.dikemaskini || '',
@@ -555,12 +556,23 @@ function detailGallery(gambar) {
 function anyflipButton(model) {
   if (!model.anyflipUrl) return '';
   const kapsyen = model.anyflipKapsyen || 'Buku program dalam pembaca AnyFlip.';
-  return `<div class="activity-detail__anyflip">
-    <a class="btn btn--gold btn--icon" href="${esc(model.anyflipUrl)}" target="_blank" rel="noopener noreferrer">
-      <span aria-hidden="true">📖</span>
-      <span>Buka Buku AnyFlip</span>
-    </a>
-    <p class="activity-detail__anyflip-hint">${esc(kapsyen)}</p>
+  const qr = model.anyflipQr;
+  const qrUrl = qr && typeof qr.src === 'string' ? localImageUrl(qr.src) : '';
+  const qrHtml = qrUrl
+    ? `<figure class="anyflip-qr">
+        <img src="${esc(qrUrl)}" alt="${esc(qr.alt || 'Kod QR buku program')}" width="180" height="264" loading="lazy" decoding="async">
+        ${typeof qr.kapsyen === 'string' && qr.kapsyen.trim() ? `<figcaption>${esc(qr.kapsyen)}</figcaption>` : ''}
+      </figure>`
+    : '';
+  return `<div class="activity-detail__anyflip${qrHtml ? ' activity-detail__anyflip--qr' : ''}">
+    <div class="activity-detail__anyflip-body">
+      <a class="btn btn--gold btn--icon" href="${esc(model.anyflipUrl)}" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">📖</span>
+        <span>Buka Buku AnyFlip</span>
+      </a>
+      <p class="activity-detail__anyflip-hint">${esc(kapsyen)}</p>
+    </div>
+    ${qrHtml}
   </div>`;
 }
 
