@@ -202,12 +202,6 @@ body {
     font-size: 0.68rem;
   }
 
-  .asyabot__menu-arrow {
-    width: 1.2rem;
-    height: 1.2rem;
-    font-size: 0.68rem;
-  }
-
   .asyabot__form {
     padding: 0.4rem 0.55rem;
   }
@@ -221,11 +215,6 @@ body {
   .asyabot__send {
     width: 34px;
     height: 34px;
-  }
-
-  .asyabot__note {
-    padding: 0.25rem 0.55rem calc(0.3rem + env(safe-area-inset-bottom));
-    font-size: 0.55rem;
   }
 
   .asyabot-msg__bubble {
@@ -264,10 +253,6 @@ body {
 
   .hero-home__inner {
     grid-template-columns: 1fr;
-  }
-
-  .asyabot__note {
-    display: none;
   }
 }
 

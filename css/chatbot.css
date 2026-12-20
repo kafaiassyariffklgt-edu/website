@@ -1,6 +1,6 @@
 /* ==========================================================================
-   chatbot.css — widget ASY-SYARIFF BOT
-   Butang terapung padat (boleh diseret bebas) + panel perbualan modular.
+   chatbot.css - widget ASY-SYARIFF BOT
+   Butang terapung padat (boleh diseret bebas) + panel perbualan minimalis.
    ========================================================================== */
 
 /* ---------- Butang terapung ---------- */
@@ -189,20 +189,19 @@
   inset: auto calc(env(safe-area-inset-right, 0px) + 1rem)
     calc(env(safe-area-inset-bottom, 0px) + 5.25rem) auto;
   margin: 0;
-  width: min(24.25rem, calc(100vw - 1.5rem));
-  height: min(35rem, calc(100dvh - 2.75rem));
+  width: min(25rem, calc(100vw - 1.5rem));
+  height: min(35.5rem, calc(100dvh - 2.75rem));
   max-width: none;
   max-height: none;
   padding: 0;
   border: 1px solid var(--c-border);
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
   background: var(--c-bg);
   color: var(--c-text);
   box-shadow:
     var(--elev-3),
-    0 28px 64px -24px color-mix(in srgb, var(--c-footer-bg) 65%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 26px 60px -26px color-mix(in srgb, var(--c-footer-bg) 65%, transparent);
 }
 
 .asyabot[open] {
@@ -239,12 +238,10 @@
   align-items: center;
   gap: 0.65rem;
   flex: none;
-  padding: 0.9rem 0.7rem 0.75rem 0.75rem;
-  background:
-    radial-gradient(120% 160% at 100% 0%, rgba(255, 255, 255, 0.12), transparent 46%),
-    var(--c-chat-head);
+  padding: 0.82rem 0.7rem 0.82rem 0.8rem;
+  background: var(--c-chat-head);
   color: var(--c-on-dark);
-  border-bottom: 1px solid color-mix(in srgb, var(--c-gold) 55%, transparent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .asyabot__grip {
@@ -255,13 +252,13 @@
   .asyabot__grip {
     display: block;
     position: absolute;
-    top: 0.4rem;
+    top: 0.38rem;
     left: 50%;
-    width: 32px;
+    width: 28px;
     height: 3px;
-    margin-left: -16px;
+    margin-left: -14px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.2);
     pointer-events: none;
   }
 
@@ -278,9 +275,9 @@
 }
 
 .asyabot__logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   flex: none;
 }
 
@@ -294,8 +291,8 @@
 
 .asyabot__title {
   font-family: var(--font-head);
-  font-size: 0.84rem;
-  font-weight: 750;
+  font-size: 0.82rem;
+  font-weight: 700;
   letter-spacing: 0.055em;
   color: var(--c-on-dark);
   white-space: nowrap;
@@ -308,7 +305,7 @@
   align-items: center;
   gap: 0.35rem;
   color: color-mix(in srgb, var(--c-on-dark) 68%, transparent);
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   letter-spacing: 0.01em;
   white-space: nowrap;
   overflow: hidden;
@@ -320,25 +317,25 @@
   height: 6px;
   border-radius: 50%;
   background: var(--c-primary-light);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-primary-light) 22%, transparent);
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--c-primary-light) 22%, transparent);
   flex: none;
 }
 
 .asyabot__status.is-offline .asyabot__status-dot {
   background: var(--c-gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-gold) 20%, transparent);
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--c-gold) 20%, transparent);
 }
 
 .asyabot__menu-toggle,
 .asyabot__close {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
   color: var(--c-on-dark);
   font: inherit;
   line-height: 1;
@@ -350,18 +347,14 @@
     transform var(--t-press) var(--ease-press);
 }
 
-.asyabot__close {
-  font-size: 1.3rem;
-}
-
 .asyabot__menu-toggle[hidden] {
   display: none;
 }
 
 .asyabot__menu-toggle:hover,
 .asyabot__close:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .asyabot__menu-toggle:active,
@@ -375,27 +368,86 @@
   outline-offset: 2px;
 }
 
-/* ---------- Log ---------- */
+/* ---------- Badan perbualan ---------- */
+.asyabot__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background:
+    radial-gradient(
+      120% 55% at 50% 0%,
+      color-mix(in srgb, var(--c-surface) 55%, transparent),
+      transparent 68%
+    ),
+    var(--c-bg-alt);
+}
+
+.asyabot__top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: none;
+  padding: 0.65rem 0.85rem 0.1rem;
+}
+
+.asyabot__hubungi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: 38px;
+  padding: 0.42rem 0.9rem 0.42rem 0.78rem;
+  border-radius: 999px;
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    0 1px 2px rgba(10, 30, 20, 0.08),
+    0 6px 14px -8px color-mix(in srgb, var(--c-primary) 85%, transparent);
+  transition:
+    background-color var(--t-hover) var(--ease),
+    transform var(--t-press) var(--ease-press),
+    box-shadow var(--t-hover) var(--ease);
+}
+
+.asyabot__hubungi svg {
+  flex: none;
+}
+
+.asyabot__hubungi:hover {
+  background: var(--c-primary-hover);
+  transform: translateY(-1px);
+}
+
+.asyabot__hubungi:active {
+  transform: scale(0.98);
+}
+
+.asyabot__hubungi:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c-focus) 50%, transparent);
+  outline-offset: 2px;
+}
+
 .asyabot__log {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 1rem 0.85rem 0.9rem;
-  background:
-    radial-gradient(
-      120% 60% at 50% 0%,
-      color-mix(in srgb, var(--c-surface) 55%, transparent),
-      transparent 62%
-    ),
-    var(--c-bg-alt);
+  padding: 0.35rem 0.85rem 0.95rem;
+  background: transparent;
   scrollbar-width: thin;
   scrollbar-color: var(--c-border-strong) transparent;
 }
 
 .asyabot-msg {
   display: flex;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.55rem;
 }
 
 .asyabot-msg:last-child {
@@ -411,11 +463,11 @@
 }
 
 .asyabot-msg__bubble {
-  max-width: 86%;
-  padding: 0.62rem 0.8rem;
-  border-radius: 16px;
-  font-size: 0.84rem;
-  line-height: 1.5;
+  max-width: 88%;
+  padding: 0.6rem 0.78rem;
+  border-radius: 15px;
+  font-size: 0.82rem;
+  line-height: 1.52;
   overflow-wrap: anywhere;
 }
 
@@ -430,7 +482,7 @@
   background: var(--c-primary);
   color: var(--c-on-primary);
   border-bottom-right-radius: 5px;
-  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--c-primary) 75%, transparent);
+  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--c-primary) 70%, transparent);
 }
 
 .asyabot-msg__bubble p {
@@ -509,14 +561,9 @@
 /* ---------- Menu soalan: jalur cadangan melintang ---------- */
 .asyabot__menu {
   flex: none;
-  padding: 0.6rem 0 0.55rem;
+  padding: 0.55rem 0 0.5rem;
   border-top: 1px solid var(--c-hairline);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--c-surface) 86%, transparent),
-      color-mix(in srgb, var(--c-surface) 68%, transparent)
-    );
+  background: var(--c-surface);
 }
 
 .asyabot__menu[hidden] {
@@ -524,31 +571,21 @@
 }
 
 .asyabot__menu-title {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.42rem;
   padding: 0 0.85rem;
   color: var(--c-text-faint);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-.asyabot__menu-title::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--c-hairline), transparent);
 }
 
 .asyabot__menu-list {
   display: flex;
   flex-wrap: nowrap;
   align-items: stretch;
-  gap: 0.45rem;
-  padding: 0.1rem 0.85rem 0.3rem;
+  gap: 0.4rem;
+  padding: 0.1rem 0.85rem 0.2rem;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -565,21 +602,18 @@
 .asyabot__menu-item {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
+  justify-content: center;
   flex: 0 0 auto;
   min-height: 44px;
-  padding: 0.45rem 0.7rem 0.45rem 0.9rem;
+  padding: 0.45rem 0.85rem;
   border: 1px solid var(--c-border);
   border-radius: 999px;
   background: var(--c-surface);
-  box-shadow: var(--elev-1);
   color: var(--c-text);
   font: inherit;
   font-size: 0.74rem;
-  font-weight: 570;
+  font-weight: 560;
   line-height: 1.25;
-  text-align: left;
   white-space: nowrap;
   scroll-snap-align: start;
   cursor: pointer;
@@ -587,14 +621,12 @@
     border-color var(--t-hover) var(--ease),
     background-color var(--t-hover) var(--ease),
     color var(--t-hover) var(--ease),
-    box-shadow var(--t-hover) var(--ease),
     transform var(--t-press) var(--ease-press);
 }
 
 .asyabot__menu-item:hover {
-  border-color: color-mix(in srgb, var(--c-primary) 45%, var(--c-border));
+  border-color: color-mix(in srgb, var(--c-primary) 40%, var(--c-border));
   background: var(--c-primary-soft);
-  box-shadow: var(--elev-2);
   color: var(--c-primary-ink);
 }
 
@@ -619,34 +651,13 @@
   min-width: 0;
 }
 
-.asyabot__menu-arrow {
-  display: grid;
-  place-items: center;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--c-primary) 10%, transparent);
-  color: var(--c-primary-ink);
-  font-size: 0.74rem;
-  line-height: 1;
-  flex: none;
-  transition:
-    transform var(--t-hover) var(--ease-press),
-    background-color var(--t-hover) var(--ease);
-}
-
-.asyabot__menu-item:hover .asyabot__menu-arrow {
-  background: color-mix(in srgb, var(--c-primary) 18%, transparent);
-  transform: translateX(2px);
-}
-
 /* ---------- Borang ---------- */
 .asyabot__form {
   display: flex;
   align-items: flex-end;
   gap: 0.5rem;
   flex: none;
-  padding: 0.65rem 0.8rem 0.6rem;
+  padding: 0.6rem 0.8rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--c-hairline);
   background: var(--c-surface);
 }
@@ -654,15 +665,15 @@
 .asyabot__input {
   flex: 1;
   min-width: 0;
-  min-height: 42px;
+  min-height: 44px;
   max-height: 132px;
-  padding: 0.62rem 0.75rem;
+  padding: 0.62rem 0.95rem;
   border: 1px solid var(--c-border);
-  border-radius: 14px;
+  border-radius: 22px;
   background: var(--c-bg-alt);
   color: var(--c-text);
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   line-height: 1.42;
   resize: none;
   overflow-y: auto;
@@ -674,9 +685,9 @@
 
 .asyabot__input:focus {
   outline: none;
-  border-color: color-mix(in srgb, var(--c-primary) 65%, var(--c-border));
+  border-color: color-mix(in srgb, var(--c-primary) 60%, var(--c-border));
   background: var(--c-surface);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-primary) 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-primary) 14%, transparent);
 }
 
 .asyabot__input::placeholder {
@@ -686,8 +697,8 @@
 .asyabot__send {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -695,7 +706,7 @@
   color: var(--c-on-primary);
   cursor: pointer;
   flex: none;
-  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--c-primary) 80%, transparent);
+  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--c-primary) 80%, transparent);
   transition:
     background-color var(--t-hover) var(--ease),
     transform var(--t-press) var(--ease-press),
@@ -717,42 +728,9 @@
 }
 
 .asyabot__send:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: wait;
   transform: none;
-}
-
-/* ---------- Nota ---------- */
-.asyabot__note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 0.6rem;
-  margin: 0;
-  padding: 0.42rem 0.85rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--c-hairline);
-  background: var(--c-surface);
-  color: var(--c-text-faint);
-  font-size: 0.62rem;
-  line-height: 1.42;
-  flex: none;
-}
-
-.asyabot__note-links {
-  display: inline-flex;
-  gap: 0.6rem;
-}
-
-.asyabot__note-links a {
-  color: var(--c-primary-ink);
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.asyabot__note-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 /* ---------- Telefon ---------- */
@@ -786,21 +764,25 @@
   }
 
   .asyabot__head {
-    padding-top: calc(0.8rem + env(safe-area-inset-top, 0px));
-    padding-bottom: 0.7rem;
+    padding-top: calc(0.78rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0.78rem;
   }
 
   .asyabot__logo {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .asyabot__top {
+    padding: 0.55rem 0.85rem 0.05rem;
   }
 
   .asyabot__menu {
-    padding: 0.55rem 0 0.45rem;
+    padding: 0.5rem 0 0.42rem;
   }
 
   .asyabot__menu-title {
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.34rem;
   }
 }
 
@@ -809,8 +791,8 @@
   .asyabot-launcher__tip,
   .asyabot__menu-toggle,
   .asyabot__close,
+  .asyabot__hubungi,
   .asyabot__menu-item,
-  .asyabot__menu-arrow,
   .asyabot__input,
   .asyabot__send {
     transition: none;
@@ -823,9 +805,9 @@
   .asyabot-launcher.is-dragging,
   .asyabot__menu-toggle:active,
   .asyabot__close:active,
+  .asyabot__hubungi:hover,
+  .asyabot__hubungi:active,
   .asyabot__menu-item:active,
-  .asyabot__menu-item:hover .asyabot__menu-arrow,
-  .asyabot__menu-arrow,
   .asyabot__send:hover,
   .asyabot__send:active {
     transform: none;

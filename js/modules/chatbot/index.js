@@ -78,7 +78,7 @@ function binaWidget(konfigurasi) {
 
   const nama = String(konfigurasi.nama || 'ASY-SYARIFF BOT');
   const whatsapp = String(konfigurasi.whatsapp || '');
-  const telegram = String(konfigurasi.telegram || '');
+  const pautanHubungi = whatsapp || siteHref('pages/hubungi.html');
   const menu = Array.isArray(konfigurasi.menu) ? konfigurasi.menu.filter((i) => i?.soalan) : [];
 
   // Kedudukan pelancar disimpan sebagai pecahan ruang bebas (0-1) supaya
@@ -162,9 +162,13 @@ function binaWidget(konfigurasi) {
     '<path d="M5 7h14M5 12h9M5 17h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '</svg>';
 
-  const closeButton = el('button', 'asyabot__close', '×');
+  const closeButton = el('button', 'asyabot__close');
   closeButton.type = 'button';
   closeButton.setAttribute('aria-label', 'Tutup chatbot');
+  closeButton.innerHTML =
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+    '</svg>';
 
   const grip = el('span', 'asyabot__grip');
   grip.setAttribute('aria-hidden', 'true');
@@ -177,6 +181,25 @@ function binaWidget(konfigurasi) {
   log.setAttribute('role', 'log');
   log.setAttribute('aria-live', 'polite');
   log.setAttribute('aria-relevant', 'additions text');
+
+  // ---------- Jalur atas: butang hubungi ----------
+  const topbar = el('div', 'asyabot__top');
+  const hubungi = document.createElement('a');
+  hubungi.className = 'asyabot__hubungi';
+  hubungi.href = pautanHubungi;
+  if (whatsapp) {
+    hubungi.target = '_blank';
+    hubungi.rel = 'noopener noreferrer';
+  }
+  hubungi.innerHTML =
+    '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">' +
+    '<path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19.5l1.5-4.5A7.5 7.5 0 1 1 20 11.5Z" ' +
+    'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' +
+    '</svg><span>Hubungi Kami</span>';
+  topbar.append(hubungi);
+
+  const body = el('div', 'asyabot__body');
+  body.append(topbar, log);
 
   // ---------- Menu soalan ----------
   const menuSection = el('section', 'asyabot__menu');
@@ -195,10 +218,7 @@ function binaWidget(konfigurasi) {
     const butang = el('button', 'asyabot__menu-item');
     butang.type = 'button';
     butang.dataset.soalan = String(item.soalan);
-    butang.append(
-      el('span', 'asyabot__menu-label', String(item.label || item.soalan)),
-      el('span', 'asyabot__menu-arrow', '→')
-    );
+    butang.append(el('span', 'asyabot__menu-label', String(item.label || item.soalan)));
     butang.addEventListener('click', () => tanya(item.soalan));
     menuList.append(butang);
   }
@@ -228,37 +248,8 @@ function binaWidget(konfigurasi) {
 
   form.append(input, sendButton);
 
-  // ---------- Nota kaki ----------
-  const note = el('p', 'asyabot__note');
-  note.append(
-    el(
-      'span',
-      '',
-      konfigurasi.nota ||
-        'Jawapan dijana oleh AI dan mungkin tidak lengkap. Sahkan maklumat penting dengan pihak sekolah.'
-    )
-  );
-
-  const pautan = el('span', 'asyabot__note-links');
-  if (whatsapp) {
-    const a = document.createElement('a');
-    a.href = whatsapp;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = 'WhatsApp';
-    pautan.append(a);
-  }
-  if (telegram) {
-    const a = document.createElement('a');
-    a.href = telegram;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = 'Telegram';
-    pautan.append(a);
-  }
-  if (pautan.childElementCount) note.append(pautan);
-
-  dialog.append(head, log, menuSection, form, note);
+  // ---------- Susun panel ----------
+  dialog.append(head, body, menuSection, form);
 
   // ---------- Kedudukan: pelancar boleh diseret + panel menghampiri pelancar ----------
   function ukurInset() {
@@ -713,7 +704,7 @@ function binaWidget(konfigurasi) {
   }
 
   function tambahRalat(mesej) {
-    const pautanRalat = whatsapp ? `\n\n[Hubungi sekolah melalui WhatsApp](${whatsapp})` : '';
+    const pautanRalat = whatsapp ? `\n\n[Hubungi Kami](${whatsapp})` : '';
     tambahMesej('bot', `${mesej}${pautanRalat}`);
   }
 
@@ -738,7 +729,7 @@ function binaWidget(konfigurasi) {
       tambahMesej(
         'bot',
         `Mod AI belum disambungkan pada laman ini. Untuk pertanyaan rasmi, sila hubungi sekolah${
-          whatsapp ? ` melalui [WhatsApp](${whatsapp})` : ''
+          whatsapp ? ` melalui [Hubungi Kami](${whatsapp})` : ''
         } atau e-mel kafaiassyariff.klgt@gmail.com.`
       );
       menuSection.hidden = true;
