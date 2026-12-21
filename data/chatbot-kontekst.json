@@ -1,5 +1,5 @@
 {
-  "dikemaskini": "2026-11-24",
+  "dikemaskini": "2026-12-21",
   "nota": "Kandungan ini dihimpun daripada data awam laman. Item yang bertanda 'belum disahkan' tidak boleh dijawab sebagai fakta. Jangan tambah data peribadi murid atau guru.",
   "fakta": [
     {
@@ -48,8 +48,14 @@
     {
       "id": "program",
       "tajuk": "Program 2026",
-      "teks": "Program yang disahkan (jadual dikemas kini pihak sekolah pada 24 November 2026): 16 November 2026 Raptai Khatam; 17 November Majlis Khatam; 18 November Mesyuarat Guru Kali Ke-3; 19 November PSRA Umum; 20 November Majlis Penyerahan Keputusan PSRA; 23 November Kursus Pembugaran 1 dan Hari Komunikasi UASA; 24 November Kursus Pembugaran 2; 27 November Jamuan Akhir Tahun; 30 November Watikah Pengawas; 1 Disember Raptai HKM; 2 Disember HKM; 3 Disember Gotong-royong; 4 Disember Hari Terakhir Persekolahan; 7 Disember Lawatan. Masa dan tempat kebanyakan program belum dimuktamadkan dan akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.",
+      "teks": "Program yang disahkan dalam kalendar sekolah: 16 November 2026 Raptai Khatam; 17 November Majlis Khatam; 18 November Mesyuarat Guru Kali Ke-3; 19 November PSRA Umum; 20 November Majlis Penyerahan Keputusan PSRA; 23 November Kursus Pembugaran 1 dan Hari Komunikasi UASA; 24 November Kursus Pembugaran 2; 27 November Jamuan Akhir Tahun; 30 November Watikah Pengawas; 1 Disember Raptai HKM; 2 Disember HKM; 3 Disember Gotong-royong; 4 Disember Hari Terakhir Persekolahan; 7 Disember Lawatan Sambil Belajar 2026; 21 Disember LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027. Masa, tempat dan kehadiran yang tiada dalam data awam hendaklah dirujuk kepada pihak sekolah (Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.",
       "sumber": "pages/program.html"
+    },
+    {
+      "id": "cuti",
+      "tajuk": "Cuti Sekolah",
+      "teks": "Cuti penggal Kumpulan B (Selangor): Cuti Penggal 1 2026: 21 Mac 2026 hingga 29 Mac 2026; Cuti Pertengahan Tahun 2026: 23 Mei 2026 hingga 7 Jun 2026; Cuti Penggal 2 2026: 29 Ogos 2026 hingga 6 September 2026; Cuti Akhir Persekolahan 2026: 5 Disember 2026 hingga 31 Disember 2026; Cuti Penggal 1 2027: 6 Mac 2027 hingga 14 Mac 2027; Cuti Pertengahan Tahun 2027: 22 Mei 2027 hingga 6 Jun 2027; Cuti Penggal 2 2027: 28 Ogos 2027 hingga 5 September 2027; Cuti Akhir Persekolahan 2027: 4 Disember 2027 hingga 31 Disember 2027. Sesi 2026: 12 Januari 2026 hingga 4 Disember 2026; Sesi 2027: 4 Januari 2027 hingga 3 Disember 2027. Cuti perayaan dan cuti umum adalah berasingan daripada cuti penggal. Rujuk tarikh hari ini sebelum menyatakan sesuatu cuti sebagai akan datang atau sudah berlalu.",
+      "sumber": "pages/takwim.html"
     },
     {
       "tajuk": "Pendaftaran dan yuran",

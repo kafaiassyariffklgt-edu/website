@@ -12,6 +12,7 @@
  *   hubungan   <- sekolah.json
  *   statistik  <- statistik.json
  *   program    <- aktiviti.json
+ *   cuti       <- cuti.json
  *
  * Penggunaan:
  *   node tools/bina-konteks.mjs           tulis perubahan ke fail
@@ -27,6 +28,7 @@ const FAIL = {
   sekolah: path.join(AKAR, 'data', 'sekolah.json'),
   statistik: path.join(AKAR, 'data', 'statistik.json'),
   aktiviti: path.join(AKAR, 'data', 'aktiviti.json'),
+  cuti: path.join(AKAR, 'data', 'cuti.json'),
   konteks: path.join(AKAR, 'data', 'chatbot-kontekst.json'),
 };
 
@@ -128,6 +130,33 @@ const PENJANA = {
         '(Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.',
     };
   },
+
+  cuti: ({ cuti }) => {
+    const teksTarikh = (iso) => {
+      const [tahun, bulan, hari] = String(iso).split('-');
+      return `${Number(hari)} ${BULAN[Number(bulan) - 1] || bulan} ${tahun}`;
+    };
+    const julat = (c) =>
+      c.mula === c.tamat ? teksTarikh(c.mula) : `${teksTarikh(c.mula)} hingga ${teksTarikh(c.tamat)}`;
+    const senarai = (Array.isArray(cuti?.cuti) ? cuti.cuti : [])
+      .map((c) => `${c.nama}: ${julat(c)}`)
+      .join('; ');
+    const sesi = (Array.isArray(cuti?.sesi) ? cuti.sesi : [])
+      .map((s) =>
+        s.tamat
+          ? `Sesi ${s.tahun}: ${teksTarikh(s.mula)} hingga ${teksTarikh(s.tamat)}`
+          : `Sesi ${s.tahun} bermula ${teksTarikh(s.mula)}`
+      )
+      .join('; ');
+    const kumpulan = cuti?.kumpulan ? `Kumpulan ${cuti.kumpulan}${cuti?.negeri ? ` (${cuti.negeri})` : ''}` : 'sekolah';
+    return {
+      tajuk: 'Cuti Sekolah',
+      teks:
+        (senarai ? `Cuti penggal ${kumpulan}: ${senarai}. ` : `Tarikh cuti penggal ${kumpulan} belum disahkan dalam data awam. `) +
+        (sesi ? `${sesi}. ` : '') +
+        'Cuti perayaan dan cuti umum adalah berasingan daripada cuti penggal. Rujuk tarikh hari ini sebelum menyatakan sesuatu cuti sebagai akan datang atau sudah berlalu.',
+    };
+  },
 };
 
 function tarikhHariIni() {
@@ -136,13 +165,14 @@ function tarikhHariIni() {
 }
 
 async function utama() {
-  const [sekolah, statistik, aktiviti, konteks] = await Promise.all([
+  const [sekolah, statistik, aktiviti, cuti, konteks] = await Promise.all([
     bacaJson(FAIL.sekolah),
     bacaJson(FAIL.statistik),
     bacaJson(FAIL.aktiviti),
+    bacaJson(FAIL.cuti),
     bacaJson(FAIL.konteks),
   ]);
-  const sumber = { sekolah, statistik, aktiviti };
+  const sumber = { sekolah, statistik, aktiviti, cuti };
 
   const fakta = Array.isArray(konteks.fakta) ? konteks.fakta : [];
   const berubah = [];

@@ -19,6 +19,7 @@ export const TAJUK_DATA = {
   'data/books.json': 'Rak buku PDF sekolah',
   'data/chatbot.json': 'Konfigurasi widget chatbot',
   'data/chatbot-kontekst.json': 'Pangkalan pengetahuan chatbot',
+  'data/cuti.json': 'Takwim cuti sekolah dan sesi persekolahan',
   'data/kepimpinan.json': 'Kepimpinan sekolah sesi semasa',
   'data/kurikulum.json': 'Kurikulum dan mata pelajaran',
   'data/motion.json': 'Token reka bentuk gerakan laman',

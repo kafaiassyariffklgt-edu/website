@@ -1,0 +1,21 @@
+{
+  "kumpulan": "B",
+  "negeri": "Selangor",
+  "sumber": "Kalendar Akademik KPM 2026 dan 2027 (moe.gov.my/kalendar-akademik-semasa)",
+  "dikemaskini": "2026-12-21",
+  "nota": "Tarikh cuti penggal bagi Kumpulan B (Selangor). Kumpulan A (Kedah, Kelantan, Terengganu) biasanya sehari lebih awal. Cuti perayaan dan cuti umum tidak disenaraikan di sini.",
+  "sesi": [
+    { "tahun": 2026, "mula": "2026-01-12", "tamat": "2026-12-04" },
+    { "tahun": 2027, "mula": "2027-01-04", "tamat": "2027-12-03" }
+  ],
+  "cuti": [
+    { "nama": "Cuti Penggal 1 2026", "mula": "2026-03-21", "tamat": "2026-03-29" },
+    { "nama": "Cuti Pertengahan Tahun 2026", "mula": "2026-05-23", "tamat": "2026-06-07" },
+    { "nama": "Cuti Penggal 2 2026", "mula": "2026-08-29", "tamat": "2026-09-06" },
+    { "nama": "Cuti Akhir Persekolahan 2026", "mula": "2026-12-05", "tamat": "2026-12-31" },
+    { "nama": "Cuti Penggal 1 2027", "mula": "2027-03-06", "tamat": "2027-03-14" },
+    { "nama": "Cuti Pertengahan Tahun 2027", "mula": "2027-05-22", "tamat": "2027-06-06" },
+    { "nama": "Cuti Penggal 2 2027", "mula": "2027-08-28", "tamat": "2027-09-05" },
+    { "nama": "Cuti Akhir Persekolahan 2027", "mula": "2027-12-04", "tamat": "2027-12-31" }
+  ]
+}

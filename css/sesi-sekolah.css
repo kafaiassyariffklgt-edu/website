@@ -237,6 +237,29 @@
   white-space: nowrap;
 }
 
+/* Hari dalam cuti penggal: papar "Cuti" menggantikan waktu sesi. */
+.sessionbar__day-cuti {
+  display: none;
+  color: var(--c-text-soft);
+  font-size: 0.69rem;
+  font-weight: 680;
+  font-variation-settings: "wght" 680;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.sessionbar__day[data-cuti="true"] {
+  background: color-mix(in srgb, var(--c-gold) 8%, var(--c-surface));
+}
+
+.sessionbar__day[data-cuti="true"] .sessionbar__day-time {
+  display: none;
+}
+
+.sessionbar__day[data-cuti="true"] .sessionbar__day-cuti {
+  display: inline;
+}
+
 /* Hari tanpa sesi: sel malap supaya jalur minggu kekal satu irama. */
 .sessionbar__day[data-buka="false"] {
   background: color-mix(in srgb, var(--c-bg-alt) 55%, var(--c-surface));

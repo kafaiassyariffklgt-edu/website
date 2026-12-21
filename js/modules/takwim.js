@@ -81,6 +81,40 @@ function bacaSesi(site) {
   };
 }
 
+/** Muat data/cuti.json: cuti penggal Kumpulan B dan tarikh mula sesi. */
+function loadCuti() {
+  return getJSON('data/cuti.json')
+    .then((data) => {
+      const senarai = Array.isArray(data?.cuti) ? data.cuti : [];
+      const cuti = senarai
+        .map((c) => {
+          const mula = String(c?.mula || '');
+          const tamat = String(c?.tamat || mula);
+          if (!pecahTarikh(mula) || !pecahTarikh(tamat)) return null;
+          return {
+            nama: String(c?.nama || 'Cuti sekolah'),
+            mula,
+            tamat: tamat >= mula ? tamat : mula,
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.mula.localeCompare(b.mula));
+      const sesi = (Array.isArray(data?.sesi) ? data.sesi : [])
+        .map((s) => ({
+          tahun: Number(s?.tahun),
+          mula: String(s?.mula || ''),
+          tamat: String(s?.tamat || s?.mula || ''),
+        }))
+        .filter(
+          (s) =>
+            Number.isInteger(s.tahun) && pecahTarikh(s.mula) && pecahTarikh(s.tamat) && s.tamat >= s.mula
+        )
+        .sort((a, b) => a.mula.localeCompare(b.mula));
+      return { cuti, sesi };
+    })
+    .catch(() => ({ cuti: [], sesi: [] }));
+}
+
 /* --------------------------------------------------------------------------
    Pembantu tarikh (semua pengiraan kalendar guna UTC, tanpa DST)
    -------------------------------------------------------------------------- */
@@ -312,19 +346,24 @@ export async function initTakwim() {
     statJumlah: document.querySelector('[data-takwim-stat="jumlah"]'),
     statAkan: document.querySelector('[data-takwim-stat="akan"]'),
     statSesi: document.querySelector('[data-takwim-stat="sesi"]'),
+    cuti: document.querySelector('[data-takwim-cuti]'),
+    sesiCuti: document.querySelector('[data-takwim-sesi-cuti]'),
   };
 
   if (!els.grid) return () => {};
 
   let items;
   let sesi;
+  let dataCuti;
   try {
-    const [data, site] = await Promise.all([
+    const [data, site, cuti] = await Promise.all([
       loadItems(),
       getJSON('data/site.json').catch(() => null),
+      loadCuti(),
     ]);
     items = data;
     sesi = bacaSesi(site);
+    dataCuti = cuti;
   } catch (error) {
     console.error('Takwim: gagal memuat data -', error.message);
     els.grid.innerHTML = '<p class="takwim-kosong">Data takwim tidak dapat dimuatkan. Sila muat semula halaman.</p>';
@@ -338,6 +377,8 @@ export async function initTakwim() {
   const state = {
     items,
     sesi,
+    cuti: dataCuti.cuti,
+    sesiMula: dataCuti.sesi,
     today: masaAwal.tarikh,
     masa: masaAwal,
     viewYear: tahunAwal,
@@ -358,6 +399,10 @@ export async function initTakwim() {
   function julatTahun() {
     const angka = [
       ...state.items.map((item) => Number(String(item.tarikh).slice(0, 4))),
+      ...state.cuti.flatMap((c) => [
+        Number(c.mula.slice(0, 4)),
+        Number(c.tamat.slice(0, 4)),
+      ]),
       Number(String(state.today).slice(0, 4)),
       state.viewYear,
     ].filter((n) => Number.isInteger(n) && n > 1900);
@@ -378,13 +423,27 @@ export async function initTakwim() {
 
   /* ---- Kalendar --------------------------------------------------------- */
 
+  function cutiPadaTarikh(iso) {
+    return state.cuti.find((c) => c.mula <= iso && iso <= c.tamat) || null;
+  }
+
+  /** Hari persekolahan: hari sesi, bukan cuti, dan dalam tempoh sesi yang sah. */
+  function hariSesiSekolah(iso) {
+    if (!state.sesi.hari.includes(hariDalamMinggu(iso))) return false;
+    if (cutiPadaTarikh(iso)) return false;
+    if (!state.sesiMula.length) return true;
+    return state.sesiMula.some((s) => s.mula <= iso && iso <= s.tamat);
+  }
+
   function labelHari(iso, program) {
     const t = pecahTarikh(iso);
     const dow = hariDalamMinggu(iso);
-    const sekolah = state.sesi.hari.includes(dow);
+    const cuti = cutiPadaTarikh(iso);
+    const sekolah = hariSesiSekolah(iso);
     const bahagian = [`${HARI[dow]}, ${t.hari} ${BULAN[t.bulan - 1]} ${t.tahun}`];
     if (iso === state.today) bahagian.push('hari ini');
-    bahagian.push(sekolah ? 'hari persekolahan' : 'bukan hari persekolahan');
+    if (cuti) bahagian.push(`cuti sekolah: ${cuti.nama}`);
+    else bahagian.push(sekolah ? 'hari persekolahan' : 'bukan hari persekolahan');
     if (program.length) {
       bahagian.push(
         `${program.length} program: ${program
@@ -412,9 +471,11 @@ export async function initTakwim() {
     for (let h = 1; h <= jumlah; h += 1) {
       const iso = isoDari(tahun, bulan, h);
       const dow = hariDalamMinggu(iso);
-      const sekolah = state.sesi.hari.includes(dow);
+      const cuti = cutiPadaTarikh(iso);
+      const sekolah = hariSesiSekolah(iso);
       const program = programPadaTarikh(state.items, iso);
       const kelas = ['takwim-day', sekolah ? 'is-sekolah' : 'is-hujung'];
+      if (cuti && state.sesi.hari.includes(dow)) kelas.push('is-cuti');
       if (iso === state.today) kelas.push('is-hari-ini');
       if (iso === state.selectedDate) kelas.push('is-dipilih');
       if (program.length) kelas.push('has-program');
@@ -456,18 +517,21 @@ export async function initTakwim() {
     const t = pecahTarikh(iso);
     if (!t) return;
     const dow = hariDalamMinggu(iso);
-    const sekolah = state.sesi.hari.includes(dow);
+    const cuti = cutiPadaTarikh(iso);
+    const sekolah = hariSesiSekolah(iso);
     const program = programPadaTarikh(state.items, iso);
 
     if (els.pilihanTarikh) {
       els.pilihanTarikh.textContent = `${HARI[dow]}, ${t.hari} ${BULAN[t.bulan - 1]} ${t.tahun}`;
     }
     if (els.pilihanStatus) {
-      const status = sekolah
-        ? `Hari persekolahan - sesi ${jamBM(state.sesi.mula)} hingga ${jamBM(state.sesi.tamat)}`
-        : 'Bukan hari persekolahan - sekolah tutup';
+      const status = cuti
+        ? `Cuti sekolah - ${cuti.nama} (${formatTarikhJulat(cuti.mula, cuti.tamat)})`
+        : sekolah
+          ? `Hari persekolahan - sesi ${jamBM(state.sesi.mula)} hingga ${jamBM(state.sesi.tamat)}`
+          : 'Bukan hari persekolahan - sekolah tutup';
       els.pilihanStatus.textContent = iso === state.today ? `Hari ini - ${status}` : status;
-      els.pilihanStatus.dataset.status = sekolah ? 'sekolah' : 'tutup';
+      els.pilihanStatus.dataset.status = cuti ? 'cuti' : sekolah ? 'sekolah' : 'tutup';
     }
     if (!els.pilihanSenarai) return;
     if (!program.length) {
@@ -503,6 +567,43 @@ export async function initTakwim() {
         </li>`
       )
       .join('');
+  }
+
+  /* ---- Cuti sekolah ----------------------------------------------------- */
+
+  function renderCuti() {
+    if (els.cuti) {
+      els.cuti.innerHTML = state.cuti.length
+        ? state.cuti
+            .map((c) => {
+              const status = state.today < c.mula ? 'akan' : state.today > c.tamat ? 'lalu' : 'kini';
+              const label =
+                status === 'kini' ? 'Sedang cuti' : status === 'akan' ? 'Akan datang' : 'Telah berlalu';
+              const hari = bezaHari(c.mula, c.tamat) + 1;
+              return `<li class="takwim-cuti-item" data-status="${status}">
+                <span class="takwim-cuti-item__tarikh">${esc(formatTarikhJulat(c.mula, c.tamat))}</span>
+                <strong class="takwim-cuti-item__nama">${esc(c.nama)}</strong>
+                <span class="takwim-cuti-item__meta">${hari} hari · ${label}</span>
+              </li>`;
+            })
+            .join('')
+        : '<li class="takwim-kosong">Tarikh cuti sekolah belum disahkan dalam data awam.</li>';
+    }
+
+    if (els.sesiCuti) {
+      const bahagian = [];
+      const cutiKini = cutiPadaTarikh(state.today);
+      if (cutiKini) bahagian.push(`Hari ini cuti sekolah: ${cutiKini.nama}.`);
+      const akan = state.cuti.find((c) => c.mula > state.today);
+      if (akan) {
+        bahagian.push(`Cuti seterusnya: ${akan.nama}, ${formatTarikhJulat(akan.mula, akan.tamat)}.`);
+      }
+      const sesiAkan = state.sesiMula.find((s) => s.mula >= state.today);
+      if (sesiAkan) bahagian.push(`Sesi ${sesiAkan.tahun} bermula ${formatTarikhJulat(sesiAkan.mula)}.`);
+      els.sesiCuti.textContent =
+        bahagian.join(' ') ||
+        'Tarikh sesi dan cuti diambil daripada Kalendar Akademik KPM (Kumpulan B).';
+    }
   }
 
   /* ---- Jadual penuh ----------------------------------------------------- */
@@ -616,6 +717,7 @@ export async function initTakwim() {
     renderPilBulan();
     renderPilihanHari();
     renderSenaraiBulan();
+    renderCuti();
   }
 
   function tukarBulan(tahun, bulan) {

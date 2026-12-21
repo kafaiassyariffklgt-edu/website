@@ -16,6 +16,7 @@ import {
   formatMasa12Jam,
   mulakanJamMalaysia,
 } from '../../web-api-module/index.js';
+import { getJSON } from './utils.js';
 
 const NAMA_HARI = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
 const NAMA_HARI_PENDEK = ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'];
@@ -47,6 +48,63 @@ function hariDariISO(iso) {
   return new Date(`${iso}T00:00:00Z`).getUTCDay();
 }
 
+const BULAN = [
+  'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+  'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember',
+];
+
+function tambahHariISO(iso, jumlah) {
+  const tarikh = new Date(`${iso}T00:00:00Z`);
+  tarikh.setUTCDate(tarikh.getUTCDate() + jumlah);
+  return tarikh.toISOString().slice(0, 10);
+}
+
+function formatTarikh(iso) {
+  const padanan = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!padanan) return String(iso || '');
+  return `${Number(padanan[3])} ${BULAN[Number(padanan[2]) - 1]} ${padanan[1]}`;
+}
+
+/** Senarai cuti penggal daripada data/cuti.json, dibersihkan dan diisih. */
+function bacaCuti(data) {
+  const senarai = Array.isArray(data?.cuti) ? data.cuti : [];
+  return senarai
+    .map((c) => {
+      const mula = String(c?.mula || '');
+      const tamat = String(c?.tamat || mula);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(mula) || !/^\d{4}-\d{2}-\d{2}$/.test(tamat)) return null;
+      return {
+        nama: String(c?.nama || 'Cuti sekolah'),
+        mula,
+        tamat: tamat >= mula ? tamat : mula,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.mula.localeCompare(b.mula));
+}
+
+function cutiPada(cuti, iso) {
+  return cuti.find((c) => c.mula <= iso && iso <= c.tamat) || null;
+}
+
+/** Senarai sesi persekolahan (mula/tamat) daripada data/cuti.json. */
+function bacaSesiMula(data) {
+  return (Array.isArray(data?.sesi) ? data.sesi : [])
+    .map((s) => ({ mula: String(s?.mula || ''), tamat: String(s?.tamat || s?.mula || '') }))
+    .filter((s) => /^\d{4}-\d{2}-\d{2}$/.test(s.mula) && s.tamat >= s.mula)
+    .sort((a, b) => a.mula.localeCompare(b.mula));
+}
+
+/** Hari sesi pertama selepas tarikh tertentu, melangkau hujung minggu dan cuti. */
+function hariSesiSeterusnya(cfg, cuti, dariISO, sesi = []) {
+  for (let i = 1; i <= 90; i += 1) {
+    const iso = tambahHariISO(dariISO, i);
+    if (sesi.length && !sesi.some((s) => s.mula <= iso && iso <= s.tamat)) continue;
+    if (cfg.hari.includes(hariDariISO(iso)) && !cutiPada(cuti, iso)) return iso;
+  }
+  return '';
+}
+
 function bacaKonfigurasi(bar) {
   const hari = String(bar.dataset.sesiHari || '1,2,3,4,5')
     .split(',')
@@ -59,7 +117,7 @@ function bacaKonfigurasi(bar) {
   };
 }
 
-function kiraStatus(masa, cfg) {
+function kiraStatus(masa, cfg, cuti = [], sesiMula = []) {
   const hari = hariDariISO(masa.tarikh);
   const sekarang = minit(masa.masa.slice(0, 5));
   const mula = minit(cfg.mula) ?? 870;
@@ -67,6 +125,19 @@ function kiraStatus(masa, cfg) {
   const hariIniSesi = cfg.hari.includes(hari);
   const jamMula = masa12(cfg.mula);
   const jamTamat = masa12(cfg.tamat);
+
+  const cutiHariIni = cutiPada(cuti, masa.tarikh);
+  if (cutiHariIni) {
+    const buka = hariSesiSeterusnya(cfg, cuti, cutiHariIni.tamat, sesiMula);
+    return {
+      negeri: 'cuti',
+      hari,
+      headline: 'Cuti sekolah',
+      ringkas: cutiHariIni.nama,
+      panjang: `${cutiHariIni.nama} · sekolah dibuka ${buka ? formatTarikh(buka) : 'selepas cuti'}`,
+      kiraan: buka ? `Sekolah dibuka ${formatTarikh(buka)}` : 'Sekolah ditutup',
+    };
+  }
 
   if (hariIniSesi && sekarang >= mula && sekarang < tamat) {
     return {
@@ -90,16 +161,11 @@ function kiraStatus(masa, cfg) {
     };
   }
 
-  let offset = 0;
-  let hariSeterusnya = hari;
-  for (let i = 1; i <= 7; i += 1) {
-    const calon = (hari + i) % 7;
-    if (cfg.hari.includes(calon)) {
-      offset = i;
-      hariSeterusnya = calon;
-      break;
-    }
-  }
+  const seterusnya = hariSesiSeterusnya(cfg, cuti, masa.tarikh, sesiMula);
+  const offset = seterusnya
+    ? Math.round((Date.parse(seterusnya) - Date.parse(masa.tarikh)) / 86400000)
+    : 1;
+  const hariSeterusnya = seterusnya ? hariDariISO(seterusnya) : hari;
 
   const bila = `${offset === 1 ? 'esok' : NAMA_HARI[hariSeterusnya]} ${jamMula}`;
   const bilaRingkas =
@@ -155,13 +221,17 @@ function binaMinggu(bar, cfg) {
       waktu.textContent = 'Tutup';
     }
 
+    const cutiTeks = document.createElement('span');
+    cutiTeks.className = 'sessionbar__day-cuti';
+    cutiTeks.textContent = 'Cuti';
+
     item.setAttribute(
       'aria-label',
       buka
         ? `${NAMA_HARI[hari]}: sesi ${jamMula} hingga ${jamTamat}`
         : `${NAMA_HARI[hari]}: tiada sesi`
     );
-    item.append(nama, waktu);
+    item.append(nama, waktu, cutiTeks);
     senarai.append(item);
   }
 }
@@ -170,7 +240,13 @@ function setTeks(elemen, teks) {
   if (elemen && elemen.textContent !== teks) elemen.textContent = teks;
 }
 
-function render(host, bar, status) {
+/** Tarikh bagi hari tertentu dalam minggu (Isnin - Ahad) yang mengandungi iso. */
+function tarikhHariMingguIni(iso, dow) {
+  const isnin = tambahHariISO(iso, -((hariDariISO(iso) + 6) % 7));
+  return tambahHariISO(isnin, (dow + 6) % 7);
+}
+
+function render(host, bar, status, tarikh, cuti = []) {
   if (host.dataset.state !== status.negeri) host.dataset.state = status.negeri;
 
   const kotakStatus = bar.querySelector('[data-session-state]');
@@ -184,10 +260,17 @@ function render(host, bar, status) {
   setTeks(bar.querySelector('[data-session-countdown]'), status.kiraan);
 
   for (const item of bar.querySelectorAll('[data-session-hari]')) {
-    const hariIni = Number(item.dataset.sessionHari) === status.hari;
+    const hari = Number(item.dataset.sessionHari);
+    const hariIni = hari === status.hari;
     item.classList.toggle('is-today', hariIni);
     if (hariIni) item.setAttribute('aria-current', 'date');
     else item.removeAttribute('aria-current');
+
+    const cutiHari = tarikh ? cutiPada(cuti, tarikhHariMingguIni(tarikh, hari)) : null;
+    const tandaCuti = cutiHari && item.dataset.buka === 'true' ? 'true' : 'false';
+    item.dataset.cuti = tandaCuti;
+    if (tandaCuti === 'true') item.title = cutiHari.nama;
+    else item.removeAttribute('title');
   }
 }
 
@@ -199,8 +282,22 @@ export function initSesiSekolah() {
   const cfg = bacaKonfigurasi(bar);
   binaMinggu(bar, cfg);
 
-  const kemasKini = (masa) => render(host, bar, kiraStatus(masa, cfg));
+  let cuti = [];
+  let sesiMula = [];
+  let masaTerkini = null;
+  const kemasKini = (masa) => {
+    masaTerkini = masa;
+    render(host, bar, kiraStatus(masa, cfg, cuti, sesiMula), masa.tarikh, cuti);
+  };
   const hentikan = mulakanJamMalaysia(kemasKini, { selangMs: 20000 });
+
+  getJSON('data/cuti.json')
+    .then((data) => {
+      cuti = bacaCuti(data);
+      sesiMula = bacaSesiMula(data);
+      if (masaTerkini) kemasKini(masaTerkini);
+    })
+    .catch(() => {});
 
   const bersihkan = () => hentikan();
   window.addEventListener('pagehide', bersihkan, { once: true });

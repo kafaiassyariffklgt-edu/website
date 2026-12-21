@@ -100,7 +100,8 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
       <div class="notice takwim-notice" role="note">
         <strong>Kalendar berkurasi.</strong> Tarikh program diambil daripada data awam sekolah dan
         status fasa dikira automatik mengikut tarikh hari ini (waktu Malaysia). Hari persekolahan
-        Isnin - Jumaat berdasarkan data sesi sekolah; cuti umum, cuti pengganti dan cuti penggal
+        Isnin - Jumaat berdasarkan data sesi sekolah; cuti penggal diambil daripada Kalendar
+        Akademik KPM (Kumpulan B), manakala cuti umum, cuti pengganti dan cuti perayaan masih
         belum disahkan dalam data awam.
       </div>
 
@@ -145,6 +146,9 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
           </span>
           <span class="takwim-legend__item">
             <i class="takwim-legend__swatch takwim-legend__swatch--weekend" aria-hidden="true"></i>Sabtu / Ahad (tutup)
+          </span>
+          <span class="takwim-legend__item">
+            <i class="takwim-legend__swatch takwim-legend__swatch--cuti" aria-hidden="true"></i>Cuti sekolah
           </span>
           <span class="takwim-legend__item">
             <i class="takwim-legend__swatch takwim-legend__swatch--today" aria-hidden="true"></i>Hari ini
@@ -196,6 +200,24 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
             </div>
           </aside>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="cuti-sekolah" aria-labelledby="cuti-sekolah-tajuk">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="takwim-kicker">Cuti sekolah</p>
+            <h2 class="section__title" id="cuti-sekolah-tajuk">Cuti persekolahan</h2>
+            <p class="section__lead">Tarikh cuti penggal dan cuti akhir tahun bagi Kumpulan B
+              (Selangor) mengikut Kalendar Akademik KPM. Klik tarikh pada kalendar di atas untuk
+              melihat status setiap hari.</p>
+          </div>
+        </div>
+        <ul class="takwim-cuti-list" data-takwim-cuti aria-live="polite">
+          <li class="takwim-kosong">Memuatkan tarikh cuti...</li>
+        </ul>
+        <p class="takwim-cuti-nota" data-takwim-sesi-cuti></p>
       </div>
     </section>
 
@@ -418,7 +440,7 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
     <td data-label="Fasa"><span class="phase-pill phase-pill--selepas">Selepas program</span></td>
     <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=lawatan-2026">Butiran<span class="visually-hidden"> Lawatan Sambil Belajar 2026</span></a></td>
   </tr>
-          <tr data-tarikh="2026-12-21" data-kategori="Kursus" data-fasa="akan-datang">
+          <tr data-tarikh="2026-12-21" data-kategori="Kursus" data-fasa="sedang-berlangsung">
     <td data-label="Tarikh"><time datetime="2026-12-21">21–22 Disember 2026</time></td>
     <td data-label="Hari">Isnin - Selasa</td>
     <td data-label="Program">
@@ -427,7 +449,7 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
     </td>
     <td data-label="Kategori"><span class="card__tag">Kursus</span></td>
     <td data-label="Masa &amp; lokasi" class="takwim-table__masa">21–22 Disember 2026 (Isnin &amp; Selasa)<br>Dash Box Hotel, Cyberjaya</td>
-    <td data-label="Fasa"><span class="phase-pill phase-pill--akan-datang">Akan datang</span></td>
+    <td data-label="Fasa"><span class="phase-pill phase-pill--sedang-berlangsung">Sedang berlangsung</span></td>
     <td data-label="Butiran" class="takwim-table__action"><a class="card__link" href="program.html?slug=ladap-guru-2026">Butiran<span class="visually-hidden"> LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027</span></a></td>
   </tr>
           <!-- statik:jadual-takwim:tamat -->
