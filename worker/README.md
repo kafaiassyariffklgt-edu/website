@@ -72,9 +72,18 @@ Dari folder `worker/`:
 
 ```powershell
 npx wrangler login
+npx wrangler whoami
 npx wrangler secret put NVIDIA_API_KEY
 npx wrangler deploy
 ```
+
+> **Penting:** pastikan `npx wrangler whoami` menunjukkan akaun Cloudflare yang
+> memiliki subdomain `asyariff-kafa.workers.dev` (Worker produksi `asyariff-bot`).
+> Jika anda log masuk dengan akaun lain, `wrangler deploy` akan mencipta Worker
+> baharu di URL berbeza dan bukan mengemas kini produksi. Jalankan
+> `npx wrangler logout` sebelum `npx wrangler login` untuk menukar akaun.
+> `NVIDIA_API_KEY` hanya perlu ditetapkan sekali; rahsia sedia ada dikekalkan
+> merentas deploy.
 
 Sebelum deploy, edit `wrangler.toml`:
 

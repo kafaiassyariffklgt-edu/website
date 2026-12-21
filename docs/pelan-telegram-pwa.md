@@ -4,7 +4,7 @@ Dokumen ini menyimpan keputusan, status sebenar dan pelan pelaksanaan untuk dua
 bahagian sistem yang belum siap. Ia ditulis supaya kerja boleh disambung semula
 tanpa perlu mengulang siasatan.
 
-Tarikh kemas kini: **17 November 2026**
+Tarikh kemas kini: **21 Disember 2026**
 
 ---
 
@@ -24,18 +24,22 @@ Tarikh kemas kini: **17 November 2026**
 ### Ujian produksi yang sudah lulus
 
 ```text
-GET  /health
-200 {"ok":true,"model":"nvidia/nemotron-3-ultra-550b-a55b",
+GET  /health  (21 Disember 2026, selepas deploy model Qwen + alat data)
+200 {"ok":true,"model":"qwen/qwen4-35b-a3b",
      "nvidia":true,"telegram":false,"site_origin":true}
 
 POST /api/chat  (Origin: https://kafaiassyariffklgt-edu.github.io)
-200  content-type: text/event-stream
+200  content-type: text/event-stream; charset=utf-8
      access-control-allow-origin: https://kafaiassyariffklgt-edu.github.io
-     token jawapan pertama ~2.6 s, jumlah ~3.1 s
+     ujian alat data: jawapan tepat daripada pangkalan-data.json,
+     99 bingkai SSE, berakhir [DONE]
 ```
 
 Laman awam sudah memuat turun `data/chatbot.json` dengan URL Worker yang betul,
 jadi butang **ASY-SYARIFF BOT** di laman GitHub Pages kini berfungsi dalam talian.
+Worker produksi memuatkan `data/chatbot.json`, `data/chatbot-kontekst.json` dan
+`data/pangkalan-data.json` dari `SITE_ORIGIN` setiap lima minit; alat data
+(`senarai_data`, `cari_data`, `baca_data`) hanya membaca pangkalan data awam itu.
 
 ---
 
@@ -47,7 +51,7 @@ Pelayar (GitHub Pages, statik)
                                                   │
 Telegram (webhook)                                ├── Worker "asyariff-bot"
    └── POST /telegram/webhook ───────────────────┘        └── NVIDIA NIM
-                                                          └── data/chatbot*.json
+                                                          └── data/chatbot*.json + pangkalan-data.json
 
 PWA pentadbir (telefon/desktop)                   Worker "asyariff-admin" (baharu)
    └── log masuk kata laluan ── cookie HMAC ──────┤
