@@ -22,7 +22,9 @@ import { pipeline } from 'node:stream/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LIMITS, MODEL, buildMessages } from '../worker/prompt.mjs';
-import { flattenKonteks, streamNvidia } from '../worker/chat-core.mjs';
+import { flattenKonteks } from '../worker/chat-core.mjs';
+import { ciptaAlatData } from '../worker/alat-data.mjs';
+import { bukaChatAlat } from '../worker/chat-alat.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -36,6 +38,21 @@ function bacaKonteks() {
   } catch (error) {
     console.error('Chatbot: gagal membaca data/chatbot-kontekst.json:', error.message);
     return '';
+  }
+}
+
+/** Bina toolkit alat data daripada data/pangkalan-data.json (dijana oleh tools/bina-pangkalan-data.mjs). */
+function bacaAlat() {
+  try {
+    const data = JSON.parse(
+      readFileSync(path.join(ROOT, 'data', 'pangkalan-data.json'), 'utf8')
+    );
+    const pangkalan = data && typeof data.pangkalan === 'object' && data.pangkalan ? data.pangkalan : {};
+    const alat = ciptaAlatData(pangkalan);
+    return alat.adaData() ? alat : null;
+  } catch (error) {
+    console.error('Chatbot: gagal membaca data/pangkalan-data.json:', error.message);
+    return null;
   }
 }
 
@@ -196,8 +213,10 @@ const server = http.createServer(async (req, res) => {
   }
 
   let messages;
+  let alat = null;
   try {
     const badan = await bacaBadan(req);
+    alat = bacaAlat();
     messages = buildMessages({ messages: badan.messages, konteks: bacaKonteks() });
   } catch (error) {
     return hantarJson(res, error.status || 400, { error: error.message }, cors);
@@ -210,24 +229,13 @@ const server = http.createServer(async (req, res) => {
   });
 
   try {
-    const upstream = await streamNvidia({
+    const stream = await bukaChatAlat({
       apiKey: KUNCI,
       model: MODEL_SEMASA,
       messages,
+      alat,
       signal: pengawal.signal,
     });
-
-    if (!upstream.ok || !upstream.body) {
-      const butiran = await upstream.text().catch(() => '');
-      console.error(`NVIDIA ${upstream.status}: ${butiran.slice(0, 500)}`);
-      const mesej =
-        upstream.status === 401 || upstream.status === 403
-          ? 'Kunci API NVIDIA tidak sah atau tiada akses kepada model.'
-          : upstream.status === 429
-            ? 'Had permintaan NVIDIA dicapai. Cuba sebentar lagi.'
-            : 'Perkhidmatan AI tidak dapat dihubungi.';
-      return hantarJson(res, 502, { error: mesej }, cors);
-    }
 
     res.writeHead(200, {
       'Content-Type': 'text/event-stream; charset=utf-8',
@@ -237,7 +245,7 @@ const server = http.createServer(async (req, res) => {
       ...cors,
     });
 
-    await pipeline(Readable.fromWeb(upstream.body), res);
+    await pipeline(Readable.fromWeb(stream), res);
   } catch (error) {
     if (
       error.name === 'AbortError' ||
@@ -250,9 +258,27 @@ const server = http.createServer(async (req, res) => {
       if (!res.writableEnded && !res.destroyed) res.end();
       return;
     }
+
+    const status = Number(error.status) || 0;
+    if (status) {
+      const butiran = String(error.butiran || error.message || '').slice(0, 500);
+      console.error(`NVIDIA ${status}: ${butiran}`);
+      const mesej =
+        status === 401 || status === 403
+          ? 'Kunci API NVIDIA tidak sah atau tiada akses kepada model.'
+          : status === 429
+            ? 'Had permintaan NVIDIA dicapai. Cuba sebentar lagi.'
+            : 'Perkhidmatan AI tidak dapat dihubungi.';
+      if (!res.headersSent) {
+        return hantarJson(res, status === 429 ? 429 : 502, { error: mesej }, cors);
+      }
+      if (!res.writableEnded && !res.destroyed) res.end();
+      return;
+    }
+
     console.error('Ralat proksi:', error.message);
     if (!res.headersSent) {
-      return hantarJson(res, 500, { error: 'Ralat dalaman proksi.' }, cors);
+      return hantarJson(res, 502, { error: 'Perkhidmatan AI tidak dapat dihubungi. Cuba lagi.' }, cors);
     }
     if (!res.writableEnded && !res.destroyed) res.end();
   } finally {

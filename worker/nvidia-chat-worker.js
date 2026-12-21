@@ -18,7 +18,9 @@
  *   TELEGRAM_ALLOWED_CHAT_IDS  pilihan; kosong bermaksud awam
  */
 import { LIMITS, buildMessages } from './prompt.mjs';
-import { completeChat, flattenKonteks, streamNvidia } from './chat-core.mjs';
+import { flattenKonteks } from './chat-core.mjs';
+import { ciptaAlatData } from './alat-data.mjs';
+import { bukaChatAlat, jawabChatAlat } from './chat-alat.mjs';
 
 const CACHE_LAMAN_MS = 5 * 60 * 1000;
 const HAD_API_SEMINIT = 20;
@@ -26,7 +28,15 @@ const HAD_TELEGRAM_SEMINIT = 8;
 const SEJARAH_TTL_MS = 60 * 60 * 1000;
 const MODEL_LALAI = 'qwen/qwen4-35b-a3b';
 
-const cacheLaman = { masa: 0, konteks: '', menu: [], salam: '', nota: '' };
+const cacheLaman = {
+  masa: 0,
+  konteks: '',
+  menu: [],
+  salam: '',
+  nota: '',
+  pangkalan: null,
+  alat: null,
+};
 const hadApi = new Map();
 const hadTelegram = new Map();
 const memoriSejarah = new Map();
@@ -173,11 +183,14 @@ async function muatDataLaman(env) {
   if (!asas) throw new Error('SITE_ORIGIN belum ditetapkan pada Worker.');
 
   try {
-    const [responsKonteks, responsConfig] = await Promise.all([
+    const [responsKonteks, responsConfig, responsPangkalan] = await Promise.all([
       fetch(`${asas}/data/chatbot-kontekst.json`, {
         cf: { cacheTtl: 300, cacheEverything: true },
       }),
       fetch(`${asas}/data/chatbot.json`, {
+        cf: { cacheTtl: 300, cacheEverything: true },
+      }),
+      fetch(`${asas}/data/pangkalan-data.json`, {
         cf: { cacheTtl: 300, cacheEverything: true },
       }),
     ]);
@@ -187,11 +200,33 @@ async function muatDataLaman(env) {
     const dataKonteks = await responsKonteks.json();
     const config = responsConfig.ok ? await responsConfig.json() : {};
 
+    let pangkalan = cacheLaman.pangkalan;
+    if (responsPangkalan.ok) {
+      try {
+        const dataPangkalan = await responsPangkalan.json();
+        if (
+          dataPangkalan &&
+          typeof dataPangkalan.pangkalan === 'object' &&
+          dataPangkalan.pangkalan &&
+          !Array.isArray(dataPangkalan.pangkalan)
+        ) {
+          pangkalan = dataPangkalan.pangkalan;
+        }
+      } catch (error) {
+        console.error('Pangkalan data chatbot tidak sah:', error.message);
+      }
+    } else {
+      console.error(`pangkalan-data ${responsPangkalan.status}`);
+    }
+
     cacheLaman.masa = Date.now();
     cacheLaman.konteks = flattenKonteks(dataKonteks);
     cacheLaman.menu = Array.isArray(config.menu) ? config.menu.filter((i) => i?.id && i?.soalan) : [];
     cacheLaman.salam = String(config.salam || 'Assalamualaikum! Ada yang boleh saya bantu?');
     cacheLaman.nota = String(config.nota || '');
+    cacheLaman.pangkalan = pangkalan || null;
+    const alat = ciptaAlatData(pangkalan || {});
+    cacheLaman.alat = alat.adaData() ? alat : null;
     return cacheLaman;
   } catch (error) {
     if (cacheLaman.konteks) {
@@ -235,9 +270,11 @@ async function kendaliChat(request, env, ctx) {
   }
 
   let messages;
+  let alat = null;
   try {
     const badan = await bacaJson(request, LIMITS.maxBodyBytes);
     const data = await muatDataLaman(env);
+    alat = data.alat;
     messages = buildMessages({ messages: badan.messages, konteks: data.konteks });
   } catch (error) {
     return json({ error: error.message || 'Permintaan tidak sah.' }, error.status || 400, cors);
@@ -247,21 +284,15 @@ async function kendaliChat(request, env, ctx) {
   const pemasa = setTimeout(() => pengawal.abort(), LIMITS.timeoutMs);
 
   try {
-    const upstream = await streamNvidia({
+    const stream = await bukaChatAlat({
       apiKey: env.NVIDIA_API_KEY,
       model: env.MODEL || MODEL_LALAI,
       messages,
+      alat,
       signal: pengawal.signal,
     });
 
-    if (!upstream.ok || !upstream.body) {
-      const butiran = await upstream.text().catch(() => '');
-      console.error(`NVIDIA ${upstream.status}: ${butiran.slice(0, 300)}`);
-      const { status, mesej } = ralatNvidia(upstream.status);
-      return json({ error: mesej }, status, cors);
-    }
-
-    return new Response(upstream.body, {
+    return new Response(stream, {
       status: 200,
       headers: {
         'Content-Type': 'text/event-stream; charset=utf-8',
@@ -274,8 +305,13 @@ async function kendaliChat(request, env, ctx) {
     if (error.name === 'AbortError') {
       return json({ error: 'Permintaan AI tamat masa.' }, 504, cors);
     }
+    if (error.status) {
+      const { status, mesej } = ralatNvidia(error.status);
+      console.error(`NVIDIA ${error.status}: ${String(error.butiran || '').slice(0, 300)}`);
+      return json({ error: mesej }, status, cors);
+    }
     console.error('Ralat /api/chat:', error.message);
-    return json({ error: 'Ralat dalaman Worker.' }, 500, cors);
+    return json({ error: 'Perkhidmatan AI tidak dapat dihubungi. Cuba lagi.' }, 502, cors);
   } finally {
     clearTimeout(pemasa);
   }
@@ -539,10 +575,11 @@ async function prosesTelegram(update, env) {
   try {
     const sejarah = await bacaSejarah(env, chatId);
     const messages = [...sejarah, { role: 'user', content: teks.slice(0, LIMITS.maxCharsPerMessage) }];
-    const { text } = await completeChat({
+    const { text } = await jawabChatAlat({
       apiKey: env.NVIDIA_API_KEY,
       model: env.MODEL || MODEL_LALAI,
       messages: buildMessages({ messages, konteks: dataLaman.konteks }),
+      alat: dataLaman.alat,
       signal: pengawal.signal,
     });
 

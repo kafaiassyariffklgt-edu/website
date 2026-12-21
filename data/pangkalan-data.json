@@ -1,0 +1,3452 @@
+{
+  "sumber": "Dijana oleh tools/bina-pangkalan-data.mjs daripada data awam laman.",
+  "pangkalan": {
+    "data/aktiviti.json": {
+      "data": [
+        {
+          "id": 1,
+          "slug": "raptai-khatam-2026",
+          "tarikh": "2026-11-16",
+          "tajuk": "Raptai Khatam",
+          "kategori": "Majlis",
+          "kumpulan": "murid",
+          "status": "disahkan",
+          "ringkas": "Raptai persiapan Majlis Khatam sekolah.",
+          "caption": "Program raptai persiapan Majlis Khatam. Butiran masa dan tempat belum disahkan dalam data awam.",
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "raptai-khatam-2026"
+        },
+        {
+          "id": 2,
+          "slug": "majlis-khatam-2026",
+          "tarikh": "2026-11-17",
+          "tajuk": "Majlis Khatam",
+          "kategori": "Majlis",
+          "kumpulan": "murid",
+          "status": "disahkan",
+          "laporan": "pages/program.html?slug=majlis-khatam-2026",
+          "ringkas": "Majlis khatam bacaan Al-Quran murid, selepas raptai pada 16 November 2026.",
+          "caption": "Majlis Khatam merupakan program rasmi dalam kalendar sekolah. Butiran masa, tempat dan kehadiran belum disahkan dalam data awam.",
+          "gambar": [
+            {
+              "src": "assets/img/sorotan/majlis-khatam-2026.svg",
+              "alt": "Poster grafik Majlis Khatam 2026 dengan lencana KAFAI As-Syariff Telok Datok.",
+              "kapsyen": "Poster grafik Majlis Khatam 2026 — KAFAI As-Syariff Telok Datok."
+            }
+          ],
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "majlis-khatam-2026"
+        },
+        {
+          "id": 3,
+          "slug": "mesyuarat-guru-kali-3-2026",
+          "tarikh": "2026-11-18",
+          "tajuk": "Mesyuarat Guru Kali Ke-3",
+          "kategori": "Mesyuarat",
+          "kumpulan": "guru-kakitangan",
+          "status": "disahkan",
+          "ringkas": "Mesyuarat guru kali ketiga bagi sesi 2026.",
+          "caption": "Mesyuarat dalaman guru. Butiran agenda dan minit mesyuarat tidak disiarkan di laman awam.",
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "mesyuarat-guru-kali-3-2026"
+        },
+        {
+          "id": 4,
+          "slug": "psra-umum-2026",
+          "tarikh": "2026-11-19",
+          "tajuk": "PSRA Umum",
+          "kategori": "Peperiksaan",
+          "kumpulan": "murid",
+          "status": "disahkan",
+          "ringkas": "PSRA Umum mengikut kalendar pentaksiran sekolah.",
+          "caption": "Pentaksiran PSRA Umum. Tiada markah atau maklumat murid dipaparkan di laman awam.",
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "psra-umum-2026"
+        },
+        {
+          "id": 5,
+          "slug": "majlis-penyerahan-keputusan-psra-2026",
+          "tarikh": "2026-11-20",
+          "tajuk": "Majlis Penyerahan Keputusan PSRA",
+          "kategori": "Majlis",
+          "kumpulan": "murid",
+          "status": "disahkan",
+          "ringkas": "Majlis penyerahan keputusan PSRA kepada pihak berkaitan.",
+          "caption": "Majlis penyerahan keputusan PSRA. Keputusan individu murid tidak disiarkan di laman awam.",
+          "anyflipUrl": "https://anyflip.com/tcxuc/tzrm/",
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "majlis-penyerahan-keputusan-psra-2026"
+        },
+        {
+          "id": 6,
+          "slug": "kursus-pembugaran-1-2026",
+          "tarikh": "2026-11-23",
+          "tajuk": "Kursus Pembugaran 1",
+          "kategori": "Kursus",
+          "kumpulan": "guru-kakitangan",
+          "status": "disahkan",
+          "ringkas": "Kursus pembugaran guru, siri pertama.",
+          "caption": "Kursus pembugaran untuk guru. Butiran penceramah dan tempat belum disahkan dalam data awam.",
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "kursus-pembugaran-1-2026"
+        },
+        {
+          "id": 8,
+          "slug": "hari-komunikasi-uasa-2026",
+          "tarikh": "2026-11-23",
+          "tajuk": "Hari Komunikasi UASA",
+          "kategori": "Murid & Ibu Bapa",
+          "kumpulan": "murid",
+          "status": "disahkan",
+          "ringkas": "Penyerahan laporan UASA 2026 kepada ibu bapa atau penjaga.",
+          "caption": "Hari komunikasi antara sekolah dan ibu bapa / penjaga bagi penyerahan laporan UASA 2026. Laporan individu tidak disiarkan di laman awam. Tarikh dikemas kini kepada 23 November 2026 mengikut jadual terkini sekolah.",
+          "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026).",
+          "folder": "hari-komunikasi-uasa-2026"
+        },
+        {
+          "id": 7,
+          "slug": "kursus-pembugaran-2-2026",
+          "tarikh": "2026-11-24",
+          "tajuk": "Kursus Pembugaran 2",
+          "kategori": "Kursus",
+          "kumpulan": "guru-kakitangan",
+          "status": "disahkan",
+          "ringkas": "Kursus pembugaran guru, siri kedua.",
+          "caption": "Kursus pembugaran untuk guru. Butiran penceramah dan tempat belum disahkan dalam data awam.",
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "kursus-pembugaran-2-2026"
+        },
+        {
+          "id": 9,
+          "slug": "jamuan-akhir-tahun-2026",
+          "tarikh": "2026-11-27",
+          "tajuk": "Jamuan Akhir Tahun",
+          "kategori": "Majlis",
+          "kumpulan": "lain-lain",
+          "status": "disahkan",
+          "ringkas": "Jamuan akhir tahun sekolah.",
+          "caption": "Jamuan akhir tahun mengikut jadual terkini sekolah. Butiran masa dan dewan akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook).",
+          "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026).",
+          "folder": "jamuan-akhir-tahun-2026"
+        },
+        {
+          "id": 14,
+          "slug": "watikah-pengawas-2026",
+          "tarikh": "2026-11-30",
+          "tajuk": "Watikah Pengawas",
+          "kategori": "Majlis",
+          "kumpulan": "murid",
+          "status": "disahkan",
+          "ringkas": "Penyerahan watikah pengawas sekolah.",
+          "caption": "Program watikah pengawas mengikut jadual terkini sekolah. Butiran masa dan tempat akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook).",
+          "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026).",
+          "folder": "watikah-pengawas-2026"
+        },
+        {
+          "id": 15,
+          "slug": "raptai-hkm-2026",
+          "tarikh": "2026-12-01",
+          "tajuk": "Raptai HKM",
+          "kategori": "Majlis",
+          "kumpulan": "murid",
+          "status": "disahkan",
+          "ringkas": "Raptai persiapan program HKM.",
+          "caption": "Raptai persiapan program HKM mengikut jadual terkini sekolah. Butiran masa dan tempat akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook).",
+          "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026).",
+          "folder": "raptai-hkm-2026"
+        },
+        {
+          "id": 10,
+          "slug": "hkm-2026",
+          "tarikh": "2026-12-02",
+          "tajuk": "HKM",
+          "kategori": "Majlis",
+          "kumpulan": "murid",
+          "status": "disahkan",
+          "sorotan": 1,
+          "laporan": "pages/program.html?slug=hkm-2026",
+          "ringkas": "Program HKM mengikut kalendar sekolah.",
+          "caption": "Program HKM. Butiran penuh belum disahkan dalam data awam.",
+          "anyflipUrl": "https://anyflip.com/tcxuc/movo/",
+          "anyflipKapsyen": "Buku Program Majlis Apresiasi Kecemerlangan 2026 (42 halaman) dalam pembaca AnyFlip.",
+          "anyflipQr": {
+            "src": "assets/img/program/hkm-2026/qr-buku-program-apresiasi-2026.jpeg",
+            "alt": "Kod QR Buku Program Majlis Apresiasi Kecemerlangan 2026 - KAFAI As-Syariff Telok Datok.",
+            "kapsyen": "Imbas kod QR untuk membuka Buku Program Majlis Apresiasi Kecemerlangan 2026 di AnyFlip."
+          },
+          "gambar": [
+            {
+              "src": "assets/img/sorotan/hkm-2026.svg",
+              "alt": "Poster grafik HKM 2026 dengan lencana KAFAI As-Syariff Telok Datok.",
+              "kapsyen": "Poster grafik HKM 2026 — KAFAI As-Syariff Telok Datok."
+            }
+          ],
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "hkm-2026"
+        },
+        {
+          "id": 11,
+          "slug": "gotong-royong-2026",
+          "tarikh": "2026-12-03",
+          "tajuk": "Gotong-royong",
+          "kategori": "Aktiviti",
+          "kumpulan": "lain-lain",
+          "status": "disahkan",
+          "ringkas": "Aktiviti gotong-royong sekolah.",
+          "caption": "Aktiviti gotong-royong. Butiran masa dan lokasi belum disahkan dalam data awam.",
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "gotong-royong-2026"
+        },
+        {
+          "id": 12,
+          "slug": "hari-terakhir-persekolahan-2026",
+          "tarikh": "2026-12-04",
+          "tajuk": "Hari Terakhir Persekolahan",
+          "kategori": "Sekolah",
+          "kumpulan": "lain-lain",
+          "status": "disahkan",
+          "ringkas": "Hari terakhir persekolahan bagi sesi 2026.",
+          "caption": "Hari terakhir persekolahan mengikut kalendar sekolah.",
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "hari-terakhir-persekolahan-2026"
+        },
+        {
+          "id": 13,
+          "slug": "lawatan-2026",
+          "tarikh": "2026-12-07",
+          "tajuk": "Lawatan Sambil Belajar 2026",
+          "kategori": "Aktiviti",
+          "kumpulan": "murid",
+          "status": "disahkan",
+          "ringkas": "Lawatan sambil belajar sehari ke Tasik Shah Alam, AIWEC I-City Shah Alam, Masjid Negeri Shah Alam dan Kilang Coklat Beryl's.",
+          "caption": "Lawatan sambil belajar sehari pada 7 Disember 2026 ke Tasik Shah Alam (Mini Santai Picnic dan sarapan pagi), AIWEC I-City Shah Alam, Masjid Negeri Shah Alam (makan tengah hari dan solat) serta Kilang Coklat Beryl's, Sri Kembangan. Semua masa bergantung pada faktor cuaca dan keadaan trafik semasa.",
+          "gambar": [
+            {
+              "src": "assets/img/program/lawatan-2026/cover-lawatan-2026.webp",
+              "alt": "Rombongan murid KAFA Integrasi As-Syariff Telok Datok bergambar di ruang pameran AIWEC I-City Shah Alam.",
+              "kapsyen": "Lawatan sambil belajar 2026 di AIWEC I-City Shah Alam."
+            }
+          ],
+          "sumber": "Tentatif Program Lawatan, KAFA Integrasi As-Syariff Telok Datok (7 Disember 2026).",
+          "folder": "lawatan-2026",
+          "masa": "8.00 pagi - 6.30 petang",
+          "lokasi": "Tasik Shah Alam, AIWEC I-City, Masjid Negeri Shah Alam & Beryl's"
+        },
+        {
+          "id": 16,
+          "slug": "ladap-guru-2026",
+          "tarikh": "2026-12-21",
+          "tajuk": "LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027",
+          "kategori": "Kursus",
+          "kumpulan": "guru-kakitangan",
+          "status": "disahkan",
+          "folder": "ladap-guru-2026",
+          "tarikh_tamat": "2026-12-22",
+          "masa_mula": "13:30",
+          "masa": "21–22 Disember 2026 (Isnin & Selasa)",
+          "lokasi": "Dash Box Hotel, Cyberjaya",
+          "ringkas": "LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.",
+          "caption": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFAI As-Syariff pada 21–22 Disember 2026 di Dash Box Hotel, Cyberjaya. Aturcara merangkumi team building dan bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah (kad penghargaan rakan guru), penyampaian anugerah guru dan penulisan azam 2027.",
+          "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026."
+        }
+      ]
+    },
+    "data/anyflip.json": {
+      "data": {
+        "items": [
+          {
+            "id": "psra-2026",
+            "title": "Majlis Penyerahan Keputusan PSRA 2026",
+            "subtitle": "Darjah 6",
+            "anyflipUrl": "https://anyflip.com/tcxuc/tzrm/",
+            "coverImage": "assets/img/sorotan/psra-2026-cover.jpg",
+            "date": "2026-11-17",
+            "tags": [
+              "PSRA",
+              "Darjah 6",
+              "Majlis Rasmi"
+            ],
+            "featured": true,
+            "showInSlider": false
+          },
+          {
+            "id": "apresiasi-2026",
+            "title": "Buku Program Apresiasi Kecemerlangan 2026",
+            "subtitle": "Majlis Hari Anugerah Kecemerlangan dan Graduasi 2026",
+            "anyflipUrl": "https://anyflip.com/tcxuc/movo/",
+            "coverImage": "assets/img/program/hkm-2026/sampul-buku-program-apresiasi-2026.webp",
+            "date": "2026-12-02",
+            "tags": [
+              "Buku Program",
+              "Apresiasi",
+              "Graduasi"
+            ],
+            "featured": true,
+            "showInSlider": false
+          }
+        ]
+      }
+    },
+    "data/berita.json": {
+      "data": []
+    },
+    "data/books.json": {
+      "data": {
+        "kumpulan": []
+      }
+    },
+    "data/chatbot-kontekst.json": {
+      "data": {
+        "dikemaskini": "2026-12-21",
+        "nota": "Kandungan ini dihimpun daripada data awam laman. Item yang bertanda 'belum disahkan' tidak boleh dijawab sebagai fakta. Jangan tambah data peribadi murid atau guru.",
+        "fakta": [
+          {
+            "id": "identiti",
+            "tajuk": "Identiti sekolah",
+            "teks": "Nama rasmi: KAFA Integrasi As-Syariff Telok Datok (singkatan KAFAI As-Syariff). Nama penuh: Kelas Al-Quran dan Fardu Ain Integrasi As-Syariff. Motto: 'Ilmu Sinar Hidup' (علمو سينر هيدوڤ). Cawangan: Telok Datok, Banting, Kuala Langat, Selangor. Sesi persekolahan: petang. Kod JAKIM: BYT1005. Status pendaftaran: Berdaftar. Sekolah ini berada di bawah seliaan JAIS Selangor dan menggunakan kurikulum KAFA JAKIM.",
+            "sumber": "pages/tentang.html"
+          },
+          {
+            "id": "hubungan",
+            "tajuk": "Alamat dan hubungan",
+            "teks": "Alamat: Telok Datok, 42700 Banting, Selangor. Telefon pejabat: 03-3187 8498. Telefon dan WhatsApp pentadbiran: 013-665 6964. E-mel pentadbiran: kafaiassyariff.klgt@gmail.com. E-mel JAIS: byt1005@pendidikanjais.my. Facebook rasmi: https://www.facebook.com/kafai.assyariff/. Facebook pentadbiran: https://www.facebook.com/pentadbiran.kafaiassyariff/. Linktree: https://linktr.ee/KAFAIASTD. Lokasi bersebelahan bangunan JKR dan Jabatan Perhutanan. Peta: https://www.google.com/maps/search/?api=1&query=2.8208772,101.5251832&query_place_id=ChIJ8QWQ6lm7zTERMtyEuu6K9zg",
+            "sumber": "pages/hubungi.html"
+          },
+          {
+            "tajuk": "Waktu operasi",
+            "teks": "Sesi persekolahan petang, sekitar 12.30 tengah hari hingga 5.30 petang, Isnin hingga Jumaat. Sabtu dan Ahad tutup. Waktu pejabat sekolah belum disahkan dalam data awam; hubungi sekolah untuk pengesahan.",
+            "sumber": "pages/hubungi.html"
+          },
+          {
+            "id": "statistik",
+            "tajuk": "Statistik agregat",
+            "teks": "6 kelas (Tahun 1 hingga Tahun 6), 181 murid berdaftar (98 lelaki dan 83 perempuan; papan catatan harian mencatat 180 dan perbezaan satu murid belum diselesaikan), 8 guru, 11 mata pelajaran dan 15 program dalam kalendar. Bangunan sendiri sejak 2007. Tarikh penubuhan sekitar tahun 2000 masih memerlukan pengesahan. Tiada asrama.",
+            "sumber": "pages/tentang.html"
+          },
+          {
+            "tajuk": "Kurikulum",
+            "teks": "Mata pelajaran: Tilawah Al-Quran, Hafazan, Tauhid, Feqah, Akhlak, Bahasa Arab, Jawi, Sirah, Imla', Tajwid dan Khat. Enam tahap penguasaan: Asasi, Musa'adah, Maqbul, Jayyid, Jayyid Jiddan dan Mumtaz. Peperiksaan: Ujian Pertengahan Sesi Akademik, Ujian Akhir Sesi Akademik (UASA) dan Pentaksiran Bilik Darjah. Program sahsiah termasuk Kad Norma Harian Diri dan Tabung Sedekah Subuh.",
+            "sumber": "pages/kurikulum.html"
+          },
+          {
+            "tajuk": "UPKK",
+            "teks": "Ujian Penilaian Kelas KAFA (UPKK) dilaksanakan pada Tahun 5. Komponen lazim termasuk bacaan Al-Quran, hafazan, amali solat, penghayatan cara hidup Islam, tulisan Jawi, Ulum Syariah dan asas Bahasa Arab. Butiran pendaftaran UPKK perlu disahkan dengan pihak sekolah.",
+            "sumber": "pages/kurikulum.html"
+          },
+          {
+            "tajuk": "Aliran Tahfiz",
+            "teks": "Rekod SIMPENI menyebut aliran Tahfiz, tetapi struktur dan syarat aliran tersebut BELUM DISAHKAN dalam data awam. Jangan mendakwa aliran Tahfiz sebagai program yang disahkan; sarankan pengesahan dengan pihak sekolah.",
+            "sumber": "pages/kurikulum.html"
+          },
+          {
+            "tajuk": "Kepimpinan sesi 2026",
+            "teks": "Guru Besar: Mufidah binti Masroni (profil SIMPENI merekodkan jawatan Pengetua / Ketua Guru). GPK 1: Siti Hasma binti Sahrudin. GPK HEM: Nurul Ashikin binti Sa'doon. Guru: Tholhah bin Agung Biyadi, Murshidah binti Tahrrir dan Siti Nor Afiqah binti Molyan. Guru Rakyat: Muhamad Taqiyuddin bin Aminuddin. Guru Ganti: Muhammad Aiman bin Muhammad Rafee (bertugas sementara di Tahun 2 Mumtaz). Senarai ini disemak pada 16 November 2026. Status kehadiran atau cuti guru tidak disiarkan.",
+            "sumber": "pages/kepimpinan.html"
+          },
+          {
+            "id": "program",
+            "tajuk": "Program 2026",
+            "teks": "Program yang disahkan dalam kalendar sekolah: 16 November 2026 Raptai Khatam; 17 November Majlis Khatam; 18 November Mesyuarat Guru Kali Ke-3; 19 November PSRA Umum; 20 November Majlis Penyerahan Keputusan PSRA; 23 November Kursus Pembugaran 1 dan Hari Komunikasi UASA; 24 November Kursus Pembugaran 2; 27 November Jamuan Akhir Tahun; 30 November Watikah Pengawas; 1 Disember Raptai HKM; 2 Disember HKM; 3 Disember Gotong-royong; 4 Disember Hari Terakhir Persekolahan; 7 Disember Lawatan Sambil Belajar 2026; 21 Disember LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027. Masa, tempat dan kehadiran yang tiada dalam data awam hendaklah dirujuk kepada pihak sekolah (Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.",
+            "sumber": "pages/program.html"
+          },
+          {
+            "id": "cuti",
+            "tajuk": "Cuti Sekolah",
+            "teks": "Cuti penggal Kumpulan B (Selangor): Cuti Penggal 1 2026: 21 Mac 2026 hingga 29 Mac 2026; Cuti Pertengahan Tahun 2026: 23 Mei 2026 hingga 7 Jun 2026; Cuti Penggal 2 2026: 29 Ogos 2026 hingga 6 September 2026; Cuti Akhir Persekolahan 2026: 5 Disember 2026 hingga 31 Disember 2026; Cuti Penggal 1 2027: 6 Mac 2027 hingga 14 Mac 2027; Cuti Pertengahan Tahun 2027: 22 Mei 2027 hingga 6 Jun 2027; Cuti Penggal 2 2027: 28 Ogos 2027 hingga 5 September 2027; Cuti Akhir Persekolahan 2027: 4 Disember 2027 hingga 31 Disember 2027. Sesi 2026: 12 Januari 2026 hingga 4 Disember 2026; Sesi 2027: 4 Januari 2027 hingga 3 Disember 2027. Cuti perayaan dan cuti umum adalah berasingan daripada cuti penggal. Rujuk tarikh hari ini sebelum menyatakan sesuatu cuti sebagai akan datang atau sudah berlalu.",
+            "sumber": "pages/takwim.html"
+          },
+          {
+            "tajuk": "Pendaftaran dan yuran",
+            "teks": "Sekolah menerima murid Tahun 1 hingga Tahun 6 pada sesi petang. Dokumen pendaftaran: Sijil Lahir murid, MyKid murid, salinan kad pengenalan ibu bapa dan rekod Sekolah Rendah Kebangsaan. Dokumen diserahkan terus kepada pejabat sekolah, bukan melalui borang laman web. Tarikh pendaftaran, kekosongan kelas dan yuran BELUM DISAHKAN dalam data awam; jangan reka jumlah yuran atau tarikh. Arahkan pengguna ke halaman Pendaftaran dan menghubungi sekolah melalui telefon pejabat 03-3187 8498, WhatsApp 013-665 6964 atau e-mel kafaiassyariff.klgt@gmail.com.",
+            "sumber": "pages/pendaftaran.html"
+          },
+          {
+            "tajuk": "Kokurikulum dan prasarana",
+            "teks": "Program sahsiah sekolah termasuk Kad Norma Harian Diri dan Tabung Sedekah Subuh. Senarai unit kokurikulum rasmi belum disahkan sepenuhnya. Sekolah mempunyai bangunan sendiri sejak 2007 dan terletak bersebelahan bangunan JKR dan Jabatan Perhutanan. Butiran penuh kemudahan seperti surau dan galeri belum disahkan.",
+            "sumber": "pages/kokurikulum.html"
+          },
+          {
+            "tajuk": "Bahan bacaan dan berita",
+            "teks": "Halaman Bahan Bacaan menyenaraikan rujukan rasmi: portal JAKIM (sukatan KAFA), Portal Pendidikan JAIS (UPKK dan PSRA), e-Solat zon SGR03, Linktree sekolah, buku kenangan Majlis Penyerahan Keputusan PSRA 2026 (AnyFlip) dan profil SIMPENI. Rak buku PDF sekolah belum mempunyai fail dan halaman berita belum mempunyai kandungan. Jangan reka tajuk buku atau pengumuman.",
+            "sumber": "pages/bahan-bacaan.html"
+          },
+          {
+            "tajuk": "Privasi dan data murid",
+            "teks": "Laman ini hanya memaparkan statistik agregat. Tiada nama murid, nombor kad pengenalan, markah, kehadiran, rekod disiplin atau komunikasi murid disimpan dalam folder awam. Status kehadiran dan cuti guru juga tidak disiarkan. Jangan meminta data peribadi daripada pengguna.",
+            "sumber": "pages/tentang.html#statistik"
+          },
+          {
+            "tajuk": "Status laman",
+            "teks": "Ini ialah laman web rasmi KAFA Integrasi As-Syariff Telok Datok (BYT1005). Maklumat peribadi dikendalikan mengikut PDPA 2010 dan tiada data peribadi murid disiarkan. Anda ialah pembantu automatik, bukan wakil pentadbiran: untuk urusan rasmi, arahkan pengguna menghubungi pejabat sekolah. Pembetulan nama, jawatan atau maklumat hubungan dimaklumkan kepada pejabat sekolah.",
+            "sumber": "index.html"
+          },
+          {
+            "tajuk": "Waktu solat",
+            "teks": "Waktu solat dipaparkan daripada API e-Solat JAKIM untuk zon SGR03 (Klang dan Kuala Langat), dengan jadual sandaran setempat. Pautan rasmi: https://www.e-solat.gov.my/",
+            "sumber": "index.html"
+          },
+          {
+            "tajuk": "Agensi rujukan",
+            "teks": "Pautan rasmi: JAIS https://www.jais.gov.my/ ; JAKIM https://www.islam.gov.my/ ; SIMPENI https://simpeni.islam.gov.my/ ; e-Solat https://www.e-solat.gov.my/ .",
+            "sumber": "pages/jaringan.html"
+          }
+        ],
+        "halaman": [
+          {
+            "tajuk": "Utama",
+            "url": "index.html",
+            "keterangan": "Laman utama, sorotan program dan statistik agregat."
+          },
+          {
+            "tajuk": "Tentang Sekolah",
+            "url": "pages/tentang.html",
+            "keterangan": "Profil, sejarah (termasuk arkib AJK 2012–2014), motto, kod JAKIM dan statistik."
+          },
+          {
+            "tajuk": "Kepimpinan",
+            "url": "pages/kepimpinan.html",
+            "keterangan": "Guru Besar, GPK, guru dan guru ganti sesi 2026."
+          },
+          {
+            "tajuk": "Kurikulum",
+            "url": "pages/kurikulum.html",
+            "keterangan": "Mata pelajaran, tahap penguasaan, UPKK dan pentaksiran."
+          },
+          {
+            "tajuk": "Program Sekolah",
+            "url": "pages/program.html",
+            "keterangan": "Kalendar program dan butiran aktiviti."
+          },
+          {
+            "tajuk": "Pendaftaran",
+            "url": "pages/pendaftaran.html",
+            "keterangan": "Syarat kemasukan, dokumen diperlukan, waktu operasi dan soalan lazim waris."
+          },
+          {
+            "tajuk": "Pencapaian",
+            "url": "pages/pencapaian.html",
+            "keterangan": "Dasar paparan pencapaian dan pentaksiran."
+          },
+          {
+            "tajuk": "Kokurikulum",
+            "url": "pages/kokurikulum.html",
+            "keterangan": "Program sahsiah dan status unit kokurikulum."
+          },
+          {
+            "tajuk": "Prasarana",
+            "url": "pages/prasarana.html",
+            "keterangan": "Bangunan, lokasi dan status maklumat kemudahan."
+          },
+          {
+            "tajuk": "Hubungi Kami",
+            "url": "pages/hubungi.html",
+            "keterangan": "Alamat, telefon, WhatsApp, e-mel, peta dan borang."
+          },
+          {
+            "tajuk": "Bahan Bacaan",
+            "url": "pages/bahan-bacaan.html",
+            "keterangan": "Rak buku digital dan pembaca PDF."
+          },
+          {
+            "tajuk": "Jaringan & Rujukan",
+            "url": "pages/jaringan.html",
+            "keterangan": "Pautan rasmi JAIS, JAKIM, SIMPENI dan e-Solat."
+          },
+          {
+            "tajuk": "Berita & Pengumuman",
+            "url": "pages/berita.html",
+            "keterangan": "Indeks berita dan pengumuman sekolah."
+          },
+          {
+            "tajuk": "Tetapan Paparan",
+            "url": "pages/tetapan.html",
+            "keterangan": "Pilihan saiz teks, gerakan dan ringkasan data."
+          }
+        ]
+      }
+    },
+    "data/chatbot.json": {
+      "data": {
+        "aktif": true,
+        "nama": "ASY-SYARIFF BOT",
+        "subjudul": "Pembantu maya sekolah",
+        "salam": "Assalamualaikum! Saya ASY-SYARIFF BOT, pembantu maya laman KAFAI As-Syariff Telok Datok. Pilih menu di bawah atau taip soalan anda.",
+        "placeholder": "Taip soalan anda…",
+        "menu_tajuk": "Menu soalan",
+        "menu": [
+          {
+            "id": "profil",
+            "label": "Profil sekolah",
+            "soalan": "Boleh terangkan profil ringkas KAFAI As-Syariff Telok Datok?"
+          },
+          {
+            "id": "kurikulum",
+            "label": "Kurikulum & subjek",
+            "soalan": "Apakah kurikulum dan mata pelajaran di sekolah ini?"
+          },
+          {
+            "id": "waktu",
+            "label": "Waktu persekolahan",
+            "soalan": "Bila waktu persekolahan dan hari operasi sekolah?"
+          },
+          {
+            "id": "program",
+            "label": "Program akan datang",
+            "soalan": "Apakah program sekolah yang akan datang?"
+          },
+          {
+            "id": "hubungi",
+            "label": "Lokasi & hubungan",
+            "soalan": "Di mana lokasi sekolah dan bagaimana saya boleh menghubungi pihak sekolah?"
+          },
+          {
+            "id": "kepimpinan",
+            "label": "Kepimpinan sekolah",
+            "soalan": "Siapa Guru Besar dan barisan guru sekolah ini?"
+          },
+          {
+            "id": "privasi",
+            "label": "Data & privasi",
+            "soalan": "Apakah dasar privasi data murid di laman ini?"
+          }
+        ],
+        "endpoint": {
+          "localhost": "http://127.0.0.1:8787/api/chat",
+          "produksi": "https://asyariff-bot.asyariff-kafa.workers.dev/api/chat"
+        },
+        "whatsapp": "https://wa.me/60136656964",
+        "telegram": ""
+      }
+    },
+    "data/cuti.json": {
+      "data": {
+        "kumpulan": "B",
+        "negeri": "Selangor",
+        "sumber": "Kalendar Akademik KPM 2026 dan 2027 (moe.gov.my/kalendar-akademik-semasa)",
+        "dikemaskini": "2026-12-21",
+        "nota": "Tarikh cuti penggal bagi Kumpulan B (Selangor). Kumpulan A (Kedah, Kelantan, Terengganu) biasanya sehari lebih awal. Cuti perayaan dan cuti umum tidak disenaraikan di sini.",
+        "sesi": [
+          {
+            "tahun": 2026,
+            "mula": "2026-01-12",
+            "tamat": "2026-12-04"
+          },
+          {
+            "tahun": 2027,
+            "mula": "2027-01-04",
+            "tamat": "2027-12-03"
+          }
+        ],
+        "cuti": [
+          {
+            "nama": "Cuti Penggal 1 2026",
+            "mula": "2026-03-21",
+            "tamat": "2026-03-29"
+          },
+          {
+            "nama": "Cuti Pertengahan Tahun 2026",
+            "mula": "2026-05-23",
+            "tamat": "2026-06-07"
+          },
+          {
+            "nama": "Cuti Penggal 2 2026",
+            "mula": "2026-08-29",
+            "tamat": "2026-09-06"
+          },
+          {
+            "nama": "Cuti Akhir Persekolahan 2026",
+            "mula": "2026-12-05",
+            "tamat": "2026-12-31"
+          },
+          {
+            "nama": "Cuti Penggal 1 2027",
+            "mula": "2027-03-06",
+            "tamat": "2027-03-14"
+          },
+          {
+            "nama": "Cuti Pertengahan Tahun 2027",
+            "mula": "2027-05-22",
+            "tamat": "2027-06-06"
+          },
+          {
+            "nama": "Cuti Penggal 2 2027",
+            "mula": "2027-08-28",
+            "tamat": "2027-09-05"
+          },
+          {
+            "nama": "Cuti Akhir Persekolahan 2027",
+            "mula": "2027-12-04",
+            "tamat": "2027-12-31"
+          }
+        ]
+      }
+    },
+    "data/kepimpinan.json": {
+      "data": {
+        "sesi": "Sesi 2026",
+        "dikemaskini": "16 November 2026",
+        "sumber": "Papan pergerakan guru bertarikh 20 Julai 2026 dan rekod sekolah; disemak 16 November 2026.",
+        "jawatan": [
+          {
+            "jawatan": "Guru Besar",
+            "nama": "Mufidah binti Masroni",
+            "status": "disahkan",
+            "nota": "Profil SIMPENI merekodkan jawatan Pengetua / Ketua Guru."
+          },
+          {
+            "jawatan": "GPK 1",
+            "nama": "Siti Hasma binti Sahrudin",
+            "status": "disahkan"
+          },
+          {
+            "jawatan": "GPK HEM",
+            "nama": "Nurul Ashikin binti Sa'doon",
+            "status": "disahkan"
+          },
+          {
+            "jawatan": "Guru",
+            "nama": "Tholhah bin Agung Biyadi",
+            "status": "disahkan"
+          },
+          {
+            "jawatan": "Guru",
+            "nama": "Murshidah binti Tahrrir",
+            "status": "disahkan"
+          },
+          {
+            "jawatan": "Guru Rakyat",
+            "nama": "Muhamad Taqiyuddin bin Aminuddin",
+            "status": "disahkan"
+          },
+          {
+            "jawatan": "Guru",
+            "nama": "Siti Nor Afiqah binti Molyan",
+            "status": "disahkan"
+          },
+          {
+            "jawatan": "Guru Ganti",
+            "nama": "Muhammad Aiman bin Muhammad Rafee",
+            "status": "disahkan",
+            "nota": "Bertugas sementara di Tahun 2 Mumtaz."
+          }
+        ]
+      }
+    },
+    "data/kurikulum.json": {
+      "data": {
+        "mataPelajaran": [
+          "Tilawah Al-Quran",
+          "Hafazan",
+          "Tauhid",
+          "Feqah",
+          "Akhlak",
+          "Bahasa Arab",
+          "Jawi",
+          "Sirah",
+          "Imla’",
+          "Tajwid",
+          "Khat"
+        ],
+        "tahap": [
+          [
+            "1",
+            "Asasi",
+            "Murid tahu perkara asas, boleh melakukan kemahiran asas atau memberi respons terhadap perkara asas."
+          ],
+          [
+            "2",
+            "Musa’adah",
+            "Murid menunjukkan kefahaman dengan menjelaskan sesuatu perkara yang dipelajari dalam bentuk komunikasi."
+          ],
+          [
+            "3",
+            "Maqbul",
+            "Murid menunjukkan pengetahuan dan melaksanakan sesuatu kemahiran atau tugasan pada suatu situasi."
+          ],
+          [
+            "4",
+            "Jayyid",
+            "Murid menggunakan pengetahuan dan melaksanakan kemahiran atau tugasan pada situasi baharu dengan mengikut prosedur atau secara analitikal."
+          ],
+          [
+            "5",
+            "Jayyid Jiddan",
+            "Seperti tahap 4, dengan sistematik serta tekal dan bersikap positif."
+          ],
+          [
+            "6",
+            "Mumtaz",
+            "Murid berupaya menggunakan pengetahuan dan kemahiran sedia ada pada situasi baharu secara analitikal, sistematik, bersikap positif, kreatif dan inovatif dalam menghasilkan idea baharu serta boleh dicontohi."
+          ]
+        ],
+        "upkk": "Ujian Penilaian Kelas KAFA (UPKK) dilaksanakan pada Tahun 5.",
+        "sahsiah": [
+          "Kad Norma Harian Diri",
+          "Tabung Sedekah Subuh"
+        ],
+        "peperiksaan": [
+          "Ujian Pertengahan Sesi Akademik",
+          "Ujian Akhir Sesi Akademik (UASA)",
+          "Pentaksiran Bilik Darjah (tahap 1–6)"
+        ]
+      }
+    },
+    "data/motion.json": {
+      "data": {
+        "versi": "1.1",
+        "dikemas_kini": "2026-12-19",
+        "prinsip": [
+          "Satu gerakan per tindakan.",
+          "Hanya transform dan opacity untuk gerakan; warna dan sempadan untuk isyarat.",
+          "Tiada durasi melebihi 400ms di luar lapisan penuh.",
+          "Lantunan maksimum 4%; skala tekan tidak lebih kecil daripada 0.97.",
+          "Setiap keadaan ada isyarat warna, bukan gerakan semata-mata.",
+          "Semua sasaran sentuh sekurang-kurangnya 44px pada skrin mudah alih."
+        ],
+        "token": {
+          "durasi": {
+            "instant": "90ms",
+            "fast": "160ms",
+            "base": "240ms",
+            "slow": "380ms"
+          },
+          "lengkung": {
+            "out": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "press": "cubic-bezier(0.34, 1.4, 0.64, 1)"
+          },
+          "jarak": {
+            "press-scale": 0.97,
+            "lift-y": "1px",
+            "slide-x": "2px"
+          }
+        },
+        "komponen": [
+          {
+            "id": "nav-pautan",
+            "keluarga": "Navigasi",
+            "komponen": "Pautan navigasi utama",
+            "pemilih": ".mainnav a",
+            "picu": [
+              "hover",
+              "fokus",
+              "semasa"
+            ],
+            "gerakan": {
+              "hover": "garis bawah 2px berkembang dari tengah",
+              "fokus": "cincin fokus 2px, tiada anjakan"
+            },
+            "kurang_gerakan": "garis bawah muncul terus, tiada perkembangan",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "nav-dropdown",
+            "keluarga": "Navigasi",
+            "komponen": "Menu jatuh (dropdown)",
+            "pemilih": ".nav__caret",
+            "picu": [
+              "buka",
+              "tutup",
+              "fokus"
+            ],
+            "gerakan": {
+              "buka": "pudar 0-1 + luncur 4px ke bawah",
+              "tutup": "pudar 1-0, 160ms"
+            },
+            "kurang_gerakan": "pudar sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "nav-toggle",
+            "keluarga": "Navigasi",
+            "komponen": "Butang Menu mudah alih",
+            "pemilih": ".nav-toggle",
+            "picu": [
+              "tekan",
+              "buka",
+              "tutup"
+            ],
+            "gerakan": {
+              "tekan": "skala 0.97, 90ms",
+              "buka": "tiga bar bertukar menjadi X, 240ms"
+            },
+            "kurang_gerakan": "warna sahaja, ikon bertukar serta-merta",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "skip-link",
+            "keluarga": "Navigasi",
+            "komponen": "Pautan langkau ke kandungan",
+            "pemilih": ".skip-link",
+            "picu": [
+              "fokus"
+            ],
+            "gerakan": {
+              "fokus": "turun 8px ke dalam skrin, 160ms"
+            },
+            "kurang_gerakan": "muncul serta-merta",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "carian-buka",
+            "keluarga": "Carian",
+            "komponen": "Butang buka carian",
+            "pemilih": ".nav-search",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "kapsul kaca cerah + bayang naik, 160ms",
+              "tekan": "skala 0.98, 90ms"
+            },
+            "kurang_gerakan": "warna sahaja, tiada skala",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "carian-inline",
+            "keluarga": "Carian",
+            "komponen": "Medan carian mengembang inline dalam navbar",
+            "pemilih": ".nav-cari__form",
+            "picu": [
+              "buka",
+              "tutup",
+              "fokus"
+            ],
+            "gerakan": {
+              "buka": "mengembang dari kanan ke tengah navbar (76px ke 40rem), 380ms lengkung Apple; pudar 160ms",
+              "tutup": "mengecil semula ke kanan, 380ms; pautan menu kembali berperingkat",
+              "fokus": "sempadan & cincin fokus hijau lembut, 160ms"
+            },
+            "kurang_gerakan": "medan muncul serta-merta tanpa perkembangan, pudar atau skala",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "carian-panel",
+            "keluarga": "Carian",
+            "komponen": "Panel cadangan & hasil carian (bukan modal)",
+            "pemilih": ".nav-cari__panel",
+            "picu": [
+              "buka",
+              "tutup"
+            ],
+            "gerakan": {
+              "buka": "pudar + turun 8px + skala 0.985 ke 1, 240ms",
+              "tutup": "pudar 160ms"
+            },
+            "kurang_gerakan": "muncul serta-merta tanpa anjakan",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "carian-menu",
+            "keluarga": "Carian",
+            "komponen": "Pautan menu navbar menyerap semasa carian terbuka",
+            "pemilih": ".mainnav.is-carian .nav > li",
+            "picu": [
+              "buka",
+              "tutup"
+            ],
+            "gerakan": {
+              "buka": "pudar + luncur 14px ke kanan + skala 0.96, 240ms berperingkat 16ms",
+              "tutup": "kembali ke tempat asal, 240ms"
+            },
+            "kurang_gerakan": "pudar serta-merta tanpa anjakan atau skala",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "carian-medan",
+            "keluarga": "Carian",
+            "komponen": "Input carian & butang tutup",
+            "pemilih": ".nav-cari__input",
+            "picu": [
+              "fokus",
+              "taip"
+            ],
+            "gerakan": {
+              "fokus": "ikon carian membesar 1.08 dan bertukar hijau, 160ms",
+              "tekan": "butang tutup mengecil 0.97, 90ms"
+            },
+            "kurang_gerakan": "perubahan warna sahaja, tiada skala",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "carian-cadangan",
+            "keluarga": "Carian",
+            "komponen": "Cip cadangan carian",
+            "pemilih": ".nav-cari__chip",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "latar hijau lembut 8%, sempadan hijau, 160ms",
+              "tekan": "skala 0.97, 90ms"
+            },
+            "kurang_gerakan": "warna sahaja, tiada skala",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "carian-hasil",
+            "keluarga": "Carian",
+            "komponen": "Baris hasil carian",
+            "pemilih": ".search-result",
+            "picu": [
+              "hover",
+              "fokus",
+              "masuk"
+            ],
+            "gerakan": {
+              "masuk": "pudar + naik 4px, berturutan 18ms",
+              "hover": "latar lembut, 160ms"
+            },
+            "kurang_gerakan": "muncul terus tanpa turutan atau anjakan",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "butang-utama",
+            "keluarga": "Butang",
+            "komponen": "Butang utama (.btn)",
+            "pemilih": ".btn",
+            "picu": [
+              "hover",
+              "tekan",
+              "lepas",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "naik 1px + bayang halus",
+              "tekan": "skala 0.97, 90ms",
+              "lepas": "balik 1.00 dengan lantunan 4%, 380ms"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "butang-hantu",
+            "keluarga": "Butang",
+            "komponen": "Butang garis (.btn--ghost)",
+            "pemilih": ".btn--ghost",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "latar hijau lembut 8%",
+              "tekan": "skala 0.97"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "butang-emas",
+            "keluarga": "Butang",
+            "komponen": "Butang emas (.btn--gold)",
+            "pemilih": ".btn--gold",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "naik 1px, kilau halus pada sempadan",
+              "tekan": "skala 0.97"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "butang-kecil",
+            "keluarga": "Butang",
+            "komponen": "Butang kecil (.btn--sm)",
+            "pemilih": ".btn--sm",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus"
+            ],
+            "gerakan": {
+              "tekan": "skala 0.98 sahaja (teks kecil, elak kabur)"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "butang-peta",
+            "keluarga": "Pautan luar",
+            "komponen": "Butang buka Google Maps",
+            "pemilih": ".btn-map",
+            "picu": [
+              "hover",
+              "tekan",
+              "lepas",
+              "fokus",
+              "memuat",
+              "gagal"
+            ],
+            "gerakan": {
+              "hover": "naik 1px, ikon pin naik 2px, sempadan hijau",
+              "tekan": "skala 0.97, isi hijau pekat, 90ms",
+              "lepas": "balik dengan lantunan 4%, 380ms",
+              "memuat": "label bertukar, anak panah bergeser 4px",
+              "gagal": "toast masuk dari bawah, 240ms"
+            },
+            "kurang_gerakan": "warna dan sempadan sahaja, tiada skala atau anjakan",
+            "sasaran_px": 48,
+            "status": "siap"
+          },
+          {
+            "id": "pautan-sosial",
+            "keluarga": "Pautan luar",
+            "komponen": "Ikon media sosial footer",
+            "pemilih": ".footer__social",
+            "picu": [
+              "hover",
+              "fokus",
+              "tekan"
+            ],
+            "gerakan": {
+              "hover": "bulatan terang + ikon naik 1px",
+              "tekan": "skala 0.94"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "link-chip",
+            "keluarga": "Pautan luar",
+            "komponen": "Cip pautan rujukan",
+            "pemilih": ".link-chip",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "sempadan hijau + naik 1px",
+              "tekan": "skala 0.98"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "kad-status",
+            "keluarga": "Kad",
+            "komponen": "Kad status laman",
+            "pemilih": ".card",
+            "picu": [
+              "hover",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "naik 2px + bayang meluas, 240ms",
+              "fokus": "cincin fokus pada pautan dalam"
+            },
+            "kurang_gerakan": "sempadan sahaja, tiada naik",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "kad-buku",
+            "keluarga": "Kad",
+            "komponen": "Kad buku (rak PDF)",
+            "pemilih": ".book-card",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus",
+              "buka"
+            ],
+            "gerakan": {
+              "hover": "kulit condong 0deg -> -1deg, naik 2px",
+              "tekan": "skala 0.98",
+              "buka": "lapisan pembaca masuk 240ms"
+            },
+            "kurang_gerakan": "naik dibuang, hanya sempadan",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "berita-baris",
+            "keluarga": "Kad",
+            "komponen": "Baris berita",
+            "pemilih": ".news-item",
+            "picu": [
+              "hover",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "tajuk bergaris bawah, baris tidak bergerak"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "kad-kepimpinan",
+            "keluarga": "Kad",
+            "komponen": "Kad kepimpinan",
+            "pemilih": ".lead-card",
+            "picu": [
+              "hover",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "sempadan hijau lembut, tiada naik (kad besar)"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "pembaca-pdf",
+            "keluarga": "Media",
+            "komponen": "Lapisan pembaca PDF",
+            "pemilih": ".book-overlay",
+            "picu": [
+              "buka",
+              "tutup",
+              "muat",
+              "gagal"
+            ],
+            "gerakan": {
+              "buka": "pudar 240ms, kandungan naik 8px",
+              "muat": "rangka halaman berdenyut halus",
+              "gagal": "mesej masuk 240ms"
+            },
+            "kurang_gerakan": "pudar sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "pembaca-pemilih",
+            "keluarga": "Media",
+            "komponen": "Pemilih buku dalam pembaca",
+            "pemilih": ".book-overlay__select",
+            "picu": [
+              "fokus",
+              "tukar"
+            ],
+            "gerakan": {
+              "tukar": "pudar kandungan 160ms sebelum halaman baharu"
+            },
+            "kurang_gerakan": "tukar serta-merta",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "borang-medan",
+            "keluarga": "Borang",
+            "komponen": "Medan borang",
+            "pemilih": ".field",
+            "picu": [
+              "fokus",
+              "tidak sah",
+              "sah"
+            ],
+            "gerakan": {
+              "fokus": "sempadan hijau + cincin 3px 12%",
+              "tidak sah": "sempadan merah, gegaran 2px x3 (240ms)"
+            },
+            "kurang_gerakan": "warna sahaja, tiada gegaran",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "borang-status",
+            "keluarga": "Borang",
+            "komponen": "Mesej status borang",
+            "pemilih": ".form__status",
+            "picu": [
+              "masuk",
+              "tukar"
+            ],
+            "gerakan": {
+              "masuk": "pudar + naik 4px, 240ms"
+            },
+            "kurang_gerakan": "muncul terus",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "penapis-chip",
+            "keluarga": "Penapis",
+            "komponen": "Cip penapis berita",
+            "pemilih": ".chip",
+            "picu": [
+              "hover",
+              "tekan",
+              "aktif"
+            ],
+            "gerakan": {
+              "hover": "latar lembut 160ms",
+              "aktif": "isi hijau, teks putih, 200ms",
+              "tekan": "skala 0.97"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "footer-pautan",
+            "keluarga": "Navigasi",
+            "komponen": "Pautan footer",
+            "pemilih": ".footer__links",
+            "picu": [
+              "hover",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "warna bertukar + garis bawah 1px"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "footer-peta",
+            "keluarga": "Pautan luar",
+            "komponen": "Pautan peta dalam footer",
+            "pemilih": ".footer__map",
+            "picu": [
+              "hover",
+              "fokus",
+              "tekan"
+            ],
+            "gerakan": {
+              "hover": "anak panah bergeser 2px",
+              "tekan": "tiada skala (pautan teks)"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "remah-roti",
+            "keluarga": "Navigasi",
+            "komponen": "Jejak navigasi (breadcrumb)",
+            "pemilih": ".breadcrumb",
+            "picu": [
+              "hover",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "warna sahaja"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 44,
+            "status": "menunggu"
+          },
+          {
+            "id": "banner-draf",
+            "keluarga": "Makluman",
+            "komponen": "Banner draf",
+            "pemilih": ".draft-banner",
+            "picu": [
+              "muat"
+            ],
+            "gerakan": {
+              "muat": "tiada gerakan; warna tetap"
+            },
+            "kurang_gerakan": "tidak berubah",
+            "sasaran_px": 0,
+            "status": "lulus"
+          },
+          {
+            "id": "ticker-item",
+            "keluarga": "Navigasi",
+            "komponen": "Pemutar maklumat rawak di topbar",
+            "pemilih": ".ticker__item",
+            "picu": [
+              "bertukar",
+              "hover",
+              "fokus",
+              "jeda"
+            ],
+            "gerakan": {
+              "bertukar": "pudar + luncur 4px, 240ms"
+            },
+            "kurang_gerakan": "teks bertukar serta-merta",
+            "sasaran_px": 0,
+            "status": "siap"
+          },
+          {
+            "id": "ticker-nav",
+            "keluarga": "Navigasi",
+            "komponen": "Butang navigasi pemutar (sebelum / seterusnya)",
+            "pemilih": ".ticker__btn",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "latar hijau, ikon putih",
+              "tekan": "skala 0.98"
+            },
+            "kurang_gerakan": "warna sahaja",
+            "sasaran_px": 24,
+            "status": "siap"
+          },
+          {
+            "id": "bar-waktu-solat",
+            "keluarga": "Maklumat",
+            "komponen": "Togol panel dan muat semula rel instrumen (waktu solat + sesi)",
+            "pemilih": ".prayerbar__toggle, .sessionbar__toggle, .prayerbar__refresh",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus",
+              "buka",
+              "tutup"
+            ],
+            "gerakan": {
+              "hover": "latar zamrud lembut + bulatan pemegang menyala, 160ms",
+              "tekan": "bulatan mengecil 0.98, 90ms",
+              "buka": "panel menarik keluar dari belakang rel: pudar + turun 14px, 240ms; anak panah berpusing 180°, 240ms",
+              "tutup": "panel menarik balik ke belakang rel: pudar + naik 14px, 240ms"
+            },
+            "kurang_gerakan": "panel dan anak panah bertukar serta-merta; warna kekal",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "kad-waktu-solat",
+            "keluarga": "Maklumat",
+            "komponen": "Sel matriks waktu solat dan jalur minggu sesi",
+            "pemilih": ".prayerbar__time",
+            "picu": [
+              "hover",
+              "tukar",
+              "semasa"
+            ],
+            "gerakan": {
+              "hover": "sel bertukar rona hijau 5%, tiada anjakan atau skala",
+              "tukar": "warna latar dan teks 160ms",
+              "semasa": "sel waktu seterusnya / hari ini bermandikan hijau lembut, garis atas 2px dan titik status"
+            },
+            "kurang_gerakan": "warna dan garis penanda kekal; tiada peralihan",
+            "sasaran_px": 0,
+            "status": "siap"
+          },
+          {
+            "id": "utiliti-tactile",
+            "keluarga": "Utiliti",
+            "komponen": "Kelas .m-tactile",
+            "pemilih": ".m-tactile",
+            "picu": [
+              "hover",
+              "tekan"
+            ],
+            "gerakan": {
+              "hover": "naik 1px (tetikus sahaja)",
+              "tekan": "skala 0.97, 90ms"
+            },
+            "kurang_gerakan": "tiada anjakan atau skala",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "utiliti-rise",
+            "keluarga": "Utiliti",
+            "komponen": "Kelas .m-rise",
+            "pemilih": ".m-rise",
+            "picu": [
+              "masuk"
+            ],
+            "gerakan": {
+              "masuk": "pudar + naik 6px, 240ms"
+            },
+            "kurang_gerakan": "muncul terus",
+            "sasaran_px": 0,
+            "status": "siap"
+          },
+          {
+            "id": "utiliti-focus",
+            "keluarga": "Utiliti",
+            "komponen": "Kelas .m-focus",
+            "pemilih": ".m-focus",
+            "picu": [
+              "fokus"
+            ],
+            "gerakan": {
+              "fokus": "cincin 2px + offset 3px, 120ms"
+            },
+            "kurang_gerakan": "sama",
+            "sasaran_px": 0,
+            "status": "siap"
+          },
+          {
+            "id": "segmen-program-seterusnya",
+            "keluarga": "Maklumat",
+            "komponen": "Segmen Program Seterusnya pada rel instrumen (butang dan panel)",
+            "pemilih": ".programbar__toggle",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus",
+              "buka",
+              "tutup"
+            ],
+            "gerakan": {
+              "hover": "latar zamrud lembut 4% + bulatan pemegang menyala, 160ms",
+              "tekan": "bulatan mengecil 0.98, 90ms",
+              "buka": "panel turun dari bawah rel: pudar + turun 14px, 240ms; anak panah berpusing 180 darjah, 240ms",
+              "tutup": "panel naik semula ke rel: pudar + naik 14px, 240ms"
+            },
+            "kurang_gerakan": "panel, titik dan anak panah bertukar serta-merta; warna kekal",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "item-program-seterusnya",
+            "keluarga": "Maklumat",
+            "komponen": "Baris program akan datang dalam panel rel instrumen",
+            "pemilih": ".programbar__item",
+            "picu": [
+              "hover",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "latar bertukar hijau lembut, tiada anjakan",
+              "fokus": "cincin fokus 3px pada pautan tajuk"
+            },
+            "kurang_gerakan": "warna sahaja, tiada peralihan",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "butang-program-seterusnya",
+            "keluarga": "Maklumat",
+            "komponen": "Butang buka butiran program dalam panel rel",
+            "pemilih": ".programbar__cta",
+            "picu": [
+              "hover",
+              "fokus",
+              "tekan"
+            ],
+            "gerakan": {
+              "hover": "latar zamrud lembut + sempadan hijau 34%, 160ms",
+              "tekan": "warna sahaja"
+            },
+            "kurang_gerakan": "warna kekal tanpa peralihan",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "takwim-butang",
+            "keluarga": "Takwim",
+            "komponen": "Butang kawalan takwim (sebelum, seterusnya, hari ini)",
+            "pemilih": ".takwim-btn",
+            "picu": [
+              "hover",
+              "tekan",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "latar zamrud lembut + sempadan hijau 40%, 160ms",
+              "tekan": "skala 0.98, 90ms"
+            },
+            "kurang_gerakan": "warna sahaja; tiada skala atau peralihan",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "takwim-jalur-bulan",
+            "keluarga": "Takwim",
+            "komponen": "Butang 12 bulan di jalur bulan takwim",
+            "pemilih": ".takwim-month",
+            "picu": [
+              "hover",
+              "tekan",
+              "pilih",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "latar zamrud lembut, 160ms",
+              "tekan": "skala 0.98, 90ms",
+              "pilih": "hijau penuh + teks putih serta bayang, 160ms"
+            },
+            "kurang_gerakan": "warna kekal; tiada skala atau peralihan",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "takwim-sel-hari",
+            "keluarga": "Takwim",
+            "komponen": "Sel hari dalam kalendar bulanan takwim",
+            "pemilih": ".takwim-day",
+            "picu": [
+              "hover",
+              "tekan",
+              "pilih",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "sempadan dan latar zamrud lembut, 160ms",
+              "tekan": "skala 0.97, 90ms",
+              "pilih": "sempadan hijau + cincin 2px, 160ms"
+            },
+            "kurang_gerakan": "warna dan cincin kekal; tiada skala atau peralihan",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "takwim-item-senarai",
+            "keluarga": "Takwim",
+            "komponen": "Kad program dalam panel hari dan senarai bulan takwim",
+            "pemilih": ".takwim-bulan-item",
+            "picu": [
+              "hover",
+              "fokus"
+            ],
+            "gerakan": {
+              "hover": "latar bertukar hijau lembut, 160ms"
+            },
+            "kurang_gerakan": "warna sahaja, tiada peralihan",
+            "sasaran_px": 44,
+            "status": "siap"
+          },
+          {
+            "id": "takwim-baris-jadual",
+            "keluarga": "Takwim",
+            "komponen": "Baris jadual penuh program takwim",
+            "pemilih": ".takwim-table tbody tr",
+            "picu": [
+              "hover"
+            ],
+            "gerakan": {
+              "hover": "latar baris bertukar hijau 4%, 160ms"
+            },
+            "kurang_gerakan": "warna kekal tanpa peralihan",
+            "sasaran_px": 0,
+            "status": "siap"
+          }
+        ]
+      }
+    },
+    "data/program.json": {
+      "data": [
+        {
+          "id": 1,
+          "tarikh": "2026-11-16",
+          "tajuk": "Raptai Khatam",
+          "kategori": "Majlis"
+        },
+        {
+          "id": 2,
+          "tarikh": "2026-11-17",
+          "tajuk": "Majlis Khatam",
+          "kategori": "Majlis"
+        },
+        {
+          "id": 3,
+          "tarikh": "2026-11-18",
+          "tajuk": "Mesyuarat Guru Kali Ke-3",
+          "kategori": "Mesyuarat"
+        },
+        {
+          "id": 4,
+          "tarikh": "2026-11-19",
+          "tajuk": "PSRA Umum",
+          "kategori": "Peperiksaan"
+        },
+        {
+          "id": 5,
+          "tarikh": "2026-11-20",
+          "tajuk": "Majlis Penyerahan Keputusan PSRA",
+          "kategori": "Majlis"
+        },
+        {
+          "id": 6,
+          "tarikh": "2026-11-23",
+          "tajuk": "Kursus Pembugaran 1",
+          "kategori": "Kursus"
+        },
+        {
+          "id": 8,
+          "tarikh": "2026-11-23",
+          "tajuk": "Hari Komunikasi UASA",
+          "kategori": "Murid & Ibu Bapa",
+          "catatan": "Penyerahan laporan UASA 2026 kepada ibu bapa / penjaga"
+        },
+        {
+          "id": 7,
+          "tarikh": "2026-11-24",
+          "tajuk": "Kursus Pembugaran 2",
+          "kategori": "Kursus"
+        },
+        {
+          "id": 9,
+          "tarikh": "2026-11-27",
+          "tajuk": "Jamuan Akhir Tahun",
+          "kategori": "Majlis"
+        },
+        {
+          "id": 14,
+          "tarikh": "2026-11-30",
+          "tajuk": "Watikah Pengawas",
+          "kategori": "Majlis"
+        },
+        {
+          "id": 15,
+          "tarikh": "2026-12-01",
+          "tajuk": "Raptai HKM",
+          "kategori": "Majlis"
+        },
+        {
+          "id": 10,
+          "tarikh": "2026-12-02",
+          "tajuk": "HKM",
+          "kategori": "Majlis"
+        },
+        {
+          "id": 11,
+          "tarikh": "2026-12-03",
+          "tajuk": "Gotong-royong",
+          "kategori": "Aktiviti"
+        },
+        {
+          "id": 12,
+          "tarikh": "2026-12-04",
+          "tajuk": "Hari Terakhir Persekolahan",
+          "kategori": "Sekolah"
+        },
+        {
+          "id": 13,
+          "tarikh": "2026-12-07",
+          "tajuk": "Lawatan",
+          "kategori": "Aktiviti"
+        },
+        {
+          "id": 16,
+          "tarikh": "2026-12-21",
+          "tajuk": "LADAP Guru 2026 (21–22 Dis)",
+          "kategori": "Kursus"
+        }
+      ]
+    },
+    "data/search-index.json": {
+      "data": [
+        {
+          "tajuk": "Utama",
+          "url": "index.html",
+          "jenis": "Halaman",
+          "keterangan": "Laman utama KAFAI As-Syariff Telok Datok, program seterusnya dan pautan pantas.",
+          "kata_kunci": "utama home kafa as-syariff telok datok banting kuala langat"
+        },
+        {
+          "tajuk": "Tentang Sekolah",
+          "url": "pages/tentang.html",
+          "jenis": "Halaman",
+          "keterangan": "Profil, sejarah, motto, kod JAKIM, status pendaftaran dan statistik agregat sekolah. Termasuk rekod AJK 2012–2014.",
+          "kata_kunci": "tentang profil sejarah motto ilmu sinar hidup byt1005 simpeni jais selangor 2000 2007 enrolmen murid kelas guru ajk jawatankuasa 2012 2014 zawalajam maryam rohaya haryati azhar khairul nizam suhaimy asiah aizul salim zalina ali fazliana yun hanimi abidin"
+        },
+        {
+          "tajuk": "Kepimpinan",
+          "url": "pages/kepimpinan.html",
+          "jenis": "Halaman",
+          "keterangan": "Guru Besar, GPK, guru dan guru ganti sesi 2026.",
+          "kata_kunci": "kepimpinan guru besar pengetua gpk guru rakyat ganti mufidah masroni siti hasma sahrudin nurul ashikin sa'doon tholhah agung biyadi murshidah tahrrir muhamad taqiyuddin aminuddin siti nor afiqah molyan muhammad aiman rafee"
+        },
+        {
+          "tajuk": "Kurikulum",
+          "url": "pages/kurikulum.html",
+          "jenis": "Halaman",
+          "keterangan": "Mata pelajaran KAFA, enam tahap penguasaan, UPKK, pentaksiran dan catatan aliran Tahfiz.",
+          "kata_kunci": "kurikulum tilawah hafazan tauhid feqah akhlak bahasa arab jawi sirah imla tajwid khat upkk uasa tahfiz simpeni"
+        },
+        {
+          "tajuk": "Program Sekolah",
+          "url": "pages/program.html",
+          "jenis": "Halaman",
+          "keterangan": "Kalendar program sekolah, termasuk majlis, kursus, jamuan akhir tahun, watikah pengawas dan HKM.",
+          "kata_kunci": "program aktiviti kalendar majlis khatam psra uasa kursus pembugaran jamuan akhir tahun watikah pengawas hkm gotong royong lawatan hari terakhir persekolahan"
+        },
+        {
+          "tajuk": "Takwim Persekolahan",
+          "url": "pages/takwim.html",
+          "jenis": "Halaman",
+          "keterangan": "Kalendar 12 bulan, hari persekolahan Isnin hingga Jumaat dan jadual penuh semua program sekolah mengikut tarikh.",
+          "kata_kunci": "takwim kalendar persekolahan jadual program bulan hari persekolahan hujung minggu kiraan detik program seterusnya ladap guru"
+        },
+        {
+          "tajuk": "Pendaftaran Murid & Maklumat Waris",
+          "url": "pages/pendaftaran.html",
+          "jenis": "Halaman",
+          "keterangan": "Syarat kemasukan Tahun 1 hingga 6, dokumen diperlukan, waktu operasi dan soalan lazim waris.",
+          "kata_kunci": "pendaftaran daftar murid waris ibu bapa kemasukan sijil lahir mykid kad pengenalan rekod sekolah rendah tahun 1 tahun 6 waktu operasi sesi petang"
+        },
+        {
+          "tajuk": "Pencapaian",
+          "url": "pages/pencapaian.html",
+          "jenis": "Halaman",
+          "keterangan": "Dasar paparan pencapaian, pentaksiran dan status rekod. Tiada data peringkat murid diterbitkan.",
+          "kata_kunci": "pencapaian anugerah kecemerlangan upkk uasa apresiasi dasar privasi"
+        },
+        {
+          "tajuk": "Kokurikulum",
+          "url": "pages/kokurikulum.html",
+          "jenis": "Halaman",
+          "keterangan": "Program sahsiah sekolah dan status senarai unit kokurikulum rasmi.",
+          "kata_kunci": "kokurikulum sahsiah sedekah kad norma unit kelab persatuan sukan"
+        },
+        {
+          "tajuk": "Prasarana",
+          "url": "pages/prasarana.html",
+          "jenis": "Halaman",
+          "keterangan": "Bangunan sendiri sejak 2007, lokasi dan status maklumat kemudahan.",
+          "kata_kunci": "prasarana bangunan kelas surau galeri kemudahan lokasi jkr perhutanan"
+        },
+        {
+          "tajuk": "Hubungi Kami",
+          "url": "pages/hubungi.html",
+          "jenis": "Halaman",
+          "keterangan": "Alamat, dua talian telefon, WhatsApp, dua e-mel, peta dan borang pertanyaan waris melalui WhatsApp.",
+          "kata_kunci": "hubungi telefon whatsapp emel alamat peta lokasi facebook linktree"
+        },
+        {
+          "tajuk": "Bahan Bacaan",
+          "url": "pages/bahan-bacaan.html",
+          "jenis": "Halaman",
+          "keterangan": "Rujukan rasmi (JAKIM, JAIS, e-Solat SGR03, Linktree) dan rak buku digital.",
+          "kata_kunci": "bahan bacaan rujukan buku pdf rak perpustakaan sukatan kafa jakim upkk psra waktu solat sgr03 linktree"
+        },
+        {
+          "tajuk": "Jaringan & Rujukan",
+          "url": "pages/jaringan.html",
+          "jenis": "Halaman",
+          "keterangan": "Pautan rasmi JAIS, JAKIM, SIMPENI, e-Solat dan UPKK.",
+          "kata_kunci": "jaringan rujukan jais jakim simpeni e-solat upkk agensi"
+        },
+        {
+          "tajuk": "Berita & Pengumuman",
+          "url": "pages/berita.html",
+          "jenis": "Halaman",
+          "keterangan": "Indeks berita dan pengumuman sekolah. Tiada berita diterbitkan lagi.",
+          "kata_kunci": "berita pengumuman arkib media"
+        },
+        {
+          "tajuk": "Tetapan Paparan",
+          "url": "pages/tetapan.html",
+          "jenis": "Halaman",
+          "keterangan": "Pilihan saiz teks, gerakan dan ringkasan data laman.",
+          "kata_kunci": "tetapan paparan saiz teks gerakan aksesibiliti data"
+        }
+      ]
+    },
+    "data/sekolah.json": {
+      "data": {
+        "namaPaparan": "KAFA Integrasi As-Syariff Telok Datok",
+        "namaPenuh": "Kelas Al-Quran dan Fardu Ain Integrasi As-Syariff",
+        "singkatan": "KAFAI As-Syariff",
+        "namaRasmi": "KAFAI AS-SYARIF TELOK DATOK",
+        "kod": "BYT1005",
+        "lokasi": "Telok Datok, Banting, Selangor",
+        "alamat": "Telok Datok, 42700 Banting, Selangor",
+        "daerah": "Kuala Langat, Selangor",
+        "sesi": "Petang",
+        "pengetua": "Mufidah binti Masroni",
+        "status": "Berdaftar",
+        "telefon": "013-665 6964",
+        "telefonWA": "60136656964",
+        "emel": "kafaiassyariff.klgt@gmail.com",
+        "sumber": "Portal SIMPENI (simpeni.islam.gov.my) dan rekod sekolah",
+        "motto": "علمو سينر هيدوڤ",
+        "mottoRumi": "Ilmu Sinar Hidup",
+        "jenis": "KAFA (Kelas Al-Quran dan Fardu Ain), di bawah JAIS",
+        "waktu": "Sesi petang (sekitar 12.30 tengah hari – 5.30 petang)",
+        "hariOperasi": "Isnin hingga Jumaat",
+        "lokasiBersebelahan": "bangunan JKR dan Jabatan Perhutanan",
+        "peta": "https://www.google.com/maps/search/?api=1&query=2.8208772,101.5251832&query_place_id=ChIJ8QWQ6lm7zTERMtyEuu6K9zg",
+        "telefonPejabat": "03-3187 8498",
+        "emelJais": "byt1005@pendidikanjais.my",
+        "facebookRasmi": "https://www.facebook.com/kafai.assyariff/",
+        "linktree": "https://linktr.ee/KAFAIASTD",
+        "simpeni": "https://simpeni.islam.gov.my/pages/semakan_sekolah_view.php?sek_id=983",
+        "portalJais": "https://pendidikan.jais.gov.my/",
+        "asrama": "Tiada",
+        "pelajar": "Lelaki dan perempuan",
+        "sejarah": [
+          "KAFA Integrasi As-Syariff Telok Datok ditubuhkan sekitar tahun 2000 dan pada peringkat awal bertapak di Masjid As-Syarif Telok Datok.",
+          "Sekolah memperoleh bangunan sendiri pada tahun 2007, terletak bersebelahan bangunan JKR dan Jabatan Perhutanan di Telok Datok, Banting.",
+          "Kini sekolah beroperasi pada sesi petang dan berdaftar di bawah Jabatan Agama Islam Selangor (JAIS) dengan kod JAKIM BYT1005."
+        ],
+        "facebook": "https://www.facebook.com/pentadbiran.kafaiassyariff/"
+      }
+    },
+    "data/site.json": {
+      "data": {
+        "organisasi": {
+          "nama": "KAFA Integrasi As-Syariff Telok Datok",
+          "nama_penuh": "Kelas Al-Quran dan Fardu Ain Integrasi As-Syariff",
+          "nama_inggeris": "Integrated Quran and Fardhu Ain Class",
+          "motto": "علمو سينر هيدوڤ",
+          "motto_rumi": "Ilmu Sinar Hidup",
+          "cawangan": "Telok Datok · Banting · Kuala Langat",
+          "kod": "BYT1005",
+          "ringkas": "Sekolah KAFA Integrasi sesi petang di Telok Datok, Banting, Kuala Langat — mendidik murid dalam Al-Quran, fardu ain, bahasa Arab, Jawi dan akhlak mengikut kurikulum KAFA JAKIM."
+        },
+        "hubungi": {
+          "alamat": [
+            "Telok Datok,",
+            "42700 Banting,",
+            "Selangor"
+          ],
+          "alamat_satu_baris": "Telok Datok, 42700 Banting, Selangor",
+          "penanda_aras": "Telok Datok, Banting · bersebelahan bangunan JKR dan Jabatan Perhutanan",
+          "telefon_pejabat": "03-3187 8498",
+          "telefon_pejabat_href": "+60331878498",
+          "telefon": "013-665 6964",
+          "telefon_href": "+60136656964",
+          "whatsapp": "https://wa.me/60136656964",
+          "emel_jais": "byt1005@pendidikanjais.my",
+          "emel": "kafaiassyariff.klgt@gmail.com",
+          "waktu": "Sesi petang: sekitar 12.30 tengah hari – 5.30 petang",
+          "waktu_nota": "Isnin – Jumaat · Sabtu dan Ahad tutup",
+          "waktu_penuh": [
+            {
+              "hari": "Isnin – Jumaat",
+              "masa": "Sesi persekolahan petang",
+              "buka": true
+            },
+            {
+              "hari": "Sabtu – Ahad",
+              "masa": "Tutup",
+              "buka": false
+            }
+          ],
+          "sesi": {
+            "mula": "14:30",
+            "tamat": "17:30",
+            "hari": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "nota": "Isnin – Jumaat · Sabtu dan Ahad tutup"
+          },
+          "waktu_sumber": "Profil sekolah (SIMPENI) dan rekod sekolah.",
+          "peta": "https://www.google.com/maps/search/?api=1&query=2.8208772,101.5251832&query_place_id=ChIJ8QWQ6lm7zTERMtyEuu6K9zg"
+        },
+        "media_sosial": {
+          "facebook": {
+            "url": "https://www.facebook.com/kafai.assyariff/",
+            "label": "Facebook rasmi KAFAI As-Syariff",
+            "ringkas": "Facebook",
+            "ikon": "facebook"
+          },
+          "facebook_pentadbiran": {
+            "url": "https://www.facebook.com/pentadbiran.kafaiassyariff/",
+            "label": "Facebook pentadbiran KAFAI As-Syariff",
+            "ringkas": "Pentadbiran",
+            "ikon": "facebook"
+          },
+          "whatsapp": {
+            "url": "https://wa.me/60136656964",
+            "label": "WhatsApp KAFAI As-Syariff",
+            "ringkas": "WhatsApp",
+            "ikon": "whatsapp"
+          }
+        },
+        "pautan_lain": {
+          "linktree": "https://linktr.ee/KAFAIASTD",
+          "simpeni": "https://simpeni.islam.gov.my/pages/semakan_sekolah_view.php?sek_id=983",
+          "portal_jais": "https://pendidikan.jais.gov.my/"
+        },
+        "pengumuman": "Laman web rasmi KAFA Integrasi As-Syariff Telok Datok (BYT1005). Pendaftaran dan pertanyaan waris: lihat halaman Pendaftaran.",
+        "status": "rasmi"
+      }
+    },
+    "data/sitemap.json": {
+      "data": {
+        "dikemaskini": "2026-12-20",
+        "halaman": [
+          {
+            "url": "/",
+            "tajuk": "Utama",
+            "keterangan": "Laman web rasmi KAFAI As-Syariff Telok Datok."
+          },
+          {
+            "url": "/pages/tentang.html",
+            "tajuk": "Tentang Sekolah",
+            "keterangan": "Profil, sejarah, motto, status pendaftaran, statistik sekolah dan arkib AJK 2012–2014."
+          },
+          {
+            "url": "/pages/kepimpinan.html",
+            "tajuk": "Kepimpinan",
+            "keterangan": "Guru Besar, GPK, guru dan guru ganti sesi 2026."
+          },
+          {
+            "url": "/pages/kurikulum.html",
+            "tajuk": "Kurikulum",
+            "keterangan": "Mata pelajaran, tahap penguasaan, UPKK, pentaksiran dan catatan Tahfiz."
+          },
+          {
+            "url": "/pages/program.html",
+            "tajuk": "Program",
+            "keterangan": "Kalendar program sekolah, dikemas kini 24 November 2026."
+          },
+          {
+            "url": "/pages/takwim.html",
+            "tajuk": "Takwim Persekolahan",
+            "keterangan": "Kalendar 12 bulan, jadual penuh program sekolah dan kiraan detik program seterusnya."
+          },
+          {
+            "url": "/pages/pendaftaran.html",
+            "tajuk": "Pendaftaran",
+            "keterangan": "Syarat kemasukan, dokumen diperlukan, waktu operasi dan soalan lazim waris."
+          },
+          {
+            "url": "/pages/pencapaian.html",
+            "tajuk": "Pencapaian",
+            "keterangan": "Dasar paparan pencapaian, pentaksiran dan status rekod."
+          },
+          {
+            "url": "/pages/kokurikulum.html",
+            "tajuk": "Kokurikulum",
+            "keterangan": "Program sahsiah dan status senarai unit kokurikulum."
+          },
+          {
+            "url": "/pages/prasarana.html",
+            "tajuk": "Prasarana",
+            "keterangan": "Bangunan sendiri sejak 2007, lokasi dan status maklumat kemudahan."
+          },
+          {
+            "url": "/pages/hubungi.html",
+            "tajuk": "Hubungi",
+            "keterangan": "Alamat, dua talian telefon, dua e-mel, peta, saluran rasmi dan borang pertanyaan waris."
+          },
+          {
+            "url": "/pages/bahan-bacaan.html",
+            "tajuk": "Bahan Bacaan",
+            "keterangan": "Rujukan rasmi dan rak buku digital."
+          },
+          {
+            "url": "/pages/jaringan.html",
+            "tajuk": "Jaringan",
+            "keterangan": "Rujukan agensi dan pautan rasmi."
+          },
+          {
+            "url": "/pages/berita.html",
+            "tajuk": "Berita",
+            "keterangan": "Indeks berita dan pengumuman sekolah."
+          },
+          {
+            "url": "/pages/tetapan.html",
+            "tajuk": "Tetapan",
+            "keterangan": "Pilihan paparan dan ringkasan data laman."
+          }
+        ]
+      }
+    },
+    "data/statistik.json": {
+      "data": {
+        "dikemaskini": "2026-11-24",
+        "sumber": "Papan pergerakan guru bertarikh 20 Julai 2026 dan enrolmen kelas pada 16 November 2026 (agregat awam sahaja).",
+        "tahunDitubuhkan": "sekitar 2000",
+        "bangunanSendiri": 2007,
+        "kodJakim": "BYT1005",
+        "status": "Berdaftar",
+        "sesi": "Petang",
+        "asrama": "Tiada",
+        "kelas": 6,
+        "murid": {
+          "jumlah": 181,
+          "lelaki": 98,
+          "perempuan": 83,
+          "catatanHarian": 180,
+          "nota": "Jumlah enrolmen daripada enam kelas pada 16 November 2026. Papan catatan harian mencatat 180 murid; perbezaan satu murid belum diselesaikan."
+        },
+        "guru": 8,
+        "mataPelajaran": 11,
+        "program": 15,
+        "nota": "Statistik agregat sahaja. Tiada nama, nombor kad pengenalan, markah, kehadiran atau rekod disiplin murid disiarkan. Status kehadiran dan cuti guru juga tidak disiarkan."
+      }
+    },
+    "program/gotong-royong-2026/program.json": {
+      "data": {
+        "slug": "gotong-royong-2026",
+        "tajuk": "Gotong-royong",
+        "kategori": "Aktiviti",
+        "ringkas": "Aktiviti gotong-royong sekolah.",
+        "pengenalan": "Aktiviti gotong-royong. Butiran masa dan lokasi belum disahkan dalam data awam.",
+        "tarikh_mula": "2026-12-03",
+        "tarikh_tamat": "2026-12-03",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam)."
+      }
+    },
+    "program/gotong-royong-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-03",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/gotong-royong-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-12-03",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/hari-komunikasi-uasa-2026/program.json": {
+      "data": {
+        "slug": "hari-komunikasi-uasa-2026",
+        "tajuk": "Hari Komunikasi UASA",
+        "kategori": "Murid & Ibu Bapa",
+        "ringkas": "Penyerahan laporan UASA 2026 kepada ibu bapa atau penjaga.",
+        "pengenalan": "Hari komunikasi antara sekolah dan ibu bapa / penjaga bagi penyerahan laporan UASA 2026. Laporan individu tidak disiarkan di laman awam. Tarikh dikemas kini kepada 23 November 2026 mengikut jadual terkini sekolah.",
+        "tarikh_mula": "2026-11-23",
+        "tarikh_tamat": "2026-11-23",
+        "status": "disahkan",
+        "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026)."
+      }
+    },
+    "program/hari-komunikasi-uasa-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-23",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/hari-komunikasi-uasa-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-23",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/hari-terakhir-persekolahan-2026/program.json": {
+      "data": {
+        "slug": "hari-terakhir-persekolahan-2026",
+        "tajuk": "Hari Terakhir Persekolahan",
+        "kategori": "Sekolah",
+        "ringkas": "Hari terakhir persekolahan bagi sesi 2026.",
+        "pengenalan": "Hari terakhir persekolahan mengikut kalendar sekolah.",
+        "tarikh_mula": "2026-12-04",
+        "tarikh_tamat": "2026-12-04",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam)."
+      }
+    },
+    "program/hari-terakhir-persekolahan-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-04",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/hari-terakhir-persekolahan-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-12-04",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/hkm-2026/program.json": {
+      "data": {
+        "slug": "hkm-2026",
+        "tajuk": "HKM",
+        "kategori": "Majlis",
+        "ringkas": "Program HKM mengikut kalendar sekolah.",
+        "pengenalan": "Program HKM. Butiran penuh belum disahkan dalam data awam.",
+        "tarikh_mula": "2026-12-02",
+        "tarikh_tamat": "2026-12-02",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam)."
+      }
+    },
+    "program/hkm-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-02",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/hkm-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-12-02",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/jamuan-akhir-tahun-2026/program.json": {
+      "data": {
+        "slug": "jamuan-akhir-tahun-2026",
+        "tajuk": "Jamuan Akhir Tahun",
+        "kategori": "Majlis",
+        "ringkas": "Jamuan akhir tahun sekolah.",
+        "pengenalan": "Jamuan akhir tahun mengikut jadual terkini sekolah. Butiran masa dan dewan akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook).",
+        "tarikh_mula": "2026-11-27",
+        "tarikh_tamat": "2026-11-27",
+        "status": "disahkan",
+        "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026)."
+      }
+    },
+    "program/jamuan-akhir-tahun-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-27",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/jamuan-akhir-tahun-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-27",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/kursus-pembugaran-1-2026/program.json": {
+      "data": {
+        "slug": "kursus-pembugaran-1-2026",
+        "tajuk": "Kursus Pembugaran 1",
+        "kategori": "Kursus",
+        "ringkas": "Kursus pembugaran guru, siri pertama.",
+        "pengenalan": "Kursus pembugaran untuk guru. Butiran penceramah dan tempat belum disahkan dalam data awam.",
+        "tarikh_mula": "2026-11-23",
+        "tarikh_tamat": "2026-11-23",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam)."
+      }
+    },
+    "program/kursus-pembugaran-1-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-23",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/kursus-pembugaran-1-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-23",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/kursus-pembugaran-2-2026/program.json": {
+      "data": {
+        "slug": "kursus-pembugaran-2-2026",
+        "tajuk": "Kursus Pembugaran 2",
+        "kategori": "Kursus",
+        "ringkas": "Kursus pembugaran guru, siri kedua.",
+        "pengenalan": "Kursus pembugaran untuk guru. Butiran penceramah dan tempat belum disahkan dalam data awam.",
+        "tarikh_mula": "2026-11-24",
+        "tarikh_tamat": "2026-11-24",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam)."
+      }
+    },
+    "program/kursus-pembugaran-2-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-24",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/kursus-pembugaran-2-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-24",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/ladap-guru-2026/program.json": {
+      "data": {
+        "slug": "ladap-guru-2026",
+        "tajuk": "LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027",
+        "tema": "Memperkasa Kompetensi, Menghargai Dedikasi",
+        "kategori": "Kursus",
+        "ringkas": "LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.",
+        "pengenalan": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFA Integrasi As-Syariff Telok Datok. Dua hari satu malam di Dash Box Hotel, Cyberjaya yang merangkumi team building, bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah, penyampaian anugerah guru dan penulisan azam 2027.",
+        "tarikh_mula": "2026-12-21",
+        "tarikh_tamat": "2026-12-22",
+        "masa_mula": "13:30",
+        "masa": "21–22 Disember 2026 (Isnin & Selasa)",
+        "lokasi": "Dash Box Hotel, Cyberjaya",
+        "penganjur": "Urusetia LADAP Guru 2026, KAFAI As-Syariff",
+        "sasaran": "Semua guru KAFAI As-Syariff",
+        "status": "disahkan",
+        "tentatif_nota": "Semua aktiviti diadakan dalam bilik yang disediakan. Guru-guru dan semua peserta diharapkan dapat memberi kerjasama mengikut masa yang ditetapkan.",
+        "peserta": {
+          "jumlah": 27,
+          "ringkas": "27 orang peserta · Sekolah menanggung semua peserta.",
+          "senarai": [
+            {
+              "nama": "Mufidah binti Masroni",
+              "jawatan": "Guru Besar"
+            },
+            {
+              "nama": "Siti Hasma binti Sahrudin",
+              "jawatan": "GPK 1"
+            },
+            {
+              "nama": "Nurul Ashikin binti Sa'doon",
+              "jawatan": "GPK HEM"
+            },
+            {
+              "nama": "Murshidah binti Tahrrir",
+              "jawatan": "Guru Tetap"
+            },
+            {
+              "nama": "Siti Nor Afiqah binti Molyan",
+              "jawatan": "Guru Tetap"
+            },
+            {
+              "nama": "Tholhah bin Agung Biyadi",
+              "jawatan": "Guru Tetap"
+            },
+            {
+              "nama": "Muhammad Aiman bin Muhammad Rafee",
+              "jawatan": "Guru Ganti · Tahun 2 Mumtaz"
+            }
+          ]
+        },
+        "slot": [
+          {
+            "no": 1,
+            "tajuk": "Acara santai bebas"
+          },
+          {
+            "no": 2,
+            "tajuk": "Team building & Bengkel Canva bijak AI"
+          },
+          {
+            "no": 3,
+            "tajuk": "Tazkirah",
+            "catatan": "Penceramah: Ustaz Aiman"
+          },
+          {
+            "no": 4,
+            "tajuk": "Terapi diri dan sukaneka"
+          },
+          {
+            "no": 5,
+            "tajuk": "Ukir Ukhwah: Kad Penghargaan Rakan Guru"
+          },
+          {
+            "no": 6,
+            "tajuk": "Release tension dan tukar hadiah"
+          },
+          {
+            "no": 7,
+            "tajuk": "Penyampaian Anugerah kepada semua guru"
+          },
+          {
+            "no": 8,
+            "tajuk": "Aktiviti santai: Menulis 10 Impian / azam 2027"
+          }
+        ],
+        "tindakan": [
+          "Semua guru diwajibkan hadir — kecuali dengan sebab yang munasabah.",
+          "Rujuk tentatif yang diberi bagi melancarkan perjalanan program.",
+          "Setiap guru dimohon menyediakan 1 hadiah bernilai RM50.00 ke atas untuk aktiviti Cabutan Bertuah / Tukar Hadiah Sesama Guru.",
+          "Bawa HP / iPad / laptop untuk Bengkel Asas Grafik Menggunakan Canva.",
+          "Kerjasama dan komitmen semua guru amat diharapkan."
+        ],
+        "tentatif": [
+          {
+            "hari": 1,
+            "tarikh": "2026-12-21",
+            "tajuk": "Hari Pertama",
+            "item": [
+              {
+                "masa": "1.30 petang",
+                "tajuk": "Berkumpul di sekolah",
+                "butiran": [
+                  "Bacaan doa"
+                ],
+                "jenis": "rutin"
+              },
+              {
+                "masa": "2.00 petang",
+                "tajuk": "Bertolak ke Cyberjaya",
+                "jenis": "perjalanan"
+              },
+              {
+                "masa": "3.00 petang",
+                "tajuk": "Anggaran tiba di Cyberjaya",
+                "butiran": [
+                  "Check in bilik penginapan",
+                  "Solat Zuhur dan rehat"
+                ],
+                "jenis": "rutin"
+              },
+              {
+                "slot": 1,
+                "tajuk": "Acara santai bebas",
+                "jenis": "slot"
+              },
+              {
+                "masa": "4.30 petang",
+                "tajuk": "Solat Asar",
+                "jenis": "ibadah"
+              },
+              {
+                "masa": "5.00 petang",
+                "tajuk": "Persediaan program",
+                "jenis": "rutin"
+              },
+              {
+                "masa": "5.30 petang",
+                "tajuk": "Berkumpul di bilik program",
+                "jenis": "rutin"
+              },
+              {
+                "masa": "6.00 petang",
+                "slot": 2,
+                "tajuk": "Team building & Bengkel Canva bijak AI",
+                "jenis": "slot"
+              },
+              {
+                "masa": "7.00 malam",
+                "tajuk": "Solat Maghrib berjemaah",
+                "butiran": [
+                  "Imam: Us. Aiman"
+                ],
+                "jenis": "ibadah"
+              },
+              {
+                "slot": 3,
+                "tajuk": "Tazkirah",
+                "butiran": [
+                  "Penceramah: Ustaz Aiman"
+                ],
+                "jenis": "slot"
+              },
+              {
+                "masa": "8.30 malam",
+                "tajuk": "Solat Isyak berjemaah",
+                "butiran": [
+                  "Imam: Us. Tholhah"
+                ],
+                "jenis": "ibadah"
+              },
+              {
+                "tajuk": "Makan malam",
+                "jenis": "makan"
+              },
+              {
+                "masa": "9.00 malam",
+                "slot": 4,
+                "tajuk": "Terapi diri dan sukaneka",
+                "jenis": "slot"
+              },
+              {
+                "slot": 5,
+                "tajuk": "Ukir Ukhwah: Kad Penghargaan Rakan Guru",
+                "jenis": "slot"
+              },
+              {
+                "slot": 6,
+                "tajuk": "Release tension dan tukar hadiah",
+                "jenis": "slot"
+              },
+              {
+                "slot": 7,
+                "tajuk": "Penyampaian Anugerah kepada semua guru",
+                "jenis": "slot"
+              },
+              {
+                "tajuk": "Majlis penutup",
+                "jenis": "majlis"
+              },
+              {
+                "masa": "11.00 malam",
+                "tajuk": "Tidur dan rehat",
+                "jenis": "rutin"
+              }
+            ]
+          },
+          {
+            "hari": 2,
+            "tarikh": "2026-12-22",
+            "tajuk": "Hari Kedua",
+            "item": [
+              {
+                "masa": "7.30 pagi",
+                "tajuk": "Sarapan pagi",
+                "jenis": "makan"
+              },
+              {
+                "masa": "8.30 pagi",
+                "slot": 8,
+                "tajuk": "Aktiviti santai: Menulis 10 Impian / azam 2027",
+                "jenis": "slot"
+              },
+              {
+                "masa": "10.00 pagi",
+                "tajuk": "Persiapan pulang, membawa ilmu dan ukhwah",
+                "jenis": "rutin"
+              },
+              {
+                "masa": "11.00 pagi",
+                "tajuk": "Sesi bergambar dan video",
+                "jenis": "rutin"
+              },
+              {
+                "masa": "12.00 tengah hari",
+                "tajuk": "Check out dan bersurai",
+                "jenis": "majlis"
+              }
+            ]
+          }
+        ],
+        "nota": "Status kehadiran dan cuti guru tidak disiarkan di laman awam. Untuk urusan rasmi, sila hubungi pejabat sekolah.",
+        "dikemaskini": "2026-12-19",
+        "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026."
+      }
+    },
+    "program/ladap-guru-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-19",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian program akan diterbitkan selepas program tamat pada 22 Disember 2026.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/ladap-guru-2026/semasa.json": {
+      "data": {
+        "status": "belum_mula",
+        "dikemaskini": "2026-12-19",
+        "ringkasan": "",
+        "catatan": "Ruang laporan semasa akan dikemas kini oleh urus setia sepanjang 21–22 Disember 2026.",
+        "kemas_kini": [],
+        "slot": [
+          {
+            "no": 1,
+            "status": "dijadualkan",
+            "catatan": ""
+          },
+          {
+            "no": 2,
+            "status": "dijadualkan",
+            "catatan": ""
+          },
+          {
+            "no": 3,
+            "status": "dijadualkan",
+            "catatan": ""
+          },
+          {
+            "no": 4,
+            "status": "dijadualkan",
+            "catatan": ""
+          },
+          {
+            "no": 5,
+            "status": "dijadualkan",
+            "catatan": ""
+          },
+          {
+            "no": 6,
+            "status": "dijadualkan",
+            "catatan": ""
+          },
+          {
+            "no": 7,
+            "status": "dijadualkan",
+            "catatan": ""
+          },
+          {
+            "no": 8,
+            "status": "dijadualkan",
+            "catatan": ""
+          }
+        ]
+      }
+    },
+    "program/lawatan-2026/program.json": {
+      "data": {
+        "slug": "lawatan-2026",
+        "tajuk": "Lawatan Sambil Belajar 2026",
+        "kategori": "Aktiviti",
+        "ringkas": "Lawatan sambil belajar sehari ke Tasik Shah Alam, AIWEC I-City Shah Alam, Masjid Negeri Shah Alam dan Kilang Coklat Beryl's.",
+        "pengenalan": "Lawatan sambil belajar sehari bagi murid KAFA Integrasi As-Syariff Telok Datok pada Isnin, 7 Disember 2026. Rombongan berkumpul di sekolah pada 8.00 pagi dan mengikuti aturcara ke Tasik Shah Alam untuk sarapan pagi dan Mini Santai Picnic, AIWEC I-City Shah Alam, Masjid Negeri Shah Alam untuk makan tengah hari dan solat, serta Kilang Coklat Beryl's di Sri Kembangan sebelum kembali ke sekolah pada waktu petang.",
+        "tarikh_mula": "2026-12-07",
+        "tarikh_tamat": "2026-12-07",
+        "masa": "8.00 pagi - 6.30 petang",
+        "lokasi": "Tasik Shah Alam, AIWEC I-City, Masjid Negeri Shah Alam & Beryl's",
+        "penganjur": "KAFA Integrasi As-Syariff Telok Datok",
+        "sasaran": "Murid KAFA Integrasi As-Syariff Telok Datok",
+        "status": "disahkan",
+        "tindakan": [
+          "Berkumpul di sekolah pada 8.00 pagi; jangan terlalu awal sampai di sekolah.",
+          "Murid digalakkan membawa sarapan pagi ringkas untuk acara Mini Santai Picnic.",
+          "Memakai baju T-shirt sekolah KAFA (bawa baju spare).",
+          "Memakai tudung putih (bawa spare tudung hitam).",
+          "Memakai kasut sukan atau kasut sekolah.",
+          "Membawa duit belanja yang mencukupi dan memadai.",
+          "Membawa telefon bimbit atas tanggungjawab sendiri.",
+          "Murid perempuan wajib membawa telekung dan memakai stokin."
+        ],
+        "tentatif": [
+          {
+            "hari": 1,
+            "tarikh": "2026-12-07",
+            "tajuk": "Isnin, 7 Disember 2026",
+            "item": [
+              {
+                "masa": "8.00 pagi",
+                "tajuk": "Berkumpul di sekolah",
+                "butiran": [
+                  "Jangan terlalu awal sampai di sekolah."
+                ],
+                "jenis": "rutin"
+              },
+              {
+                "masa": "9.00 pagi",
+                "tajuk": "Tiba di Tasik Shah Alam",
+                "butiran": [
+                  "Mini Santai Picnic",
+                  "Sarapan pagi",
+                  "Bergambar"
+                ],
+                "jenis": "makan"
+              },
+              {
+                "masa": "10.00 pagi",
+                "tajuk": "Tiba di AIWEC I-City Shah Alam",
+                "jenis": "lawatan"
+              },
+              {
+                "masa": "12.30 tengah hari",
+                "tajuk": "Bertolak ke Masjid Negeri Shah Alam",
+                "butiran": [
+                  "Makan tengah hari",
+                  "Solat tengah hari"
+                ],
+                "jenis": "ibadah"
+              },
+              {
+                "masa": "2.30 petang",
+                "tajuk": "Tiba di Kilang Coklat Beryl's, Sri Kembangan",
+                "jenis": "lawatan"
+              },
+              {
+                "masa": "5.00 petang",
+                "tajuk": "Bertolak pulang ke sekolah",
+                "jenis": "perjalanan"
+              },
+              {
+                "masa": "6.30 petang",
+                "tajuk": "Tiba di sekolah",
+                "jenis": "perjalanan"
+              }
+            ]
+          }
+        ],
+        "tentatif_nota": "Semua masa yang dijadualkan bergantung kepada faktor cuaca dan keadaan trafik semasa.",
+        "nota": "Halaman ini memaparkan maklumat program dan dokumentasi bergambar sahaja. Tiada nama, nombor kad pengenalan, markah atau rekod kehadiran murid dipaparkan.",
+        "dikemaskini": "2026-12-20",
+        "sumber": "Tentatif Program Lawatan, KAFA Integrasi As-Syariff Telok Datok (7 Disember 2026).",
+        "gambar": [
+          {
+            "src": "assets/img/program/lawatan-2026/cover-lawatan-2026.webp",
+            "alt": "Rombongan murid KAFA Integrasi As-Syariff Telok Datok bergambar di ruang pameran AIWEC I-City Shah Alam.",
+            "kapsyen": "Lawatan sambil belajar 2026 di AIWEC I-City Shah Alam."
+          }
+        ]
+      }
+    },
+    "program/lawatan-2026/laporan.json": {
+      "data": {
+        "status": "disahkan",
+        "dikemaskini": "2026-12-20",
+        "catatan": "Laporan akhir berdasarkan tentatif program dan dokumentasi bergambar Lawatan Sambil Belajar 2026.",
+        "laporan": {
+          "ringkasan": "Lawatan sambil belajar sehari telah diadakan pada Isnin, 7 Disember 2026. Rombongan bertolak dari sekolah pada waktu pagi dan mengikuti aturcara ke Tasik Shah Alam untuk sarapan pagi serta Mini Santai Picnic, AIWEC I-City Shah Alam, Masjid Negeri Shah Alam untuk makan tengah hari dan solat, serta Kilang Coklat Beryl's di Sri Kembangan sebelum pulang ke sekolah pada waktu petang.",
+          "metrik": [
+            {
+              "label": "Hari",
+              "nilai": "1"
+            },
+            {
+              "label": "Lokasi utama",
+              "nilai": "4"
+            },
+            {
+              "label": "Tarikh",
+              "nilai": "7 Dis 2026"
+            }
+          ],
+          "hasil": [
+            "Murid menyertai Mini Santai Picnic dan menikmati sarapan pagi di Tasik Shah Alam.",
+            "Murid melawat pameran AI, robotik dan teknologi interaktif di AIWEC I-City Shah Alam.",
+            "Rombongan singgah di Masjid Negeri Shah Alam untuk makan tengah hari dan solat.",
+            "Murid diberi pendedahan kepada proses pembuatan coklat melalui lawatan ke Kilang Coklat Beryl's, Sri Kembangan."
+          ],
+          "dapatan": [
+            "Pembelajaran tidak formal melalui lawatan membantu murid mengaitkan ilmu dengan pengalaman sebenar di luar bilik darjah.",
+            "Aktiviti di AIWEC I-City Shah Alam dan Kilang Coklat Beryl's memberi pendedahan kepada teknologi, inovasi dan proses pengeluaran tempatan."
+          ]
+        },
+        "dokumentasi": {
+          "ringkasan": "Dokumentasi bergambar merangkumi 54 keping gambar sepanjang Lawatan Sambil Belajar 2026: pemergian dari sekolah, Mini Santai Picnic di Tasik Shah Alam, aktiviti di AIWEC I-City Shah Alam, serta kunjungan ke Kilang Coklat Beryl's di Sri Kembangan. Gambar dipaparkan dalam slaid mengikut urutan perjalanan tanpa nama atau maklumat peribadi murid.",
+          "gambar": [
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-01.webp",
+              "alt": "Murid-murid dan guru KAFA Integrasi As-Syariff Telok Datok bergambar di hadapan bas persiaran sebelum bertolak dari sekolah.",
+              "kapsyen": "Pemergian rombongan dari sekolah pada 8.06 pagi, 7 Disember 2026."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-02.webp",
+              "alt": "Seorang murid melambai ke arah kamera dari tempat duduk bas persiaran ketika perjalanan bermula.",
+              "kapsyen": "Perjalanan bermula: murid-murid di dalam bas persiaran."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-03.webp",
+              "alt": "Murid-murid perempuan duduk di dalam bas persiaran sepanjang perjalanan ke Tasik Shah Alam.",
+              "kapsyen": "Suasana di dalam bas sepanjang perjalanan ke lokasi pertama."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-04.webp",
+              "alt": "Dua orang murid lelaki di bahagian hadapan bas persiaran dengan murid lain di belakang.",
+              "kapsyen": "Murid-murid di dalam bas sepanjang perjalanan pagi."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-05.webp",
+              "alt": "Murid-murid perempuan menikmati sarapan pagi secara berkumpulan di Tasik Shah Alam.",
+              "kapsyen": "Mini Santai Picnic: sarapan pagi murid perempuan di Tasik Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-06.webp",
+              "alt": "Murid perempuan duduk dalam bulatan menikmati sarapan semasa Mini Santai Picnic di Tasik Shah Alam.",
+              "kapsyen": "Sarapan pagi secara berkumpulan di tepi Tasik Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-07.webp",
+              "alt": "Murid-murid perempuan menikmati juadah sarapan di bawah pokok berhampiran Tasik Shah Alam.",
+              "kapsyen": "Suasana Mini Santai Picnic di Tasik Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-08.webp",
+              "alt": "Murid-murid lelaki menikmati sarapan pagi di atas lantai simen semasa Mini Santai Picnic.",
+              "kapsyen": "Mini Santai Picnic: murid lelaki menikmati sarapan pagi."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-09.webp",
+              "alt": "Sekumpulan murid lelaki berehat dan menikmati sarapan di Tasik Shah Alam.",
+              "kapsyen": "Kebersamaan murid lelaki semasa sarapan pagi di Tasik Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-10.webp",
+              "alt": "Murid-murid lelaki bergambar sambil menikmati sarapan di Tasik Shah Alam.",
+              "kapsyen": "Murid lelaki di Mini Santai Picnic Tasik Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-11.webp",
+              "alt": "Gambar berkumpulan murid dan guru di pavilion Tasik Shah Alam dengan latar tasik.",
+              "kapsyen": "Gambar kenangan rombongan di Tasik Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-12.webp",
+              "alt": "Gambar dekat sekumpulan murid perempuan dan lelaki di pavilion Tasik Shah Alam.",
+              "kapsyen": "Gambar kenangan murid-murid di Tasik Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-13.webp",
+              "alt": "Rombongan murid dan guru bergambar bersama di pavilion Tasik Shah Alam.",
+              "kapsyen": "Gambar kenangan rombongan di pavilion Tasik Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-14.webp",
+              "alt": "Gambar berkumpulan rombongan Lawatan Sambil Belajar 2026 di Tasik Shah Alam.",
+              "kapsyen": "Seluruh rombongan bergambar sebelum meninggalkan Tasik Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-15.webp",
+              "alt": "Murid-murid beratur memasuki bangunan pameran AIWEC I-City Shah Alam.",
+              "kapsyen": "Ketibaan rombongan di AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-16.webp",
+              "alt": "Murid-murid perempuan mencuba aktiviti interaktif di meja biru AIWEC I-City Shah Alam.",
+              "kapsyen": "Aktiviti penerokaan robotik dan teknologi di AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-17.webp",
+              "alt": "Murid-murid perempuan belajar mengendalikan peranti robotik di AIWEC I-City Shah Alam.",
+              "kapsyen": "Pembelajaran interaktif di stesen robotik AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-18.webp",
+              "alt": "Murid-murid lelaki mencuba robot kecil di meja aktiviti AIWEC I-City Shah Alam.",
+              "kapsyen": "Murid lelaki mencuba robotik di AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-19.webp",
+              "alt": "Sekumpulan murid lelaki berbincang sambil mengendalikan robot di AIWEC I-City Shah Alam.",
+              "kapsyen": "Aktiviti berkumpulan di stesen robotik AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-20.webp",
+              "alt": "Empat murid perempuan tersenyum sambil mencuba aktiviti robotik di AIWEC I-City Shah Alam.",
+              "kapsyen": "Keseronokan meneroka teknologi di AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-21.webp",
+              "alt": "Murid-murid lelaki memberi isyarat tangan sambil menikmati aktiviti di AIWEC I-City Shah Alam.",
+              "kapsyen": "Murid lelaki di stesen pembelajaran interaktif AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-22.webp",
+              "alt": "Murid-murid melambai dan tersenyum dari tempat duduk di dalam bas persiaran.",
+              "kapsyen": "Suasana ceria di dalam bas sepanjang perjalanan lawatan."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-23.webp",
+              "alt": "Murid-murid berjalan berkumpulan di sepanjang laluan berturap berhampiran kolam.",
+              "kapsyen": "Murid-murid bergerak ke lokasi aktiviti seterusnya."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-24.webp",
+              "alt": "Seorang murid lelaki memberi isyarat ibu jari di hadapan patung robot di AIWEC I-City Shah Alam.",
+              "kapsyen": "Gambar kenangan bersama patung robot di AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-25.webp",
+              "alt": "Gambar berkumpulan murid dan guru di ruang pameran AIWEC I-City Shah Alam.",
+              "kapsyen": "Gambar kenangan rombongan di AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-26.webp",
+              "alt": "Rombongan Lawatan Sambil Belajar 2026 bergambar di ruang pameran teknologi AIWEC I-City Shah Alam.",
+              "kapsyen": "Gambar berkumpulan di ruang pameran AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-27.webp",
+              "alt": "Murid-murid dan fasilitator memerhati demonstrasi robot di atas gelanggang kecil di AIWEC I-City Shah Alam.",
+              "kapsyen": "Demonstrasi robotik di AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-28.webp",
+              "alt": "Murid-murid mencuba robot di gelanggang bercorak laluan di AIWEC I-City Shah Alam.",
+              "kapsyen": "Aktiviti robotik dan pemprograman di AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-29.webp",
+              "alt": "Murid-murid lelaki memerhatikan robot bergerak di atas gelanggang aktiviti AIWEC I-City Shah Alam.",
+              "kapsyen": "Murid-murid memberi tumpuan semasa aktiviti robotik di AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-30.webp",
+              "alt": "Robot kecil di atas gelanggang bercorak diawasi oleh murid-murid di AIWEC I-City Shah Alam.",
+              "kapsyen": "Ujian robot di gelanggang aktiviti AIWEC I-City Shah Alam."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-31.webp",
+              "alt": "Dua orang murid lelaki menikmati juadah di meja luar berhampiran jalan raya.",
+              "kapsyen": "Juadah disediakan untuk murid di kawasan Kilang Coklat Beryl's, Sri Kembangan."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-32.webp",
+              "alt": "Murid-murid lelaki menikmati juadah di bangku luar sambil berbual.",
+              "kapsyen": "Waktu rehat dan juadah di Kilang Coklat Beryl's, Sri Kembangan."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-33.webp",
+              "alt": "Tiga orang murid lelaki menikmati juadah di bangku simen berhampiran jalan.",
+              "kapsyen": "Murid-murid berehat sambil menikmati juadah di Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-34.webp",
+              "alt": "Murid-murid lelaki berkumpul di bangku batu sambil menikmati juadah.",
+              "kapsyen": "Suasana rehat murid-murid di perkarangan Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-35.webp",
+              "alt": "Dua orang murid lelaki bergambar sambil memegang beg cenderamata di dalam premis Beryl's.",
+              "kapsyen": "Murid-murid membawa beg cenderamata selepas lawatan di Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-36.webp",
+              "alt": "Sekumpulan murid bergambar bersama beg cenderamata Beryl's di ruang menunggu.",
+              "kapsyen": "Gambar kenangan murid-murid dengan beg cenderamata di Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-37.webp",
+              "alt": "Dua murid lelaki tersenyum sambil memegang beg Beryl's di ruang masuk galeri.",
+              "kapsyen": "Murid-murid di pintu masuk galeri Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-38.webp",
+              "alt": "Gambar berkumpulan murid dan guru di perkarangan Kilang Coklat Beryl's dengan latar pokok rimbun.",
+              "kapsyen": "Gambar kenangan rombongan di perkarangan Kilang Coklat Beryl's, Sri Kembangan."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-39.webp",
+              "alt": "Rombongan bergambar bersama beg cenderamata di hadapan bangunan Kilang Coklat Beryl's.",
+              "kapsyen": "Gambar berkumpulan di perkarangan Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-40.webp",
+              "alt": "Gambar berkumpulan seluruh rombongan Lawatan Sambil Belajar 2026 di Kilang Coklat Beryl's.",
+              "kapsyen": "Seluruh rombongan bergambar di Kilang Coklat Beryl's, Sri Kembangan."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-41.webp",
+              "alt": "Gambar berkumpulan murid dan guru di bawah pokok di halaman Kilang Coklat Beryl's.",
+              "kapsyen": "Gambar kenangan terakhir di Kilang Coklat Beryl's sebelum pulang."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-42.webp",
+              "alt": "Murid-murid duduk di tangga kayu ruang taklimat galeri Kilang Coklat Beryl's.",
+              "kapsyen": "Menunggu sesi lawatan bermula di galeri Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-43.webp",
+              "alt": "Pemandu pelawat menerangkan proses penapisan coklat kepada murid-murid di galeri Beryl's.",
+              "kapsyen": "Penerangan proses pemprosesan coklat di galeri Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-44.webp",
+              "alt": "Murid-murid mendengar penerangan di sepanjang lorong pameran galeri Beryl's.",
+              "kapsyen": "Murid-murid mengikuti lawatan berpandu di galeri Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-45.webp",
+              "alt": "Murid-murid memerhati pameran bergambar di dinding galeri Kilang Coklat Beryl's.",
+              "kapsyen": "Lawatan berpandu di ruang pameran Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-46.webp",
+              "alt": "Seorang murid perempuan membaca paparan maklumat di galeri Kilang Coklat Beryl's.",
+              "kapsyen": "Murid-murid membaca maklumat pameran di galeri Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-47.webp",
+              "alt": "Murid-murid melihat paparan jenis coklat bersama pemandu pelawat di galeri Beryl's.",
+              "kapsyen": "Penerangan jenis coklat di galeri Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-48.webp",
+              "alt": "Rombongan murid bergerak melalui lorong pameran galeri Kilang Coklat Beryl's.",
+              "kapsyen": "Menyusuri lorong pameran kilang coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-49.webp",
+              "alt": "Murid-murid berjalan melepasi slaid penerangan proses pembuatan coklat di galeri.",
+              "kapsyen": "Murid-murid mengikuti aliran pameran pembuatan coklat di Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-50.webp",
+              "alt": "Murid-murid memerhati tayangan penerangan di ruang pameran Kilang Coklat Beryl's.",
+              "kapsyen": "Tayangan penerangan proses pembuatan coklat di galeri Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-51.webp",
+              "alt": "Seorang murid lelaki tersenyum ke arah kamera semasa lawatan galeri Beryl's.",
+              "kapsyen": "Suasana lawatan galeri Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-52.webp",
+              "alt": "Murid-murid melihat pameran artifak dan paparan maklumat di galeri Beryl's.",
+              "kapsyen": "Murid-murid meneroka pameran di galeri Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-53.webp",
+              "alt": "Murid-murid menonton paparan video di galeri Kilang Coklat Beryl's.",
+              "kapsyen": "Menonton paparan video di galeri Kilang Coklat Beryl's."
+            },
+            {
+              "src": "assets/img/program/lawatan-2026/slaid/lawatan-2026-54.webp",
+              "alt": "Murid-murid dan guru memberi tumpuan kepada tayangan di galeri Kilang Coklat Beryl's.",
+              "kapsyen": "Aktiviti akhir lawatan di galeri Kilang Coklat Beryl's."
+            }
+          ]
+        },
+        "rumusan": {
+          "perenggan": [
+            "Lawatan sambil belajar 2026 menghimpunkan murid dan guru dalam pengalaman pembelajaran di luar sekolah. Setiap lokasi yang dikunjungi memberi pendedahan berbeza, daripada aktiviti santai dan kebersamaan di Tasik Shah Alam, penerokaan teknologi di AIWEC I-City Shah Alam, hingga pembelajaran tentang proses pembuatan coklat di Kilang Coklat Beryl's.",
+            "Dokumentasi ini direkodkan sebagai rujukan program sekolah. Tiada nama, nombor kad pengenalan, markah atau rekod kehadiran murid dipaparkan di laman awam."
+          ],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [
+          "Menggabungkan aktiviti luar bilik darjah dengan lawatan pendidikan ke pusat teknologi dan kilang.",
+          "Melibatkan murid secara aktif dalam aktiviti berkumpulan dan pameran interaktif.",
+          "Dokumentasi bergambar tersedia untuk rujukan sekolah dan ibu bapa."
+        ],
+        "penambahbaikan": [
+          "Masa perjalanan dan aktiviti boleh diselaraskan lagi dengan keadaan trafik dan cuaca semasa.",
+          "Dokumentasi bergambar dan video boleh dikumpulkan lebih awal selepas program untuk penerbitan laporan yang lebih lengkap."
+        ],
+        "tindakan_susulan": []
+      }
+    },
+    "program/lawatan-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-12-20",
+        "ringkasan": "Lawatan sambil belajar telah selesai dilaksanakan pada 7 Disember 2026.",
+        "catatan": "Tiada kemas kini masa nyata direkodkan untuk program ini. Rujuk laporan dan dokumentasi di bahagian selepas program.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/majlis-khatam-2026/program.json": {
+      "data": {
+        "slug": "majlis-khatam-2026",
+        "tajuk": "Majlis Khatam",
+        "kategori": "Majlis",
+        "ringkas": "Majlis khatam bacaan Al-Quran murid, selepas raptai pada 16 November 2026.",
+        "pengenalan": "Majlis Khatam merupakan program rasmi dalam kalendar sekolah. Butiran masa, tempat dan kehadiran belum disahkan dalam data awam.",
+        "tarikh_mula": "2026-11-17",
+        "tarikh_tamat": "2026-11-17",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam).",
+        "gambar": [
+          {
+            "src": "assets/img/sorotan/majlis-khatam-2026.svg",
+            "alt": "Poster grafik Majlis Khatam 2026 dengan lencana KAFAI As-Syariff Telok Datok.",
+            "kapsyen": "Poster grafik Majlis Khatam 2026 — KAFAI As-Syariff Telok Datok."
+          }
+        ]
+      }
+    },
+    "program/majlis-khatam-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-17",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/majlis-khatam-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-17",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/majlis-penyerahan-keputusan-psra-2026/program.json": {
+      "data": {
+        "slug": "majlis-penyerahan-keputusan-psra-2026",
+        "tajuk": "Majlis Penyerahan Keputusan PSRA",
+        "kategori": "Majlis",
+        "ringkas": "Majlis penyerahan keputusan PSRA kepada pihak berkaitan.",
+        "pengenalan": "Majlis penyerahan keputusan PSRA. Keputusan individu murid tidak disiarkan di laman awam.",
+        "tarikh_mula": "2026-11-20",
+        "tarikh_tamat": "2026-11-20",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam)."
+      }
+    },
+    "program/majlis-penyerahan-keputusan-psra-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-20",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/majlis-penyerahan-keputusan-psra-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-20",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/mesyuarat-guru-kali-3-2026/program.json": {
+      "data": {
+        "slug": "mesyuarat-guru-kali-3-2026",
+        "tajuk": "Mesyuarat Guru Kali Ke-3",
+        "kategori": "Mesyuarat",
+        "ringkas": "Mesyuarat guru kali ketiga bagi sesi 2026.",
+        "pengenalan": "Mesyuarat dalaman guru. Butiran agenda dan minit mesyuarat tidak disiarkan di laman awam.",
+        "tarikh_mula": "2026-11-18",
+        "tarikh_tamat": "2026-11-18",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam)."
+      }
+    },
+    "program/mesyuarat-guru-kali-3-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-18",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/mesyuarat-guru-kali-3-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-18",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/psra-umum-2026/program.json": {
+      "data": {
+        "slug": "psra-umum-2026",
+        "tajuk": "PSRA Umum",
+        "kategori": "Peperiksaan",
+        "ringkas": "PSRA Umum mengikut kalendar pentaksiran sekolah.",
+        "pengenalan": "Pentaksiran PSRA Umum. Tiada markah atau maklumat murid dipaparkan di laman awam.",
+        "tarikh_mula": "2026-11-19",
+        "tarikh_tamat": "2026-11-19",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam)."
+      }
+    },
+    "program/psra-umum-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-19",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/psra-umum-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-19",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/raptai-hkm-2026/program.json": {
+      "data": {
+        "slug": "raptai-hkm-2026",
+        "tajuk": "Raptai HKM",
+        "kategori": "Majlis",
+        "ringkas": "Raptai persiapan program HKM.",
+        "pengenalan": "Raptai persiapan program HKM mengikut jadual terkini sekolah. Butiran masa dan tempat akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook).",
+        "tarikh_mula": "2026-12-01",
+        "tarikh_tamat": "2026-12-01",
+        "status": "disahkan",
+        "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026)."
+      }
+    },
+    "program/raptai-hkm-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-01",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/raptai-hkm-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-12-01",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/raptai-khatam-2026/program.json": {
+      "data": {
+        "slug": "raptai-khatam-2026",
+        "tajuk": "Raptai Khatam",
+        "kategori": "Majlis",
+        "ringkas": "Raptai persiapan Majlis Khatam sekolah.",
+        "pengenalan": "Program raptai persiapan Majlis Khatam. Butiran masa dan tempat belum disahkan dalam data awam.",
+        "tarikh_mula": "2026-11-16",
+        "tarikh_tamat": "2026-11-16",
+        "status": "disahkan",
+        "sumber": "Kalendar program sekolah (data awam)."
+      }
+    },
+    "program/raptai-khatam-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-16",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/raptai-khatam-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-16",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/watikah-pengawas-2026/program.json": {
+      "data": {
+        "slug": "watikah-pengawas-2026",
+        "tajuk": "Watikah Pengawas",
+        "kategori": "Majlis",
+        "ringkas": "Penyerahan watikah pengawas sekolah.",
+        "pengenalan": "Program watikah pengawas mengikut jadual terkini sekolah. Butiran masa dan tempat akan dimaklumkan menerusi saluran rasmi sekolah (Linktree dan Facebook).",
+        "tarikh_mula": "2026-11-30",
+        "tarikh_tamat": "2026-11-30",
+        "status": "disahkan",
+        "sumber": "Jadual program akhir tahun 2026 (dikemas kini pihak sekolah, 24 November 2026)."
+      }
+    },
+    "program/watikah-pengawas-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-11-30",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian belum diterbitkan dalam data awam.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/watikah-pengawas-2026/semasa.json": {
+      "data": {
+        "status": "selesai",
+        "dikemaskini": "2026-11-30",
+        "ringkasan": "",
+        "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    }
+  }
+}

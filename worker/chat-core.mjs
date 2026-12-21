@@ -35,10 +35,22 @@ export function flattenKonteks(data = {}) {
 
 /**
  * Panggil NVIDIA NIM dalam mod streaming.
- * @param {{apiKey: string, model?: string, messages: Array<object>, signal?: AbortSignal}} pilihan
+ * @param {{apiKey: string, model?: string, messages: Array<object>, tools?: Array<object>, toolChoice?: string, signal?: AbortSignal}} pilihan
  * @returns {Promise<Response>} Respons SSE mentah daripada NVIDIA.
  */
-export async function streamNvidia({ apiKey, model = MODEL, messages, signal }) {
+export async function streamNvidia({ apiKey, model = MODEL, messages, tools, toolChoice, signal }) {
+  const badan = {
+    model,
+    messages,
+    temperature: LIMITS.temperature,
+    top_p: LIMITS.topP,
+    max_tokens: LIMITS.maxTokens,
+    stream: true,
+  };
+  if (Array.isArray(tools) && tools.length) {
+    badan.tools = tools;
+    badan.tool_choice = toolChoice || 'auto';
+  }
   return fetch(API_URL, {
     method: 'POST',
     headers: {
@@ -46,14 +58,7 @@ export async function streamNvidia({ apiKey, model = MODEL, messages, signal }) 
       'Content-Type': 'application/json',
       Accept: 'text/event-stream',
     },
-    body: JSON.stringify({
-      model,
-      messages,
-      temperature: LIMITS.temperature,
-      top_p: LIMITS.topP,
-      max_tokens: LIMITS.maxTokens,
-      stream: true,
-    }),
+    body: JSON.stringify(badan),
     signal,
   });
 }

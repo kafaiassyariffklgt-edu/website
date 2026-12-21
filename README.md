@@ -2,9 +2,8 @@
 
 Laman statik HTML/CSS/JS tanpa proses build untuk **KAFA Integrasi As-Syariff Telok
 Datok**, Banting, Kuala Langat. Status laman ialah `rasmi` dalam `data/site.json`;
-halaman awam diterbitkan dengan `index, follow` dan `canonical`. Halaman utiliti
-(`pages/tetapan.html`) kekal `noindex`, manakala `pages/takwim.html` masih `noindex`
-berserta banner draf sehingga disemak untuk penerbitan penuh.
+halaman awam diterbitkan dengan `index, follow` dan `canonical`. Hanya halaman utiliti
+(`pages/tetapan.html`) kekal `noindex` dan tidak dimasukkan ke dalam sitemap.
 
 ## Struktur
 
@@ -14,7 +13,7 @@ berserta banner draf sehingga disemak untuk penerbitan penuh.
 | `pages/` | Tentang, kepimpinan, kurikulum, program, takwim, pencapaian, kokurikulum, prasarana, hubungi, bahan bacaan, jaringan, berita, tetapan |
 | `css/` | Sistem gaya modular; titik masuk `css/style.css` |
 | `js/` | Modul ES; titik masuk `js/main.js` |
-| `data/` | Data awam: profil sekolah, kepimpinan, kurikulum, program, cuti sekolah, statistik, carian |
+| `data/` | Data awam: profil sekolah, kepimpinan, kurikulum, program, cuti sekolah, statistik, carian; `pangkalan-data.json` gabungan untuk alat chatbot |
 | `assets/` | Lencana, poster sorotan dan fon tempatan |
 | `sitemap.xml`, `robots.txt` | Dijana oleh `node tools/bina-sitemap.mjs` daripada `data/sitemap.json` |
 | `web-api-module/` | Modul masa, kalendar dan waktu solat e-Solat |
@@ -52,6 +51,9 @@ berada dalam kod pelayar.
 |---|---|
 | `data/chatbot.json` | Nama, salam, endpoint, pautan WhatsApp/Telegram dan **menu soalan** |
 | `data/chatbot-kontekst.json` | Pangkalan pengetahuan sekolah untuk AI |
+| `data/pangkalan-data.json` | Gabungan data awam untuk alat carian chatbot (dijana) |
+| `worker/alat-data.mjs` | Toolkit alat `senarai_data`, `cari_data`, `baca_data` |
+| `worker/chat-alat.mjs` | Gelung tool-calling dan pengekodan SSE dikongsi |
 | `js/modules/chatbot/` | Widget modular: `api.js`, `render.js`, `index.js` |
 | `css/chatbot.css` | Gaya butang dan panel |
 | `tools/chat-proxy.mjs` | Proksi tempatan |
@@ -60,8 +62,16 @@ berada dalam kod pelayar.
 Tambah atau buang item dalam array `menu` pada `data/chatbot.json` untuk mengubah
 senarai soalan pantas. Menu yang sama digunakan oleh widget web dan bot Telegram.
 
-Jawapan AI dihadkan kepada fakta dalam `data/chatbot-kontekst.json`. Maklumat yang
-belum disahkan akan dijawab sebagai belum disahkan dan dirujuk kepada sekolah.
+Jawapan AI dihadkan kepada fakta dalam `data/chatbot-kontekst.json` dan hasil alat data
+awam (`senarai_data`, `cari_data`, `baca_data`) daripada `data/pangkalan-data.json`.
+Maklumat yang belum disahkan akan dijawab sebagai belum disahkan dan dirujuk kepada
+sekolah. Selepas menukar mana-mana JSON awam atau fail program, jana semula pangkalan
+data sebelum menerbitkan:
+
+```bash
+node tools/bina-pangkalan-data.mjs           # kemas kini data/pangkalan-data.json
+node tools/bina-pangkalan-data.mjs --semak   # semak sahaja
+```
 
 > **Keselamatan:** jangan masukkan kunci API ke dalam `data/chatbot.json` atau
 > mana-mana fail `js/`. Jika kunci pernah terdedah, jana semula di NVIDIA sebelum
@@ -218,6 +228,7 @@ Senarai data yang masih belum disahkan dan perlu diisi pihak sekolah ada dalam
 python tools/check-site.py
 node tools/check-motion.mjs
 node tools/bina-sitemap.mjs --semak
+node tools/bina-pangkalan-data.mjs --semak
 ```
 
 `check-site.py` menyemak pautan, aset, anchor, JSON, CSS `@import`, import JS, metadata
@@ -225,7 +236,8 @@ robots mengikut status laman (`data/site.json`), id berganda, rujukan pangkalan 
 peribadi, corak nombor kad pengenalan dan sisa jenama PERKIM. `check-motion.mjs`
 menyemak inventori gerakan dalam `data/motion.json`. `bina-sitemap.mjs --semak`
 memastikan `sitemap.xml` dan `robots.txt` selaras dengan `data/sitemap.json`; halaman
-`noindex` dilangkau secara automatik.
+`noindex` dilangkau secara automatik. `bina-pangkalan-data.mjs --semak` memastikan
+`data/pangkalan-data.json` selaras dengan semua data awam dan fail program.
 
 Untuk semakan sintaks modul ES, jalankan setiap fail melalui Node dengan modul:
 
@@ -254,9 +266,10 @@ node --input-type=module --check < js/main.js
 
 Laman boleh dihoskan di akar domain atau subfolder GitHub Pages. Fail `.nojekyll` sudah
 disediakan. Nilai `"status": "rasmi"` dalam `data/site.json` menentukan mod semakan:
-halaman awam sepatutnya `index, follow` tanpa banner draf. `pages/takwim.html` masih
-`noindex` + banner draf; buang kedua-duanya apabila halaman itu diluluskan untuk
-diterbitkan, kemudian jalankan `node tools/bina-sitemap.mjs` supaya ia masuk sitemap.
+halaman awam sepatutnya `index, follow` tanpa banner draf. `pages/takwim.html` sudah
+menggunakan `index, follow, max-image-preview:large` dan dimasukkan dalam sitemap;
+`pages/tetapan.html` kekal `noindex` dan dilangkau. Selepas menambah halaman baharu,
+kemas kini `data/sitemap.json` kemudian jalankan `node tools/bina-sitemap.mjs`.
 
 Skrip `push.js` / `push.bat` dan fail `.env` dikekalkan untuk aliran kerja sedia ada.
 `.env` dan pangkalan data peribadi tidak dimasukkan ke dalam repositori.
@@ -269,5 +282,6 @@ Skrip `push.js` / `push.bat` dan fail `.env` dikekalkan untuk aliran kerja sedia
 - e-Solat JAKIM (zon `SGR03`) untuk waktu solat langsung; Takwim Waktu Solat Negeri
   Selangor 2027/1448–1449H (Jabatan Mufti Negeri Selangor, Daerah Kuala Langat) untuk
   rujukan serta fallback 2027.
+- Kalendar Akademik KPM 2026 dan 2027, Kumpulan B (Selangor) untuk `data/cuti.json`.
 
 Tiada kandungan, aset atau data PERKIM digunakan dalam laman ini.

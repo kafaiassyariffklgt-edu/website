@@ -10,19 +10,22 @@ Pelayar (GitHub Pages)
    └── widget ASY-SYARIFF BOT
          └── POST /api/chat  ──┐
                                ├── Cloudflare Worker ── NVIDIA NIM
-Telegram (webhook)             │        └── data/chatbot-kontekst.json
-   └── POST /telegram/webhook ─┘
+Telegram (webhook)             │        ├── data/chatbot-kontekst.json
+   └── POST /telegram/webhook ─┘        └── data/pangkalan-data.json (alat data)
 ```
 
 | Fail | Fungsi |
 |---|---|
 | `worker/prompt.mjs` | Prompt sistem, had token dan pengesahan mesej |
 | `worker/chat-core.mjs` | Panggilan NVIDIA, streaming dan perataan konteks |
+| `worker/alat-data.mjs` | Toolkit alat `senarai_data`, `cari_data`, `baca_data` |
+| `worker/chat-alat.mjs` | Gelung tool-calling dan pengekodan SSE dikongsi |
 | `worker/nvidia-chat-worker.js` | Laluan `/api/chat`, `/telegram/webhook`, `/health` |
 | `worker/wrangler.toml` | Konfigurasi deploy Cloudflare |
 | `tools/chat-proxy.mjs` | Proksi tempatan untuk pembangunan |
 | `data/chatbot.json` | Nama, salam, endpoint dan **menu soalan** |
 | `data/chatbot-kontekst.json` | Pangkalan pengetahuan sekolah |
+| `data/pangkalan-data.json` | Gabungan data awam untuk alat carian (dijana) |
 
 ## 1. Jalankan secara tempatan
 
@@ -33,10 +36,16 @@ node tools/serve.mjs
 ```
 
 ```powershell
+node tools/bina-pangkalan-data.mjs
+```
+
+```powershell
 node tools/chat-proxy.mjs
 ```
 
 Buka `http://127.0.0.1:8081/`. Butang **ASY-SYARIFF BOT** muncul di bawah kanan.
+Jalankan semula `bina-pangkalan-data.mjs` setiap kali data awam atau fail program
+berubah supaya alat `cari_data`/`baca_data` nampak kandungan terkini.
 Endpoint tempatan sudah ditetapkan dalam `data/chatbot.json`:
 
 ```json
@@ -75,7 +84,10 @@ ALLOWED_ORIGINS = "https://<akaun>.github.io"
 ```
 
 `SITE_ORIGIN` mesti boleh diakses secara awam kerana Worker mengambil
-`data/chatbot.json` dan `data/chatbot-kontekst.json` daripadanya setiap lima minit.
+`data/chatbot.json`, `data/chatbot-kontekst.json` dan `data/pangkalan-data.json`
+daripadanya setiap lima minit. Pastikan ketiga-tiga fail sudah di-push ke laman
+sebelum deploy Worker; jika `pangkalan-data.json` tiada, chatbot masih menjawab
+menggunakan konteks statik tanpa alat data.
 
 Selepas deploy, salin URL Worker ke `data/chatbot.json`:
 
@@ -181,8 +193,10 @@ Edit sahaja `data/chatbot.json`:
 - `id` mesti unik dan pendek (had `callback_data` Telegram: 64 bait).
 - Jika `menu` kosong, bahagian menu disembunyikan.
 
-Jawapan tetap bergantung pada `data/chatbot-kontekst.json`. Jika fakta tiada,
-bot diarahkan berkata maklumat belum disahkan dan merujuk kepada sekolah.
+Jawapan bergantung pada `data/chatbot-kontekst.json` serta alat data awam
+(`senarai_data`, `cari_data`, `baca_data`) yang membaca `data/pangkalan-data.json`.
+Tools hanya tersedia apabila pangkalan data dimuatkan. Jika fakta tiada dalam
+kedua-duanya, bot diarahkan berkata maklumat belum disahkan dan merujuk kepada sekolah.
 
 ## 5. Keselamatan dan kos
 
