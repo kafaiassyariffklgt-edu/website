@@ -20,6 +20,10 @@ Guru dan Murid terkini.txt
 server.log
 .server.pid
 
+# Cache Python (tools/check-site.py)
+__pycache__/
+*.pyc
+
 # Remote MCP (FileBridge) - log dan fail sambungan mengandungi token
 .mcp-tunnel.log
 .mcp-tunnel.out.log

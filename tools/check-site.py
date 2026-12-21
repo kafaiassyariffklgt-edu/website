@@ -8,7 +8,10 @@ Semakan:
   2. JSON sah dan rujukan dalam search-index/sitemap wujud.
   3. Pautan, imej, skrip, stylesheet dan anchor dalaman wujud.
   4. Setiap halaman mempunyai lang, charset, viewport, title, description
-     dan robots noindex (laman masih draf).
+     dan meta robots. Semasa draf (`data/site.json` status bukan "rasmi"),
+     semua halaman awam mesti `noindex` dan mempunyai `.draft-banner`.
+     Selepas laman rasmi, banner draf tidak diperlukan dan halaman `noindex`
+     dilaporkan sebagai amaran supaya boleh disemak.
   5. Tiada id berganda, tiada pautan akar mutlak yang memecahkan GitHub Pages.
   6. Tiada rujukan kepada pangkalan data peribadi, nombor kad pengenalan
      atau kunci data murid dalam fail awam.
@@ -155,10 +158,24 @@ def check_reference(source: Path, value: str, docs: dict[Path, Document]) -> Non
             errors.append(f"{rel(source)}: anchor #{fragment} tiada dalam {rel(target)}")
 
 
+def status_laman() -> str:
+    """Status laman daripada data/site.json ('rasmi' bermaksud sudah diterbitkan)."""
+    path = ROOT / "data" / "site.json"
+    if not path.exists():
+        return "draf"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "draf"
+    return str(data.get("status", "draf")).strip().lower()
+
+
 def check_html_pages(docs: dict[Path, Document]) -> None:
+    laman_rasmi = status_laman() == "rasmi"
     for path in ALL_PAGES:
         text = read_text(path)
         doc = docs[path]
+        robots = doc.meta.get("robots", "").lower()
 
         if doc.lang != "ms":
             errors.append(f"{rel(path)}: atribut html lang mesti 'ms'")
@@ -168,10 +185,18 @@ def check_html_pages(docs: dict[Path, Document]) -> None:
             errors.append(f"{rel(path)}: meta description kosong")
         if "viewport" not in doc.meta:
             errors.append(f"{rel(path)}: meta viewport tiada")
-        if "noindex" not in doc.meta.get("robots", "").lower():
-            errors.append(f"{rel(path)}: meta robots mesti mengandungi noindex semasa draf")
-        if path in PUBLIC_PAGES and not doc.has_draft_banner:
-            errors.append(f"{rel(path)}: .draft-banner tiada")
+        if path in PUBLIC_PAGES and laman_rasmi:
+            if "noindex" in robots:
+                warnings.append(f"{rel(path)}: noindex pada laman rasmi")
+            elif "index" not in robots:
+                errors.append(f"{rel(path)}: meta robots tiada index/noindex")
+            if doc.has_draft_banner:
+                warnings.append(f"{rel(path)}: .draft-banner masih ada pada laman rasmi")
+        else:
+            if "noindex" not in robots:
+                errors.append(f"{rel(path)}: meta robots mesti mengandungi noindex semasa draf")
+            if path in PUBLIC_PAGES and not laman_rasmi and not doc.has_draft_banner:
+                errors.append(f"{rel(path)}: .draft-banner tiada")
         if doc.images_without_alt:
             errors.append(f"{rel(path)}: img tanpa alt: {', '.join(doc.images_without_alt[:3])}")
 

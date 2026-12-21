@@ -1,19 +1,22 @@
 # Laman KAFAI As-Syariff Telok Datok
 
 Laman statik HTML/CSS/JS tanpa proses build untuk **KAFA Integrasi As-Syariff Telok
-Datok**, Banting, Kuala Langat. Laman ini masih **draf** dan semua halaman mempunyai
-`noindex, nofollow` sehingga pihak sekolah meluluskan penerbitan.
+Datok**, Banting, Kuala Langat. Status laman ialah `rasmi` dalam `data/site.json`;
+halaman awam diterbitkan dengan `index, follow` dan `canonical`. Halaman utiliti
+(`pages/tetapan.html`) kekal `noindex`, manakala `pages/takwim.html` masih `noindex`
+berserta banner draf sehingga disemak untuk penerbitan penuh.
 
 ## Struktur
 
 | Laluan | Fungsi |
 |---|---|
 | `index.html` | Laman utama: hero, sorotan program, program seterusnya, statistik agregat |
-| `pages/` | Tentang, kepimpinan, kurikulum, program, pencapaian, kokurikulum, prasarana, hubungi, bahan bacaan, jaringan, berita, tetapan |
+| `pages/` | Tentang, kepimpinan, kurikulum, program, takwim, pencapaian, kokurikulum, prasarana, hubungi, bahan bacaan, jaringan, berita, tetapan |
 | `css/` | Sistem gaya modular; titik masuk `css/style.css` |
 | `js/` | Modul ES; titik masuk `js/main.js` |
-| `data/` | Data awam: profil sekolah, kepimpinan, kurikulum, program, statistik, carian |
+| `data/` | Data awam: profil sekolah, kepimpinan, kurikulum, program, cuti sekolah, statistik, carian |
 | `assets/` | Lencana, poster sorotan dan fon tempatan |
+| `sitemap.xml`, `robots.txt` | Dijana oleh `node tools/bina-sitemap.mjs` daripada `data/sitemap.json` |
 | `web-api-module/` | Modul masa, kalendar dan waktu solat e-Solat |
 | `worker/` | Worker Cloudflare untuk chatbot AI (NVIDIA NIM) dan webhook Telegram |
 | `dev/` | Makmal gerak dalaman (`noindex`, tidak dipautkan dari laman awam) |
@@ -42,8 +45,8 @@ Pelayan menyokong Range untuk pembaca PDF dan tidak menyajikan fail peribadi sep
 ## Chatbot AI
 
 Widget **ASY-SYARIFF BOT** terapung di bawah kanan setiap halaman. Ia menggunakan
-model NVIDIA Nemotron melalui proksi pelayan; kunci API tidak berada dalam kod
-pelayar.
+model `qwen/qwen4-35b-a3b` melalui NVIDIA NIM dengan proksi pelayan; kunci API tidak
+berada dalam kod pelayar.
 
 | Fail | Fungsi |
 |---|---|
@@ -193,8 +196,9 @@ Nombor dan maklumat asas sekolah disimpan sekali dalam `data/sekolah.json` dan
 - **Laman:** elemen HTML bertanda `data-bind="statistik.murid.jumlah"` diisi oleh
   `js/modules/data-bind.js`. Teks di dalam elemen ialah nilai sandaran yang kekal jika
   JavaScript mati atau fail JSON gagal dimuat. Nilai dimasukkan sebagai teks, bukan HTML.
-- **Chatbot:** fakta `identiti`, `hubungan` dan `statistik` dalam
-  `data/chatbot-kontekst.json` dijana daripada fail yang sama:
+- **Chatbot:** fakta `identiti`, `hubungan`, `statistik`, `program` dan `cuti` dalam
+  `data/chatbot-kontekst.json` dijana daripada fail yang sama (`sekolah.json`,
+  `statistik.json`, `aktiviti.json`, `cuti.json`):
 
   ```bash
   node tools/bina-konteks.mjs           # kemas kini konteks bot
@@ -213,11 +217,15 @@ Senarai data yang masih belum disahkan dan perlu diisi pihak sekolah ada dalam
 ```bash
 python tools/check-site.py
 node tools/check-motion.mjs
+node tools/bina-sitemap.mjs --semak
 ```
 
 `check-site.py` menyemak pautan, aset, anchor, JSON, CSS `@import`, import JS, metadata
-draf, id berganda, rujukan pangkalan data peribadi, corak nombor kad pengenalan dan sisa
-jenama PERKIM. `check-motion.mjs` menyemak inventori gerakan dalam `data/motion.json`.
+robots mengikut status laman (`data/site.json`), id berganda, rujukan pangkalan data
+peribadi, corak nombor kad pengenalan dan sisa jenama PERKIM. `check-motion.mjs`
+menyemak inventori gerakan dalam `data/motion.json`. `bina-sitemap.mjs --semak`
+memastikan `sitemap.xml` dan `robots.txt` selaras dengan `data/sitemap.json`; halaman
+`noindex` dilangkau secara automatik.
 
 Untuk semakan sintaks modul ES, jalankan setiap fail melalui Node dengan modul:
 
@@ -245,7 +253,10 @@ node --input-type=module --check < js/main.js
 ## Penerbitan
 
 Laman boleh dihoskan di akar domain atau subfolder GitHub Pages. Fail `.nojekyll` sudah
-disediakan. Jangan buang `noindex` atau banner draf sehingga penerbitan diluluskan.
+disediakan. Nilai `"status": "rasmi"` dalam `data/site.json` menentukan mod semakan:
+halaman awam sepatutnya `index, follow` tanpa banner draf. `pages/takwim.html` masih
+`noindex` + banner draf; buang kedua-duanya apabila halaman itu diluluskan untuk
+diterbitkan, kemudian jalankan `node tools/bina-sitemap.mjs` supaya ia masuk sitemap.
 
 Skrip `push.js` / `push.bat` dan fail `.env` dikekalkan untuk aliran kerja sedia ada.
 `.env` dan pangkalan data peribadi tidak dimasukkan ke dalam repositori.

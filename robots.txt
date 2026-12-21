@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /website/dev/
+Disallow: /website/tools/
+Disallow: /website/worker/
+
+Sitemap: https://kafaiassyariffklgt-edu.github.io/website/sitemap.xml
