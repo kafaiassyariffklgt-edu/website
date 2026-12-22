@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" opacity="0.55">
+    <!-- Buku terbuka -->
+    <g transform="translate(60 70) rotate(-8)">
+      <path d="M0 10 Q20 0 40 10 L40 54 Q20 44 0 54 Z" fill="#e6f6ec" stroke="#7fc9a4"/>
+      <path d="M40 10 Q60 0 80 10 L80 54 Q60 44 40 54 Z" fill="#f2fbf6" stroke="#7fc9a4"/>
+      <path d="M40 10 L40 54" stroke="#7fc9a4"/>
+    </g>
+
+    <!-- Bintang -->
+    <g transform="translate(300 50)">
+      <path d="M20 0 L25 14 L40 14 L28 23 L33 38 L20 29 L7 38 L12 23 L0 14 L15 14 Z" fill="#fff0b8" stroke="#e6b800"/>
+    </g>
+
+    <!-- Pensel -->
+    <g transform="translate(470 90) rotate(25)">
+      <rect x="0" y="0" width="18" height="58" rx="4" fill="#ffe1d6" stroke="#f2a58c"/>
+      <path d="M0 58 L9 74 L18 58 Z" fill="#f6d9c9" stroke="#f2a58c"/>
+      <path d="M9 74 L9 66" stroke="#7a5a4a"/>
+      <rect x="0" y="0" width="18" height="10" rx="4" fill="#ffd1dc" stroke="#f2a58c"/>
+    </g>
+
+    <!-- Bunga -->
+    <g transform="translate(560 220)">
+      <g fill="#f3e8ff" stroke="#b994e0">
+        <circle cx="0" cy="-16" r="10"/>
+        <circle cx="15" cy="-5" r="10"/>
+        <circle cx="9" cy="13" r="10"/>
+        <circle cx="-9" cy="13" r="10"/>
+        <circle cx="-15" cy="-5" r="10"/>
+      </g>
+      <circle cx="0" cy="0" r="7" fill="#ffe46b" stroke="#e0b800"/>
+    </g>
+
+    <!-- Hati -->
+    <g transform="translate(150 250) rotate(-10)">
+      <path d="M24 44 C10 32 0 22 0 12 C0 2 8 -4 16 0 C20 2 23 5 24 8 C25 5 28 2 32 0 C40 -4 48 2 48 12 C48 22 38 32 24 44 Z" fill="#ffe0ea" stroke="#ec8fb2"/>
+    </g>
+
+    <!-- Belon kata -->
+    <g transform="translate(330 230)">
+      <rect x="0" y="0" width="80" height="52" rx="14" fill="#dcecff" stroke="#8fb8e8"/>
+      <path d="M20 52 L18 68 L36 52" fill="#dcecff" stroke="#8fb8e8"/>
+      <circle cx="24" cy="26" r="3" fill="#8fb8e8"/>
+      <circle cx="40" cy="26" r="3" fill="#8fb8e8"/>
+      <circle cx="56" cy="26" r="3" fill="#8fb8e8"/>
+    </g>
+
+    <!-- Kapal terbang kertas -->
+    <g transform="translate(90 400) rotate(-15)">
+      <path d="M0 20 L64 0 L36 44 L28 26 Z" fill="#e6f6ec" stroke="#7fc9a4"/>
+      <path d="M28 26 L64 0" stroke="#7fc9a4"/>
+    </g>
+
+    <!-- Matahari -->
+    <g transform="translate(520 430)">
+      <circle cx="0" cy="0" r="16" fill="#fff0b8" stroke="#e6b800"/>
+      <g stroke="#e6b800">
+        <path d="M0 -26 L0 -20"/>
+        <path d="M0 20 L0 26"/>
+        <path d="M-26 0 L-20 0"/>
+        <path d="M20 0 L26 0"/>
+        <path d="M-18 -18 L-14 -14"/>
+        <path d="M14 14 L18 18"/>
+        <path d="M-18 18 L-14 14"/>
+        <path d="M14 -14 L18 -18"/>
+      </g>
+    </g>
+
+    <!-- Ombak -->
+    <path d="M360 540 q10 -14 20 0 t20 0 t20 0" stroke="#c9a7e8"/>
+
+    <!-- Butiran kecil -->
+    <g stroke="#f2a58c">
+      <path d="M240 420 v12 M234 426 h12"/>
+    </g>
+    <circle cx="430" cy="150" r="4" fill="#8fb8e8"/>
+    <circle cx="180" cy="520" r="5" fill="#e6b800"/>
+    <circle cx="560" cy="580" r="4" fill="#ec8fb2"/>
+    <circle cx="40" cy="300" r="4" fill="#7fc9a4"/>
+    <circle cx="300" cy="360" r="3" fill="#b994e0"/>
+    <circle cx="600" cy="60" r="4" fill="#f2a58c"/>
+    <circle cx="80" cy="600" r="4" fill="#8fb8e8"/>
+    <circle cx="380" cy="470" r="3" fill="#e6b800"/>
+  </g>
+</svg>

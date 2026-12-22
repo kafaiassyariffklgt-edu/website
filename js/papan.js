@@ -6,6 +6,7 @@ const API = TEMPATAN
   ? 'http://127.0.0.1:8787'
   : 'https://papan-worker.asyariff-kafa.workers.dev';
 const W = new URLSearchParams(location.search).get('w') || 'utama';
+const EMOJI = ['👍', '❤️', '😄', '🎉', '👏', '🙏'];
 const $ = (id) => document.getElementById(id);
 const read = (s, k) => { try { return s.getItem(k) || ''; } catch { return ''; } };
 const save = (s, k, v) => { try { s.setItem(k, v); } catch {} };
@@ -62,13 +63,79 @@ function avatar(nama, kecil = false) {
 }
 
 const AKSEN = [
-  { latar: '#e3f3ea', teks: '#0a6039' },
-  { latar: '#fff2c2', teks: '#755700' },
-  { latar: '#fde7e3', teks: '#a0180b' },
-  { latar: '#e6effb', teks: '#1d4e89' },
-  { latar: '#f0e8fb', teks: '#5b2f8f' },
-  { latar: '#e0f4f4', teks: '#0b5e5e' },
+  { latar: '#d9f2e4', teks: '#166a46' },
+  { latar: '#fff0b8', teks: '#7a5a00' },
+  { latar: '#ffe1d6', teks: '#a63c22' },
+  { latar: '#dcecff', teks: '#245a96' },
+  { latar: '#efe4ff', teks: '#5c3a8c' },
+  { latar: '#ffe0ec', teks: '#9c2f58' },
 ];
+
+/* ---------- Gambar ---------- */
+
+async function sediaGambar(file) {
+  if (!file || !file.type.startsWith('image/')) throw new Error('Pilih fail gambar.');
+  const bitmap = await createImageBitmap(file);
+  const skala = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const w = Math.max(1, Math.round(bitmap.width * skala));
+  const h = Math.max(1, Math.round(bitmap.height * skala));
+  const kanvas = document.createElement('canvas');
+  kanvas.width = w;
+  kanvas.height = h;
+  kanvas.getContext('2d').drawImage(bitmap, 0, 0, w, h);
+  if (bitmap.close) bitmap.close();
+  const blob = await new Promise((res) => kanvas.toBlob(res, 'image/webp', 0.82));
+  if (blob) return blob;
+  return new Promise((res) => kanvas.toBlob(res, 'image/jpeg', 0.85));
+}
+
+async function muatNaikGambar(blob) {
+  const res = await fetch(API + '/api/media', {
+    method: 'POST',
+    headers: { 'Content-Type': blob.type || 'image/jpeg', 'X-Guest-Id': guest },
+    body: blob,
+  });
+  const out = await res.json();
+  if (!res.ok) throw new Error(out.error || 'Gagal memuat naik gambar.');
+  return out.key;
+}
+
+/* ---------- Reaksi ---------- */
+
+function barReaksi(jenis, item, semua) {
+  const kotak = el('span', 'reaksi');
+  for (const r of semua.filter((x) => x.target_type === jenis && x.target_id === item.id)) {
+    const saya = Number(r.mine) > 0;
+    const b = el('button', 'reaksi__btn' + (saya ? ' is-mine' : ''), `${r.emoji} ${r.n}`);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(saya));
+    b.title = saya ? 'Tarik balik reaksi' : 'Beri reaksi';
+    b.onclick = () => act(() => api('/api/react', { target_type: jenis, target_id: item.id, guest_id: guest, emoji: r.emoji }));
+    kotak.append(b);
+  }
+
+  const tambah = el('button', 'reaksi__btn reaksi__tambah', '+');
+  tambah.type = 'button';
+  tambah.setAttribute('aria-label', 'Tambah reaksi');
+  tambah.setAttribute('aria-expanded', 'false');
+  const pilihan = el('span', 'reaksi__pilihan');
+  pilihan.hidden = true;
+  for (const e of EMOJI) {
+    const b = el('button', 'reaksi__emoji', e);
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Reaksi ' + e);
+    b.onclick = () => act(() => api('/api/react', { target_type: jenis, target_id: item.id, guest_id: guest, emoji: e }));
+    pilihan.append(b);
+  }
+  tambah.onclick = () => {
+    pilihan.hidden = !pilihan.hidden;
+    tambah.setAttribute('aria-expanded', String(!pilihan.hidden));
+  };
+  kotak.append(tambah, pilihan);
+  return kotak;
+}
+
+/* ---------- Kad ---------- */
 
 function butangAdmin(jenis, item) {
   const kotak = el('span', 'post__actions');
@@ -89,34 +156,81 @@ function borang(placeholder, hantar, label = 'Hantar', padat = false) {
   ta.maxLength = 2000;
   ta.rows = padat ? 2 : 3;
   ta.setAttribute('aria-label', placeholder);
+
+  let mediaKey = '';
+  let preview = null;
+  let pilih = null;
+  if (!padat) {
+    const bar = el('div', 'composer__media');
+    const fail = el('input');
+    fail.type = 'file';
+    fail.accept = 'image/*';
+    fail.hidden = true;
+    pilih = el('button', 'mini-btn', '📷 Gambar');
+    pilih.type = 'button';
+    preview = el('span', 'composer__preview');
+    pilih.onclick = () => fail.click();
+    fail.onchange = async () => {
+      const file = fail.files && fail.files[0];
+      if (!file) return;
+      pilih.disabled = true;
+      pilih.textContent = 'Memuat naik...';
+      try {
+        mediaKey = await muatNaikGambar(await sediaGambar(file));
+        const im = el('img');
+        im.src = `${API}/media/${mediaKey}`;
+        im.alt = 'Pratonton gambar';
+        const buang = el('button', 'mini-btn mini-btn--danger', 'Buang');
+        buang.type = 'button';
+        buang.onclick = () => { mediaKey = ''; preview.replaceChildren(); };
+        preview.replaceChildren(im, buang);
+        $('msg').textContent = '';
+      } catch (e) {
+        $('msg').textContent = e.message;
+      } finally {
+        pilih.disabled = false;
+        pilih.textContent = '📷 Gambar';
+        fail.value = '';
+      }
+    };
+    bar.append(pilih, fail, preview);
+    f.append(ta, bar);
+  } else {
+    f.append(ta);
+  }
+
   const kaki = el('div', 'composer__foot');
   const btn = el('button', 'btn btn--primary', label);
   btn.type = 'submit';
   kaki.append(el('span', 'composer__hint', 'Maks 2000 aksara'), btn);
-  f.append(ta, kaki);
+  f.append(kaki);
+
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     act(async () => {
       if (!$('name').value.trim()) throw new Error('Isi nama anda dahulu.');
       if (!ta.value.trim()) throw new Error('Tulis sesuatu dahulu.');
-      await hantar({ name: $('name').value.trim(), guest_id: guest, body: ta.value.trim() });
+      await hantar({ name: $('name').value.trim(), guest_id: guest, body: ta.value.trim(), media_key: mediaKey });
       ta.value = '';
+      mediaKey = '';
+      if (preview) preview.replaceChildren();
       if (!adminKey && !padat) alert('Dihantar. Menunggu kelulusan admin.');
     });
   });
   return f;
 }
 
-function komen(k, isAdmin) {
+function komen(k, isAdmin, semuaReaksi) {
   const c = el('article', 'comment');
   const utama = el('div', 'comment__main');
   utama.append(el('span', 'comment__who', k.author_name), el('p', 'comment__body', k.body));
+  utama.append(barReaksi('comment', k, semuaReaksi));
   if (isAdmin) utama.append(butangAdmin('comment', k));
   c.append(avatar(k.author_name, true), utama);
   return c;
 }
 
-function pos(p, isAdmin, aksen, semuaKomen) {
+function pos(p, isAdmin, aksen, semuaKomen, semuaReaksi) {
   const senaraiKomen = semuaKomen.filter((k) => k.post_id === p.id);
   const artikel = el('article', 'post' + (p.status === 'pending' ? ' pending' : ''));
 
@@ -130,12 +244,21 @@ function pos(p, isAdmin, aksen, semuaKomen) {
   );
   kepala.append(avatar(p.author_name), who);
 
+  if (p.media_key) {
+    const im = el('img', 'post__media');
+    im.src = `${API}/media/${p.media_key}`;
+    im.alt = 'Gambar dikongsi oleh ' + p.author_name;
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    artikel.append(im);
+  }
+
   const kaki = el('footer', 'post__foot');
-  kaki.append(el('span', '', `${senaraiKomen.length} komen`));
+  kaki.append(el('span', '', `${senaraiKomen.length} komen`), barReaksi('post', p, semuaReaksi));
   if (isAdmin) kaki.append(butangAdmin('post', p));
 
   const ruangKomen = el('div', 'post__comments');
-  for (const k of senaraiKomen) ruangKomen.append(komen(k, isAdmin));
+  for (const k of senaraiKomen) ruangKomen.append(komen(k, isAdmin, semuaReaksi));
   ruangKomen.append(borang('Tulis komen...', (x) => api('/api/comment', { ...x, post_id: p.id }), 'Komen', true));
 
   artikel.append(kepala, el('p', 'post__body', p.body), kaki, ruangKomen);
@@ -153,7 +276,7 @@ async function act(fn) {
 }
 
 async function load() {
-  const d = await api('/api/board?w=' + encodeURIComponent(W));
+  const d = await api('/api/board?w=' + encodeURIComponent(W) + '&g=' + encodeURIComponent(guest));
   const tajuk = d.workspace ? d.workspace.title : 'Papan belum dicipta';
   $('title').textContent = tajuk;
   document.title = `${tajuk} | Papan KAFA`;
@@ -180,7 +303,7 @@ async function load() {
     lajur.append(kepala, borang('Tulis post...', (x) => api('/api/post', { ...x, section_id: s.id })));
 
     if (!senaraiPos.length) lajur.append(el('p', 'empty', 'Belum ada post dalam section ini.'));
-    for (const p of senaraiPos) lajur.append(pos(p, d.isAdmin, aksen, d.comments));
+    for (const p of senaraiPos) lajur.append(pos(p, d.isAdmin, aksen, d.comments, d.reactions || []));
     papan.append(lajur);
   });
 }

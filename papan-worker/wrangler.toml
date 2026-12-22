@@ -10,4 +10,8 @@ binding = "DB"
 database_name = "papan-db"
 database_id = "7be7c897-9d96-40e1-87f2-3d7751e85aef"
 
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "0f4879aaec8b4666897d9cbbb375ffba"
+
 # Rahsia: npx wrangler secret put ADMIN_KEY
