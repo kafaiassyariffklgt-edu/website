@@ -482,4 +482,5 @@ document.querySelectorAll('[data-close]').forEach((b) => {
   kemasUI();
   mulakanGoogle();
   await load().catch((e) => { $('msg').textContent = 'Gagal memuatkan: ' + e.message; });
+  if (!sesi && new URLSearchParams(location.search).has('login')) $('loginBtn').click();
 })();

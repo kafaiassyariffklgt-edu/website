@@ -810,6 +810,55 @@
   height: 15px;
 }
 
+/* Butang log masuk — pautan ke Papan KAFA (sistem pengguna) */
+.nav-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 0.9rem 0 0.72rem;
+  border-radius: 99px;
+  background: var(--c-primary);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--c-primary) 28%, transparent);
+  color: var(--c-on-primary);
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    opacity var(--t-hover) var(--ease-out),
+    transform var(--t-hover) var(--ease-out);
+}
+
+.nav-login:hover {
+  background: var(--c-primary-hover);
+  color: var(--c-on-primary);
+  text-decoration: none;
+}
+
+.nav-login:active {
+  transform: scale(var(--press-scale-sm));
+}
+
+.nav-login:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.icon--login {
+  width: 15px;
+  height: 15px;
+}
+
+.mainnav.is-carian .nav-login {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
 /* --------------------------------------------------------------------------
    Carian navbar — medan mengembang inline + panel cadangan/hasil
    Butang "Cari" adalah sauh; medan terbang dari kanan ke tengah navbar
@@ -1665,7 +1714,8 @@
   }
 
   .nav-toggle__text,
-  .nav-search__text {
+  .nav-search__text,
+  .nav-login__text {
     display: none;
   }
 
@@ -1675,6 +1725,12 @@
     height: 36px;
     padding: 0;
     justify-content: center;
+  }
+
+  .nav-login {
+    width: 36px;
+    height: 36px;
+    padding: 0;
   }
 
   .nav-cari {
@@ -1746,6 +1802,7 @@
   .search-result,
   .search-results li,
   .nav > li,
+  .nav-login,
   .mainnav__brand,
   .nav-toggle {
     transition: none;
