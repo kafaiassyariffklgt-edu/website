@@ -810,42 +810,56 @@
   height: 15px;
 }
 
-/* Butang log masuk — pautan ke Papan KAFA (sistem pengguna) */
-.nav-login {
+/* Ruangan masuk khas kakitangan — butang + panel drop-down */
+.nav-staff {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.nav-staff__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  flex: 0 0 auto;
   height: 36px;
-  padding: 0 0.9rem 0 0.72rem;
+  padding: 0 0.85rem 0 0.72rem;
+  border: 0;
   border-radius: 99px;
   background: var(--c-primary);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--c-primary) 28%, transparent);
   color: var(--c-on-primary);
+  font: inherit;
   font-size: 0.8rem;
   font-weight: 650;
   white-space: nowrap;
-  text-decoration: none;
+  cursor: pointer;
   transition:
     background-color var(--t-hover) var(--ease-out),
     opacity var(--t-hover) var(--ease-out),
     transform var(--t-hover) var(--ease-out);
 }
 
-.nav-login:hover {
+.nav-staff__btn:hover {
   background: var(--c-primary-hover);
-  color: var(--c-on-primary);
-  text-decoration: none;
 }
 
-.nav-login:active {
+.nav-staff__btn:active {
   transform: scale(var(--press-scale-sm));
 }
 
-.nav-login:focus-visible {
+.nav-staff__btn:focus-visible {
   outline: 3px solid var(--c-focus);
   outline-offset: 2px;
+}
+
+.nav-staff__btn .nav__caret {
+  margin-top: -2px;
+  border-color: currentColor;
+}
+
+.nav-staff.is-open .nav-staff__btn .nav__caret {
+  margin-top: 2px;
+  transform: rotate(-135deg);
 }
 
 .icon--login {
@@ -853,7 +867,97 @@
   height: 15px;
 }
 
-.mainnav.is-carian .nav-login {
+.nav-staff__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 5;
+  display: none;
+  width: min(19.5rem, calc(100vw - 2.5rem));
+  padding: 0.45rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--c-surface) 97%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: var(--elev-3), var(--hi);
+}
+
+.nav-staff.is-open .nav-staff__panel {
+  display: block;
+}
+
+.nav-staff__label {
+  margin: 0.35rem 0.55rem 0.1rem;
+  color: var(--c-primary-ink);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-staff__note {
+  margin: 0 0.55rem 0.45rem;
+  color: var(--c-text-faint);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.nav-staff__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem;
+  border-radius: 12px;
+  color: var(--c-text);
+  text-decoration: none;
+  transition: background-color var(--t-color) var(--ease-out);
+}
+
+.nav-staff__item:hover,
+.nav-staff__item:focus-visible {
+  background: var(--c-primary-soft);
+  text-decoration: none;
+}
+
+.nav-staff__item:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: -1px;
+}
+
+.nav-staff__item strong {
+  display: block;
+  color: var(--c-text);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.nav-staff__item small {
+  display: block;
+  color: var(--c-text-faint);
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.nav-staff__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--c-primary-soft);
+  color: var(--c-primary-ink);
+}
+
+.nav-staff__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mainnav.is-carian .nav-staff {
   opacity: 0;
   pointer-events: none;
   transform: scale(0.9);
@@ -1715,7 +1819,7 @@
 
   .nav-toggle__text,
   .nav-search__text,
-  .nav-login__text {
+  .nav-staff__text {
     display: none;
   }
 
@@ -1727,10 +1831,27 @@
     justify-content: center;
   }
 
-  .nav-login {
+  .nav-staff {
+    position: static;
+  }
+
+  .nav-staff__btn {
     width: 36px;
     height: 36px;
     padding: 0;
+    gap: 0;
+  }
+
+  .nav-staff__btn .nav__caret {
+    display: none;
+  }
+
+  .nav-staff__panel {
+    top: calc(100% + 0.35rem);
+    right: 0;
+    width: min(21rem, 100%);
+    max-height: min(70dvh, 24rem);
+    overflow-y: auto;
   }
 
   .nav-cari {
@@ -1802,7 +1923,8 @@
   .search-result,
   .search-results li,
   .nav > li,
-  .nav-login,
+  .nav-staff,
+  .nav-staff__btn,
   .mainnav__brand,
   .nav-toggle {
     transition: none;

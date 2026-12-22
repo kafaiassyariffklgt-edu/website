@@ -180,6 +180,8 @@ const ICON = {
     '<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.656a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z"/>',
   login:
     '<path d="M10 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M15 12H8m11 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  board:
+    '<path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
 };
 
 const CONTACT_ICON = {
@@ -452,11 +454,34 @@ export async function mountHeaderFooter() {
                 <ul class="search-results" id="search-results" aria-label="Hasil carian"></ul>
               </div>
             </div>
-            <a class="nav-login" href="${siteHref('pages/papan.html?login=1')}"
-               aria-label="Log masuk ke Papan KAFA">
-              ${svg(ICON.login, '0 0 24 24', 'icon icon--login')}
-              <span class="nav-login__text">Log masuk</span>
-            </a>
+            <div class="nav-staff" id="nav-staff">
+              <button type="button" class="nav-staff__btn" id="staff-toggle"
+                      aria-expanded="false" aria-controls="staff-menu"
+                      aria-label="Kakitangan Sahaja — buka menu akses khas">
+                ${svg(ICON.login, '0 0 24 24', 'icon icon--login')}
+                <span class="nav-staff__text">Kakitangan Sahaja</span>
+                ${caret}
+              </button>
+              <div class="nav-staff__panel" id="staff-menu">
+                <p class="nav-staff__label">Ruangan masuk khas</p>
+                <p class="nav-staff__note">Untuk guru dan admin KAFAI As-Syariff sahaja.</p>
+                <a class="nav-staff__item nav-staff__item--primary"
+                   href="${siteHref('pages/papan.html?login=1')}">
+                  <span class="nav-staff__icon">${svg(ICON.login, '0 0 24 24', 'icon')}</span>
+                  <span>
+                    <strong>Log masuk guru &amp; admin</strong>
+                    <small>Guna akaun Google atau kod sekali guna</small>
+                  </span>
+                </a>
+                <a class="nav-staff__item" href="${siteHref('pages/papan.html')}">
+                  <span class="nav-staff__icon">${svg(ICON.board, '0 0 24 24', 'icon')}</span>
+                  <span>
+                    <strong>Ruang guru</strong>
+                    <small>Papan perbincangan &amp; makluman kakitangan</small>
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
           <button type="button" class="nav-toggle" id="nav-toggle"
                   aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu">

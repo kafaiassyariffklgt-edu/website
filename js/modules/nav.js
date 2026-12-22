@@ -9,6 +9,14 @@ export function initNav() {
   const nav = document.getElementById('primary-nav');
   if (!nav) return;
 
+  const staff = document.getElementById('nav-staff');
+  const staffBtn = document.getElementById('staff-toggle');
+
+  const closeStaff = () => {
+    staff?.classList.remove('is-open');
+    staffBtn?.setAttribute('aria-expanded', 'false');
+  };
+
   const closeMenu = () => {
     nav.classList.remove('is-open');
     toggle?.classList.remove('is-open');
@@ -29,6 +37,7 @@ export function initNav() {
   const openMenu = () => {
     // Medan carian inline dan menu mudah alih tidak pernah terbuka serentak.
     document.dispatchEvent(new CustomEvent('kafai:carian-tutup'));
+    closeStaff();
 
     const bar = nav.closest('.mainnav');
     if (bar) {
@@ -51,6 +60,25 @@ export function initNav() {
   document.addEventListener('kafai:carian-buka', () => {
     tutupSubmenu();
     closeMenu();
+    closeStaff();
+  });
+
+  // Drop-down "Kakitangan Sahaja": butang buka/tutup, klik luar & Escape.
+  staffBtn?.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const willOpen = !staff.classList.contains('is-open');
+    closeStaff();
+    if (!willOpen) return;
+    closeMenu();
+    document.dispatchEvent(new CustomEvent('kafai:carian-tutup'));
+    staff.classList.add('is-open');
+    staffBtn.setAttribute('aria-expanded', 'true');
+  });
+
+  staff?.addEventListener('focusout', (event) => {
+    if (staff.contains(event.relatedTarget)) return;
+    closeStaff();
   });
 
   // Submenu: butang buka/tutup (desktop guna hover, tetapi klik juga berfungsi)
@@ -96,6 +124,7 @@ export function initNav() {
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     closeMenu();
+    closeStaff();
     nav.querySelectorAll('.has-sub.open').forEach((li) => {
       li.classList.remove('open');
       li.querySelector('.nav__caret-btn')?.setAttribute('aria-expanded', 'false');
@@ -104,6 +133,7 @@ export function initNav() {
 
   // Klik di luar kawasan navigasi
   document.addEventListener('click', (event) => {
+    if (!staff?.contains(event.target)) closeStaff();
     if (nav.contains(event.target) || toggle?.contains(event.target)) return;
 
     nav.querySelectorAll('.has-sub.open').forEach((li) => {
