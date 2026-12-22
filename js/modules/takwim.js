@@ -206,6 +206,7 @@ function labelHariSesi(sesi) {
 
 function fasaProgram(item, today) {
   if (!item?.tarikh || !today) return null;
+  if (item.status_program === 'selesai') return 'selepas';
   if (today < item.tarikh) return 'akan-datang';
   if (today <= item.tarikh_tamat) return 'sedang-berlangsung';
   return 'selepas';
@@ -245,7 +246,9 @@ function programDalamBulan(items, tahun, bulan) {
 }
 
 function programAkanDatang(items, today) {
-  return items.filter((item) => item.status === 'disahkan' && item.tarikh_tamat >= today);
+  return items.filter(
+    (item) => item.status === 'disahkan' && item.status_program !== 'selesai' && item.tarikh_tamat >= today
+  );
 }
 
 const CORAK_MASA = /^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/;

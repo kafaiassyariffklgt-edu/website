@@ -75,7 +75,8 @@ Medan utama (rujukan penuh: `_templat/program.json`):
 2. Isi `program.json`, `semasa.json` dan `laporan.json`. Biarkan bahagian yang belum
    berlaku kosong — UI akan memaparkan keadaan "belum tersedia" secara automatik.
 3. Tambah entri dalam `data/aktiviti.json` dengan `slug`, `tajuk`, `tarikh`,
-   `tarikh_tamat` (jika lebih sehari), `kategori`, `status`, `ringkas`, `masa`,
+   `tarikh_tamat` (jika lebih sehari), `kategori`, `status`, `status_program`
+   (pilihan: `selesai` untuk menamatkan fasa lebih awal), `ringkas`, `masa`,
    `lokasi`, `caption` dan `"folder": "<slug>"`.
 4. Jalankan:
 
@@ -95,6 +96,10 @@ kongruen dengan `data/aktiviti.json`.
 | `akan-datang` | `hari_ini < tarikh_mula` | Persediaan, tentatif, tindakan wajib; seksyen semasa & selepas program bertanda belum tersedia |
 | `sedang-berlangsung` | `tarikh_mula ≤ hari_ini ≤ tarikh_tamat` | Kemas kini semasa dan status slot |
 | `selepas` | `hari_ini > tarikh_tamat` | Laporan, dokumentasi, rumusan, kelebihan dan penambahbaikan |
+
+Medan pilihan `status_program: "selesai"` dalam `data/aktiviti.json` atau
+`program.json` menetapkan fasa kepada `selepas` walaupun `tarikh_tamat` belum
+berlalu, contohnya selepas majlis bersurai pada hari terakhir program.
 
 ## Privasi & kandungan
 

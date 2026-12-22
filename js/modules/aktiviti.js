@@ -145,6 +145,7 @@ function ringkasModel(item) {
 
 function fasaProgram(item, today = todayISO()) {
   if (!item?.tarikh) return null;
+  if (item.status_program === 'selesai') return 'selepas';
   if (today < item.tarikh) return 'akan-datang';
   if (today <= (item.tarikh_tamat || item.tarikh)) return 'sedang-berlangsung';
   return 'selepas';
@@ -223,6 +224,7 @@ function binaModel(item, folder) {
     tema: p.tema || '',
     kategori: p.kategori || item.kategori || '',
     status: item.status || p.status || '',
+    status_program: p.status_program || item.status_program || '',
     sorotan: item.sorotan,
     ringkas: p.ringkas || item.ringkas || '',
     pengenalan: p.pengenalan || (typeof item.caption === 'string' ? item.caption.trim() : '') || item.ringkas || '',
@@ -284,6 +286,7 @@ function akanDatangItems(items, today = todayISO(), termasukSorotan = false) {
     items.filter(
       (item) =>
         item.status === 'disahkan' &&
+        item.status_program !== 'selesai' &&
         (termasukSorotan || !item.sorotan) &&
         item.tarikh &&
         (item.tarikh_tamat || item.tarikh) >= today

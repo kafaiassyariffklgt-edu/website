@@ -104,6 +104,7 @@ function stubTarikh(mula, tamat) {
 
 function fasaProgram(item, hariIni = tarikhHariIni()) {
   if (!item?.tarikh) return null;
+  if (item.status_program === 'selesai') return 'selepas';
   if (hariIni < item.tarikh) return 'akan-datang';
   if (hariIni <= tarikhTamat(item)) return 'sedang-berlangsung';
   return 'selepas';
@@ -180,7 +181,11 @@ function kadProgram(item, { awalan, pautanProgram, terdekat, hariIni }) {
 function programAkanDatang(items, hariIni) {
   return items
     .filter(
-      (i) => i.status === 'disahkan' && i.tarikh && (tarikhTamat(i) || i.tarikh) >= hariIni
+      (i) =>
+        i.status === 'disahkan' &&
+        i.status_program !== 'selesai' &&
+        i.tarikh &&
+        (tarikhTamat(i) || i.tarikh) >= hariIni
     )
     .sort((a, b) => a.tarikh.localeCompare(b.tarikh));
 }

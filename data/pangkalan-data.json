@@ -240,6 +240,7 @@
           "kategori": "Kursus",
           "kumpulan": "guru-kakitangan",
           "status": "disahkan",
+          "status_program": "selesai",
           "folder": "ladap-guru-2026",
           "tarikh_tamat": "2026-12-22",
           "masa_mula": "13:30",
@@ -2380,6 +2381,7 @@
         "penganjur": "Urusetia LADAP Guru 2026, KAFAI As-Syariff",
         "sasaran": "Semua guru KAFAI As-Syariff",
         "status": "disahkan",
+        "status_program": "selesai",
         "tentatif_nota": "Semua aktiviti diadakan dalam bilik yang disediakan. Guru-guru dan semua peserta diharapkan dapat memberi kerjasama mengikut masa yang ditetapkan.",
         "peserta": {
           "jumlah": 27,
@@ -2633,7 +2635,7 @@
       "data": {
         "status": "disahkan",
         "dikemaskini": "2026-12-22",
-        "catatan": "Laporan akhir berdasarkan tentatif, rekod pelaksanaan dan dokumentasi 72 gambar serta 8 video Program LADAP Guru 2026.",
+        "catatan": "Laporan akhir berdasarkan tentatif, rekod pelaksanaan dan dokumentasi 75 gambar serta 8 video Program LADAP Guru 2026.",
         "laporan": {
           "ringkasan": "Program LADAP Guru 2026 bertajuk Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi telah diadakan selama dua hari, 21–22 Disember 2026 di Dash Box Hotel, Cyberjaya dengan penyertaan 27 peserta. Kesemua lapan slot dilaksanakan, termasuk team building, Bengkel Canva bijak AI, tazkirah, terapi diri dan sukaneka, Ukir Ukhwah, release tension dan tukar hadiah, penyampaian sembilan anugerah guru serta penulisan 10 impian dan azam 2027. Bajet keseluruhan program berjumlah RM4,475 merangkumi penginapan (RM1,600), jamuan (RM2,160), Bengkel Canva AI (RM265) dan hadiah anugerah guru (RM450). Bahan bengkel serta hasil kerja peserta dikongsi melalui dua pautan Padlet program.",
           "metrik": [
@@ -2655,7 +2657,7 @@
             },
             {
               "label": "Dokumentasi",
-              "nilai": "72 gambar · 8 video"
+              "nilai": "75 gambar · 8 video"
             },
             {
               "label": "Bajet program",
@@ -2681,7 +2683,7 @@
           ]
         },
         "dokumentasi": {
-          "ringkasan": "Dokumentasi program merangkumi 80 bahan: 72 keping gambar dan 8 rakaman video sepanjang 21–22 Disember 2026. Bahan merangkumi sesi bengkel Canva dan AI, penyampaian anugerah dan sijil, jamuan makan malam, aktiviti hari kedua, poster rasmi, serta jadual bajet program. Semua gambar dan video dipaparkan mengikut urutan dokumentasi sumber.",
+          "ringkasan": "Dokumentasi program merangkumi 83 bahan: 75 keping gambar dan 8 rakaman video sepanjang 21–22 Disember 2026. Bahan merangkumi sesi bengkel Canva dan AI, penyampaian anugerah dan sijil, jamuan makan malam, aktiviti hari kedua, poster rasmi, jadual bajet program, serta suasana sebelum bersurai. Semua gambar dan video dipaparkan mengikut urutan dokumentasi sumber.",
           "gambar": [
             {
               "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-01.webp",
@@ -3098,6 +3100,21 @@
               "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-72.webp",
               "alt": "Guru-guru di meja bulat menggunakan laptop sambil skrin utama memaparkan hasil reka bentuk Canva pada pagi 22 Disember 2026.",
               "kapsyen": "Sesi pagi hari kedua: peserta menyiapkan dan membentangkan hasil Canva."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-73.webp",
+              "alt": "Guru-guru KAFAI As-Syariff Telok Datok bergambar bersama di luar Sireh Selera House.",
+              "kapsyen": "Sebelum bersurai · Guru-guru bergambar bersama selepas sesi penutup program."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-74.webp",
+              "alt": "Seorang guru menyerahkan pasu bunga kepada rakan guru di Sireh Selera House.",
+              "kapsyen": "Sebelum bersurai · Penyampaian bunga penghargaan sebagai tanda terima kasih antara guru."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-75.webp",
+              "alt": "Guru-guru duduk berbual di meja Sireh Selera House sebelum bertolak pulang.",
+              "kapsyen": "Sebelum bersurai · Suasana santai guru-guru sebelum bertolak pulang."
             }
           ]
         },
@@ -3116,7 +3133,7 @@
           "Bengkel Canva dan AI memberi kemahiran praktikal yang terus boleh digunakan untuk bahan pengajaran dan pejabat.",
           "Sembilan kategori anugerah memberi pengiktirafan menyeluruh kepada guru mengikut kekuatan masing-masing.",
           "Suasana program yang santai dan mesra menggalakkan kerjasama serta ukhuwah antara staf.",
-          "Dokumentasi lengkap 72 gambar dan 8 video serta perkongsian bahan melalui Padlet memudahkan rujukan akan datang."
+          "Dokumentasi lengkap 75 gambar dan 8 video serta perkongsian bahan melalui Padlet memudahkan rujukan akan datang."
         ],
         "penambahbaikan": [
           "Menyediakan garis panduan Canva dan prompting AI dalam bentuk modul ringkas untuk rujukan selepas bengkel.",
@@ -3136,7 +3153,7 @@
       "data": {
         "status": "selesai",
         "dikemaskini": "2026-12-22",
-        "ringkasan": "Program LADAP Guru 2026 telah berlangsung selama dua hari, 21–22 Disember 2026, dengan semua lapan slot selesai dilaksanakan. Laporan penuh serta dokumentasi 72 gambar dan 8 video telah diterbitkan.",
+        "ringkasan": "Program LADAP Guru 2026 telah berlangsung selama dua hari, 21–22 Disember 2026, dengan semua lapan slot selesai dilaksanakan. Laporan penuh serta dokumentasi 75 gambar dan 8 video telah diterbitkan.",
         "catatan": "Semua slot program telah selesai. Rujuk laporan akhir dan dokumentasi di bahagian Selepas program.",
         "kemas_kini": [
           {

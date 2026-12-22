@@ -58,7 +58,7 @@ function loadItems() {
 }
 
 function programAkanDatang(items, today) {
-  return items.filter((item) => item.tarikh_tamat >= today);
+  return items.filter((item) => item.status_program !== 'selesai' && item.tarikh_tamat >= today);
 }
 
 function pautanProgram(item) {
@@ -130,6 +130,7 @@ function sasaranMula(item) {
 
 function fasaPada(masa, item) {
   if (!masa || !item) return 'akan-datang';
+  if (item.status_program === 'selesai') return 'selepas';
   const sasaran = sasaranMula(item);
   const sekarang = Date.parse(masa.tepatPada);
   if (Number.isFinite(sasaran) && Number.isFinite(sekarang) && sekarang < sasaran) {
@@ -147,6 +148,9 @@ function kiraDetik(masa, item) {
   const today = masa.tarikh;
   if (!today || !item) {
     return { penuh: '', ringkas: '', fasa: 'akan-datang' };
+  }
+  if (item.status_program === 'selesai') {
+    return { penuh: 'Telah tamat', ringkas: 'Tamat', fasa: 'selepas' };
   }
 
   const sasaran = sasaranMula(item);
