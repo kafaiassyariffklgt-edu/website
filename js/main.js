@@ -24,6 +24,7 @@ import { initMasaSolatUI } from './modules/masa-solat-ui.js';
 import { initSesiSekolah } from './modules/sesi-sekolah.js';
 import { initProgramCountdown } from './modules/program-countdown.js';
 import { initTakwim } from './modules/takwim.js';
+import { initRodaNama } from './modules/roda-nama.js';
 import { initTetapan } from './modules/tetapan.js';
 import { initChatbot } from './modules/chatbot/index.js';
 import { initDataBind } from './modules/data-bind.js';
@@ -74,5 +75,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   await jikaWujud('#aktiviti-list', 'aktiviti', initAktiviti);
   await jikaWujud('#program-seterusnya-list', 'program-seterusnya', initProgramSeterusnya);
   await jikaWujud('[data-takwim]', 'takwim', initTakwim);
+  await jikaWujud('[data-roda-nama]', 'roda-nama', initRodaNama);
   await jikaWujud('#bookshelf', 'perpustakaan', initLibrary);
 });

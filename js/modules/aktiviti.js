@@ -241,6 +241,16 @@ function binaModel(item, folder) {
     sumber: p.sumber || item.sumber || 'Kalendar program sekolah (data awam).',
     caption: typeof item.caption === 'string' ? item.caption.trim() : '',
     gambar: gambarItem,
+    pautan: Array.isArray(p.pautan)
+      ? p.pautan.filter(
+          (x) =>
+            x &&
+            typeof x.url === 'string' &&
+            /^https?:\/\//i.test(x.url.trim()) &&
+            typeof x.label === 'string' &&
+            x.label.trim()
+        )
+      : [],
     anyflipUrl: item.anyflipUrl || '',
     anyflipKapsyen: item.anyflipKapsyen || '',
     anyflipQr: item.anyflipQr && typeof item.anyflipQr === 'object' && typeof item.anyflipQr.src === 'string' && typeof item.anyflipQr.alt === 'string' ? item.anyflipQr : null,
@@ -553,13 +563,36 @@ function detailGallery(gambar) {
   </div>`;
 }
 
+function slaidIalahVideo(g) {
+  return Boolean(g && (g.jenis === 'video' || /\.(mp4|webm|mov)(?:[?#].*)?$/i.test(g.src || g.url || '')));
+}
+
+function mimeVideo(url) {
+  const laluan = String(url || '').split(/[?#]/)[0];
+  if (/\.webm$/i.test(laluan)) return 'video/webm';
+  if (/\.mov$/i.test(laluan)) return 'video/quicktime';
+  return 'video/mp4';
+}
+
+function slaidMedia(g, index) {
+  if (!slaidIalahVideo(g)) {
+    return `<img src="${esc(g.url)}" alt="${esc(g.alt)}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">`;
+  }
+  const poster = g.posterUrl || localImageUrl(g.poster || '');
+  return `<video controls preload="metadata" playsinline${poster ? ` poster="${esc(poster)}"` : ''} aria-label="${esc(g.alt || 'Video dokumentasi program')}">
+        <source src="${esc(g.url)}" type="${mimeVideo(g.url)}">
+        Pelayar anda tidak menyokong video. <a href="${esc(g.url)}">Muat turun video</a>.
+      </video>`;
+}
+
 function galeriSlaid(imej) {
   const senarai = Array.isArray(imej) ? imej : [];
   if (!senarai.length) return '';
   if (senarai.length === 1) {
     const satu = senarai[0];
-    return `<div class="activity-gallery report-gallery"><figure>
-      <img src="${esc(satu.url)}" alt="${esc(satu.alt)}" loading="eager" decoding="async">
+    const video = slaidIalahVideo(satu);
+    return `<div class="activity-gallery report-gallery"><figure${video ? ' class="slaid-galeri__slaid--video"' : ''}>
+      ${slaidMedia(satu, 0)}
       ${satu.kapsyen ? `<figcaption>${esc(satu.kapsyen)}</figcaption>` : ''}
     </figure></div>`;
   }
@@ -567,8 +600,8 @@ function galeriSlaid(imej) {
   const jumlah = senarai.length;
   const slaid = senarai
     .map(
-      (g, index) => `<figure class="slaid-galeri__slaid" role="group" aria-roledescription="slaid" aria-label="${index + 1} daripada ${jumlah}">
-        <img src="${esc(g.url)}" alt="${esc(g.alt)}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
+      (g, index) => `<figure class="slaid-galeri__slaid${slaidIalahVideo(g) ? ' slaid-galeri__slaid--video' : ''}" role="group" aria-roledescription="slaid" aria-label="${index + 1} daripada ${jumlah}">
+        ${slaidMedia(g, index)}
         ${g.kapsyen ? `<figcaption>${esc(g.kapsyen)}</figcaption>` : ''}
       </figure>`
     )
@@ -576,11 +609,11 @@ function galeriSlaid(imej) {
 
   return `<div class="slaid-galeri" data-slaid>
     <div class="slaid-galeri__frame">
-      <div class="slaid-galeri__track" tabindex="0" aria-label="Slaid dokumentasi program (${jumlah} gambar)">${slaid}</div>
-      <button type="button" class="slaid-galeri__nav slaid-galeri__nav--prev" data-slaid-prev aria-label="Gambar sebelumnya">
+      <div class="slaid-galeri__track" tabindex="0" aria-label="Slaid dokumentasi program (${jumlah} item)">${slaid}</div>
+      <button type="button" class="slaid-galeri__nav slaid-galeri__nav--prev" data-slaid-prev aria-label="Slaid sebelumnya">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button type="button" class="slaid-galeri__nav slaid-galeri__nav--next" data-slaid-next aria-label="Gambar seterusnya">
+      <button type="button" class="slaid-galeri__nav slaid-galeri__nav--next" data-slaid-next aria-label="Slaid seterusnya">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
@@ -613,8 +646,15 @@ function initSlaidGaleri(akar) {
       if (selepas) selepas.disabled = indeks >= slaid.length - 1;
     };
 
+    const jedaVideo = (kecuali) => {
+      trek.querySelectorAll('video').forEach((video) => {
+        if (video !== kecuali && !video.paused) video.pause();
+      });
+    };
+
     const pergiKe = (n) => {
       indeks = Math.max(0, Math.min(slaid.length - 1, n));
+      jedaVideo(slaid[indeks]?.querySelector('video') || null);
       trek.scrollTo({
         left: indeks * trek.clientWidth,
         behavior: kurangGerak.matches ? 'auto' : 'smooth',
@@ -632,6 +672,7 @@ function initSlaidGaleri(akar) {
           const baru = Math.round(trek.scrollLeft / Math.max(trek.clientWidth, 1));
           if (baru !== indeks && baru >= 0 && baru < slaid.length) {
             indeks = baru;
+            jedaVideo(slaid[baru]?.querySelector('video') || null);
             kemasKini();
           }
         });
@@ -681,6 +722,20 @@ function anyflipButton(model) {
   </div>`;
 }
 
+function pautanProgram(model) {
+  const pautan = Array.isArray(model.pautan) ? model.pautan : [];
+  if (!pautan.length) return '';
+  return `<div class="program-links">${pautan
+    .map(
+      (p) => `<a class="program-link" href="${esc(p.url.trim())}" target="_blank" rel="noopener noreferrer">
+        <span class="program-link__label">${esc(p.label.trim())}</span>
+        ${typeof p.keterangan === 'string' && p.keterangan.trim() ? `<span class="program-link__desc">${esc(p.keterangan.trim())}</span>` : ''}
+        <span class="program-link__cta">Buka pautan <span aria-hidden="true">↗</span></span>
+      </a>`
+    )
+    .join('')}</div>`;
+}
+
 const NOTA_SALURAN =
   'Maklumat masa dan dewan akan dimaklumkan menerusi saluran rasmi ' +
   '<a href="https://linktr.ee/KAFAIASTD" target="_blank" rel="noopener noreferrer">Linktree</a> ' +
@@ -715,11 +770,18 @@ function renderPersediaan(model, today) {
     if (model.gambar.length) {
       bahagian.push(`<h3 class="program-subhead">Gambar program</h3>${detailGallery(model.gambar)}`);
     }
+    if (model.pautan.length) {
+      bahagian.push(`<h3 class="program-subhead">Bahan &amp; pautan program</h3>${pautanProgram(model)}`);
+    }
     bahagian.push(anyflipButton(model));
     return `<section class="program-phase" id="fasa-persediaan" aria-label="Maklumat dan persediaan program">${bahagian.join('')}</section>`;
   }
 
   bahagian.push(phaseHead('01', 'Akan datang', 'Persediaan & tentatif', model.pengenalan, chip));
+
+  if (model.pautan.length) {
+    bahagian.push(`<h3 class="program-subhead">Bahan &amp; pautan program</h3>${pautanProgram(model)}`);
+  }
 
   if (model.tindakan.length) {
     bahagian.push(`<h3 class="program-subhead">Tindakan wajib &amp; makluman penting</h3>
@@ -1005,7 +1067,7 @@ function renderSelepas(model, today) {
   const gambar = (Array.isArray(dok.gambar) ? dok.gambar : [])
     .map((g) =>
       g && typeof g.src === 'string' && typeof g.alt === 'string'
-        ? { ...g, url: localImageUrl(g.src) }
+        ? { ...g, url: localImageUrl(g.src), posterUrl: g.poster ? localImageUrl(g.poster) : '' }
         : null
     )
     .filter((g) => g && g.url);
@@ -1018,6 +1080,9 @@ function renderSelepas(model, today) {
       : '',
     gambar.length
       ? galeriSlaid(gambar)
+      : '',
+    model.pautan.length
+      ? `<h4 class="report-subtitle">Bahan &amp; pautan program</h4>${pautanProgram(model)}`
       : '',
   ].join('');
 

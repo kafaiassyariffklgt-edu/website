@@ -120,7 +120,10 @@ const PENJANA = {
       return `${Number(hari)} ${BULAN[Number(bulan) - 1] || bulan}${denganTahun ? ` ${tahun}` : ''}`;
     };
     const senarai = kumpulan
-      .map((k, idx) => `${teksTarikh(k.tarikh, semuaTahun.length > 1 || idx === 0)} ${k.tajuk.join(' dan ')}`)
+      .map((k, idx) => {
+        const tajukBersih = k.tajuk.map((t) => String(t).replace(/\.+$/, ''));
+        return `${teksTarikh(k.tarikh, semuaTahun.length > 1 || idx === 0)} ${tajukBersih.join(' dan ')}`;
+      })
       .join('; ');
     return {
       tajuk,

@@ -84,6 +84,13 @@
     "kata_kunci": "bahan bacaan rujukan buku pdf rak perpustakaan sukatan kafa jakim upkk psra waktu solat sgr03 linktree"
   },
   {
+    "tajuk": "Roda Nama",
+    "url": "pages/roda-nama.html",
+    "jenis": "Halaman",
+    "keterangan": "Alat roda nama interaktif untuk memilih nama secara rawak. Senarai templat nama guru boleh diedit dan disimpan dalam pelayar peranti sahaja.",
+    "kata_kunci": "roda nama pilih rawak cabutan nama senarai acak susun skrin penuh"
+  },
+  {
     "tajuk": "Jaringan & Rujukan",
     "url": "pages/jaringan.html",
     "jenis": "Halaman",

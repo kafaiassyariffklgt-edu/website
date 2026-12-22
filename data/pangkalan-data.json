@@ -236,7 +236,7 @@
           "id": 16,
           "slug": "ladap-guru-2026",
           "tarikh": "2026-12-21",
-          "tajuk": "LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027",
+          "tajuk": "Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi.",
           "kategori": "Kursus",
           "kumpulan": "guru-kakitangan",
           "status": "disahkan",
@@ -247,7 +247,14 @@
           "lokasi": "Dash Box Hotel, Cyberjaya",
           "ringkas": "LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.",
           "caption": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFAI As-Syariff pada 21–22 Disember 2026 di Dash Box Hotel, Cyberjaya. Aturcara merangkumi team building dan bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah (kad penghargaan rakan guru), penyampaian anugerah guru dan penulisan azam 2027.",
-          "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026."
+          "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026.",
+          "gambar": [
+            {
+              "src": "assets/img/program/ladap-guru-2026/cover-ladap-2026.webp",
+              "alt": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bergambar bersama sijil, plak anugerah dan hamper di hadapan layar Program LADAP Guru 2026.",
+              "kapsyen": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bersama anugerah Program LADAP Guru 2026."
+            }
+          ]
         }
       ]
     },
@@ -297,7 +304,7 @@
     },
     "data/chatbot-kontekst.json": {
       "data": {
-        "dikemaskini": "2026-12-21",
+        "dikemaskini": "2026-12-22",
         "nota": "Kandungan ini dihimpun daripada data awam laman. Item yang bertanda 'belum disahkan' tidak boleh dijawab sebagai fakta. Jangan tambah data peribadi murid atau guru.",
         "fakta": [
           {
@@ -346,7 +353,7 @@
           {
             "id": "program",
             "tajuk": "Program 2026",
-            "teks": "Program yang disahkan dalam kalendar sekolah: 16 November 2026 Raptai Khatam; 17 November Majlis Khatam; 18 November Mesyuarat Guru Kali Ke-3; 19 November PSRA Umum; 20 November Majlis Penyerahan Keputusan PSRA; 23 November Kursus Pembugaran 1 dan Hari Komunikasi UASA; 24 November Kursus Pembugaran 2; 27 November Jamuan Akhir Tahun; 30 November Watikah Pengawas; 1 Disember Raptai HKM; 2 Disember HKM; 3 Disember Gotong-royong; 4 Disember Hari Terakhir Persekolahan; 7 Disember Lawatan Sambil Belajar 2026; 21 Disember LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027. Masa, tempat dan kehadiran yang tiada dalam data awam hendaklah dirujuk kepada pihak sekolah (Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.",
+            "teks": "Program yang disahkan dalam kalendar sekolah: 16 November 2026 Raptai Khatam; 17 November Majlis Khatam; 18 November Mesyuarat Guru Kali Ke-3; 19 November PSRA Umum; 20 November Majlis Penyerahan Keputusan PSRA; 23 November Kursus Pembugaran 1 dan Hari Komunikasi UASA; 24 November Kursus Pembugaran 2; 27 November Jamuan Akhir Tahun; 30 November Watikah Pengawas; 1 Disember Raptai HKM; 2 Disember HKM; 3 Disember Gotong-royong; 4 Disember Hari Terakhir Persekolahan; 7 Disember Lawatan Sambil Belajar 2026; 21 Disember Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi. Masa, tempat dan kehadiran yang tiada dalam data awam hendaklah dirujuk kepada pihak sekolah (Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.",
             "sumber": "pages/program.html"
           },
           {
@@ -367,8 +374,13 @@
           },
           {
             "tajuk": "Bahan bacaan dan berita",
-            "teks": "Halaman Bahan Bacaan menyenaraikan rujukan rasmi: portal JAKIM (sukatan KAFA), Portal Pendidikan JAIS (UPKK dan PSRA), e-Solat zon SGR03, Linktree sekolah, buku kenangan Majlis Penyerahan Keputusan PSRA 2026 (AnyFlip) dan profil SIMPENI. Rak buku PDF sekolah belum mempunyai fail dan halaman berita belum mempunyai kandungan. Jangan reka tajuk buku atau pengumuman.",
+            "teks": "Halaman Bahan Bacaan menyenaraikan rujukan rasmi: portal JAKIM (sukatan KAFA), Portal Pendidikan JAIS (UPKK dan PSRA), e-Solat zon SGR03, Linktree sekolah, buku kenangan Majlis Penyerahan Keputusan PSRA 2026 (AnyFlip) dan profil SIMPENI. Halaman Roda Nama menyediakan alat pemilihan nama rawak; senarai templat menggunakan nama guru KAFAI As-Syariff dan boleh diedit, serta disimpan dalam pelayar peranti pengguna sahaja. Rak buku PDF sekolah belum mempunyai fail dan halaman berita belum mempunyai kandungan. Jangan reka tajuk buku atau pengumuman.",
             "sumber": "pages/bahan-bacaan.html"
+          },
+          {
+            "tajuk": "Roda Nama",
+            "teks": "Roda Nama ialah alat interaktif untuk memilih satu nama secara rawak daripada senarai (satu nama pada setiap baris). Senarai templat menggunakan nama guru KAFAI As-Syariff dan boleh diedit; senarai disimpan dalam localStorage pelayar peranti pengguna sahaja dan tidak dihantar ke pelayan. Fungsi termasuk pusing roda, buang nama yang terpilih, acak susunan, susun A–Z, kosongkan senarai dan skrin penuh.",
+            "sumber": "pages/roda-nama.html"
           },
           {
             "tajuk": "Privasi dan data murid",
@@ -446,6 +458,11 @@
             "tajuk": "Bahan Bacaan",
             "url": "pages/bahan-bacaan.html",
             "keterangan": "Rak buku digital dan pembaca PDF."
+          },
+          {
+            "tajuk": "Roda Nama",
+            "url": "pages/roda-nama.html",
+            "keterangan": "Roda nama interaktif untuk memilih nama secara rawak; senarai disimpan dalam pelayar peranti sahaja."
           },
           {
             "tajuk": "Jaringan & Rujukan",
@@ -1732,6 +1749,13 @@
           "kata_kunci": "bahan bacaan rujukan buku pdf rak perpustakaan sukatan kafa jakim upkk psra waktu solat sgr03 linktree"
         },
         {
+          "tajuk": "Roda Nama",
+          "url": "pages/roda-nama.html",
+          "jenis": "Halaman",
+          "keterangan": "Alat roda nama interaktif untuk memilih nama secara rawak. Senarai templat nama guru boleh diedit dan disimpan dalam pelayar peranti sahaja.",
+          "kata_kunci": "roda nama pilih rawak cabutan nama senarai acak susun skrin penuh"
+        },
+        {
           "tajuk": "Jaringan & Rujukan",
           "url": "pages/jaringan.html",
           "jenis": "Halaman",
@@ -1881,7 +1905,7 @@
     },
     "data/sitemap.json": {
       "data": {
-        "dikemaskini": "2026-12-20",
+        "dikemaskini": "2026-12-21",
         "halaman": [
           {
             "url": "/",
@@ -1942,6 +1966,11 @@
             "url": "/pages/bahan-bacaan.html",
             "tajuk": "Bahan Bacaan",
             "keterangan": "Rujukan rasmi dan rak buku digital."
+          },
+          {
+            "url": "/pages/roda-nama.html",
+            "tajuk": "Roda Nama",
+            "keterangan": "Alat roda nama interaktif untuk memilih nama secara rawak; senarai disimpan dalam pelayar peranti sahaja."
           },
           {
             "url": "/pages/jaringan.html",
@@ -2338,11 +2367,11 @@
     "program/ladap-guru-2026/program.json": {
       "data": {
         "slug": "ladap-guru-2026",
-        "tajuk": "LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027",
-        "tema": "Memperkasa Kompetensi, Menghargai Dedikasi",
+        "tajuk": "Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi.",
+        "tema": "LADAP Guru 2026 · Perkembangan Staf",
         "kategori": "Kursus",
         "ringkas": "LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.",
-        "pengenalan": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFA Integrasi As-Syariff Telok Datok. Dua hari satu malam di Dash Box Hotel, Cyberjaya yang merangkumi team building, bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah, penyampaian anugerah guru dan penulisan azam 2027.",
+        "pengenalan": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFA Integrasi As-Syariff Telok Datok. Dua hari satu malam di Dash Box Hotel, Cyberjaya yang merangkumi team building, bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah, penyampaian anugerah guru dan penulisan azam 2027. Bahan bengkel dan hasil kerja dikongsi melalui dua pautan Padlet rasmi program.",
         "tarikh_mula": "2026-12-21",
         "tarikh_tamat": "2026-12-22",
         "masa_mula": "13:30",
@@ -2577,84 +2606,615 @@
           }
         ],
         "nota": "Status kehadiran dan cuti guru tidak disiarkan di laman awam. Untuk urusan rasmi, sila hubungi pejabat sekolah.",
-        "dikemaskini": "2026-12-19",
-        "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026."
+        "dikemaskini": "2026-12-22",
+        "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026.",
+        "gambar": [
+          {
+            "src": "assets/img/program/ladap-guru-2026/cover-ladap-2026.webp",
+            "alt": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bergambar bersama sijil, plak anugerah dan hamper di hadapan layar Program LADAP Guru 2026.",
+            "kapsyen": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bersama anugerah Program LADAP Guru 2026."
+          }
+        ],
+        "pautan": [
+          {
+            "label": "Slot Canva editing",
+            "url": "https://padlet.com/tholhahagungbiyadi/remake-of-pengajaran-aktif-penggunaan-ai-s025ri1hmmxcntbv64lu",
+            "keterangan": "Ruang kerja Canva dan bahan suntingan guru sepanjang bengkel inovasi digital dan AI."
+          },
+          {
+            "label": "Laporan dan hasil kerja",
+            "url": "https://padlet.com/sitihasma/bengkel-inovasi-digital-guru-kafa-integrasi-as-syariff-gkx8yvp03xmdz4s1",
+            "keterangan": "Himpunan laporan dan hasil kerja peserta bengkel inovasi digital guru."
+          }
+        ]
       }
     },
     "program/ladap-guru-2026/laporan.json": {
       "data": {
-        "status": "belum",
-        "dikemaskini": "2026-12-19",
-        "catatan": "Laporan akhir, dokumentasi dan penilaian program akan diterbitkan selepas program tamat pada 22 Disember 2026.",
+        "status": "disahkan",
+        "dikemaskini": "2026-12-22",
+        "catatan": "Laporan akhir berdasarkan tentatif, rekod pelaksanaan dan dokumentasi 72 gambar serta 8 video Program LADAP Guru 2026.",
         "laporan": {
-          "ringkasan": "",
-          "metrik": [],
-          "hasil": [],
-          "dapatan": []
+          "ringkasan": "Program LADAP Guru 2026 bertajuk Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi telah diadakan selama dua hari, 21–22 Disember 2026 di Dash Box Hotel, Cyberjaya dengan penyertaan 27 peserta. Kesemua lapan slot dilaksanakan, termasuk team building, Bengkel Canva bijak AI, tazkirah, terapi diri dan sukaneka, Ukir Ukhwah, release tension dan tukar hadiah, penyampaian sembilan anugerah guru serta penulisan 10 impian dan azam 2027. Bajet keseluruhan program berjumlah RM4,475 merangkumi penginapan (RM1,600), jamuan (RM2,160), Bengkel Canva AI (RM265) dan hadiah anugerah guru (RM450). Bahan bengkel serta hasil kerja peserta dikongsi melalui dua pautan Padlet program.",
+          "metrik": [
+            {
+              "label": "Peserta",
+              "nilai": "27"
+            },
+            {
+              "label": "Hari",
+              "nilai": "2"
+            },
+            {
+              "label": "Slot selesai",
+              "nilai": "8"
+            },
+            {
+              "label": "Anugerah guru",
+              "nilai": "9"
+            },
+            {
+              "label": "Dokumentasi",
+              "nilai": "72 gambar · 8 video"
+            },
+            {
+              "label": "Bajet program",
+              "nilai": "RM4,475"
+            }
+          ],
+          "hasil": [
+            "Slot 01 · Acara santai bebas dan pendaftaran peserta berjalan pada hari pertama.",
+            "Slot 02 · Team building dan Bengkel Canva bijak AI: peserta meneroka templat Canva, pustaka prompt dan kerangka Prompting P-A-R-T-S serta menghasilkan reka bentuk poster dan banner sendiri.",
+            "Slot 03 · Tazkirah disampaikan oleh Ustaz Aiman sebagai pengukuhan rohani peserta.",
+            "Slot 04 · Terapi diri dan sukaneka membantu peserta merehatkan fikiran dan mengeratkan hubungan pasukan.",
+            "Slot 05 · Ukir Ukhwah: peserta menulis kad penghargaan untuk rakan guru.",
+            "Slot 06 · Release tension dan tukar hadiah menceriakan suasana program.",
+            "Slot 07 · Penyampaian anugerah kepada semua guru merangkumi sembilan kategori: Kehadiran Terbaik, Khidmat Bakti, Guru Prihatin dan Inspirasi, Guru Disiplin Cemerlang, Pemimpin Inspirasi, Guru Kreatif dan Inovatif, Guru Inovatif Digital dan AI, Guru Penyayang serta Guru Dedikasi.",
+            "Slot 08 · Aktiviti santai menulis 10 impian dan azam 2027 sebagai kunci perancangan tahun hadapan.",
+            "Bahan bengkel Canva dan hasil kerja peserta dikongsi melalui Padlet \"Slot Canva editing\" dan \"Laporan dan hasil kerja\"."
+          ],
+          "dapatan": [
+            "Latihan Canva dan prompting AI meningkatkan keyakinan guru untuk menghasilkan bahan pengajaran dan pembentangan digital yang lebih menarik.",
+            "Penghargaan melalui anugerah guru mengukuhkan motivasi, dedikasi dan budaya kerja positif dalam kalangan staf.",
+            "Aktiviti team building, Ukir Ukhwah dan tukar hadiah berjaya mengeratkan ukhuwah serta semangat kerja berpasukan.",
+            "Perkongsian bahan melalui Padlet memudahkan guru mengakses semula templat, hasil kerja dan laporan selepas program."
+          ]
         },
         "dokumentasi": {
-          "ringkasan": "",
-          "gambar": []
+          "ringkasan": "Dokumentasi program merangkumi 80 bahan: 72 keping gambar dan 8 rakaman video sepanjang 21–22 Disember 2026. Bahan merangkumi sesi bengkel Canva dan AI, penyampaian anugerah dan sijil, jamuan makan malam, aktiviti hari kedua, poster rasmi, serta jadual bajet program. Semua gambar dan video dipaparkan mengikut urutan dokumentasi sumber.",
+          "gambar": [
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-01.webp",
+              "alt": "Peserta LADAP Guru 2026 duduk di meja bulat sambil menonton paparan 'Pengenalan Canva untuk Pendidik' di skrin bilik program.",
+              "kapsyen": "Slot 02 · Sesi pengenalan Canva untuk Pendidik di bilik program."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-02.webp",
+              "alt": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bergambar bersama sijil, plak dan hamper di hadapan layar Program LADAP Guru 2026.",
+              "kapsyen": "Guru-guru bergambar bersama sijil, plak anugerah dan hamper selepas penyampaian anugerah."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-03.webp",
+              "alt": "Dua peserta menyampaikan hamper dan hadiah di hadapan layar Program LADAP Guru 2026 sambil dirakam rakan.",
+              "kapsyen": "Penyampaian hadiah dan hamper kepada guru di ruang program."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-04.webp",
+              "alt": "Penerima Anugerah Guru Disiplin Cemerlang, Nurul Ashikin binti Sa'doon, menerima plak, sijil dan hamper di hadapan layar anugerah.",
+              "kapsyen": "Anugerah Guru Disiplin Cemerlang · Nurul Ashikin binti Sa'doon."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-05.webp",
+              "alt": "Suasana bengkel Canva di bilik program dengan guru-guru di meja bulat dan paparan 'Pengenalan Canva untuk Pendidik'.",
+              "kapsyen": "Suasana bilik program ketika bengkel Canva untuk Pendidik."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-06.webp",
+              "alt": "Penerima Anugerah Guru Inovatif Digital dan AI, Muhammad Aiman bin Muhammad Rafee, bergambar bersama presenter sambil memegang plak dan hamper.",
+              "kapsyen": "Anugerah Guru Inovatif Digital dan AI · Muhammad Aiman bin Muhammad Rafee."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-07.webp",
+              "alt": "Guru-guru sedang mengendalikan laptop di meja bulat sambil mengikuti paparan 'Pengenalan Canva untuk Pendidik'.",
+              "kapsyen": "Peserta mula meneroka Canva menggunakan laptop dan tablet masing-masing."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-08.webp",
+              "alt": "Penerima Anugerah Khidmat Bakti, Murshidah binti Tahrrir, menerima plak, sijil dan hamper di hadapan layar anugerah.",
+              "kapsyen": "Anugerah Khidmat Bakti · Murshidah binti Tahrrir."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-09.webp",
+              "alt": "Penerima Anugerah Pemimpin Inspirasi, Mufidah binti Masroni, bergambar bersama presenter sambil memegang plak dan hamper.",
+              "kapsyen": "Anugerah Pemimpin Inspirasi · Mufidah binti Masroni."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-10.webp",
+              "alt": "Guru-guru duduk rapat di meja bulat dengan laptop dan tablet sambil melihat paparan Canva di skrin.",
+              "kapsyen": "Peserta berbincang dan menyiapkan tugasan Canva secara berkumpulan."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-11.webp",
+              "alt": "Seorang peserta memberi penerangan di hadapan rakan guru sambil memegang hadiah dengan layar Program LADAP Guru 2026 di belakang.",
+              "kapsyen": "Suasana penyampaian dan perkongsian pada malam program."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-12.webp",
+              "alt": "Guru-guru lelaki dan perempuan menggunakan laptop di meja bulat semasa sesi bengkel Canva dan AI.",
+              "kapsyen": "Aktiviti amali Canva dan AI di meja peserta."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-13.webp",
+              "alt": "Guru-guru bergambar berkumpulan bersama sijil, plak dan hamper di hadapan layar Program LADAP Guru 2026.",
+              "kapsyen": "Gambar kenangan peserta bersama sijil dan hamper."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-14.webp",
+              "alt": "Penerima Anugerah Khidmat Bakti, Murshidah binti Tahrrir, memegang plak dan hamper di sisi presenter.",
+              "kapsyen": "Penyampaian Anugerah Khidmat Bakti."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-15.webp",
+              "alt": "Penerima Anugerah Guru Inovatif Digital dan AI, Muhammad Aiman bin Muhammad Rafee, memegang plak, sijil dan hamper.",
+              "kapsyen": "Penyampaian Anugerah Guru Inovatif Digital dan AI."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-16.webp",
+              "alt": "Kumpulan guru bergambar bersama sijil, plak dan hamper di hadapan layar Program LADAP Guru 2026.",
+              "kapsyen": "Guru-guru bergambar bersama anugerah yang diterima."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-17.webp",
+              "alt": "Guru-guru di meja bulat menggunakan peranti masing-masing semasa paparan 'Pengenalan Canva untuk Pendidik' ditayangkan.",
+              "kapsyen": "Sesi amali Canva di bilik program."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-18.webp",
+              "alt": "Peserta lelaki dan perempuan berbincang di meja bulat dengan laptop dan tablet semasa bengkel.",
+              "kapsyen": "Kerja berkumpulan peserta ketika bengkel Canva dan AI."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-19.webp",
+              "alt": "Guru-guru di meja bulat sedang menyiapkan reka bentuk menggunakan laptop dan tablet.",
+              "kapsyen": "Peserta mengedit reka bentuk Canva masing-masing."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-20.webp",
+              "alt": "Penerima Anugerah Kehadiran Terbaik, Siti Nor Afiqah binti Molyan, menerima plak, sijil dan hamper di hadapan layar anugerah.",
+              "kapsyen": "Anugerah Kehadiran Terbaik · Siti Nor Afiqah binti Molyan."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-21.webp",
+              "alt": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bergambar bersama sijil, plak dan hamper di hadapan layar Program LADAP Guru 2026.",
+              "kapsyen": "Gambar rasmi guru-guru bersama anugerah Program LADAP Guru 2026."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-22.webp",
+              "alt": "Guru-guru di meja bulat menggunakan laptop sambil diikuti paparan 'Pengenalan Canva untuk Pendidik'.",
+              "kapsyen": "Peserta meneroka templat Canva di meja masing-masing."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-23.webp",
+              "alt": "Penerima Anugerah Pemimpin Inspirasi, Mufidah binti Masroni, memegang plak dan hamper bersama presenter.",
+              "kapsyen": "Penyampaian Anugerah Pemimpin Inspirasi."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-24.webp",
+              "alt": "Penerima Anugerah Guru Prihatin dan Inspirasi, Siti Hasma binti Sahrudin, memegang plak, sijil dan hamper.",
+              "kapsyen": "Anugerah Guru Prihatin dan Inspirasi · Siti Hasma binti Sahrudin."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-25.webp",
+              "alt": "Guru-guru lelaki dan perempuan berdiri serta duduk di sekeliling meja dengan laptop dan tablet semasa bengkel.",
+              "kapsyen": "Suasana meja bengkel ketika peserta saling membantu."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-26.webp",
+              "alt": "Dua guru lelaki berbincang di meja dengan laptop dan telefon pintar semasa bengkel.",
+              "kapsyen": "Perbincangan peserta lelaki di meja bengkel."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-27.webp",
+              "alt": "Penerima Anugerah Guru Prihatin dan Inspirasi, Siti Hasma binti Sahrudin, bergambar bersama presenter sambil memegang plak dan hamper.",
+              "kapsyen": "Penyampaian Anugerah Guru Prihatin dan Inspirasi."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-28.webp",
+              "alt": "Penerima Anugerah Kehadiran Terbaik, Siti Nor Afiqah binti Molyan, memegang plak dan hamper di hadapan layar anugerah.",
+              "kapsyen": "Penyampaian Anugerah Kehadiran Terbaik."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-29.webp",
+              "alt": "Guru-guru di meja bulat menggunakan laptop dan tablet dengan paparan 'Pengenalan Canva untuk Pendidik' di belakang.",
+              "kapsyen": "Aktiviti amali Canva bersama rakan sejawat."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-30.webp",
+              "alt": "Seorang peserta berdiri di tepi meja bengkel sambil rakan lain menggunakan peranti, dengan paparan Canva di skrin.",
+              "kapsyen": "Peserta berbincang di tepi meja semasa sesi amali."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-31.webp",
+              "alt": "Peserta lelaki dan perempuan menggunakan laptop di meja bulat semasa bengkel Canva.",
+              "kapsyen": "Sesi bengkel Canva di meja peserta."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-32.webp",
+              "alt": "Guru-guru berbincang di meja bulat dengan laptop dan tablet sambil paparan Canva ditayangkan.",
+              "kapsyen": "Peserta berkongsi hasil reka bentuk Canva di meja."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-33.webp",
+              "alt": "Guru-guru lelaki dan perempuan di meja bulat memberi tumpuan kepada laptop dan tablet.",
+              "kapsyen": "Kerja berkumpulan peserta dalam bengkel digital."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-34.webp",
+              "alt": "Guru-guru berdiri di hadapan bilik sambil memegang sijil, plak dan hamper dengan layar Program LADAP Guru 2026 di belakang.",
+              "kapsyen": "Penyampaian anugerah dan hadiah kepada guru-guru."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-35.webp",
+              "alt": "Penerima Anugerah Guru Disiplin Cemerlang, Nurul Ashikin binti Sa'doon, menerima plak, sijil dan hamper di hadapan layar anugerah.",
+              "kapsyen": "Anugerah Guru Disiplin Cemerlang · Nurul Ashikin binti Sa'doon."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-36.webp",
+              "alt": "Penerima Anugerah Guru Kreatif dan Inovatif, Tholhah bin Agung Biyadi, menerima plak, sijil dan hamper di hadapan layar anugerah.",
+              "kapsyen": "Anugerah Guru Kreatif dan Inovatif · Tholhah bin Agung Biyadi."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-01.webm",
+              "poster": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-01-poster.webp",
+              "jenis": "video",
+              "alt": "Rakaman skrin Canva memaparkan templat pembentangan di bilik program semasa sesi bengkel.",
+              "kapsyen": "Video · Penerangan templat Canva untuk Pendidik."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-37.webp",
+              "alt": "Komputer riba memaparkan templat pembentangan Canva untuk pendidik dan poster program LADAP Guru 2026.",
+              "kapsyen": "Peserta meneroka templat Canva untuk bahan pengajaran."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-38.webp",
+              "alt": "Peserta menikmati juadah makan malam bersama rakan di meja jamuan.",
+              "kapsyen": "Makan malam bersama selepas sesi bengkel."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-39.webp",
+              "alt": "Suasana peserta di meja makan malam dengan komputer riba di atas meja.",
+              "kapsyen": "Suasana jamuan makan malam peserta."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-40.webp",
+              "alt": "Peserta mengambil juadah di barisan bufet makan malam.",
+              "kapsyen": "Jamuan makan malam secara bufet."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-41.webp",
+              "alt": "Meja pameran memaparkan plak anugerah, sijil dan hamper untuk guru-guru.",
+              "kapsyen": "Plak anugerah, sijil dan hamper menanti penerima."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-42.webp",
+              "alt": "Dua peserta bergambar di hadapan barisan bufet makan malam.",
+              "kapsyen": "Guru-guru bergambar di meja bufet makan malam."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-43.webp",
+              "alt": "Peserta duduk menikmati makan malam di meja jamuan.",
+              "kapsyen": "Suasana santai makan malam peserta."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-44.webp",
+              "alt": "Seorang peserta mengemas meja hadiah sementara rakan lain berdiri di belakang.",
+              "kapsyen": "Persiapan meja hadiah dan hamper untuk aktiviti seterusnya."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-02.webm",
+              "poster": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-02-poster.webp",
+              "jenis": "video",
+              "alt": "Rakaman peserta di meja bengkel melihat paparan templat Canva di skrin utama.",
+              "kapsyen": "Video · Suasana bengkel Canva di meja peserta."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-03.webm",
+              "poster": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-03-poster.webp",
+              "jenis": "video",
+              "alt": "Rakaman paparan pustaka templat dan prompt Canva di skrin utama bilik program.",
+              "kapsyen": "Video · Paparan templat dan pustaka prompt Canva."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-45.webp",
+              "alt": "Dua peserta bergambar di hadapan meja bufet sambil memegang pinggan.",
+              "kapsyen": "Guru-guru bergambar di meja bufet makan malam."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-46.webp",
+              "alt": "Peserta duduk berbincang di meja bulat selepas makan malam.",
+              "kapsyen": "Perbincangan santai peserta selepas jamuan."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-47.webp",
+              "alt": "Peserta menggunakan tablet dan telefon pintar di meja sambil berbual.",
+              "kapsyen": "Aktiviti santai peserta di meja."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-48.webp",
+              "alt": "Skrin bilik program memaparkan slaid '3 Mitos Utama Prompting' semasa peserta mendengar penerangan.",
+              "kapsyen": "Slot 02 · Sesi prompting AI: '3 Mitos Utama Prompting'."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-04.webm",
+              "poster": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-04-poster.webp",
+              "jenis": "video",
+              "alt": "Rakaman peserta di meja bengkel menggunakan peranti semasa sesi Canva.",
+              "kapsyen": "Video · Peserta menggunakan peranti di meja bengkel."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-49.webp",
+              "alt": "Komputer riba memaparkan pustaka prompt dan templat Canva sambil slaid prompting ditayangkan di skrin utama.",
+              "kapsyen": "Peserta meneroka pustaka prompt dan templat Canva."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-50.webp",
+              "alt": "Skrin utama memaparkan slaid 'Kerangka Prompting 1: P-A-R-T-S' dengan peserta di meja menggunakan laptop.",
+              "kapsyen": "Penerangan kerangka Prompting P-A-R-T-S."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-05.webm",
+              "poster": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-05-poster.webp",
+              "jenis": "video",
+              "alt": "Rakaman skrin utama memaparkan kerangka Prompting P-A-R-T-S ketika peserta mendengar penerangan.",
+              "kapsyen": "Video · Penerangan kerangka Prompting P-A-R-T-S."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-51.webp",
+              "alt": "Seorang peserta lelaki memegang pinggan juadah di meja makan malam.",
+              "kapsyen": "Peserta menikmati juadah makan malam."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-52.webp",
+              "alt": "Skrin utama memaparkan koleksi reka bentuk Canva bertema guru dan sekolah.",
+              "kapsyen": "Hasil reka bentuk Canva peserta dipaparkan di skrin utama."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-53.webp",
+              "alt": "Peserta di meja melihat skrin utama yang memaparkan reka bentuk Canva bergambar guru.",
+              "kapsyen": "Peserta menyemak hasil reka bentuk Canva bersama-sama."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-54.webp",
+              "alt": "Meja pameran memaparkan plak anugerah dan sijil Program LADAP Guru 2026.",
+              "kapsyen": "Plak anugerah dan sijil Program LADAP Guru 2026."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-55.webp",
+              "alt": "Peserta mengambil juadah di barisan bufet makan malam.",
+              "kapsyen": "Jamuan makan malam peserta di bufet."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-56.webp",
+              "alt": "Guru-guru di meja bulat menggunakan laptop dan tablet dengan skrin utama memaparkan templat Canva.",
+              "kapsyen": "Sesi amali Canva dan AI di meja peserta."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-06.webm",
+              "poster": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-06-poster.webp",
+              "jenis": "video",
+              "alt": "Rakaman suasana meja bengkel ketika peserta membincangkan penggunaan prompt AI.",
+              "kapsyen": "Video · Perbincangan peserta mengenai prompt AI."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-07.webm",
+              "poster": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-07-poster.webp",
+              "jenis": "video",
+              "alt": "Rakaman skrin utama memaparkan contoh prompt dan templat AI di bilik program.",
+              "kapsyen": "Video · Paparan contoh prompt dan templat AI."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-57.webp",
+              "alt": "Meja hadiah memaparkan bakul hamper, plak anugerah dan bungkusan hadiah.",
+              "kapsyen": "Hamper dan hadiah untuk guru-guru."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-08.webm",
+              "poster": "assets/img/program/ladap-guru-2026/video/ladap-2026-video-08-poster.webp",
+              "jenis": "video",
+              "alt": "Rakaman peserta mengedit reka bentuk Canva di meja sambil skrin utama memaparkan antara muka editor.",
+              "kapsyen": "Video · Aktiviti mengedit reka bentuk Canva."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-58.webp",
+              "alt": "Peserta lelaki memegang mikrofon dan memberi penerangan sambil skrin utama memaparkan grafik bulat berwarna.",
+              "kapsyen": "Peserta membentangkan hasil kerja di hadapan rakan guru."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-59.webp",
+              "alt": "Peserta di meja melihat skrin utama yang memaparkan reka bentuk Canva bergambar guru.",
+              "kapsyen": "Peserta menyemak reka bentuk Canva di skrin utama."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-60.webp",
+              "alt": "Suasana santai di meja jamuan selepas aktiviti.",
+              "kapsyen": "Suasana santai di meja jamuan."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-61.webp",
+              "alt": "Poster rasmi Program LADAP Guru 2026 bertajuk 'Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi' di Dash Box Cyberjaya pada 21–22 Disember 2026.",
+              "kapsyen": "Poster rasmi Program LADAP Guru 2026."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-62.webp",
+              "alt": "Sijil Anugerah Kehadiran Terbaik untuk Siti Nor Afiqah binti Molyan.",
+              "kapsyen": "Sijil Anugerah Kehadiran Terbaik · Siti Nor Afiqah binti Molyan."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-63.webp",
+              "alt": "Sijil Anugerah Guru Inovatif Digital dan AI untuk Muhammad Aiman bin Muhammad Rafee.",
+              "kapsyen": "Sijil Anugerah Guru Inovatif Digital dan AI · Muhammad Aiman bin Muhammad Rafee."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-64.webp",
+              "alt": "Sijil Anugerah Guru Dedikasi untuk Muhamad Taqiyuddin bin Aminuddin.",
+              "kapsyen": "Sijil Anugerah Guru Dedikasi · Muhamad Taqiyuddin bin Aminuddin."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-65.webp",
+              "alt": "Sijil Anugerah Guru Kreatif dan Inovatif untuk Tholhah bin Agung Biyadi.",
+              "kapsyen": "Sijil Anugerah Guru Kreatif dan Inovatif · Tholhah bin Agung Biyadi."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-66.webp",
+              "alt": "Sijil Anugerah Khidmat Bakti untuk Murshidah binti Tahrrir.",
+              "kapsyen": "Sijil Anugerah Khidmat Bakti · Murshidah binti Tahrrir."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-67.webp",
+              "alt": "Sijil Anugerah Guru Prihatin dan Inspirasi untuk Siti Hasma binti Sahrudin.",
+              "kapsyen": "Sijil Anugerah Guru Prihatin dan Inspirasi · Siti Hasma binti Sahrudin."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-68.webp",
+              "alt": "Sijil Anugerah Guru Disiplin Cemerlang untuk Nurul Ashikin binti Sa'doon.",
+              "kapsyen": "Sijil Anugerah Guru Disiplin Cemerlang · Nurul Ashikin binti Sa'doon."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-69.webp",
+              "alt": "Sijil Anugerah Pemimpin Inspirasi untuk Mufidah binti Masroni.",
+              "kapsyen": "Sijil Anugerah Pemimpin Inspirasi · Mufidah binti Masroni."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-70.webp",
+              "alt": "Jadual bajet Program LADAP Guru 2026: bajet hadiah anugerah guru RM450 dan bajet keseluruhan RM4,475.",
+              "kapsyen": "Ringkasan bajet program: RM4,475 merangkumi penginapan, jamuan, bengkel Canva AI dan hadiah anugerah."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-71.webp",
+              "alt": "Sijil Anugerah Guru Penyayang untuk Khairun Nisa binti Sahlan.",
+              "kapsyen": "Sijil Anugerah Guru Penyayang · Khairun Nisa binti Sahlan."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-72.webp",
+              "alt": "Guru-guru di meja bulat menggunakan laptop sambil skrin utama memaparkan hasil reka bentuk Canva pada pagi 22 Disember 2026.",
+              "kapsyen": "Sesi pagi hari kedua: peserta menyiapkan dan membentangkan hasil Canva."
+            }
+          ]
         },
         "rumusan": {
-          "perenggan": [],
+          "perenggan": [
+            "Program LADAP Guru 2026 berjaya mencapai matlamat untuk memperkasa kompetensi guru dalam teknologi pendidikan khususnya Canva dan kecerdasan buatan, sekali gus menghargai dedikasi seluruh staf. Penyertaan aktif 27 peserta dalam setiap slot menunjukkan komitmen tinggi terhadap pembangunan profesional berterusan.",
+            "Gabungan aktiviti profesional, rohani, santai dan penghargaan menjadikan program ini seimbang dan bermakna. Hasil kerja peserta yang dikongsi melalui Padlet boleh terus digunakan sebagai bahan rujukan dan templat pengajaran pada sesi 2027."
+          ],
           "petikan": {
-            "teks": "",
-            "oleh": ""
+            "teks": "Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi.",
+            "oleh": "Tema Program LADAP Guru 2026"
           }
         },
-        "kelebihan": [],
-        "penambahbaikan": [],
-        "tindakan_susulan": []
+        "kelebihan": [
+          "Penyertaan penuh semua guru dan kesepaduan urus setia dalam menjayakan kedua-dua hari program.",
+          "Bengkel Canva dan AI memberi kemahiran praktikal yang terus boleh digunakan untuk bahan pengajaran dan pejabat.",
+          "Sembilan kategori anugerah memberi pengiktirafan menyeluruh kepada guru mengikut kekuatan masing-masing.",
+          "Suasana program yang santai dan mesra menggalakkan kerjasama serta ukhuwah antara staf.",
+          "Dokumentasi lengkap 72 gambar dan 8 video serta perkongsian bahan melalui Padlet memudahkan rujukan akan datang."
+        ],
+        "penambahbaikan": [
+          "Menyediakan garis panduan Canva dan prompting AI dalam bentuk modul ringkas untuk rujukan selepas bengkel.",
+          "Memperuntukkan lebih masa amali untuk peserta menyiapkan reka bentuk dan membentangkannya.",
+          "Menetapkan senarai semak urus setia untuk pengumpulan dokumentasi dan laporan sejurus selepas setiap slot.",
+          "Mengadakan sesi tindak lanjut berkala untuk memantau penggunaan hasil bengkel dalam pengajaran."
+        ],
+        "tindakan_susulan": [
+          "Kekalkan pautan Padlet \"Slot Canva editing\" dan \"Laporan dan hasil kerja\" sebagai rujukan bahan guru.",
+          "Galakkan guru menggunakan templat dan hasil kerja Canva dalam penyediaan bahan pengajaran sesi 2027.",
+          "Simpan rekod dokumentasi dan laporan program sebagai rujukan LADAP tahun hadapan.",
+          "Laksanakan sesi perkongsian amalan terbaik Canva dan AI dalam mesyuarat guru selepas cuti."
+        ]
       }
     },
     "program/ladap-guru-2026/semasa.json": {
       "data": {
-        "status": "belum_mula",
-        "dikemaskini": "2026-12-19",
-        "ringkasan": "",
-        "catatan": "Ruang laporan semasa akan dikemas kini oleh urus setia sepanjang 21–22 Disember 2026.",
-        "kemas_kini": [],
+        "status": "selesai",
+        "dikemaskini": "2026-12-22",
+        "ringkasan": "Program LADAP Guru 2026 telah berlangsung selama dua hari, 21–22 Disember 2026, dengan semua lapan slot selesai dilaksanakan. Laporan penuh serta dokumentasi 72 gambar dan 8 video telah diterbitkan.",
+        "catatan": "Semua slot program telah selesai. Rujuk laporan akhir dan dokumentasi di bahagian Selepas program.",
+        "kemas_kini": [
+          {
+            "masa": "12.00 tengah hari",
+            "tajuk": "Program LADAP Guru 2026 selesai",
+            "teks": "Check out dan bersurai selepas sesi bergambar serta penulisan azam 2027. Laporan akhir telah dikemas kini."
+          },
+          {
+            "masa": "8.30 pagi",
+            "slot": 8,
+            "tajuk": "Aktiviti santai: Menulis 10 Impian / azam 2027",
+            "teks": "Peserta menulis 10 impian dan azam 2027 serta menyiapkan hasil reka bentuk Canva."
+          },
+          {
+            "masa": "9.30 malam",
+            "slot": 7,
+            "tajuk": "Penyampaian anugerah kepada semua guru",
+            "teks": "Sembilan anugerah disampaikan sebagai penghargaan atas dedikasi, inovasi dan komitmen guru."
+          },
+          {
+            "masa": "9.00 malam",
+            "slot": 5,
+            "tajuk": "Ukir Ukhwah dan release tension",
+            "teks": "Peserta menulis kad penghargaan untuk rakan guru dan menyertai aktiviti tukar hadiah."
+          },
+          {
+            "masa": "8.30 malam",
+            "slot": 3,
+            "tajuk": "Tazkirah",
+            "teks": "Tazkirah disampaikan oleh Ustaz Aiman."
+          },
+          {
+            "masa": "7.00 malam",
+            "slot": 2,
+            "tajuk": "Team building & Bengkel Canva bijak AI",
+            "teks": "Peserta meneroka Canva, templat digital, pustaka prompt AI dan kerangka Prompting P-A-R-T-S. Bahan dikongsi melalui Padlet Slot Canva editing."
+          }
+        ],
         "slot": [
           {
             "no": 1,
-            "status": "dijadualkan",
-            "catatan": ""
+            "status": "selesai",
+            "catatan": "Acara santai bebas dan pendaftaran peserta."
           },
           {
             "no": 2,
-            "status": "dijadualkan",
-            "catatan": ""
+            "status": "selesai",
+            "catatan": "Bengkel Canva dan AI; bahan di Padlet Slot Canva editing."
           },
           {
             "no": 3,
-            "status": "dijadualkan",
-            "catatan": ""
+            "status": "selesai",
+            "catatan": "Tazkirah oleh Ustaz Aiman."
           },
           {
             "no": 4,
-            "status": "dijadualkan",
-            "catatan": ""
+            "status": "selesai",
+            "catatan": "Terapi diri dan sukaneka."
           },
           {
             "no": 5,
-            "status": "dijadualkan",
-            "catatan": ""
+            "status": "selesai",
+            "catatan": "Ukir Ukhwah: kad penghargaan rakan guru."
           },
           {
             "no": 6,
-            "status": "dijadualkan",
-            "catatan": ""
+            "status": "selesai",
+            "catatan": "Release tension dan tukar hadiah."
           },
           {
             "no": 7,
-            "status": "dijadualkan",
-            "catatan": ""
+            "status": "selesai",
+            "catatan": "Penyampaian sembilan anugerah guru."
           },
           {
             "no": 8,
-            "status": "dijadualkan",
-            "catatan": ""
+            "status": "selesai",
+            "catatan": "Menulis 10 impian / azam 2027."
           }
         ]
       }

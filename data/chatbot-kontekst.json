@@ -1,5 +1,5 @@
 {
-  "dikemaskini": "2026-12-21",
+  "dikemaskini": "2026-12-22",
   "nota": "Kandungan ini dihimpun daripada data awam laman. Item yang bertanda 'belum disahkan' tidak boleh dijawab sebagai fakta. Jangan tambah data peribadi murid atau guru.",
   "fakta": [
     {
@@ -48,7 +48,7 @@
     {
       "id": "program",
       "tajuk": "Program 2026",
-      "teks": "Program yang disahkan dalam kalendar sekolah: 16 November 2026 Raptai Khatam; 17 November Majlis Khatam; 18 November Mesyuarat Guru Kali Ke-3; 19 November PSRA Umum; 20 November Majlis Penyerahan Keputusan PSRA; 23 November Kursus Pembugaran 1 dan Hari Komunikasi UASA; 24 November Kursus Pembugaran 2; 27 November Jamuan Akhir Tahun; 30 November Watikah Pengawas; 1 Disember Raptai HKM; 2 Disember HKM; 3 Disember Gotong-royong; 4 Disember Hari Terakhir Persekolahan; 7 Disember Lawatan Sambil Belajar 2026; 21 Disember LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027. Masa, tempat dan kehadiran yang tiada dalam data awam hendaklah dirujuk kepada pihak sekolah (Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.",
+      "teks": "Program yang disahkan dalam kalendar sekolah: 16 November 2026 Raptai Khatam; 17 November Majlis Khatam; 18 November Mesyuarat Guru Kali Ke-3; 19 November PSRA Umum; 20 November Majlis Penyerahan Keputusan PSRA; 23 November Kursus Pembugaran 1 dan Hari Komunikasi UASA; 24 November Kursus Pembugaran 2; 27 November Jamuan Akhir Tahun; 30 November Watikah Pengawas; 1 Disember Raptai HKM; 2 Disember HKM; 3 Disember Gotong-royong; 4 Disember Hari Terakhir Persekolahan; 7 Disember Lawatan Sambil Belajar 2026; 21 Disember Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi. Masa, tempat dan kehadiran yang tiada dalam data awam hendaklah dirujuk kepada pihak sekolah (Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.",
       "sumber": "pages/program.html"
     },
     {
@@ -69,8 +69,13 @@
     },
     {
       "tajuk": "Bahan bacaan dan berita",
-      "teks": "Halaman Bahan Bacaan menyenaraikan rujukan rasmi: portal JAKIM (sukatan KAFA), Portal Pendidikan JAIS (UPKK dan PSRA), e-Solat zon SGR03, Linktree sekolah, buku kenangan Majlis Penyerahan Keputusan PSRA 2026 (AnyFlip) dan profil SIMPENI. Rak buku PDF sekolah belum mempunyai fail dan halaman berita belum mempunyai kandungan. Jangan reka tajuk buku atau pengumuman.",
+      "teks": "Halaman Bahan Bacaan menyenaraikan rujukan rasmi: portal JAKIM (sukatan KAFA), Portal Pendidikan JAIS (UPKK dan PSRA), e-Solat zon SGR03, Linktree sekolah, buku kenangan Majlis Penyerahan Keputusan PSRA 2026 (AnyFlip) dan profil SIMPENI. Halaman Roda Nama menyediakan alat pemilihan nama rawak; senarai templat menggunakan nama guru KAFAI As-Syariff dan boleh diedit, serta disimpan dalam pelayar peranti pengguna sahaja. Rak buku PDF sekolah belum mempunyai fail dan halaman berita belum mempunyai kandungan. Jangan reka tajuk buku atau pengumuman.",
       "sumber": "pages/bahan-bacaan.html"
+    },
+    {
+      "tajuk": "Roda Nama",
+      "teks": "Roda Nama ialah alat interaktif untuk memilih satu nama secara rawak daripada senarai (satu nama pada setiap baris). Senarai templat menggunakan nama guru KAFAI As-Syariff dan boleh diedit; senarai disimpan dalam localStorage pelayar peranti pengguna sahaja dan tidak dihantar ke pelayan. Fungsi termasuk pusing roda, buang nama yang terpilih, acak susunan, susun A–Z, kosongkan senarai dan skrin penuh.",
+      "sumber": "pages/roda-nama.html"
     },
     {
       "tajuk": "Privasi dan data murid",
@@ -148,6 +153,11 @@
       "tajuk": "Bahan Bacaan",
       "url": "pages/bahan-bacaan.html",
       "keterangan": "Rak buku digital dan pembaca PDF."
+    },
+    {
+      "tajuk": "Roda Nama",
+      "url": "pages/roda-nama.html",
+      "keterangan": "Roda nama interaktif untuk memilih nama secara rawak; senarai disimpan dalam pelayar peranti sahaja."
     },
     {
       "tajuk": "Jaringan & Rujukan",

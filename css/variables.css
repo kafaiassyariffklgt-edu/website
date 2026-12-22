@@ -95,6 +95,36 @@
     0 16px 28px -14px rgba(10, 60, 35, 0.32),
     inset 0 1px 0 #ffffff;
 
+  /* Roda Nama — objek porselin/aluminium dengan tiga warna lencana.
+     Kekal cerah dalam kedua-dua tema seperti plak logo supaya warna jenama
+     kelihatan benar; kad dan pentas di sekelilingnya mengikut tema. */
+  --wheel-emerald: #0f7a4a;
+  --wheel-emerald-ink: #ffffff;
+  --wheel-gold: #f4c400;
+  --wheel-gold-ink: #06291a;
+  --wheel-red: #d92b1b;
+  --wheel-red-ink: #ffffff;
+  --wheel-empty: #e2e7e4;
+  --wheel-empty-ink: #1c2a22;
+  --wheel-empty-soft: #4f5d55;
+  --wheel-rim-hi: #ffffff;
+  --wheel-rim: #e9edeb;
+  --wheel-rim-mid: #c7cfca;
+  --wheel-rim-lo: #96a19b;
+  --wheel-rim-edge: rgba(6, 41, 26, 0.34);
+  --wheel-groove: rgba(6, 41, 26, 0.24);
+  --wheel-divider: rgba(6, 41, 26, 0.2);
+  --wheel-face-sheen: rgba(255, 255, 255, 0.2);
+  --wheel-face-shade: rgba(6, 41, 26, 0.22);
+  --wheel-hub-hi: #ffffff;
+  --wheel-hub: #eef2ef;
+  --wheel-hub-lo: #a7b2ac;
+  --wheel-pointer: #17231c;
+  --wheel-pointer-hi: #3a4a40;
+  --wheel-pointer-edge: rgba(255, 255, 255, 0.92);
+  --wheel-floor: rgba(6, 41, 26, 0.26);
+  --wheel-shadow: rgba(6, 41, 26, 0.3);
+
   /* Kepala chatbot — zamrud dalam, kekal gelap dalam kedua-dua tema. */
   --c-chat-head: linear-gradient(140deg, #0f4a30 0%, #06291a 100%);
 

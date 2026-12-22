@@ -1,5 +1,5 @@
 {
-  "dikemaskini": "2026-12-20",
+  "dikemaskini": "2026-12-21",
   "halaman": [
     { "url": "/", "tajuk": "Utama", "keterangan": "Laman web rasmi KAFAI As-Syariff Telok Datok." },
     { "url": "/pages/tentang.html", "tajuk": "Tentang Sekolah", "keterangan": "Profil, sejarah, motto, status pendaftaran, statistik sekolah dan arkib AJK 2012–2014." },
@@ -13,6 +13,7 @@
     { "url": "/pages/prasarana.html", "tajuk": "Prasarana", "keterangan": "Bangunan sendiri sejak 2007, lokasi dan status maklumat kemudahan." },
     { "url": "/pages/hubungi.html", "tajuk": "Hubungi", "keterangan": "Alamat, dua talian telefon, dua e-mel, peta, saluran rasmi dan borang pertanyaan waris." },
     { "url": "/pages/bahan-bacaan.html", "tajuk": "Bahan Bacaan", "keterangan": "Rujukan rasmi dan rak buku digital." },
+    { "url": "/pages/roda-nama.html", "tajuk": "Roda Nama", "keterangan": "Alat roda nama interaktif untuk memilih nama secara rawak; senarai disimpan dalam pelayar peranti sahaja." },
     { "url": "/pages/jaringan.html", "tajuk": "Jaringan", "keterangan": "Rujukan agensi dan pautan rasmi." },
     { "url": "/pages/berita.html", "tajuk": "Berita", "keterangan": "Indeks berita dan pengumuman sekolah." },
     { "url": "/pages/tetapan.html", "tajuk": "Tetapan", "keterangan": "Pilihan paparan dan ringkasan data laman." }

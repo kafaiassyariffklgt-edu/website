@@ -1,10 +1,10 @@
 {
   "slug": "ladap-guru-2026",
-  "tajuk": "LADAP Guru 2026: Inovasi Pendidik Cemerlang 2027",
-  "tema": "Memperkasa Kompetensi, Menghargai Dedikasi",
+  "tajuk": "Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi.",
+  "tema": "LADAP Guru 2026 · Perkembangan Staf",
   "kategori": "Kursus",
   "ringkas": "LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.",
-  "pengenalan": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFA Integrasi As-Syariff Telok Datok. Dua hari satu malam di Dash Box Hotel, Cyberjaya yang merangkumi team building, bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah, penyampaian anugerah guru dan penulisan azam 2027.",
+  "pengenalan": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFA Integrasi As-Syariff Telok Datok. Dua hari satu malam di Dash Box Hotel, Cyberjaya yang merangkumi team building, bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah, penyampaian anugerah guru dan penulisan azam 2027. Bahan bengkel dan hasil kerja dikongsi melalui dua pautan Padlet rasmi program.",
   "tarikh_mula": "2026-12-21",
   "tarikh_tamat": "2026-12-22",
   "masa_mula": "13:30",
@@ -18,24 +18,70 @@
     "jumlah": 27,
     "ringkas": "27 orang peserta · Sekolah menanggung semua peserta.",
     "senarai": [
-      { "nama": "Mufidah binti Masroni", "jawatan": "Guru Besar" },
-      { "nama": "Siti Hasma binti Sahrudin", "jawatan": "GPK 1" },
-      { "nama": "Nurul Ashikin binti Sa'doon", "jawatan": "GPK HEM" },
-      { "nama": "Murshidah binti Tahrrir", "jawatan": "Guru Tetap" },
-      { "nama": "Siti Nor Afiqah binti Molyan", "jawatan": "Guru Tetap" },
-      { "nama": "Tholhah bin Agung Biyadi", "jawatan": "Guru Tetap" },
-      { "nama": "Muhammad Aiman bin Muhammad Rafee", "jawatan": "Guru Ganti · Tahun 2 Mumtaz" }
+      {
+        "nama": "Mufidah binti Masroni",
+        "jawatan": "Guru Besar"
+      },
+      {
+        "nama": "Siti Hasma binti Sahrudin",
+        "jawatan": "GPK 1"
+      },
+      {
+        "nama": "Nurul Ashikin binti Sa'doon",
+        "jawatan": "GPK HEM"
+      },
+      {
+        "nama": "Murshidah binti Tahrrir",
+        "jawatan": "Guru Tetap"
+      },
+      {
+        "nama": "Siti Nor Afiqah binti Molyan",
+        "jawatan": "Guru Tetap"
+      },
+      {
+        "nama": "Tholhah bin Agung Biyadi",
+        "jawatan": "Guru Tetap"
+      },
+      {
+        "nama": "Muhammad Aiman bin Muhammad Rafee",
+        "jawatan": "Guru Ganti · Tahun 2 Mumtaz"
+      }
     ]
   },
   "slot": [
-    { "no": 1, "tajuk": "Acara santai bebas" },
-    { "no": 2, "tajuk": "Team building & Bengkel Canva bijak AI" },
-    { "no": 3, "tajuk": "Tazkirah", "catatan": "Penceramah: Ustaz Aiman" },
-    { "no": 4, "tajuk": "Terapi diri dan sukaneka" },
-    { "no": 5, "tajuk": "Ukir Ukhwah: Kad Penghargaan Rakan Guru" },
-    { "no": 6, "tajuk": "Release tension dan tukar hadiah" },
-    { "no": 7, "tajuk": "Penyampaian Anugerah kepada semua guru" },
-    { "no": 8, "tajuk": "Aktiviti santai: Menulis 10 Impian / azam 2027" }
+    {
+      "no": 1,
+      "tajuk": "Acara santai bebas"
+    },
+    {
+      "no": 2,
+      "tajuk": "Team building & Bengkel Canva bijak AI"
+    },
+    {
+      "no": 3,
+      "tajuk": "Tazkirah",
+      "catatan": "Penceramah: Ustaz Aiman"
+    },
+    {
+      "no": 4,
+      "tajuk": "Terapi diri dan sukaneka"
+    },
+    {
+      "no": 5,
+      "tajuk": "Ukir Ukhwah: Kad Penghargaan Rakan Guru"
+    },
+    {
+      "no": 6,
+      "tajuk": "Release tension dan tukar hadiah"
+    },
+    {
+      "no": 7,
+      "tajuk": "Penyampaian Anugerah kepada semua guru"
+    },
+    {
+      "no": 8,
+      "tajuk": "Aktiviti santai: Menulis 10 Impian / azam 2027"
+    }
   ],
   "tindakan": [
     "Semua guru diwajibkan hadir — kecuali dengan sebab yang munasabah.",
@@ -53,7 +99,9 @@
         {
           "masa": "1.30 petang",
           "tajuk": "Berkumpul di sekolah",
-          "butiran": ["Bacaan doa"],
+          "butiran": [
+            "Bacaan doa"
+          ],
           "jenis": "rutin"
         },
         {
@@ -64,7 +112,10 @@
         {
           "masa": "3.00 petang",
           "tajuk": "Anggaran tiba di Cyberjaya",
-          "butiran": ["Check in bilik penginapan", "Solat Zuhur dan rehat"],
+          "butiran": [
+            "Check in bilik penginapan",
+            "Solat Zuhur dan rehat"
+          ],
           "jenis": "rutin"
         },
         {
@@ -96,19 +147,25 @@
         {
           "masa": "7.00 malam",
           "tajuk": "Solat Maghrib berjemaah",
-          "butiran": ["Imam: Us. Aiman"],
+          "butiran": [
+            "Imam: Us. Aiman"
+          ],
           "jenis": "ibadah"
         },
         {
           "slot": 3,
           "tajuk": "Tazkirah",
-          "butiran": ["Penceramah: Ustaz Aiman"],
+          "butiran": [
+            "Penceramah: Ustaz Aiman"
+          ],
           "jenis": "slot"
         },
         {
           "masa": "8.30 malam",
           "tajuk": "Solat Isyak berjemaah",
-          "butiran": ["Imam: Us. Tholhah"],
+          "butiran": [
+            "Imam: Us. Tholhah"
+          ],
           "jenis": "ibadah"
         },
         {
@@ -182,6 +239,25 @@
     }
   ],
   "nota": "Status kehadiran dan cuti guru tidak disiarkan di laman awam. Untuk urusan rasmi, sila hubungi pejabat sekolah.",
-  "dikemaskini": "2026-12-19",
-  "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026."
+  "dikemaskini": "2026-12-22",
+  "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026.",
+  "gambar": [
+    {
+      "src": "assets/img/program/ladap-guru-2026/cover-ladap-2026.webp",
+      "alt": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bergambar bersama sijil, plak anugerah dan hamper di hadapan layar Program LADAP Guru 2026.",
+      "kapsyen": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bersama anugerah Program LADAP Guru 2026."
+    }
+  ],
+  "pautan": [
+    {
+      "label": "Slot Canva editing",
+      "url": "https://padlet.com/tholhahagungbiyadi/remake-of-pengajaran-aktif-penggunaan-ai-s025ri1hmmxcntbv64lu",
+      "keterangan": "Ruang kerja Canva dan bahan suntingan guru sepanjang bengkel inovasi digital dan AI."
+    },
+    {
+      "label": "Laporan dan hasil kerja",
+      "url": "https://padlet.com/sitihasma/bengkel-inovasi-digital-guru-kafa-integrasi-as-syariff-gkx8yvp03xmdz4s1",
+      "keterangan": "Himpunan laporan dan hasil kerja peserta bengkel inovasi digital guru."
+    }
+  ]
 }

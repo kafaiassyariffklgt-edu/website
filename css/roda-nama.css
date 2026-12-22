@@ -1,0 +1,763 @@
+/* ==========================================================================
+   roda-nama.css — Roda Nama KAFAI As-Syariff Telok Datok
+   DNA: satu objek fizikal porselin/aluminium di atas meja neutral; tiga warna
+   lencana (zamrud, emas, merah) hanya pada roda dan isyarat keadaan.
+   Semua warna roda datang daripada token --wheel-* dalam variables.css;
+   komponen ini tidak terikat pada mana-mana program atau senarai tertentu.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero roda — editorial, dengan jalur spesifikasi seperti lembaran data
+   -------------------------------------------------------------------------- */
+
+.page-hero--roda .roda-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.65rem;
+  color: var(--c-primary-ink);
+  font-size: 0.7rem;
+  font-weight: 760;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.roda-hero__eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--c-primary-light) 0 50%, var(--c-gold) 50% 78%, var(--c-red) 78%);
+}
+
+.page-hero--roda h1 {
+  max-width: 22ch;
+}
+
+.page-hero--roda .roda-hero__lead {
+  max-width: 62ch;
+}
+
+.roda-hero__spec {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 620px;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  box-shadow: var(--elev-2), var(--hi);
+}
+
+.roda-hero__spec > div {
+  min-width: 0;
+  padding: 0.85rem 1rem 0.9rem;
+}
+
+.roda-hero__spec > div + div {
+  border-left: 1px solid var(--c-hairline);
+}
+
+.roda-hero__spec dt {
+  color: var(--c-text-soft);
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.roda-hero__spec dd {
+  margin: 0.28rem 0 0;
+  color: var(--c-text);
+  font-family: var(--font-head);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.22rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   Halaman & nota privasi
+   -------------------------------------------------------------------------- */
+
+.roda-privasi {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--c-surface) 72%, transparent);
+  color: var(--c-text-soft);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.roda-privasi svg {
+  flex: none;
+  margin-top: 0.14rem;
+  color: var(--c-primary-ink);
+}
+
+.roda-privasi p {
+  margin: 0;
+}
+
+.roda-privasi strong {
+  color: var(--c-text);
+  font-weight: 650;
+}
+
+/* --------------------------------------------------------------------------
+   Susun atur alat — dua panel: meja cabutan & kawalan senarai
+   -------------------------------------------------------------------------- */
+
+.roda-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.roda-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 0.75rem + 1vw, 1.35rem);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  box-shadow: var(--elev-2), var(--hi);
+}
+
+.roda-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.35rem;
+}
+
+.roda-panel__heading {
+  min-width: 0;
+}
+
+.roda-kicker {
+  margin: 0 0 0.18rem;
+  color: var(--c-text-soft);
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.roda-panel__title {
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.32rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.roda-app [hidden] {
+  display: none;
+}
+
+/* Pil keadaan — isyarat warna, bukan gerakan semata-mata */
+.roda-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex: none;
+  min-height: 30px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-bg-alt);
+  color: var(--c-text-soft);
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.roda-status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-text-faint);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-text-faint) 18%, transparent);
+  transition:
+    background-color var(--t-color) var(--ease-out),
+    box-shadow var(--t-color) var(--ease-out);
+}
+
+.roda-app[data-roda-state="ready"] .roda-status__dot,
+.roda-app[data-roda-state="decided"] .roda-status__dot {
+  background: var(--c-primary-light);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-primary-light) 22%, transparent);
+}
+
+.roda-app[data-roda-state="spinning"] .roda-status__dot {
+  background: var(--c-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-gold) 28%, transparent);
+}
+
+.roda-app[data-roda-state="insufficient"] .roda-status__dot {
+  background: var(--c-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-red) 22%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Pentas fizikal — dulang neutral dengan bayang lantai; kanvas = roda
+   -------------------------------------------------------------------------- */
+
+.roda-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: clamp(0.45rem, 1vw, 0.9rem);
+  border-radius: calc(var(--radius-lg) - 4px);
+  background:
+    radial-gradient(46% 4% at 50% 95.5%, var(--wheel-floor), transparent 72%),
+    radial-gradient(85% 70% at 50% 26%, color-mix(in srgb, var(--c-primary-light) 8%, transparent), transparent 62%),
+    linear-gradient(180deg, var(--c-bg-alt), color-mix(in srgb, var(--c-bg-alt) 55%, var(--c-surface)));
+  box-shadow:
+    inset 0 1px 3px color-mix(in srgb, var(--c-text) 10%, transparent),
+    inset 0 0 0 1px var(--c-hairline);
+}
+
+.roda-canvas {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.roda-app[data-roda-state="ready"] .roda-canvas,
+.roda-app[data-roda-state="decided"] .roda-canvas {
+  cursor: pointer;
+}
+
+/* Tingkap bacaan — paparan keputusan yang tenang dan boleh diumumkan */
+.roda-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 6.6rem;
+  padding: 0.8rem 1rem 0.85rem;
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--c-bg-alt) 72%, var(--c-surface));
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--c-text) 7%, transparent);
+  text-align: center;
+}
+
+.roda-readout__label {
+  margin: 0;
+  color: var(--c-text-soft);
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.roda-app[data-roda-state="decided"] .roda-readout__label {
+  color: var(--c-primary-ink);
+}
+
+.roda-readout__value {
+  max-width: 100%;
+  margin: 0;
+  color: var(--c-text);
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 1.08rem + 1vw, 1.85rem);
+  font-weight: 780;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+.roda-app[data-roda-state="decided"] .roda-readout__value {
+  color: var(--c-primary-ink);
+}
+
+.roda-readout__meta {
+  margin: 0;
+  color: var(--c-text-soft);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+/* Butang tindakan pentas */
+.roda-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.roda-actions--stage {
+  justify-content: center;
+  margin-top: auto;
+}
+
+.roda-btn-spin {
+  flex: 1 1 12rem;
+  min-height: 50px;
+  padding-inline: 1.35rem;
+}
+
+.roda-kbd {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin-left: 0.15rem;
+  padding: 0.1rem 0.42rem;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  box-shadow: none;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.roda-btn-remove {
+  flex: 0 1 auto;
+  min-height: 50px;
+}
+
+.roda-btn-fullscreen {
+  flex: 0 0 auto;
+  width: 50px;
+  min-height: 50px;
+  padding: 0;
+}
+
+.roda-ico-compress {
+  display: none;
+}
+
+.roda-app.is-fullscreen .roda-ico-expand {
+  display: none;
+}
+
+.roda-app.is-fullscreen .roda-ico-compress {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Panel senarai — medan tenggelam, alat padat, logik boleh dibaca
+   -------------------------------------------------------------------------- */
+
+.roda-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  flex: none;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-bg-alt);
+  color: var(--c-text-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.roda-count strong {
+  color: var(--c-text);
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.roda-field {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 0;
+}
+
+.roda-field textarea {
+  flex: 1 1 auto;
+  min-height: 280px;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--c-bg-alt) 38%, var(--c-surface));
+  font-family: var(--font);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.roda-field textarea[readonly] {
+  color: var(--c-text-soft);
+  cursor: progress;
+}
+
+.roda-field__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.roda-field__foot .field__hint {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.roda-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  color: var(--c-text-faint);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.roda-saved__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-primary-light);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-primary-light) 20%, transparent);
+}
+
+.roda-saved[data-state="off"] .roda-saved__dot {
+  background: var(--c-text-faint);
+  box-shadow: none;
+}
+
+.roda-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.roda-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface-2);
+  box-shadow: var(--elev-1), var(--hi);
+  color: var(--c-text-soft);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 620;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    background-color var(--t-color) var(--ease-out),
+    border-color var(--t-color) var(--ease-out),
+    color var(--t-color) var(--ease-out),
+    box-shadow var(--t-color) var(--ease-out);
+}
+
+.roda-tool svg {
+  flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .roda-tool:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--c-primary-light) 50%, var(--c-border));
+    background: var(--c-primary-soft);
+    color: var(--c-primary-ink);
+  }
+
+  .roda-tool--danger:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--c-red) 48%, var(--c-border));
+    background: color-mix(in srgb, var(--c-red) 10%, var(--c-surface));
+    color: color-mix(in srgb, var(--c-red) 78%, var(--c-text));
+  }
+}
+
+.roda-tool:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+}
+
+.roda-tool:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.roda-tool--danger.is-armed {
+  border-color: color-mix(in srgb, var(--c-red) 55%, var(--c-border));
+  background: color-mix(in srgb, var(--c-red) 12%, var(--c-surface));
+  color: color-mix(in srgb, var(--c-red) 80%, var(--c-text));
+}
+
+/* Logik & ketelusan — lipatan <details> yang tidak menenggelamkan alat */
+.roda-method {
+  margin-top: auto;
+  padding-top: 0.15rem;
+  border-top: 1px solid var(--c-hairline);
+}
+
+.roda-method summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0 0.2rem;
+  color: var(--c-text-soft);
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--t-color) var(--ease-out);
+}
+
+.roda-method summary::-webkit-details-marker {
+  display: none;
+}
+
+.roda-method summary:hover {
+  color: var(--c-text);
+}
+
+.roda-method summary svg {
+  flex: none;
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+.roda-method[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.roda-method__steps {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roda-method__steps li {
+  display: grid;
+  grid-template-columns: 1.65rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  margin: 0;
+}
+
+.roda-method__no {
+  padding-top: 0.1rem;
+  color: var(--c-primary-ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.roda-method__steps p {
+  margin: 0;
+  color: var(--c-text-soft);
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
+
+.roda-method__steps strong {
+  color: var(--c-text);
+  font-weight: 650;
+}
+
+.roda-method__steps code {
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* --------------------------------------------------------------------------
+   Skrin penuh — pentas bersih untuk unjuran; panel senarai disembunyikan
+   -------------------------------------------------------------------------- */
+
+body.roda-fullscreen-lock {
+  overflow: hidden;
+}
+
+.roda-app.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  align-content: center;
+  width: auto;
+  height: auto;
+  padding: clamp(1rem, 2.2vw, 2rem);
+  overflow: auto;
+  border-radius: 0;
+  background:
+    radial-gradient(70% 80% at 50% 10%, color-mix(in srgb, var(--c-primary-light) 10%, transparent), transparent 60%),
+    var(--c-bg);
+}
+
+.roda-app.is-fullscreen .roda-panel--list {
+  display: none;
+}
+
+.roda-app.is-fullscreen .roda-panel--stage {
+  width: min(100%, 820px);
+  padding: clamp(0.9rem, 1.8vw, 1.5rem);
+  border-color: var(--c-border-strong);
+  background: color-mix(in srgb, var(--c-surface) 92%, transparent);
+  box-shadow: var(--elev-3), var(--hi);
+}
+
+.roda-app.is-fullscreen .roda-stage {
+  padding: clamp(0.35rem, 1vw, 0.75rem);
+}
+
+.roda-app.is-fullscreen .roda-canvas {
+  width: min(100%, 58vh);
+  max-width: 58vh;
+}
+
+/* --------------------------------------------------------------------------
+   Responsif & ketumpatan
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 920px) {
+  .roda-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roda-canvas {
+    max-width: min(100%, 500px);
+  }
+
+  .roda-field textarea {
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 560px) {
+  .roda-hero__spec {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roda-hero__spec > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .roda-hero__spec > div + div {
+    border-top: 1px solid var(--c-hairline);
+    border-left: 0;
+  }
+
+  .roda-panel {
+    gap: 0.85rem;
+    padding: 0.95rem;
+  }
+
+  .roda-btn-remove {
+    flex: 1 1 auto;
+  }
+
+  .roda-kbd {
+    display: none;
+  }
+
+  .roda-readout {
+    min-height: 5.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .roda-tool {
+    gap: 0;
+    padding-inline: 0.35rem;
+    font-size: 0.76rem;
+  }
+
+  .roda-tool svg {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) {
+  .roda-app.is-fullscreen .roda-panel__head {
+    display: none;
+  }
+
+  .roda-app.is-fullscreen .roda-canvas {
+    width: min(100%, 50vh);
+    max-width: 50vh;
+  }
+
+  .roda-app.is-fullscreen .roda-readout {
+    min-height: 0;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+:root[data-padat="ya"] .roda-panel {
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+:root[data-padat="ya"] .roda-field textarea {
+  min-height: 220px;
+}
+
+:root[data-kontras="tinggi"] .roda-tool,
+:root[data-kontras="tinggi"] .roda-status,
+:root[data-kontras="tinggi"] .roda-count {
+  border-color: var(--c-border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roda-status__dot,
+  .roda-tool,
+  .roda-method summary,
+  .roda-method summary svg {
+    transition: none;
+  }
+}

@@ -1,17 +1,85 @@
 {
-  "status": "belum_mula",
-  "dikemaskini": "2026-12-19",
-  "ringkasan": "",
-  "catatan": "Ruang laporan semasa akan dikemas kini oleh urus setia sepanjang 21–22 Disember 2026.",
-  "kemas_kini": [],
+  "status": "selesai",
+  "dikemaskini": "2026-12-22",
+  "ringkasan": "Program LADAP Guru 2026 telah berlangsung selama dua hari, 21–22 Disember 2026, dengan semua lapan slot selesai dilaksanakan. Laporan penuh serta dokumentasi 72 gambar dan 8 video telah diterbitkan.",
+  "catatan": "Semua slot program telah selesai. Rujuk laporan akhir dan dokumentasi di bahagian Selepas program.",
+  "kemas_kini": [
+    {
+      "masa": "12.00 tengah hari",
+      "tajuk": "Program LADAP Guru 2026 selesai",
+      "teks": "Check out dan bersurai selepas sesi bergambar serta penulisan azam 2027. Laporan akhir telah dikemas kini."
+    },
+    {
+      "masa": "8.30 pagi",
+      "slot": 8,
+      "tajuk": "Aktiviti santai: Menulis 10 Impian / azam 2027",
+      "teks": "Peserta menulis 10 impian dan azam 2027 serta menyiapkan hasil reka bentuk Canva."
+    },
+    {
+      "masa": "9.30 malam",
+      "slot": 7,
+      "tajuk": "Penyampaian anugerah kepada semua guru",
+      "teks": "Sembilan anugerah disampaikan sebagai penghargaan atas dedikasi, inovasi dan komitmen guru."
+    },
+    {
+      "masa": "9.00 malam",
+      "slot": 5,
+      "tajuk": "Ukir Ukhwah dan release tension",
+      "teks": "Peserta menulis kad penghargaan untuk rakan guru dan menyertai aktiviti tukar hadiah."
+    },
+    {
+      "masa": "8.30 malam",
+      "slot": 3,
+      "tajuk": "Tazkirah",
+      "teks": "Tazkirah disampaikan oleh Ustaz Aiman."
+    },
+    {
+      "masa": "7.00 malam",
+      "slot": 2,
+      "tajuk": "Team building & Bengkel Canva bijak AI",
+      "teks": "Peserta meneroka Canva, templat digital, pustaka prompt AI dan kerangka Prompting P-A-R-T-S. Bahan dikongsi melalui Padlet Slot Canva editing."
+    }
+  ],
   "slot": [
-    { "no": 1, "status": "dijadualkan", "catatan": "" },
-    { "no": 2, "status": "dijadualkan", "catatan": "" },
-    { "no": 3, "status": "dijadualkan", "catatan": "" },
-    { "no": 4, "status": "dijadualkan", "catatan": "" },
-    { "no": 5, "status": "dijadualkan", "catatan": "" },
-    { "no": 6, "status": "dijadualkan", "catatan": "" },
-    { "no": 7, "status": "dijadualkan", "catatan": "" },
-    { "no": 8, "status": "dijadualkan", "catatan": "" }
+    {
+      "no": 1,
+      "status": "selesai",
+      "catatan": "Acara santai bebas dan pendaftaran peserta."
+    },
+    {
+      "no": 2,
+      "status": "selesai",
+      "catatan": "Bengkel Canva dan AI; bahan di Padlet Slot Canva editing."
+    },
+    {
+      "no": 3,
+      "status": "selesai",
+      "catatan": "Tazkirah oleh Ustaz Aiman."
+    },
+    {
+      "no": 4,
+      "status": "selesai",
+      "catatan": "Terapi diri dan sukaneka."
+    },
+    {
+      "no": 5,
+      "status": "selesai",
+      "catatan": "Ukir Ukhwah: kad penghargaan rakan guru."
+    },
+    {
+      "no": 6,
+      "status": "selesai",
+      "catatan": "Release tension dan tukar hadiah."
+    },
+    {
+      "no": 7,
+      "status": "selesai",
+      "catatan": "Penyampaian sembilan anugerah guru."
+    },
+    {
+      "no": 8,
+      "status": "selesai",
+      "catatan": "Menulis 10 impian / azam 2027."
+    }
   ]
 }

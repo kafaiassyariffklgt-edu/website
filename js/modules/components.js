@@ -63,6 +63,7 @@ const BASE_MENU = [
     sub: [
       { label: 'Rujukan rasmi', href: '/pages/bahan-bacaan.html' },
       { label: 'Rak buku digital', href: '/pages/bahan-bacaan.html#bookshelf' },
+      { label: 'Roda Nama', href: '/pages/roda-nama.html' },
     ],
   },
   {

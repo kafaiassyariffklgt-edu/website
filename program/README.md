@@ -42,6 +42,8 @@ Medan utama (rujukan penuh: `_templat/program.json`):
 | `tentatif` | Senarai hari `{ hari, tarikh, tajuk, item: [{ masa?, slot?, tajuk, butiran?, jenis? }] }` |
 | `nota` | Nota privasi / makluman awam (pilihan) |
 | `sumber` | Sumber tentatif atau dokumen rujukan |
+| `gambar` | Senarai gambar kad program `{ src, alt, kapsyen? }` (laluan dari akar laman) |
+| `pautan` | Senarai pautan bahan luaran `{ label, url, keterangan? }` (cth. Padlet) |
 
 ### `semasa.json` (fasa sedang berlangsung)
 
@@ -61,7 +63,7 @@ Medan utama (rujukan penuh: `_templat/program.json`):
 | Seksyen | Medan | Kandungan |
 |---|---|---|
 | 01 Laporan & hasil | `laporan.ringkasan`, `laporan.metrik`, `laporan.hasil`, `laporan.dapatan` | Ringkasan pelaksanaan, angka utama (`{ label, nilai }`), hasil dan dapatan |
-| 02 Dokumentasi | `dokumentasi.ringkasan`, `dokumentasi.gambar` | Galeri `{ src, alt, kapsyen }` (laluan dari akar laman, cth. `assets/img/...`) |
+| 02 Dokumentasi | `dokumentasi.ringkasan`, `dokumentasi.gambar` | Galeri gambar WebP `{ src, alt, kapsyen }` atau video WebM `{ src, poster, jenis: "video", alt, kapsyen }` (laluan dari akar laman, cth. `assets/img/...`) |
 | 03 Rumusan | `rumusan.perenggan`, `rumusan.petikan` | Perenggan rumusan dan petikan `{ teks, oleh }` |
 | 04 Kelebihan | `kelebihan` | Senarai kekuatan program (teks atau `{ tajuk, huraian }`) |
 | 05 Penambahbaikan | `penambahbaikan` | Senarai cadangan penambahbaikan (teks atau `{ tajuk, huraian }`) |
