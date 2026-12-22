@@ -16,15 +16,38 @@ save(localStorage, 'papan_guest', guest);
 $('name').value = read(localStorage, 'papan_name');
 $('name').oninput = () => save(localStorage, 'papan_name', $('name').value);
 let adminKey = read(sessionStorage, 'papan_admin');
+let sesi = null;
+let sessionToken = read(localStorage, 'papan_session');
 
 async function api(path, data) {
   const headers = {};
   if (adminKey) headers['X-Admin-Key'] = adminKey;
+  if (sessionToken) headers.Authorization = 'Bearer ' + sessionToken;
   if (data) headers['Content-Type'] = 'application/json';
   const res = await fetch(API + path, { headers, method: data ? 'POST' : 'GET', body: data && JSON.stringify(data) });
   const out = await res.json();
   if (!res.ok) throw new Error(out.error);
   return out;
+}
+
+async function muatSesi() {
+  if (!sessionToken) return;
+  try {
+    sesi = (await api('/api/auth/me')).user;
+  } catch {
+    sessionToken = '';
+    save(localStorage, 'papan_session', '');
+    sesi = null;
+  }
+}
+
+function kemasUI() {
+  const masuk = Boolean(sesi);
+  $('userChip').hidden = !masuk;
+  if (masuk) $('userChip').textContent = '@' + sesi.username + (sesi.role === 'admin' ? ' · admin' : '');
+  $('loginBtn').hidden = masuk;
+  $('logoutBtn').hidden = !masuk;
+  $('name').closest('label').hidden = masuk;
 }
 
 function el(tag, cls, text) {
@@ -44,6 +67,7 @@ function buangKataNama(nama) {
 function singkatan(nama) {
   const kata = buangKataNama(nama);
   if (!kata.length) return '?';
+  if (kata.length === 1) return kata[0].slice(0, 2).toUpperCase();
   return kata.slice(0, 2).map((k) => k[0]).join('').toUpperCase();
 }
 
@@ -208,7 +232,7 @@ function borang(placeholder, hantar, label = 'Hantar', padat = false) {
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     act(async () => {
-      if (!$('name').value.trim()) throw new Error('Isi nama anda dahulu.');
+      if (!sesi && !$('name').value.trim()) throw new Error('Isi nama anda dahulu.');
       if (!ta.value.trim()) throw new Error('Tulis sesuatu dahulu.');
       await hantar({ name: $('name').value.trim(), guest_id: guest, body: ta.value.trim(), media_key: mediaKey });
       ta.value = '';
@@ -281,6 +305,7 @@ async function load() {
   $('title').textContent = tajuk;
   document.title = `${tajuk} | Papan KAFA`;
   $('addSection').hidden = !d.isAdmin;
+  $('addUser').hidden = !d.isAdmin;
 
   const papan = $('board');
   papan.replaceChildren();
@@ -328,4 +353,80 @@ $('addSection').onclick = () => {
   if (tajuk) act(() => api('/api/admin/section', { workspace_id: W, title: tajuk }));
 };
 
-load().catch((e) => { $('msg').textContent = 'Gagal memuatkan: ' + e.message; });
+$('loginBtn').onclick = () => {
+  $('loginMsg').textContent = '';
+  $('loginDialog').showModal();
+  $('loginId').focus();
+};
+
+$('logoutBtn').onclick = () => act(async () => {
+  try { await api('/api/auth/logout', {}); } catch {}
+  sessionToken = '';
+  save(localStorage, 'papan_session', '');
+  sesi = null;
+  kemasUI();
+});
+
+$('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = e.submitter || $('loginForm').querySelector('button[type="submit"]');
+  btn.disabled = true;
+  $('loginMsg').textContent = '';
+  (async () => {
+    try {
+      const d = await api('/api/auth/code', { identifier: $('loginId').value, code: $('loginCode').value });
+      sessionToken = d.token;
+      save(localStorage, 'papan_session', sessionToken);
+      sesi = d.user;
+      $('loginDialog').close();
+      $('loginForm').reset();
+      kemasUI();
+      await load();
+    } catch (err) {
+      $('loginMsg').textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  })();
+});
+
+$('addUser').onclick = () => {
+  $('userMsg').textContent = '';
+  $('userResult').hidden = true;
+  $('userDialog').showModal();
+};
+
+$('userForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = e.submitter || $('userForm').querySelector('button[type="submit"]');
+  btn.disabled = true;
+  (async () => {
+    try {
+      const d = await api('/api/admin/user', {
+        email: $('newEmail').value,
+        username: $('newUsername').value,
+        name: $('newName').value,
+        role: $('newRole').value,
+      });
+      $('userResult').hidden = false;
+      $('resultUser').textContent = '@' + d.user.username;
+      $('resultCode').textContent = d.code;
+      $('userMsg').textContent = '';
+      $('userForm').reset();
+    } catch (err) {
+      $('userMsg').textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  })();
+});
+
+document.querySelectorAll('[data-close]').forEach((b) => {
+  b.onclick = () => b.closest('dialog').close();
+});
+
+(async () => {
+  await muatSesi();
+  kemasUI();
+  await load().catch((e) => { $('msg').textContent = 'Gagal memuatkan: ' + e.message; });
+})();

@@ -3,12 +3,96 @@ const EMOJI = new Set(['👍', '❤️', '😄', '🎉', '👏', '🙏']);
 const MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
 const MEDIA_MAX = 3 * 1024 * 1024;
 const MEDIA_KEY = /^media\/\d{4}\/\d{2}\/[a-f0-9-]+\.(jpg|png|webp|gif)$/;
+const SESI_HARI = 30;
+const KOD_HARI = 7;
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
 
-// Fasa 2: ganti fungsi ini dengan pengesahan token Google.
-function identify(req, env) {
+/* ---------- Auth: token, hash dan sesi ---------- */
+
+const enc = new TextEncoder();
+
+function b64urlDariBytes(bytes) {
+  let s = '';
+  for (const b of new Uint8Array(bytes)) s += String.fromCharCode(b);
+  return btoa(s).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+}
+
+function tokenRaw(bait = 32) {
+  const b = new Uint8Array(bait);
+  crypto.getRandomValues(b);
+  return b64urlDariBytes(b);
+}
+
+function kodRaw() {
+  const abjad = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const b = new Uint8Array(10);
+  crypto.getRandomValues(b);
+  return [...b].map((x) => abjad[x % abjad.length]).join('');
+}
+
+async function hashHex(teks) {
+  const d = await crypto.subtle.digest('SHA-256', enc.encode(teks));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function sesiDaripadaReq(req, env) {
+  const padanan = /^Bearer\s+(.+)$/i.exec(req.headers.get('Authorization') || '');
+  const token = padanan?.[1]?.trim();
+  if (!token) return null;
+  const row = await env.DB.prepare(`SELECT s.id AS sesi_id, s.expires_at, s.revoked_at,
+      u.id, u.email, u.username, u.name, u.role, u.active
+    FROM sessions s JOIN users u ON u.id = s.user_id
+    WHERE s.token_hash = ?`).bind(await hashHex(token)).first();
+  if (!row || row.revoked_at || row.expires_at < Date.now() || !row.active) return null;
+  return {
+    sesiId: row.sesi_id,
+    user: { id: row.id, email: row.email, username: row.username, name: row.name, role: row.role },
+  };
+}
+
+async function identify(req, env) {
   const key = req.headers.get('X-Admin-Key');
-  return { isAdmin: Boolean(env.ADMIN_KEY) && key === env.ADMIN_KEY };
+  if (env.ADMIN_KEY && key === env.ADMIN_KEY) return { isAdmin: true, user: null, sesi: null };
+  const sesi = await sesiDaripadaReq(req, env);
+  if (!sesi) return { isAdmin: false, user: null, sesi: null };
+  return { isAdmin: sesi.user.role === 'admin', user: sesi.user, sesi };
+}
+
+/* ---------- Google ID token (fasa 2, bila GOOGLE_CLIENT_ID diisi) ---------- */
+
+let googleKeys = null;
+
+function dariB64url(teks) {
+  const s = String(teks).replaceAll('-', '+').replaceAll('_', '/');
+  const bin = atob(s + '='.repeat((4 - (s.length % 4)) % 4));
+  const b = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) b[i] = bin.charCodeAt(i);
+  return b;
+}
+
+async function sahkanGoogle(credential, clientId) {
+  const bahagian = String(credential || '').split('.');
+  if (bahagian.length !== 3) throw new Error('Token Google tidak sah');
+  const [h, p, s] = bahagian;
+  const header = JSON.parse(new TextDecoder().decode(dariB64url(h)));
+  const payload = JSON.parse(new TextDecoder().decode(dariB64url(p)));
+  if (payload.aud !== clientId) throw new Error('Client ID tidak sepadan');
+  if (!['https://accounts.google.com', 'accounts.google.com'].includes(payload.iss)) throw new Error('Issuer tidak sah');
+  if (!payload.exp || payload.exp * 1000 < Date.now()) throw new Error('Token Google luput');
+  if (payload.email_verified !== true) throw new Error('E-mel Google belum disahkan');
+
+  if (!googleKeys || googleKeys.exp < Date.now()) {
+    const res = await fetch('https://www.googleapis.com/oauth2/v3/certs');
+    const data = await res.json();
+    googleKeys = { keys: data.keys, exp: Date.now() + 3600 * 1000 };
+  }
+  const jwk = googleKeys.keys.find((k) => k.kid === header.kid);
+  if (!jwk) throw new Error('Kunci Google tidak ditemui');
+  const key = await crypto.subtle.importKey('jwk', jwk,
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const sah = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, dariB64url(s), enc.encode(`${h}.${p}`));
+  if (!sah) throw new Error('Tandatangan token Google tidak sah');
+  return payload;
 }
 
 export default {
@@ -19,7 +103,7 @@ export default {
       // Jangan pulangkan "null": asal fail:// juga bernilai "null" dan akan
       // dianggap dibenarkan oleh pelayar. Tiada header = pelayar menolak.
       ...(allowed ? { 'Access-Control-Allow-Origin': origin } : {}),
-      'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key, X-Guest-Id',
+      'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key, X-Guest-Id, Authorization',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       Vary: 'Origin',
     };
@@ -44,7 +128,7 @@ export default {
       });
     }
 
-    const user = identify(req, env);
+    const user = await identify(req, env);
     const db = env.DB;
     const run = (sql, ...args) => db.prepare(sql).bind(...args).run();
     const all = async (sql, ...args) => (await db.prepare(sql).bind(...args).all()).results;
@@ -79,7 +163,19 @@ export default {
         });
       }
 
+      if (req.method === 'GET' && path === '/api/auth/me') {
+        const sesi = await sesiDaripadaReq(req, env);
+        if (!sesi) return send({ error: 'Tiada sesi' }, 401);
+        return send({ user: sesi.user });
+      }
+
       if (req.method !== 'POST' || !allowed) return send({ error: 'Tidak dibenarkan' }, 403);
+
+      if (path === '/api/auth/logout') {
+        const sesi = await sesiDaripadaReq(req, env);
+        if (sesi) await run('UPDATE sessions SET revoked_at = ? WHERE id = ?', Date.now(), sesi.sesiId);
+        return send({ ok: true });
+      }
 
       if (path === '/api/media') {
         const mime = (req.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
@@ -98,6 +194,49 @@ export default {
 
       const d = await req.json();
       const id = crypto.randomUUID();
+
+      if (path === '/api/auth/code') {
+        const kenal = clean(d.identifier, 120).toLowerCase();
+        const kod = clean(d.code, 24).toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!kenal || !kod) return send({ error: 'ID dan kod diperlukan' }, 400);
+        const u = await db.prepare('SELECT * FROM users WHERE lower(email) = ? OR username = ?').bind(kenal, kenal).first();
+        if (!u || !u.active) return send({ error: 'ID atau kod tidak sah' }, 401);
+        const c = await db.prepare(`SELECT * FROM login_codes
+          WHERE user_id = ? AND code_hash = ? AND used_at IS NULL AND expires_at > ?
+          ORDER BY created_at DESC LIMIT 1`).bind(u.id, await hashHex(`${u.id}:${kod}`), Date.now()).first();
+        if (!c) return send({ error: 'ID atau kod tidak sah' }, 401);
+        await run('UPDATE login_codes SET used_at = ? WHERE id = ?', Date.now(), c.id);
+        const token = tokenRaw();
+        await run('INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
+          crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
+        return send({ token, user: { username: u.username, name: u.name, role: u.role } });
+      }
+
+      if (path === '/api/auth/google') {
+        if (!env.GOOGLE_CLIENT_ID) return send({ error: 'Login Google belum dikonfigurasi' }, 400);
+        const payload = await sahkanGoogle(d.credential, env.GOOGLE_CLIENT_ID);
+        const email = String(payload.email || '').toLowerCase();
+        if (!email) return send({ error: 'E-mel Google tiada' }, 400);
+        let u = await db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first();
+        if (!u) {
+          const asas = email.split('@')[0].toLowerCase().replace(/[^a-z0-9._-]+/g, '-').slice(0, 28) || 'guru';
+          let username = asas;
+          for (let n = 2; await db.prepare('SELECT id FROM users WHERE username = ?').bind(username).first(); n += 1) {
+            username = `${asas}-${n}`;
+          }
+          const emailAdmin = String(env.ADMIN_EMAILS || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+          const role = emailAdmin.includes(email) ? 'admin' : 'guru';
+          u = { id: crypto.randomUUID(), username, name: payload.name || username, role };
+          await run('INSERT INTO users (id, email, username, name, role, active, created_at) VALUES (?,?,?,?,?,1,?)',
+            u.id, email, username, u.name, role, Date.now());
+        } else if (!u.active) {
+          return send({ error: 'Akaun tidak aktif' }, 403);
+        }
+        const token = tokenRaw();
+        await run('INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
+          crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
+        return send({ token, user: { username: u.username, name: u.name, role: u.role } });
+      }
 
       if (path === '/api/react') {
         const targetType = d.target_type === 'comment' ? 'comment' : 'post';
@@ -125,20 +264,24 @@ export default {
         const table = isPost ? 'posts' : 'comments';
         const parentTable = isPost ? 'sections' : 'posts';
         const column = isPost ? 'section_id' : 'post_id';
-        const name = clean(d.name, 40), body = clean(d.body, 2000), guest = clean(d.guest_id, 60);
+        const nama = user.user ? user.user.username : clean(d.name, 40);
+        const userId = user.user ? user.user.id : null;
+        const body = clean(d.body, 2000), guest = clean(d.guest_id, 60);
         const mediaKey = isPost ? clean(d.media_key, 120) : '';
         const parent = await db.prepare(`SELECT id FROM ${parentTable} WHERE id = ?`).bind(clean(d[column], 60)).first();
-        if (!name || !body || !guest || !parent) return send({ error: 'Maklumat tidak lengkap' }, 400);
+        if (!nama || !body || !guest || !parent) return send({ error: 'Maklumat tidak lengkap' }, 400);
         if (mediaKey && !MEDIA_KEY.test(mediaKey)) return send({ error: 'Gambar tidak sah' }, 400);
-        if (!user.isAdmin && RESERVED.test(name)) return send({ error: 'Nama itu dikhaskan' }, 400);
+        if (!user.user && !user.isAdmin && RESERVED.test(nama)) return send({ error: 'Nama itu dikhaskan' }, 400);
         const [{ n }] = await all(`SELECT COUNT(*) AS n FROM ${table} WHERE status = 'pending'`);
         if (n >= 200) return send({ error: 'Terlalu banyak menunggu kelulusan' }, 429);
         if (isPost) {
-          await run(`INSERT INTO ${table} (id, ${column}, author_name, guest_id, body, media_key, status, created_at) VALUES (?,?,?,?,?,?,?,?)`,
-            id, parent.id, name, guest, body, mediaKey || null, user.isAdmin ? 'approved' : 'pending', Date.now());
+          await run(`INSERT INTO posts (id, section_id, author_name, guest_id, user_id, body, media_key, status, created_at)
+            VALUES (?,?,?,?,?,?,?,?,?)`,
+            id, parent.id, nama, guest, userId, body, mediaKey || null, user.isAdmin ? 'approved' : 'pending', Date.now());
         } else {
-          await run(`INSERT INTO ${table} (id, ${column}, author_name, guest_id, body, status, created_at) VALUES (?,?,?,?,?,?,?)`,
-            id, parent.id, name, guest, body, user.isAdmin ? 'approved' : 'pending', Date.now());
+          await run(`INSERT INTO comments (id, post_id, author_name, guest_id, user_id, body, status, created_at)
+            VALUES (?,?,?,?,?,?,?,?)`,
+            id, parent.id, nama, guest, userId, body, user.isAdmin ? 'approved' : 'pending', Date.now());
         }
         return send({ id });
       }
@@ -148,6 +291,28 @@ export default {
         await run('INSERT OR IGNORE INTO workspaces (id, title) VALUES (?,?)', clean(d.id, 60), clean(d.title, 80));
       } else if (path === '/api/admin/section') {
         await run('INSERT INTO sections (id, workspace_id, title) VALUES (?,?,?)', id, clean(d.workspace_id, 60), clean(d.title, 80));
+      } else if (path === '/api/admin/user') {
+        const email = clean(d.email, 120).toLowerCase();
+        const username = clean(d.username, 40).toLowerCase();
+        const name = clean(d.name, 80) || username;
+        const role = d.role === 'admin' ? 'admin' : 'guru';
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !/^[a-z0-9][a-z0-9._-]{2,39}$/.test(username)) {
+          return send({ error: 'E-mel atau username tidak sah' }, 400);
+        }
+        let u = await db.prepare('SELECT * FROM users WHERE email = ? OR username = ?').bind(email, username).first();
+        if (u) {
+          if (u.email !== email || u.username !== username) return send({ error: 'E-mel atau username sudah digunakan' }, 409);
+          await run('UPDATE users SET name = ?, role = ?, active = 1 WHERE id = ?', name, role, u.id);
+        } else {
+          u = { id: crypto.randomUUID() };
+          await run('INSERT INTO users (id, email, username, name, role, active, created_at) VALUES (?,?,?,?,?,1,?)',
+            u.id, email, username, name, role, Date.now());
+        }
+        const kod = kodRaw();
+        const luput = Date.now() + KOD_HARI * 86400000;
+        await run('INSERT INTO login_codes (id, user_id, code_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
+          crypto.randomUUID(), u.id, await hashHex(`${u.id}:${kod}`), Date.now(), luput);
+        return send({ user: { username, name, role }, code: kod, expires_at: luput });
       } else if (path === '/api/admin/moderate') {
         const table = d.type === 'comment' ? 'comments' : 'posts';
         if (d.action === 'approve') await run(`UPDATE ${table} SET status = 'approved' WHERE id = ?`, d.id);
@@ -168,7 +333,7 @@ export default {
       return send({ ok: true });
     } catch (e) {
       console.error(e);
-      return send({ error: 'Ralat pelayan' }, 500);
+      return send({ error: e.message && /token|google|client|issuer|e-mel/i.test(e.message) ? e.message : 'Ralat pelayan' }, 500);
     }
   },
 };

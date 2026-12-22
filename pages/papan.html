@@ -16,11 +16,15 @@
       <span><small>KAFAI As-Syariff</small><strong>Papan KAFA</strong></span>
     </a>
     <div class="papan-tools">
+      <span id="userChip" class="user-chip" hidden></span>
       <label class="field-name" for="name">Nama anda
         <input id="name" maxlength="40" autocomplete="name" placeholder="cth. Aiman Hakim">
       </label>
+      <button id="loginBtn" class="btn btn--ghost" type="button">Log masuk</button>
+      <button id="logoutBtn" class="btn btn--ghost" type="button" hidden>Keluar</button>
       <button id="adminBtn" class="btn btn--ghost" type="button">Mod admin</button>
       <button id="addSection" class="btn btn--primary" type="button" hidden>Tambah section</button>
+      <button id="addUser" class="btn btn--primary" type="button" hidden>Urus pengguna</button>
     </div>
   </header>
 
@@ -32,6 +36,53 @@
 
   <main id="board" class="wall" aria-label="Papan perbincangan"></main>
   <p id="msg" role="status" aria-live="polite"></p>
+
+  <dialog id="loginDialog" class="papan-dialog" aria-labelledby="loginTitle">
+    <form id="loginForm">
+      <h2 id="loginTitle">Log masuk</h2>
+      <p class="papan-dialog__lead">Masukkan e-mel atau username dan kod sekali guna daripada admin.</p>
+      <label class="papan-field">E-mel atau username
+        <input id="loginId" autocomplete="username" required>
+      </label>
+      <label class="papan-field">Kod sekali guna
+        <input id="loginCode" autocomplete="one-time-code" autocapitalize="characters" required>
+      </label>
+      <p class="papan-dialog__msg" id="loginMsg" role="alert"></p>
+      <div class="papan-dialog__actions">
+        <button type="button" class="btn btn--ghost" data-close>Tutup</button>
+        <button type="submit" class="btn btn--primary">Masuk</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="userDialog" class="papan-dialog" aria-labelledby="userTitle">
+    <form id="userForm">
+      <h2 id="userTitle">Urus pengguna</h2>
+      <p class="papan-dialog__lead">Buat akaun guru atau admin. Kod sekali guna akan dijana untuk dikongsi.</p>
+      <label class="papan-field">E-mel <input id="newEmail" type="email" required></label>
+      <label class="papan-field">Username
+        <input id="newUsername" required pattern="[a-z0-9][a-z0-9._-]{2,39}" placeholder="cth. guru-aiman">
+      </label>
+      <label class="papan-field">Nama paparan <input id="newName" placeholder="cth. Aiman Hakim"></label>
+      <label class="papan-field">Peranan
+        <select id="newRole">
+          <option value="guru">Guru</option>
+          <option value="admin">Admin</option>
+        </select>
+      </label>
+      <p class="papan-dialog__msg" id="userMsg" role="alert"></p>
+      <div id="userResult" class="papan-dialog__result" hidden>
+        <p>Kod untuk <strong id="resultUser"></strong>:</p>
+        <p class="papan-dialog__code" id="resultCode"></p>
+        <p>Kod ini hanya boleh digunakan sekali. Kongsi dengan pengguna melalui WhatsApp.</p>
+      </div>
+      <div class="papan-dialog__actions">
+        <button type="button" class="btn btn--ghost" data-close>Tutup</button>
+        <button type="submit" class="btn btn--primary">Jana kod</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="../js/papan.js"></script>
 </body>
 </html>
