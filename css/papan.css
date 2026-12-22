@@ -178,6 +178,33 @@ a { color: var(--p-emerald-ink); }
 .papan-dialog__actions { display: flex; justify-content: flex-end; gap: 0.4rem; margin-top: 0.3rem; }
 .papan-dialog__msg { min-height: 1em; margin: 0; color: #a0180b; font-size: 0.75rem; }
 
+.papan-google {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.papan-google[hidden] { display: none; }
+
+.papan-or {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  color: var(--p-muted);
+  font-size: 0.72rem;
+}
+
+.papan-or::before,
+.papan-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--p-line);
+}
+
 .papan-dialog__result {
   padding: 0.6rem 0.7rem;
   border: 1px dashed rgba(47, 158, 111, 0.5);

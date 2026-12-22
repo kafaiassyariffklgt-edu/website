@@ -169,6 +169,10 @@ export default {
         return send({ user: sesi.user });
       }
 
+      if (req.method === 'GET' && path === '/api/auth/config') {
+        return send({ google_client_id: env.GOOGLE_CLIENT_ID || '' });
+      }
+
       if (req.method !== 'POST' || !allowed) return send({ error: 'Tidak dibenarkan' }, 403);
 
       if (path === '/api/auth/logout') {
@@ -214,7 +218,15 @@ export default {
 
       if (path === '/api/auth/google') {
         if (!env.GOOGLE_CLIENT_ID) return send({ error: 'Login Google belum dikonfigurasi' }, 400);
-        const payload = await sahkanGoogle(d.credential, env.GOOGLE_CLIENT_ID);
+        if (!d.credential) return send({ error: 'Token Google tiada' }, 400);
+        let payload;
+        try {
+          payload = await sahkanGoogle(d.credential, env.GOOGLE_CLIENT_ID);
+        } catch (e) {
+          console.error(e);
+          return send({ error: e.message || 'Token Google tidak sah' }, 401);
+        }
+        if (!payload.sub) return send({ error: 'Token Google tidak sah' }, 401);
         const email = String(payload.email || '').toLowerCase();
         if (!email) return send({ error: 'E-mel Google tiada' }, 400);
         let u = await db.prepare('SELECT * FROM users WHERE email = ?').bind(email).first();

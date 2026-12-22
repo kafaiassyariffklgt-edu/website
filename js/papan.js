@@ -18,6 +18,7 @@ $('name').oninput = () => save(localStorage, 'papan_name', $('name').value);
 let adminKey = read(sessionStorage, 'papan_admin');
 let sesi = null;
 let sessionToken = read(localStorage, 'papan_session');
+let googleDimuat = false;
 
 async function api(path, data) {
   const headers = {};
@@ -48,6 +49,56 @@ function kemasUI() {
   $('loginBtn').hidden = masuk;
   $('logoutBtn').hidden = !masuk;
   $('name').closest('label').hidden = masuk;
+}
+
+async function loginGoogle(res) {
+  $('loginMsg').textContent = '';
+  try {
+    const d = await api('/api/auth/google', { credential: res.credential });
+    sessionToken = d.token;
+    save(localStorage, 'papan_session', sessionToken);
+    sesi = d.user;
+    $('loginDialog').close();
+    kemasUI();
+    await load();
+  } catch (err) {
+    $('loginMsg').textContent = err.message;
+  }
+}
+
+async function mulakanGoogle() {
+  if (googleDimuat) return;
+  googleDimuat = true;
+  let clientId = '';
+  try {
+    clientId = (await fetch(API + '/api/auth/config').then((r) => r.json())).google_client_id || '';
+  } catch {
+    return;
+  }
+  if (!clientId) return;
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client';
+  s.async = true;
+  s.defer = true;
+  s.onload = () => {
+    if (!window.google?.accounts?.id) return;
+    google.accounts.id.initialize({
+      client_id: clientId,
+      callback: loginGoogle,
+      auto_select: false,
+      ux_mode: 'popup',
+    });
+    google.accounts.id.renderButton($('googleBtn'), {
+      theme: 'outline',
+      size: 'large',
+      text: 'signin_with',
+      shape: 'pill',
+      width: 260,
+      locale: 'ms',
+    });
+    $('googleWrap').hidden = false;
+  };
+  document.head.append(s);
 }
 
 function el(tag, cls, text) {
@@ -361,6 +412,7 @@ $('loginBtn').onclick = () => {
 
 $('logoutBtn').onclick = () => act(async () => {
   try { await api('/api/auth/logout', {}); } catch {}
+  try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
   sessionToken = '';
   save(localStorage, 'papan_session', '');
   sesi = null;
@@ -428,5 +480,6 @@ document.querySelectorAll('[data-close]').forEach((b) => {
 (async () => {
   await muatSesi();
   kemasUI();
+  mulakanGoogle();
   await load().catch((e) => { $('msg').textContent = 'Gagal memuatkan: ' + e.message; });
 })();

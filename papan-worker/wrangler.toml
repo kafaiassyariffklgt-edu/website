@@ -4,6 +4,10 @@ compatibility_date = "2025-11-01"
 
 [vars]
 ALLOWED_ORIGINS = "https://kafaiassyariffklgt-edu.github.io,http://127.0.0.1:6573"
+# Isi selepas cipta OAuth Client ID di Google Cloud Console (bukan rahsia).
+GOOGLE_CLIENT_ID = ""
+# E-mel Google admin, dipisahkan koma. Akaun ini dapat peranan admin semasa log masuk Google.
+ADMIN_EMAILS = ""
 
 [[d1_databases]]
 binding = "DB"
