@@ -1,0 +1,13 @@
+name = "papan-worker"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://kafaiassyariffklgt-edu.github.io,http://127.0.0.1:6573"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "papan-db"
+database_id = "7be7c897-9d96-40e1-87f2-3d7751e85aef"
+
+# Rahsia: npx wrangler secret put ADMIN_KEY

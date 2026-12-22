@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/img/favicon-kafa.png" sizes="64x64" type="image/png">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Papan perbincangan ringkas untuk program KAFAI As-Syariff Telok Datok: post dan komen menunggu kelulusan admin sebelum dipaparkan.">
+  <title>Papan KAFA</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f6f5; color: #1b2420; }
+    #board { display: flex; gap: 12px; overflow-x: auto; align-items: flex-start; }
+    .col { min-width: 260px; max-width: 300px; }
+    .card { background: #fff; border-radius: 10px; padding: 10px; margin-bottom: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .pending { border: 2px dashed #c98a00; }
+    input, textarea, button { font: inherit; padding: 6px; margin: 2px 0; box-sizing: border-box; }
+    textarea { width: 100%; }
+  </style>
+</head>
+<body>
+  <p><a href="../index.html">← Laman utama</a></p>
+  <h1 id="title">Papan KAFA</h1>
+  <p><label>Nama anda: <input id="name" maxlength="40"></label> <small>(nama belum disahkan)</small></p>
+  <p id="msg" role="status"></p>
+  <div id="board"></div>
+  <p><button id="adminBtn">Mod admin</button> <button id="addSection" hidden>Tambah section</button></p>
+  <script src="../js/papan.js"></script>
+</body>
+</html>
