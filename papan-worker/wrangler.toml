@@ -19,3 +19,6 @@ binding = "MEDIA"
 id = "0f4879aaec8b4666897d9cbbb375ffba"
 
 # Rahsia: npx wrangler secret put ADMIN_KEY
+# Panggilan suara (LiveKit): npx wrangler secret put LIVEKIT_URL
+# npx wrangler secret put LIVEKIT_API_KEY
+# npx wrangler secret put LIVEKIT_API_SECRET

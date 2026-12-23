@@ -863,6 +863,76 @@ a { color: var(--p-emerald-ink); }
   height: 34px;
 }
 
+/* ---------- Panggilan suara DM (LiveKit) ---------- */
+
+.chat__callbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px dashed var(--p-line);
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.9);
+}
+
+.chat__callbtn { min-height: 40px; font-size: 0.74rem; }
+.chat__callbtn:disabled { opacity: 0.6; cursor: default; }
+.chat__callhint { color: var(--p-muted); font-size: 0.68rem; }
+
+.call-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--p-line);
+  border-radius: 16px;
+  background: var(--p-paper);
+  box-shadow: 0 14px 40px rgba(40, 20, 10, 0.24);
+  transform: translateX(-50%);
+}
+
+.call-dock[hidden] { display: none; }
+
+.call-dock__head { display: flex; align-items: center; gap: 0.5rem; }
+.call-dock__badge { font-size: 1.05rem; }
+
+.call-dock__meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.call-dock__meta strong {
+  font-size: 0.8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-dock__status { color: var(--p-muted); font-size: 0.7rem; line-height: 1.4; }
+
+.call-dock__timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--p-emerald-ink);
+}
+
+.call-dock__actions { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: flex-end; }
+.call-dock__actions .mini-btn { min-height: 40px; }
+
+.mini-btn--terima { background: var(--p-emerald); border-color: var(--p-emerald); color: #fff; }
+.mini-btn--terima:hover { background: var(--p-emerald-ink); border-color: var(--p-emerald-ink); color: #fff; }
+
+.call-dock__audio { display: none; }
+
 /* ---------- Ruang peribadi guru ---------- */
 
 .ruang__list { display: flex; flex-direction: column; gap: 0.6rem; }
@@ -1055,6 +1125,9 @@ a { color: var(--p-emerald-ink); }
   .chat__msg { max-width: 90%; }
   #msg { bottom: 4.6rem; }
   .toast-host { bottom: 8rem; }
+  .call-dock { bottom: 0.75rem; }
+  body:has(.call-dock:not([hidden])) #msg { bottom: 9.5rem; }
+  body:has(.call-dock:not([hidden])) .toast-host { bottom: 12rem; }
 }
 
 @media (max-width: 640px) {

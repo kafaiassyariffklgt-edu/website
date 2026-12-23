@@ -49,6 +49,18 @@
   </div>
   <p id="msg" role="status" aria-live="polite"></p>
   <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+  <section id="callDock" class="call-dock" aria-labelledby="callTitle" hidden>
+    <div class="call-dock__head">
+      <span class="call-dock__badge" aria-hidden="true">📞</span>
+      <div class="call-dock__meta">
+        <strong id="callTitle">Panggilan suara</strong>
+        <span id="callStatus" class="call-dock__status" role="status" aria-live="polite"></span>
+      </div>
+      <span id="callTimer" class="call-dock__timer" hidden>00:00</span>
+    </div>
+    <div id="callActions" class="call-dock__actions"></div>
+    <div id="callAudio" class="call-dock__audio" hidden></div>
+  </section>
   <button id="fabPost" class="fab-post" type="button" hidden>+ Post</button>
 
   <dialog id="postDialog" class="papan-dialog" aria-labelledby="postTitle">

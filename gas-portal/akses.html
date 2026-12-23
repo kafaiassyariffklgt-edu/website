@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ms" data-tema="cerah" data-kontras="normal" data-saiz="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Akses Staf — Papan Komuniti KAFAI As-Syariff</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c-bg: #F4F3EF;
+      --c-surface: #FFFFFF;
+      --c-recess: #F8F7F4;
+      --c-ink: #1D1D1F;
+      --c-ink-soft: #5F6368;
+      --c-ink-faint: #86868B;
+      --c-hairline: rgba(29, 29, 31, 0.09);
+      --c-border: rgba(29, 29, 31, 0.14);
+      --c-primary: #0F7A4A;
+      --c-primary-hover: #0A6039;
+      --c-primary-soft: #EAF6EF;
+      --c-gold: #F4C400;
+      --c-red: #E5301F;
+      --c-focus: #0071E3;
+      --hi: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --inset-1: inset 0 1px 2px rgba(0, 0, 0, 0.05), inset 0 0 0 1px var(--c-hairline);
+      --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.08);
+      --elev-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(29, 29, 31, 0.05);
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --tap-min: 44px;
+      --t-fast: 150ms;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --fs-scale: 1;
+    }
+    html[data-saiz="besar"] { --fs-scale: 1.08; }
+    html[data-saiz="kompak"] { --fs-scale: 0.95; }
+    html[data-tema="gelap"] {
+      --c-bg: #111513;
+      --c-surface: #181F1C;
+      --c-recess: #121815;
+      --c-ink: #EEF6F1;
+      --c-ink-soft: #B5C4BC;
+      --c-ink-faint: #84968C;
+      --c-hairline: rgba(238, 246, 241, 0.11);
+      --c-border: rgba(238, 246, 241, 0.18);
+      --c-primary: #17935A;
+      --c-primary-hover: #1FB06D;
+      --c-primary-soft: rgba(23, 147, 90, 0.18);
+      --hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --inset-1: inset 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--c-hairline);
+      --elev-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    html[data-kontras="tinggi"] {
+      --c-hairline: rgba(29, 29, 31, 0.35);
+      --c-border: rgba(29, 29, 31, 0.55);
+      --c-ink-soft: #2B2B33;
+    }
+    html[data-tema="gelap"][data-kontras="tinggi"] {
+      --c-hairline: rgba(238, 246, 241, 0.4);
+      --c-border: rgba(238, 246, 241, 0.65);
+      --c-ink-soft: #EEF6F1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: calc(16px * var(--fs-scale));
+      background: var(--c-bg);
+      color: var(--c-ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .badge-strip { display: grid; grid-template-columns: repeat(3, 1fr); height: 5px; width: 100%; }
+    .badge-strip span:nth-child(1) { background: var(--c-primary); }
+    .badge-strip span:nth-child(2) { background: var(--c-gold); }
+    .badge-strip span:nth-child(3) { background: var(--c-red); }
+    .surface-card { background: var(--c-surface); border: 1px solid var(--c-hairline); border-radius: var(--radius-xl); box-shadow: var(--elev-card), var(--hi); }
+    .recess-box { background: var(--c-recess); border-radius: var(--radius-lg); box-shadow: var(--inset-1); }
+    .control-field { min-height: var(--tap-min); width: 100%; padding: 0 14px; border-radius: var(--radius-md); border: 0; background: var(--c-recess); color: var(--c-ink); box-shadow: var(--inset-1); font-size: 0.95rem; }
+    .btn-tap { min-height: var(--tap-min); min-width: var(--tap-min); border-radius: var(--radius-sm); font-weight: 600; font-size: 0.875rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: transform var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out); }
+    .btn-tap:active { transform: scale(0.985); }
+    .btn-primary { background: var(--c-primary); color: #FFFFFF; box-shadow: var(--bevel); }
+    .btn-primary:hover { background: var(--c-primary-hover); }
+    .btn-soft { background: var(--c-primary-soft); color: var(--c-primary); border: 1px solid rgba(15, 122, 74, 0.2); }
+    .btn-ghost { background: var(--c-recess); color: var(--c-ink); border: 1px solid var(--c-border); }
+    :focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="badge-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="sticky top-0 z-30 border-b" style="background: var(--c-surface); border-color: var(--c-hairline);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="cfg-monogram" class="w-11 h-11 rounded-full flex items-center justify-center text-white text-xs font-bold tracking-wider shrink-0" style="background: var(--c-primary); box-shadow: var(--bevel);" aria-hidden="true">KAFAI</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Akses Staf</h1>
+          <p id="cfg-sub" class="text-xs truncate" style="color: var(--c-ink-soft);">Papan Komuniti KAFA Integrasi As-Syariff · Telok Datok</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap" role="group" aria-label="Tetapan paparan">
+        <button type="button" id="btn-tema" class="btn-tap btn-ghost px-3" aria-pressed="false">Tema: Cerah</button>
+        <button type="button" id="btn-kontras" class="btn-tap btn-ghost px-3" aria-pressed="false">Kontras: Normal</button>
+        <select id="sel-saiz" class="control-field !w-auto px-3 text-sm font-medium" aria-label="Saiz teks">
+          <option value="kompak">Teks Kompak</option>
+          <option value="normal" selected>Teks Normal</option>
+          <option value="besar">Teks Besar</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <section class="lg:col-span-7 surface-card p-5 sm:p-6 space-y-5">
+      <header class="border-b pb-4" style="border-color: var(--c-hairline);">
+        <h2 class="text-lg font-bold">Cari nama anda</h2>
+        <p class="text-sm mt-1" style="color: var(--c-ink-soft);">
+          Pilih nama untuk melihat username dan membuka Papan. Kata laluan tidak dipaparkan di halaman ini.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="carian-staf" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--c-ink-soft);">Carian pantas</label>
+          <input id="carian-staf" type="search" class="control-field" placeholder="Taip nama atau username...">
+        </div>
+        <div>
+          <label for="pilih-staf" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--c-ink-soft);">Pilih guru / staf</label>
+          <select id="pilih-staf" class="control-field cursor-pointer"></select>
+        </div>
+      </div>
+
+      <div class="recess-box p-4 space-y-3">
+        <div class="surface-card !rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs uppercase tracking-wider" style="color: var(--c-ink-faint);">Nama &amp; peranan</p>
+            <p id="staf-nama" class="font-semibold text-base">-</p>
+          </div>
+          <span id="staf-peranan" class="text-xs font-semibold px-2.5 py-1 rounded-full btn-soft">guru</span>
+        </div>
+
+        <div class="surface-card !rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs uppercase tracking-wider" style="color: var(--c-ink-faint);">Username</p>
+            <p id="staf-user" class="mono font-semibold break-all">-</p>
+          </div>
+          <button type="button" class="btn-tap btn-soft px-4 shrink-0" data-copy-field="username">Salin Username</button>
+        </div>
+
+        <div class="surface-card !rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs uppercase tracking-wider" style="color: var(--c-ink-faint);">Kata laluan</p>
+            <p class="font-semibold">Tidak dipaparkan</p>
+            <p class="text-xs" style="color: var(--c-ink-soft);">Admin menghantar kata laluan secara peribadi melalui WhatsApp.</p>
+          </div>
+          <a id="wa-admin-link" class="btn-tap btn-soft px-4 shrink-0" href="https://wasap.my/60182150108" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a>
+        </div>
+
+        <a id="pautan-login" href="https://kafaiassyariffklgt-edu.github.io/website/pages/papan.html?login=1" target="_blank" rel="noopener noreferrer" class="btn-tap btn-primary w-full px-5">
+          Buka Halaman Log Masuk Papan
+        </a>
+      </div>
+
+      <p id="staf-sumber" class="text-xs mono" style="color: var(--c-ink-faint);">Data contoh</p>
+
+      <div class="space-y-2">
+        <h3 class="text-sm font-bold">Semua username staf</h3>
+        <div id="senarai-staf" class="grid gap-2"></div>
+      </div>
+    </section>
+
+    <aside class="lg:col-span-5 surface-card p-5 sm:p-6 space-y-4">
+      <h2 class="text-lg font-bold">Peringatan</h2>
+      <ul class="space-y-2 text-sm">
+        <li class="recess-box p-3">Gunakan username sendiri: <span class="mono">ustaz-…</span> atau <span class="mono">ustazah-…</span>.</li>
+        <li class="recess-box p-3">Kata laluan peribadi diberikan oleh admin. Jangan minta atau kongsi kata laluan dalam kumpulan.</li>
+        <li class="recess-box p-3">Selepas log masuk, tukar kata laluan di menu akaun.</li>
+        <li class="recess-box p-3">Lupa kata laluan? Hubungi admin: <strong>018-215 0108</strong>.</li>
+        <li class="recess-box p-3">Papan ini khusus staf. Jangan kongsi pautan di luar kumpulan staf.</li>
+      </ul>
+    </aside>
+
+    <div id="live-status" class="lg:col-span-12 text-xs mono px-1" role="status" aria-live="polite" style="color: var(--c-ink-faint);">Sedia · Kata laluan tidak dipaparkan.</div>
+  </main>
+
+  <script>
+    const KONFIG_PORTAL = {
+      monogram: 'KAFAI',
+      subtajuk: 'Papan Komuniti KAFA Integrasi As-Syariff · Telok Datok',
+      loginUrl: 'https://kafaiassyariffklgt-edu.github.io/website/pages/papan.html?login=1',
+      adminWa: '018-215 0108',
+      adminWaUrl: 'https://wasap.my/60182150108'
+    };
+
+    /* Data contoh sahaja. Direktori sebenar (jika dibenarkan) datang daripada
+       getStaffDirectory() dan TIDAK mengandungi kata laluan. */
+    const DEMO_STAF = [
+      { username: 'ustaz-contoh', nama: 'Ustaz Contoh', peranan: 'guru' },
+      { username: 'ustazah-contoh', nama: 'Ustazah Contoh', peranan: 'guru' },
+      { username: 'admin-contoh', nama: 'Admin Sekolah', peranan: 'admin' }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (v = '') => String(v).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const setStatus = (msg) => { const el = $('live-status'); if (el) el.textContent = msg; };
+
+    async function salinTeks(teks, label) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(teks);
+          setStatus(`${label} berjaya disalin.`);
+          return;
+        }
+      } catch (err) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = teks;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        setStatus(ok ? `${label} berjaya disalin.` : `Gagal menyalin ${label}.`);
+      } catch (err) {
+        setStatus(`Gagal menyalin ${label}.`);
+      }
+    }
+
+    $('btn-tema').addEventListener('click', (event) => {
+      const html = document.documentElement;
+      const gelap = html.getAttribute('data-tema') !== 'gelap';
+      html.setAttribute('data-tema', gelap ? 'gelap' : 'cerah');
+      event.currentTarget.textContent = `Tema: ${gelap ? 'Gelap' : 'Cerah'}`;
+      event.currentTarget.setAttribute('aria-pressed', String(gelap));
+    });
+
+    $('btn-kontras').addEventListener('click', (event) => {
+      const html = document.documentElement;
+      const tinggi = html.getAttribute('data-kontras') !== 'tinggi';
+      html.setAttribute('data-kontras', tinggi ? 'tinggi' : 'normal');
+      event.currentTarget.textContent = `Kontras: ${tinggi ? 'Tinggi' : 'Normal'}`;
+      event.currentTarget.setAttribute('aria-pressed', String(tinggi));
+    });
+
+    $('sel-saiz').addEventListener('change', (event) => {
+      document.documentElement.setAttribute('data-saiz', event.target.value);
+    });
+
+    let senaraiStaf = [...DEMO_STAF];
+    let stafTapis = [...senaraiStaf];
+    let stafAktif = senaraiStaf[0] || null;
+
+    function setStafSumber(teks) {
+      const el = $('staf-sumber');
+      if (el) el.textContent = teks;
+    }
+
+    function renderStafKad() {
+      const kosong = !stafAktif;
+      $('staf-nama').textContent = kosong ? 'Tiada staf dipilih' : stafAktif.nama;
+      $('staf-peranan').textContent = kosong ? '-' : stafAktif.peranan;
+      $('staf-user').textContent = kosong ? '-' : stafAktif.username;
+      document.querySelectorAll('[data-copy-field="username"]').forEach((btn) => {
+        btn.disabled = kosong;
+      });
+    }
+
+    function renderSenaraiStaf() {
+      const host = $('senarai-staf');
+      if (!host) return;
+      host.innerHTML = senaraiStaf.map((s) => `
+        <div class="recess-box p-2.5 flex items-center justify-between gap-3 text-sm">
+          <span class="min-w-0 truncate">${esc(s.nama)}</span>
+          <span class="mono text-xs shrink-0" style="color: var(--c-primary);">${esc(s.username)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderStafDropdown(list) {
+      stafTapis = list;
+      const sel = $('pilih-staf');
+      sel.innerHTML = '';
+      if (!list.length) {
+        const opt = document.createElement('option');
+        opt.textContent = 'Tiada padanan';
+        sel.appendChild(opt);
+        stafAktif = null;
+        renderStafKad();
+        return;
+      }
+      list.forEach((s, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `${s.nama} — ${s.username}`;
+        sel.appendChild(opt);
+      });
+      sel.value = '0';
+      stafAktif = list[0];
+      renderStafKad();
+    }
+
+    $('carian-staf').addEventListener('input', (event) => {
+      const q = event.target.value.trim().toLowerCase();
+      renderStafDropdown(
+        senaraiStaf.filter((s) =>
+          String(s.nama).toLowerCase().includes(q) || String(s.username).toLowerCase().includes(q)
+        )
+      );
+    });
+
+    $('pilih-staf').addEventListener('change', (event) => {
+      stafAktif = stafTapis[Number(event.target.value)] || null;
+      renderStafKad();
+    });
+
+    document.querySelectorAll('[data-copy-field="username"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (stafAktif) salinTeks(stafAktif.username, 'Username');
+      });
+    });
+
+    function applyConfig(cfg) {
+      if (!cfg) return;
+      Object.assign(KONFIG_PORTAL, cfg);
+      $('cfg-monogram').textContent = KONFIG_PORTAL.monogram;
+      $('cfg-sub').textContent = KONFIG_PORTAL.subtajuk;
+      $('pautan-login').href = KONFIG_PORTAL.loginUrl;
+      $('wa-admin-link').href = KONFIG_PORTAL.adminWaUrl || 'https://wasap.my/60182150108';
+      $('wa-admin-link').textContent = `WhatsApp Admin ${KONFIG_PORTAL.adminWa}`;
+    }
+
+    function muatDariGas() {
+      const adaGas = typeof google !== 'undefined' && google.script && google.script.run;
+      if (!adaGas) {
+        setStafSumber('Data contoh (Google Apps Script tidak dikesan)');
+        return;
+      }
+      google.script.run
+        .withSuccessHandler(applyConfig)
+        .withFailureHandler(() => setStatus('Konfigurasi Apps Script tidak dapat dimuatkan.'))
+        .getPortalConfig();
+      google.script.run
+        .withSuccessHandler((list) => {
+          if (Array.isArray(list) && list.length) {
+            senaraiStaf = list;
+            renderStafDropdown(senaraiStaf);
+            renderSenaraiStaf();
+            setStafSumber('Direktori Apps Script (akses terhad)');
+          } else {
+            setStafSumber('Data contoh (direktori sebenar memerlukan akses)');
+          }
+        })
+        .withFailureHandler(() => setStafSumber('Data contoh (direktori tidak dapat dimuatkan)'))
+        .getStaffDirectory();
+    }
+
+    $('cfg-monogram').textContent = KONFIG_PORTAL.monogram;
+    $('cfg-sub').textContent = KONFIG_PORTAL.subtajuk;
+    $('pautan-login').href = KONFIG_PORTAL.loginUrl;
+    $('wa-admin-link').href = KONFIG_PORTAL.adminWaUrl;
+    $('wa-admin-link').textContent = `WhatsApp Admin ${KONFIG_PORTAL.adminWa}`;
+    renderStafDropdown(senaraiStaf);
+    renderSenaraiStaf();
+    muatDariGas();
+  </script>
+</body>
+</html>

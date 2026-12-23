@@ -128,6 +128,54 @@ async function identify(req, env) {
   return { isAdmin: sesi.user.role === 'admin', user: sesi.user, sesi };
 }
 
+/* ---------- Panggilan suara 1:1 (LiveKit) ---------- */
+
+const PANGGILAN_LUPUT = 2 * 60 * 1000; // isyarat lama dianggap tiada
+const TOKEN_PANGGILAN_SAAT = 60 * 60; // 60 minit
+
+/** Nama bilik yang sama untuk kedua-dua peserta DM, tanpa mengira siapa memanggil. */
+function bilikDM(a, b) {
+  return 'dm-' + [a, b].sort().join('-');
+}
+
+function b64urlJson(obj) {
+  return b64urlDariBytes(enc.encode(JSON.stringify(obj)));
+}
+
+function livekitSedia(env) {
+  return Boolean(env.LIVEKIT_URL && env.LIVEKIT_API_KEY && env.LIVEKIT_API_SECRET);
+}
+
+/** JWT HS256 untuk LiveKit: iss=API key, sub=id pengguna, grant bilik DM. */
+async function tokenLiveKit(env, user, room) {
+  const sekarang = Math.floor(Date.now() / 1000);
+  const header = { alg: 'HS256', typ: 'JWT' };
+  const payload = {
+    iss: env.LIVEKIT_API_KEY,
+    sub: user.id,
+    name: user.name || user.username,
+    nbf: sekarang,
+    exp: sekarang + TOKEN_PANGGILAN_SAAT,
+    video: {
+      room,
+      roomJoin: true,
+      canPublish: true,
+      canSubscribe: true,
+      canPublishData: true,
+    },
+  };
+  const data = b64urlJson(header) + '.' + b64urlJson(payload);
+  const kunci = await crypto.subtle.importKey('raw', enc.encode(env.LIVEKIT_API_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', kunci, enc.encode(data));
+  return data + '.' + b64urlDariBytes(sig);
+}
+
+async function penggunaAktif(db, ref) {
+  return db.prepare(`SELECT id, username FROM users
+    WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
+}
+
 /* ---------- Google ID token (fasa 2, bila GOOGLE_CLIENT_ID diisi) ---------- */
 
 let googleKeys = null;
@@ -428,6 +476,33 @@ export default {
         return send({ owner, posts });
       }
 
+      if (req.method === 'GET' && path === '/api/call') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const ref = clean(url.searchParams.get('u'), 60).toLowerCase();
+        if (!ref) return send({ error: 'Pengguna diperlukan' }, 400);
+        const other = await penggunaAktif(db, ref);
+        if (!other) return send({ error: 'Pengguna tiada' }, 404);
+        const room = bilikDM(user.user.id, other.id);
+        const row = await db.prepare(`SELECT c.status, c.caller_id, c.callee_id, c.created_at, c.updated_at,
+            cu.username AS caller_username, du.username AS callee_username
+          FROM calls c
+          JOIN users cu ON cu.id = c.caller_id
+          JOIN users du ON du.id = c.callee_id
+          WHERE c.room = ?`).bind(room).first();
+        if (!row) return send({ status: 'idle' });
+        if (Date.now() - row.updated_at > PANGGILAN_LUPUT) {
+          await run('DELETE FROM calls WHERE room = ?', room);
+          return send({ status: 'idle' });
+        }
+        return send({
+          status: row.status,
+          from: row.caller_username,
+          to: row.callee_username,
+          caller: row.caller_id === user.user.id,
+          at: row.created_at,
+        });
+      }
+
       if (req.method !== 'POST' || !allowed) return send({ error: 'Tidak dibenarkan' }, 403);
 
       if (path === '/api/auth/logout') {
@@ -578,6 +653,48 @@ export default {
             has_password: Boolean(u.password_hash), must_set_password: !u.password_hash,
           },
         });
+      }
+
+      if (path === '/api/call/token') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        if (!livekitSedia(env)) return send({ error: 'Panggilan suara belum dikonfigurasi' }, 503);
+        const ref = clean(d.to, 60).toLowerCase();
+        if (!ref) return send({ error: 'Pengguna diperlukan' }, 400);
+        const other = await penggunaAktif(db, ref);
+        if (!other) return send({ error: 'Pengguna tiada' }, 404);
+        if (other.id === user.user.id) return send({ error: 'Anda tidak boleh memanggil diri sendiri' }, 400);
+        const room = bilikDM(user.user.id, other.id);
+        const token = await tokenLiveKit(env, user.user, room);
+        return send({ url: env.LIVEKIT_URL, room, token, other: { id: other.id, username: other.username } });
+      }
+
+      if (path === '/api/call') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const ref = clean(d.to, 60).toLowerCase();
+        const action = String(d.action || '');
+        if (!ref) return send({ error: 'Pengguna diperlukan' }, 400);
+        const other = await penggunaAktif(db, ref);
+        if (!other) return send({ error: 'Pengguna tiada' }, 404);
+        if (other.id === user.user.id) return send({ error: 'Anda tidak boleh memanggil diri sendiri' }, 400);
+        const me = user.user.id;
+        const room = bilikDM(me, other.id);
+        const sekarang = Date.now();
+        if (action === 'ring') {
+          await run(`INSERT INTO calls (room, caller_id, callee_id, status, created_at, updated_at)
+            VALUES (?,?,?,?,?,?)
+            ON CONFLICT(room) DO UPDATE SET caller_id = excluded.caller_id, callee_id = excluded.callee_id,
+              status = 'ringing', created_at = excluded.created_at, updated_at = excluded.updated_at`,
+            room, me, other.id, 'ringing', sekarang, sekarang);
+          return send({ ok: true, status: 'ringing', room });
+        }
+        if (!['accept', 'reject', 'end'].includes(action)) return send({ error: 'Tindakan tidak sah' }, 400);
+        const row = await db.prepare('SELECT caller_id, callee_id, status FROM calls WHERE room = ?').bind(room).first();
+        if (!row) return send({ ok: true, status: 'idle' });
+        if (row.caller_id !== me && row.callee_id !== me) return send({ error: 'Tidak dibenarkan' }, 403);
+        if (action === 'accept' && row.callee_id !== me) return send({ error: 'Hanya penerima boleh menerima' }, 403);
+        const status = action === 'accept' ? 'accepted' : action === 'reject' ? 'rejected' : 'ended';
+        await run('UPDATE calls SET status = ?, updated_at = ? WHERE room = ?', status, sekarang, room);
+        return send({ ok: true, status });
       }
 
       if (path === '/api/dm') {

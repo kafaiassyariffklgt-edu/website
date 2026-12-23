@@ -29,6 +29,20 @@ const state = { view: 'channel', channel: 'all', dmUser: '', roomUser: 'me' };
 let postMediaKey = '';
 let forcedPw = false;
 
+/* Panggilan suara 1:1 (LiveKit). SDK dimuatkan secara lazy daripada vendor tempatan. */
+const panggilan = {
+  fasa: 'idle', // idle | memanggil | dering | menyambung | aktif | tamat
+  other: '',
+  room: null,
+  muted: false,
+  joining: false,
+  mula: 0,
+  timer: null,
+  poll: null,
+  pesan: '',
+};
+let sdkLiveKit = null;
+
 /* Notifikasi DM dalam tab: polling ringan + bunyi + badge tajuk. */
 const TAJUK_ASAL = document.title;
 const BUNYI_KEY = 'papan_bunyi';
@@ -997,6 +1011,283 @@ function tambahRakamVoice(form, username) {
   batal.onclick = () => { dibatalkan = true; berhenti(); };
 }
 
+/* ---------- Panggilan suara DM (LiveKit) ---------- */
+
+function muatLiveKit() {
+  if (window.LivekitClient) return Promise.resolve(window.LivekitClient);
+  if (sdkLiveKit) return sdkLiveKit;
+  sdkLiveKit = new Promise((selesai, gagal) => {
+    const s = document.createElement('script');
+    s.src = '../js/vendor/livekit/livekit-client.umd.js';
+    s.async = true;
+    s.onload = () => (window.LivekitClient
+      ? selesai(window.LivekitClient)
+      : gagal(new Error('SDK LiveKit tidak dimuatkan.')));
+    s.onerror = () => gagal(new Error('SDK LiveKit gagal dimuatkan.'));
+    document.head.append(s);
+  }).catch((e) => {
+    sdkLiveKit = null;
+    throw e;
+  });
+  return sdkLiveKit;
+}
+
+const hantarIsyarat = (to, action) => api('/api/call', { to, action });
+
+function hentiTimerPanggilan() {
+  if (panggilan.timer) clearInterval(panggilan.timer);
+  panggilan.timer = null;
+}
+
+function kemasTimerPanggilan() {
+  const t = $('callTimer');
+  if (!t) return;
+  if (panggilan.fasa !== 'aktif' || !panggilan.mula) {
+    t.hidden = true;
+    t.textContent = '00:00';
+    return;
+  }
+  const s = Math.max(0, Math.floor((Date.now() - panggilan.mula) / 1000));
+  t.hidden = false;
+  t.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function mulaTimerPanggilan() {
+  hentiTimerPanggilan();
+  panggilan.timer = setInterval(kemasTimerPanggilan, 1000);
+  kemasTimerPanggilan();
+}
+
+function kemasPantauPanggilan() {
+  const perlu = Boolean(sesi && bolehKomuniti() &&
+    (state.view === 'dm' || !['idle', 'tamat'].includes(panggilan.fasa)));
+  if (perlu && !panggilan.poll) panggilan.poll = setInterval(semakPanggilan, 3000);
+  if (!perlu && panggilan.poll) {
+    clearInterval(panggilan.poll);
+    panggilan.poll = null;
+  }
+}
+
+function tutupPanggilan() {
+  if (panggilan.room) {
+    try { panggilan.room.disconnect(); } catch {}
+    panggilan.room = null;
+  }
+  hentiTimerPanggilan();
+  panggilan.fasa = 'idle';
+  panggilan.other = '';
+  panggilan.muted = false;
+  panggilan.joining = false;
+  panggilan.mula = 0;
+  panggilan.pesan = '';
+  const audio = $('callAudio');
+  if (audio) {
+    audio.replaceChildren();
+    audio.hidden = true;
+  }
+  renderPanggilan();
+  kemasPantauPanggilan();
+}
+
+function tamatPanggilan(pesan, hantar = true) {
+  const other = panggilan.other;
+  const room = panggilan.room;
+  panggilan.room = null;
+  panggilan.fasa = 'tamat';
+  panggilan.pesan = pesan || 'Panggilan tamat.';
+  if (room) {
+    try { room.disconnect(); } catch {}
+  }
+  if (hantar && other) hantarIsyarat(other, 'end').catch(() => {});
+  hentiTimerPanggilan();
+  const audio = $('callAudio');
+  if (audio) {
+    audio.replaceChildren();
+    audio.hidden = true;
+  }
+  renderPanggilan();
+  setTimeout(() => {
+    // Jangan tutup panggilan baharu jika pengguna mula semula dalam 4 saat.
+    if (panggilan.fasa === 'tamat') tutupPanggilan();
+  }, 4000);
+}
+
+async function mulaPanggilan(username) {
+  if (!bolehKomuniti() || !username) return;
+  if (!['idle', 'tamat'].includes(panggilan.fasa)) {
+    renderPanggilan();
+    return;
+  }
+  panggilan.other = username;
+  panggilan.fasa = 'memanggil';
+  panggilan.pesan = '';
+  renderPanggilan();
+  kemasPantauPanggilan();
+  try {
+    await hantarIsyarat(username, 'ring');
+  } catch (e) {
+    tamatPanggilan('Panggilan gagal: ' + e.message, false);
+  }
+}
+
+async function sertaiPanggilan() {
+  if (panggilan.joining || panggilan.room) return;
+  panggilan.joining = true;
+  panggilan.fasa = 'menyambung';
+  renderPanggilan();
+  let room = null;
+  try {
+    const t = await api('/api/call/token', { to: panggilan.other });
+    const LK = await muatLiveKit();
+    room = new LK.Room({ adaptiveStream: true, dynacast: true });
+    room.on(LK.RoomEvent.TrackSubscribed, (track) => {
+      if (track.kind !== 'audio') return;
+      const audio = track.attach();
+      audio.autoplay = true;
+      $('callAudio').append(audio);
+      $('callAudio').hidden = false;
+      audio.play?.().catch(() => {});
+    });
+    room.on(LK.RoomEvent.TrackUnsubscribed, (track) => {
+      track.detach().forEach((e) => e.remove());
+    });
+    room.on(LK.RoomEvent.Disconnected, () => {
+      if (panggilan.fasa === 'aktif' || panggilan.fasa === 'menyambung') {
+        tamatPanggilan('Panggilan tamat.', false);
+      }
+    });
+    room.on(LK.RoomEvent.ParticipantConnected, renderPanggilan);
+    room.on(LK.RoomEvent.ParticipantDisconnected, renderPanggilan);
+    await room.connect(t.url, t.token);
+    try { await room.startAudio(); } catch {}
+    await room.localParticipant.setMicrophoneEnabled(true);
+    panggilan.room = room;
+    panggilan.muted = false;
+    panggilan.fasa = 'aktif';
+    panggilan.mula = Date.now();
+    mulaTimerPanggilan();
+  } catch (e) {
+    if (room) {
+      try { room.disconnect(); } catch {}
+    }
+    tamatPanggilan('Panggilan gagal: ' + e.message, false);
+    return;
+  } finally {
+    panggilan.joining = false;
+  }
+  renderPanggilan();
+}
+
+async function terimaPanggilan() {
+  try {
+    await hantarIsyarat(panggilan.other, 'accept');
+  } catch (e) {
+    tamatPanggilan('Panggilan gagal: ' + e.message, false);
+    return;
+  }
+  await sertaiPanggilan();
+}
+
+function tolakPanggilan() {
+  const other = panggilan.other;
+  tamatPanggilan('Panggilan ditolak.', false);
+  if (other) hantarIsyarat(other, 'reject').catch(() => {});
+}
+
+async function togolMute() {
+  if (!panggilan.room) return;
+  const mute = !panggilan.muted;
+  try {
+    await panggilan.room.localParticipant.setMicrophoneEnabled(!mute);
+    panggilan.muted = mute;
+  } catch (e) {
+    $('msg').textContent = 'Mikrofon: ' + e.message;
+  }
+  renderPanggilan();
+}
+
+async function semakPanggilan() {
+  if (!sesi || !bolehKomuniti()) return;
+  const u = panggilan.other || (state.view === 'dm' ? state.dmUser : '');
+  if (!u || panggilan.fasa === 'tamat' || panggilan.joining) return;
+  let st;
+  try {
+    st = await api('/api/call?u=' + encodeURIComponent(u));
+  } catch {
+    return;
+  }
+  if (st.status === 'idle') {
+    if (panggilan.fasa === 'memanggil' || panggilan.fasa === 'dering') tamatPanggilan('Tiada jawapan.', false);
+    return;
+  }
+  if (st.status === 'ringing') {
+    if (panggilan.fasa === 'idle' && !st.caller) {
+      panggilan.other = st.from;
+      panggilan.fasa = 'dering';
+      renderPanggilan();
+    }
+    return;
+  }
+  if (st.status === 'accepted') {
+    if (panggilan.fasa === 'memanggil' || panggilan.fasa === 'dering') await sertaiPanggilan();
+    return;
+  }
+  if (st.status === 'rejected') {
+    if (panggilan.fasa === 'memanggil') tamatPanggilan('Panggilan ditolak.', false);
+    return;
+  }
+  if (st.status === 'ended') {
+    if (panggilan.fasa !== 'idle') tamatPanggilan('Panggilan tamat.', false);
+  }
+}
+
+function butangPanggilan(label, onclick, kelas = '') {
+  const b = el('button', 'mini-btn' + (kelas ? ' ' + kelas : ''), label);
+  b.type = 'button';
+  b.onclick = onclick;
+  return b;
+}
+
+function renderPanggilan() {
+  const dock = $('callDock');
+  if (!dock) return;
+  if (panggilan.fasa === 'idle') {
+    dock.hidden = true;
+    return;
+  }
+  dock.hidden = false;
+  const nama = panggilan.other ? '@' + panggilan.other : 'pengguna';
+  $('callTitle').textContent = 'Panggilan suara' + (panggilan.other ? ' · ' + nama : '');
+  const status = $('callStatus');
+  const actions = $('callActions');
+  actions.replaceChildren();
+  kemasTimerPanggilan();
+
+  if (panggilan.fasa === 'memanggil') {
+    status.textContent = 'Memanggil ' + nama + '… menunggu jawapan.';
+    actions.append(butangPanggilan('Tamat', () => tamatPanggilan('Panggilan dibatalkan.'), 'mini-btn--danger'));
+  } else if (panggilan.fasa === 'dering') {
+    status.textContent = nama + ' memanggil anda.';
+    actions.append(
+      butangPanggilan('Terima', terimaPanggilan, 'mini-btn--terima'),
+      butangPanggilan('Tolak', tolakPanggilan, 'mini-btn--danger')
+    );
+  } else if (panggilan.fasa === 'menyambung') {
+    status.textContent = 'Menyambung panggilan…';
+    actions.append(butangPanggilan('Tamat', () => tamatPanggilan('Panggilan dibatalkan.'), 'mini-btn--danger'));
+  } else if (panggilan.fasa === 'aktif') {
+    const lain = panggilan.room?.remoteParticipants?.size || 0;
+    status.textContent = lain
+      ? 'Tersambung dengan ' + nama + '.'
+      : 'Tersambung. Menunggu ' + nama + ' menyertai…';
+    const mute = butangPanggilan(panggilan.muted ? '🔇 Buka mikrofon' : '🎤 Senyapkan', togolMute);
+    mute.setAttribute('aria-pressed', String(panggilan.muted));
+    actions.append(mute, butangPanggilan('Tamat', () => tamatPanggilan('Panggilan tamat.'), 'mini-btn--danger'));
+  } else if (panggilan.fasa === 'tamat') {
+    status.textContent = panggilan.pesan || 'Panggilan tamat.';
+  }
+}
+
 function renderDM() {
   $('fabPost').hidden = true;
   if (!bolehKomuniti()) {
@@ -1079,7 +1370,20 @@ function renderDM() {
     (body) => api('/api/dm', { to: other.username, body })
   );
   tambahRakamVoice(form, other.username);
-  view.replaceChildren(feed, form);
+
+  const adaPanggilan = !['idle', 'tamat'].includes(panggilan.fasa);
+  const aktifUntuk = adaPanggilan && panggilan.other === other.username;
+  const barPanggilan = el('div', 'chat__callbar');
+  const btnPanggil = el('button', 'mini-btn chat__callbtn',
+    aktifUntuk ? '📞 Panggilan sedang berjalan'
+      : adaPanggilan ? '📞 Panggilan lain sedang berjalan'
+        : '📞 Panggil suara');
+  btnPanggil.type = 'button';
+  btnPanggil.disabled = adaPanggilan;
+  btnPanggil.onclick = () => mulaPanggilan(other.username);
+  barPanggilan.append(btnPanggil, el('span', 'chat__callhint', 'Panggilan suara 1:1 (LiveKit).'));
+
+  view.replaceChildren(barPanggilan, feed, form);
   feed.scrollTop = feed.scrollHeight;
 }
 
@@ -1169,6 +1473,7 @@ function renderSemua() {
   renderSide();
   renderView();
   kemasDrawer();
+  kemasPantauPanggilan();
 }
 
 /* ---------- Kata laluan, log masuk dan urus saluran ---------- */
@@ -1619,6 +1924,11 @@ $('logoutBtn').onclick = () => {
   (async () => {
     try { await api('/api/auth/logout', {}); } catch {}
     try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
+    if (panggilan.fasa !== 'idle' || panggilan.room) {
+      const other = panggilan.other;
+      if (other) hantarIsyarat(other, 'end').catch(() => {});
+      tutupPanggilan();
+    }
     sessionToken = '';
     save(localStorage, 'papan_session', '');
     sesi = null;

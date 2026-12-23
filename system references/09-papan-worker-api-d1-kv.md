@@ -1,0 +1,177 @@
+# 09 · Papan Worker: API, D1 dan KV
+
+Folder: `papan-worker/`
+
+## 1. Runtime dan binding
+
+Worker Cloudflare bernama `papan-worker`:
+
+`https://papan-worker.asyariff-kafa.workers.dev`
+
+Binding (`wrangler.toml`):
+
+| Binding | Jenis | Nilai/nota |
+|---|---|---|
+| `DB` | D1 | `papan-db` (`7be7c897-9d96-40e1-87f2-3d7751e85aef`) |
+| `MEDIA` | KV | `papan-media` (`0f4879aaec8b4666897d9cbbb375ffba`) |
+| `ALLOWED_ORIGINS` | var | GitHub Pages + localhost |
+| `GOOGLE_CLIENT_ID` | var | Kosong sehingga dikonfigurasi |
+| `ADMIN_EMAILS` | var | Kosong sehingga dikonfigurasi |
+| `ADMIN_KEY` | secret | Kunci admin (API `X-Admin-Key`) |
+| `FIRST_LOGIN_PASSWORD` | secret | Kata laluan pertama (min 8 aksara) |
+
+**Jangan** masukkan nilai rahsia dalam dokumen, kod atau commit.
+
+## 2. Kitaran permintaan
+
+```text
+Request
+  → CORS / OPTIONS
+  → had saiz badan
+  → laluan
+  → pengesahan (sesi Bearer atau X-Admin-Key)
+  → pengawal MUST_SET_PASSWORD
+  → pengendali
+  → JSON { ... } atau { error, code }
+```
+
+- Sesi: `Authorization: Bearer <token>`.
+- Admin: `X-Admin-Key: <ADMIN_KEY>`.
+- Pengguna tanpa kata laluan sendiri hanya dibenarkan:
+  `/api/auth/me`, `/api/auth/config`, `/api/auth/logout`,
+  `/api/auth/password`, dan `GET /api/board`.
+- Laluan lain memulangkan `403 { code: "MUST_SET_PASSWORD" }`.
+
+## 3. API utama
+
+### Papan dan media
+
+| Kaedah | Laluan | Fungsi |
+|---|---|---|
+| GET | `/api/board` | Workspace, saluran, post, komen, reaksi |
+| GET | `/media/<key>` | Baca media dari KV |
+| POST | `/api/post` | Cipta post |
+| POST | `/api/comment` | Cipta komen |
+| POST | `/api/react` | Tambah/buang reaksi |
+| POST | `/api/media` | Muat naik gambar ke KV |
+
+### Auth
+
+| Kaedah | Laluan | Fungsi |
+|---|---|---|
+| GET | `/api/auth/config` | Konfigurasi awam (`google_client_id`, `first_login_enabled`) |
+| GET | `/api/auth/me` | Sesi semasa |
+| POST | `/api/auth/password-login` | Log masuk username/e-mel + kata laluan |
+| POST | `/api/auth/code` | Log masuk kod sekali guna (API) |
+| POST | `/api/auth/password` | Tetapkan kata laluan sendiri |
+| POST | `/api/auth/logout` | Tamatkan sesi |
+| POST | `/api/auth/google` | Log masuk Google (jika dikonfigurasi) |
+
+### Komuniti
+
+| Kaedah | Laluan | Fungsi |
+|---|---|---|
+| GET | `/api/community/people` | `{ id, username, role }` sahaja |
+| GET | `/api/dm/threads` | Senarai perbualan DM |
+| GET | `/api/dm?user=` | Mesej dengan seorang pengguna |
+| POST | `/api/dm` | Hantar DM |
+| GET | `/api/room?user=` | Ruang peribadi |
+| POST | `/api/room` | Tulis dalam ruang |
+| POST | `/api/room/delete` | Padam post ruang |
+
+### Admin
+
+| Kaedah | Laluan | Fungsi |
+|---|---|---|
+| GET | `/api/admin/users` | Senarai pengguna (tanpa e-mel) |
+| POST | `/api/admin/user` | Cipta akaun / reset kata laluan |
+| POST | `/api/admin/workspace` | Cipta workspace |
+| POST | `/api/admin/section` | Cipta saluran |
+| POST | `/api/admin/section/rename` | Tukar nama saluran |
+| POST | `/api/admin/section/delete` | Padam saluran + media berkaitan |
+| POST | `/api/admin/moderate` | Moderasi kandungan |
+
+`POST /api/admin/user` memerlukan `email`, `username`, `name` (pilihan) dan
+`role` (`guru` atau `admin`). Ia memulangkan `code` sekali guna. Jika akaun
+sudah wujud dengan e-mel dan username yang sama, ia **reset**: kata laluan
+dikosongkan, sesi lama dibatalkan dan kod lama dibatalkan.
+
+## 4. Skema D1
+
+```text
+workspaces(id, title)
+sections(id, workspace_id, title, position)
+  └── posts(id, section_id, author_name, guest_id, user_id, body,
+            media_key, status, created_at)
+        ├── comments(id, post_id, author_name, guest_id, user_id, body,
+        │              status, created_at)
+        └── reactions(id, target_type, target_id, guest_id, emoji, created_at)
+
+users(id, email UNIQUE, username UNIQUE, name, role, active, created_at,
+      password_hash, password_salt, password_updated_at)
+sessions(id, user_id, token_hash UNIQUE, created_at, expires_at, revoked_at)
+login_codes(id, user_id, code_hash, created_at, expires_at, used_at)
+
+direct_messages(id, sender_id, recipient_id, body, created_at, read_at)
+room_posts(id, owner_id, author_id, body, created_at)
+```
+
+Nota:
+
+- Tiada kunci asing dinyatakan dalam skema; integriti dikendalikan oleh kod.
+- `reactions` mempunyai kekangan unik `(target_type, target_id, guest_id, emoji)`.
+- Indeks: reaksi mengikut sasaran, sesi mengikut pengguna, kod mengikut
+  pengguna, DM mengikut pasangan/penerima, ruang mengikut pemilik.
+
+## 5. Migrasi
+
+```text
+002-media-reactions.sql
+003-auth.sql
+004-community.sql
+005-password.sql
+```
+
+Gunakan:
+
+```powershell
+npx wrangler d1 migrations apply papan-db --local
+npx wrangler d1 migrations apply papan-db --remote
+```
+
+`001` ialah skema asas dalam `schema.sql` (workspace, saluran, post, komen,
+reaksi). Jangan sunting migrasi yang sudah digunakan; tambah fail baharu.
+
+## 6. Media KV
+
+- Hanya `image/jpeg`, `image/png`, `image/webp`, `image/gif`.
+- Had 3 MB.
+- Kunci: `media/YYYY/MM/<uuid>.<ext>`.
+- Bila saluran dipadam, media post dalam saluran itu dipadam dari KV.
+- Jangan simpan dokumen peribadi atau data murid.
+
+## 7. Deploy dan ujian tempatan
+
+```powershell
+cd papan-worker
+npx wrangler dev --port 8787      # tempatan, guna .dev.vars
+npx wrangler deploy              # produksi
+npx wrangler tail                # log produksi
+```
+
+Semak:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8787/api/auth/config
+Invoke-RestMethod https://papan-worker.asyariff-kafa.workers.dev/api/auth/config
+```
+
+Selepas deploy, uji aliran log masuk dalam pelayar dan jalankan audit Papan.
+
+## 8. Had dan risiko
+
+- Tiada had kadar atau Turnstile.
+- CORS bergantung kepada `ALLOWED_ORIGINS`.
+- Admin key ialah kunci kongsi, bukan akaun.
+- Google login tidak aktif sehingga dikonfigurasi.
+- D1 dan KV ialah perkhidmatan produksi; ujian mesti membersihkan data ujian.
