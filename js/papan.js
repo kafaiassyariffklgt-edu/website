@@ -615,7 +615,7 @@ async function semakDMBaru() {
 function mulaPantauDM() {
   if (pollDM) clearInterval(pollDM);
   baselineDM = null;
-  pollDM = setInterval(semakDMBaru, 25000);
+  pollDM = setInterval(semakDMBaru, 8000);
   semakDMBaru();
 }
 
@@ -909,6 +909,94 @@ function renderSaluran() {
   view.append(grid);
 }
 
+function tambahRakamVoice(form, username) {
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') return;
+  const kaki = form.querySelector('.composer__foot');
+  if (!kaki) return;
+
+  const btn = el('button', 'mini-btn', '🎤 Rakam');
+  btn.type = 'button';
+  const batal = el('button', 'mini-btn mini-btn--danger', 'Batal');
+  batal.type = 'button';
+  batal.hidden = true;
+  kaki.insertBefore(btn, kaki.lastElementChild);
+  kaki.insertBefore(batal, kaki.lastElementChild);
+
+  let recorder = null;
+  let chunks = [];
+  let stream = null;
+  let started = 0;
+  let timer = null;
+  let dibatalkan = false;
+
+  const bersih = () => {
+    if (timer) clearInterval(timer);
+    timer = null;
+    stream?.getTracks().forEach((t) => t.stop());
+    stream = null;
+    recorder = null;
+    chunks = [];
+    btn.textContent = '🎤 Rakam';
+    batal.hidden = true;
+  };
+
+  const berhenti = () => {
+    if (recorder && recorder.state !== 'inactive') recorder.stop();
+  };
+
+  btn.onclick = async () => {
+    if (recorder) { berhenti(); return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const jenis = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4']
+        .find((t) => MediaRecorder.isTypeSupported?.(t)) || '';
+      recorder = jenis ? new MediaRecorder(stream, { mimeType: jenis }) : new MediaRecorder(stream);
+      chunks = [];
+      dibatalkan = false;
+      started = Date.now();
+
+      recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      recorder.onstop = async () => {
+        const durasi = Math.min(120, Math.max(1, Math.round((Date.now() - started) / 1000)));
+        const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+        bersih();
+        if (dibatalkan || !blob.size) return;
+
+        btn.disabled = true;
+        try {
+          const res = await fetch(API + '/api/dm/audio', {
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + sessionToken, 'Content-Type': blob.type },
+            body: blob,
+          });
+          const out = await res.json();
+          if (!res.ok) throw new Error(out.error || 'Gagal memuat naik audio');
+          await api('/api/dm', { to: username, body: '', media_key: out.key, media_durasi: durasi });
+          await load();
+        } catch (e) {
+          $('msg').textContent = e.message;
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      recorder.start();
+      btn.textContent = '⏹ Hantar';
+      batal.hidden = false;
+      timer = setInterval(() => {
+        const s = Math.round((Date.now() - started) / 1000);
+        btn.textContent = `⏹ Hantar (${s}s)`;
+        if (s >= 60) berhenti();
+      }, 500);
+    } catch (e) {
+      bersih();
+      $('msg').textContent = 'Mikrofon tidak dibenarkan: ' + e.message;
+    }
+  };
+
+  batal.onclick = () => { dibatalkan = true; berhenti(); };
+}
+
 function renderDM() {
   $('fabPost').hidden = true;
   if (!bolehKomuniti()) {
@@ -948,10 +1036,37 @@ function renderDM() {
   for (const m of dmData.messages) {
     const row = el('div', 'chat__msg' + (m.mine ? ' is-mine' : ''));
     const bubble = el('div', 'chat__bubble');
-    bubble.append(
-      el('span', 'chat__who', m.mine ? 'Anda' : '@' + other.username),
-      el('p', 'chat__body', m.body)
-    );
+    bubble.append(el('span', 'chat__who', m.mine ? 'Anda' : '@' + other.username));
+    if (m.has_media) {
+      const audioBox = el('div', 'chat__audio');
+      const main = el('button', 'mini-btn', `🎤 Main voice note${m.media_durasi ? ' · ' + m.media_durasi + 's' : ''}`);
+      main.type = 'button';
+      main.onclick = async () => {
+        main.disabled = true;
+        try {
+          const res = await fetch(API + '/api/dm/media?id=' + encodeURIComponent(m.id), {
+            headers: { Authorization: 'Bearer ' + sessionToken },
+          });
+          if (!res.ok) {
+            const out = await res.json().catch(() => ({}));
+            throw new Error(out.error || 'Audio tidak dapat dimuatkan');
+          }
+          const url = URL.createObjectURL(await res.blob());
+          const audio = el('audio');
+          audio.controls = true;
+          audio.src = url;
+          audio.onended = () => URL.revokeObjectURL(url);
+          audioBox.replaceChildren(audio);
+          audio.play().catch(() => {});
+        } catch (e) {
+          $('msg').textContent = e.message;
+          main.disabled = false;
+        }
+      };
+      audioBox.append(main);
+      bubble.append(audioBox);
+    }
+    if (m.body) bubble.append(el('p', 'chat__body', m.body));
     row.append(bubble);
     const t = el('time', 'chat__time', masa(m.created_at));
     t.dateTime = isoMasa(m.created_at);
@@ -963,6 +1078,7 @@ function renderDM() {
     `Tulis mesej kepada @${other.username}...`,
     (body) => api('/api/dm', { to: other.username, body })
   );
+  tambahRakamVoice(form, other.username);
   view.replaceChildren(feed, form);
   feed.scrollTop = feed.scrollHeight;
 }

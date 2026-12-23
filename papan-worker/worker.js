@@ -3,6 +3,9 @@ const EMOJI = new Set(['👍', '❤️', '😄', '🎉', '👏', '🙏']);
 const MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
 const MEDIA_MAX = 3 * 1024 * 1024;
 const MEDIA_KEY = /^media\/\d{4}\/\d{2}\/[a-f0-9-]+\.(jpg|png|webp|gif)$/;
+const AUDIO_MIME_EXT = { 'audio/webm': 'webm', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/mpeg': 'mp3' };
+const AUDIO_MAX = 2 * 1024 * 1024;
+const DM_AUDIO_KEY = /^media\/dm\/\d{4}\/\d{2}\/[a-f0-9-]+\.(webm|m4a|ogg|mp3)$/;
 const SESI_HARI = 30;
 const KOD_HARI = 7;
 const PBKDF2_ITER = 100000;
@@ -324,7 +327,7 @@ export default {
       if (req.method === 'GET' && path === '/api/dm/threads') {
         if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
         const me = user.user.id;
-        const rows = await all(`SELECT dm.id, dm.sender_id, dm.recipient_id, dm.body, dm.created_at, dm.read_at,
+        const rows = await all(`SELECT dm.id, dm.sender_id, dm.recipient_id, dm.body, dm.media_mime, dm.created_at, dm.read_at,
             su.username AS sender_username, ru.username AS recipient_username
           FROM direct_messages dm
           JOIN users su ON su.id = dm.sender_id
@@ -343,7 +346,7 @@ export default {
             peta.set(lainId, t);
           }
           t.other = lain;
-          t.last_body = String(r.body).slice(0, 90);
+          t.last_body = r.body ? String(r.body).slice(0, 90) : (r.media_mime ? '🎤 Voice note' : '');
           t.last_at = r.created_at;
           if (r.recipient_id === me && !r.read_at) t.unread += 1;
         }
@@ -360,14 +363,42 @@ export default {
           WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
         if (!other) return send({ error: 'Pengguna tiada' }, 404);
         if (other.id === me) return send({ error: 'Anda tidak boleh menghantar mesej kepada diri sendiri' }, 400);
-        const rows = await all(`SELECT id, sender_id, body, created_at FROM direct_messages
+        const rows = await all(`SELECT id, sender_id, body, media_mime, media_durasi, created_at FROM direct_messages
           WHERE (sender_id = ? AND recipient_id = ?) OR (sender_id = ? AND recipient_id = ?)
           ORDER BY created_at ASC LIMIT 500`, me, other.id, other.id, me);
         await run('UPDATE direct_messages SET read_at = ? WHERE recipient_id = ? AND sender_id = ? AND read_at IS NULL',
           Date.now(), me, other.id);
         return send({
           other,
-          messages: rows.map((r) => ({ id: r.id, body: r.body, created_at: r.created_at, mine: r.sender_id === me })),
+          messages: rows.map((r) => ({
+            id: r.id,
+            body: r.body,
+            created_at: r.created_at,
+            mine: r.sender_id === me,
+            has_media: Boolean(r.media_mime),
+            media_mime: r.media_mime || '',
+            media_durasi: Number(r.media_durasi) || 0,
+          })),
+        });
+      }
+
+      if (req.method === 'GET' && path === '/api/dm/media') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const dmId = clean(url.searchParams.get('id'), 60);
+        const row = await db.prepare('SELECT sender_id, recipient_id, media_key, media_mime FROM direct_messages WHERE id = ?')
+          .bind(dmId).first();
+        if (!row || !row.media_key) return send({ error: 'Media tiada' }, 404);
+        if (row.sender_id !== user.user.id && row.recipient_id !== user.user.id) {
+          return send({ error: 'Tidak dibenarkan' }, 403);
+        }
+        const obj = await env.MEDIA.getWithMetadata(row.media_key, 'arrayBuffer');
+        if (!obj.value) return send({ error: 'Media tiada' }, 404);
+        return new Response(obj.value, {
+          headers: {
+            'Content-Type': row.media_mime || obj.metadata?.mime || 'application/octet-stream',
+            'Cache-Control': 'private, no-store',
+            'X-Content-Type-Options': 'nosniff',
+          },
         });
       }
 
@@ -420,6 +451,20 @@ export default {
           metadata: { mime, guest: clean(req.headers.get('x-guest-id'), 60) },
         });
         return send({ key, url: `/media/${key}` });
+      }
+
+      if (path === '/api/dm/audio') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const mime = (req.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+        const ext = AUDIO_MIME_EXT[mime];
+        if (!ext) return send({ error: 'Jenis audio tidak disokong' }, 415);
+        const buf = await req.arrayBuffer();
+        if (!buf.byteLength) return send({ error: 'Audio kosong' }, 400);
+        if (buf.byteLength > AUDIO_MAX) return send({ error: 'Audio terlalu besar (maks 2 MB)' }, 413);
+        const now = new Date();
+        const key = `media/dm/${now.getUTCFullYear()}/${String(now.getUTCMonth() + 1).padStart(2, '0')}/${crypto.randomUUID()}.${ext}`;
+        await env.MEDIA.put(key, buf, { metadata: { mime, uploader: user.user.id } });
+        return send({ key, mime });
       }
 
       const d = await req.json();
@@ -539,15 +584,30 @@ export default {
         const me = user.user.id;
         const ref = clean(d.to, 60).toLowerCase();
         const body = clean(d.body, 2000);
-        if (!ref || !body) return send({ error: 'Mesej tidak lengkap' }, 400);
+        const mediaKey = clean(d.media_key, 200);
+        if (!ref || (!body && !mediaKey)) return send({ error: 'Mesej tidak lengkap' }, 400);
         const other = await db.prepare(`SELECT id, username FROM users
           WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
         if (!other) return send({ error: 'Pengguna tiada' }, 404);
         if (other.id === me) return send({ error: 'Anda tidak boleh menghantar mesej kepada diri sendiri' }, 400);
+
+        let mediaMime = '';
+        let mediaDurasi = 0;
+        if (mediaKey) {
+          if (!DM_AUDIO_KEY.test(mediaKey)) return send({ error: 'Media tidak sah' }, 400);
+          const obj = await env.MEDIA.getWithMetadata(mediaKey, 'arrayBuffer');
+          if (!obj.value || obj.metadata?.uploader !== me) return send({ error: 'Media tidak ditemui' }, 404);
+          mediaMime = String(obj.metadata?.mime || '');
+          if (!Object.hasOwn(AUDIO_MIME_EXT, mediaMime)) return send({ error: 'Jenis audio tidak disokong' }, 415);
+          mediaDurasi = Math.min(120, Math.max(0, Math.round(Number(d.media_durasi) || 0)));
+        }
+
         const now = Date.now();
-        await run('INSERT INTO direct_messages (id, sender_id, recipient_id, body, created_at) VALUES (?,?,?,?,?)',
-          id, me, other.id, body, now);
-        return send({ id, created_at: now });
+        await run(`INSERT INTO direct_messages
+          (id, sender_id, recipient_id, body, media_key, media_mime, media_durasi, created_at)
+          VALUES (?,?,?,?,?,?,?,?)`,
+          id, me, other.id, body, mediaKey || null, mediaMime || null, mediaDurasi, now);
+        return send({ id, created_at: now, has_media: Boolean(mediaKey) });
       }
 
       if (path === '/api/room') {
