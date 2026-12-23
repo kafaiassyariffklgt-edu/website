@@ -51,7 +51,11 @@ Request
 | GET | `/api/board` | Workspace, saluran, post, komen, reaksi |
 | GET | `/media/<key>` | Baca media dari KV |
 | POST | `/api/post` | Cipta post |
+| POST | `/api/post/edit` | Edit post sendiri |
+| POST | `/api/post/delete` | Padam post (penulis/admin) |
 | POST | `/api/comment` | Cipta komen |
+| POST | `/api/comment/edit` | Edit komen sendiri |
+| POST | `/api/comment/delete` | Padam komen (penulis/admin) |
 | POST | `/api/react` | Tambah/buang reaksi |
 | POST | `/api/media` | Muat naik gambar ke KV |
 
@@ -75,9 +79,12 @@ Request
 | GET | `/api/dm/threads` | Senarai perbualan DM |
 | GET | `/api/dm?user=` | Mesej dengan seorang pengguna |
 | POST | `/api/dm` | Hantar DM |
+| POST | `/api/dm/edit` | Edit DM sendiri (penghantar sahaja) |
+| POST | `/api/dm/delete` | Padam lembut DM sendiri (penghantar sahaja) |
 | GET | `/api/room?user=` | Ruang peribadi |
 | POST | `/api/room` | Tulis dalam ruang |
-| POST | `/api/room/delete` | Padam post ruang |
+| POST | `/api/room/edit` | Edit mesej ruang sendiri |
+| POST | `/api/room/delete` | Padam mesej ruang (penulis/pemilik ruang/admin) |
 
 ### Admin
 
@@ -102,9 +109,9 @@ dikosongkan, sesi lama dibatalkan dan kod lama dibatalkan.
 workspaces(id, title)
 sections(id, workspace_id, title, position)
   └── posts(id, section_id, author_name, guest_id, user_id, body,
-            media_key, status, created_at)
+            media_key, status, created_at, edited_at, deleted_at, deleted_by)
         ├── comments(id, post_id, author_name, guest_id, user_id, body,
-        │              status, created_at)
+        │              status, created_at, edited_at, deleted_at, deleted_by)
         └── reactions(id, target_type, target_id, guest_id, emoji, created_at)
 
 users(id, email UNIQUE, username UNIQUE, name, role, active, created_at,
@@ -112,8 +119,9 @@ users(id, email UNIQUE, username UNIQUE, name, role, active, created_at,
 sessions(id, user_id, token_hash UNIQUE, created_at, expires_at, revoked_at)
 login_codes(id, user_id, code_hash, created_at, expires_at, used_at)
 
-direct_messages(id, sender_id, recipient_id, body, created_at, read_at)
-room_posts(id, owner_id, author_id, body, created_at)
+direct_messages(id, sender_id, recipient_id, body, created_at, read_at,
+                media_key, media_mime, media_durasi, edited_at, deleted_at, deleted_by)
+room_posts(id, owner_id, author_id, body, created_at, edited_at, deleted_at, deleted_by)
 ```
 
 Nota:
@@ -122,6 +130,12 @@ Nota:
 - `reactions` mempunyai kekangan unik `(target_type, target_id, guest_id, emoji)`.
 - Indeks: reaksi mengikut sasaran, sesi mengikut pengguna, kod mengikut
   pengguna, DM mengikut pasangan/penerima, ruang mengikut pemilik.
+- Edit/padam ialah padam lembut: `deleted_at` menandakan kandungan tersembunyi,
+  `body` dikosongkan, media KV dan reaksi berkaitan dipadam. DM dan ruang
+  yang dipadam dipaparkan sebagai “Mesej dipadam”; post/komen tidak dipaparkan.
+- Pemilikan disemak di pelayan: post/komen oleh penulis (atau `guest_id` untuk
+  tetamu), admin boleh padam; DM hanya penghantar (admin tidak boleh baca/padam);
+  ruang oleh penulis, pemilik ruang atau admin.
 
 ## 5. Migrasi
 
@@ -130,6 +144,10 @@ Nota:
 003-auth.sql
 004-community.sql
 005-password.sql
+006-session-audit.sql
+007-voice-dm.sql
+008-calls.sql
+009-edit-delete.sql
 ```
 
 Gunakan:
@@ -148,6 +166,8 @@ reaksi). Jangan sunting migrasi yang sudah digunakan; tambah fail baharu.
 - Had 3 MB.
 - Kunci: `media/YYYY/MM/<uuid>.<ext>`.
 - Bila saluran dipadam, media post dalam saluran itu dipadam dari KV.
+- Bila post bergambar atau DM voice note dipadam, media KV berkaitan juga
+  dipadam dan tidak lagi disajikan.
 - Jangan simpan dokumen peribadi atau data murid.
 
 ## 7. Deploy dan ujian tempatan

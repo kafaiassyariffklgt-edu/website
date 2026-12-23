@@ -550,6 +550,7 @@ a { color: var(--p-emerald-ink); }
 .comment__who { font-weight: 700; }
 .comment__body { margin: 0.1rem 0 0; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .comment__actions { display: flex; gap: 0.3rem; margin-top: 0.2rem; }
+.penanda-diedit { font-style: italic; opacity: 0.85; }
 
 /* ---------- Borang ---------- */
 
@@ -850,6 +851,11 @@ a { color: var(--p-emerald-ink); }
 
 .chat__time { font-size: 0.6rem; color: var(--p-muted); }
 
+.chat__penanda { font-size: 0.62rem; font-style: italic; color: var(--p-muted); }
+.chat__body--dipadam { color: var(--p-muted); font-style: italic; }
+.chat__actions { display: flex; gap: 0.3rem; margin-top: 0.3rem; }
+.chat__msg.is-deleted .chat__bubble { background: #f4f2ec; border-style: dashed; }
+
 .chat__audio {
   display: flex;
   align-items: center;
@@ -949,6 +955,8 @@ a { color: var(--p-emerald-ink); }
 .ruang-post__head strong { font-size: 0.8rem; }
 .ruang-post__time { margin-left: auto; font-size: 0.62rem; color: var(--p-muted); }
 .ruang-post__body { margin: 0.45rem 0 0; font-size: 0.9rem; line-height: 1.48; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ruang-post__body--dipadam { color: var(--p-muted); font-style: italic; }
+.ruang-post--dipadam { opacity: 0.8; }
 .ruang-post__foot { display: flex; justify-content: flex-end; margin-top: 0.35rem; }
 
 /* ---------- Dialog senarai ahli ---------- */

@@ -76,11 +76,17 @@ laluan sendiri disimpan.
 
 - **Saluran** (`sections`) di bawah workspace (`utama` secara lalai; boleh
   ditentukan dengan `?w=`).
-- **Post** teks + gambar (media disimpan dalam KV).
-- **Komen** pada post.
+- **Post** teks + gambar (media disimpan dalam KV). Penulis boleh edit/padam
+  post sendiri; admin boleh padam semua post.
+- **Komen** pada post. Penulis boleh edit/padam komen sendiri; admin boleh
+  padam semua komen.
 - **Reaksi** daripada set tetap: 👍 ❤️ 😄 🎉 👏 🙏.
-- **DM** antara staf.
-- **Ruang guru** untuk post peribadi.
+- **DM** antara staf. Hanya penghantar boleh edit/padam DM; penerima tidak
+  boleh edit, dan admin tidak boleh baca/padam DM.
+- **Ruang guru** untuk post peribadi. Penulis boleh edit/padam; pemilik ruang
+  atau admin boleh padam.
+- Kandungan yang diedit ditanda “(diedit)”. DM dan mesej ruang yang dipadam
+  dipaparkan sebagai “Mesej dipadam”; post/komen yang dipadam tidak dipaparkan.
 - **Panel admin**: cipta akaun, reset kata laluan, urus saluran (tukar nama,
   padam + bersihkan media), semak status pengguna (Disahkan / Belum tetapkan).
 
@@ -118,6 +124,8 @@ laluan sendiri disimpan.
 - `uji-default-pw-local.cjs` — API auth dan kata laluan.
 - `uji-default-pw-ui.cjs` / `uji-login-ui.cjs` — UI log masuk dan dialog.
 - `audit-papan.cjs` — limpahan, sasaran sentuh dan ralat konsol desktop/mudah alih.
+- `tools/uji-edit-padam-papan.cjs` — API edit/padam: pemilikan, admin, DM,
+  ruang guru, tetamu dan pembersihan media/reaksi (perlu Worker tempatan hidup).
 
 ## 10. Had diketahui
 

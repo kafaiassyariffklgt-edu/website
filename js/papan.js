@@ -28,6 +28,7 @@ let roomData = null;
 const state = { view: 'channel', channel: 'all', dmUser: '', roomUser: 'me' };
 let postMediaKey = '';
 let forcedPw = false;
+let editTarget = null;
 
 /* Panggilan suara 1:1 (LiveKit). SDK dimuatkan secara lazy daripada vendor tempatan. */
 const panggilan = {
@@ -302,16 +303,53 @@ function barReaksi(jenis, item, semua) {
 
 /* ---------- Kad saluran ---------- */
 
-function butangAdmin(jenis, item) {
+const EDIT_API = { post: '/api/post/edit', comment: '/api/comment/edit', dm: '/api/dm/edit', room: '/api/room/edit' };
+const DELETE_API = { post: '/api/post/delete', comment: '/api/comment/delete', dm: '/api/dm/delete', room: '/api/room/delete' };
+const LABEL_KANDUNGAN = { post: 'post', comment: 'komen', dm: 'mesej', room: 'mesej' };
+
+function butangTindakan(jenis, item, isAdmin = false) {
   const kotak = el('span', 'post__actions');
-  for (const [tindakan, label, kelas] of [['approve', 'Lulus', ''], ['delete', 'Padam', 'mini-btn--danger']]) {
-    if (tindakan === 'approve' && item.status === 'approved') continue;
-    const b = el('button', 'mini-btn' + (kelas ? ' ' + kelas : ''), label);
+  if (item.can_edit) {
+    const b = el('button', 'mini-btn', 'Edit');
     b.type = 'button';
-    b.onclick = () => act(() => api('/api/admin/moderate', { type: jenis, id: item.id, action: tindakan }));
+    b.onclick = () => bukaDialogEdit(jenis, item);
     kotak.append(b);
   }
-  return kotak;
+  if (item.can_delete) {
+    const b = el('button', 'mini-btn mini-btn--danger', 'Padam');
+    b.type = 'button';
+    b.onclick = () => padamKandungan(jenis, item);
+    kotak.append(b);
+  }
+  if (isAdmin && item.status !== 'approved') {
+    const b = el('button', 'mini-btn', 'Lulus');
+    b.type = 'button';
+    b.onclick = () => act(() => api('/api/admin/moderate', { type: jenis, id: item.id, action: 'approve' }));
+    kotak.append(b);
+  }
+  return kotak.childElementCount ? kotak : null;
+}
+
+function bukaDialogEdit(jenis, item) {
+  editTarget = { jenis, id: item.id };
+  $('editTitle').textContent = 'Edit ' + (LABEL_KANDUNGAN[jenis] || 'kandungan');
+  $('editBody').value = item.body || '';
+  $('editMsg').textContent = '';
+  if (!$('editDialog').open) $('editDialog').showModal();
+  $('editBody').focus();
+}
+
+function padamKandungan(jenis, item) {
+  const label = LABEL_KANDUNGAN[jenis] || 'kandungan';
+  const nota = jenis === 'post'
+    ? ' Komen, reaksi dan gambar berkaitan juga akan dipadam.'
+    : jenis === 'comment'
+      ? ' Reaksi berkaitan juga akan dipadam.'
+      : jenis === 'dm'
+        ? ' Penerima akan melihat “Mesej dipadam”.'
+        : '';
+  if (!confirm(`Padam ${label} ini?${nota}`)) return;
+  act(() => api(DELETE_API[jenis], { id: item.id, guest_id: guest }));
 }
 
 function borang(placeholder, hantar, label = 'Hantar', padat = false) {
@@ -414,9 +452,12 @@ function borangRingkas(placeholder, hantar, label = 'Hantar') {
 function komen(k, isAdmin, semuaReaksi) {
   const c = el('article', 'comment');
   const utama = el('div', 'comment__main');
-  utama.append(el('span', 'comment__who', k.author_name), el('p', 'comment__body', k.body));
+  const who = el('span', 'comment__who', k.author_name);
+  if (k.edited_at) who.append(el('span', 'penanda-diedit', ' (diedit)'));
+  utama.append(who, el('p', 'comment__body', k.body));
   utama.append(barReaksi('comment', k, semuaReaksi));
-  if (isAdmin) utama.append(butangAdmin('comment', k));
+  const tindakan = butangTindakan('comment', k, isAdmin);
+  if (tindakan) utama.append(tindakan);
   c.append(avatar(k.author_name, true), utama);
   return c;
 }
@@ -437,6 +478,7 @@ function pos(p, isAdmin, aksen, semuaKomen, semuaReaksi) {
     t.dateTime = isoMasa(p.created_at);
     meta.append(t);
   }
+  if (p.edited_at) meta.append(el('span', 'penanda-diedit', ' · (diedit)'));
   who.append(el('strong', '', p.author_name), meta);
   kepala.append(avatar(p.author_name), who);
 
@@ -451,7 +493,8 @@ function pos(p, isAdmin, aksen, semuaKomen, semuaReaksi) {
 
   const kaki = el('footer', 'post__foot');
   kaki.append(el('span', '', `${senaraiKomen.length} komen`), barReaksi('post', p, semuaReaksi));
-  if (isAdmin) kaki.append(butangAdmin('post', p));
+  const tindakan = butangTindakan('post', p, isAdmin);
+  if (tindakan) kaki.append(tindakan);
 
   const ruangKomen = el('div', 'post__comments');
   for (const k of senaraiKomen) ruangKomen.append(komen(k, isAdmin, semuaReaksi));
@@ -1325,39 +1368,61 @@ function renderDM() {
   const feed = el('div', 'chat__feed');
   if (!dmData.messages.length) feed.append(el('p', 'empty', `Mulakan perbualan dengan @${other.username}.`));
   for (const m of dmData.messages) {
-    const row = el('div', 'chat__msg' + (m.mine ? ' is-mine' : ''));
+    const dipadam = Boolean(m.deleted);
+    const row = el('div', 'chat__msg' + (m.mine ? ' is-mine' : '') + (dipadam ? ' is-deleted' : ''));
     const bubble = el('div', 'chat__bubble');
     bubble.append(el('span', 'chat__who', m.mine ? 'Anda' : '@' + other.username));
-    if (m.has_media) {
-      const audioBox = el('div', 'chat__audio');
-      const main = el('button', 'mini-btn', `🎤 Main voice note${m.media_durasi ? ' · ' + m.media_durasi + 's' : ''}`);
-      main.type = 'button';
-      main.onclick = async () => {
-        main.disabled = true;
-        try {
-          const res = await fetch(API + '/api/dm/media?id=' + encodeURIComponent(m.id), {
-            headers: { Authorization: 'Bearer ' + sessionToken },
-          });
-          if (!res.ok) {
-            const out = await res.json().catch(() => ({}));
-            throw new Error(out.error || 'Audio tidak dapat dimuatkan');
+    if (dipadam) {
+      bubble.append(el('p', 'chat__body chat__body--dipadam', 'Mesej dipadam'));
+    } else {
+      if (m.has_media) {
+        const audioBox = el('div', 'chat__audio');
+        const main = el('button', 'mini-btn', `🎤 Main voice note${m.media_durasi ? ' · ' + m.media_durasi + 's' : ''}`);
+        main.type = 'button';
+        main.onclick = async () => {
+          main.disabled = true;
+          try {
+            const res = await fetch(API + '/api/dm/media?id=' + encodeURIComponent(m.id), {
+              headers: { Authorization: 'Bearer ' + sessionToken },
+            });
+            if (!res.ok) {
+              const out = await res.json().catch(() => ({}));
+              throw new Error(out.error || 'Audio tidak dapat dimuatkan');
+            }
+            const url = URL.createObjectURL(await res.blob());
+            const audio = el('audio');
+            audio.controls = true;
+            audio.src = url;
+            audio.onended = () => URL.revokeObjectURL(url);
+            audioBox.replaceChildren(audio);
+            audio.play().catch(() => {});
+          } catch (e) {
+            $('msg').textContent = e.message;
+            main.disabled = false;
           }
-          const url = URL.createObjectURL(await res.blob());
-          const audio = el('audio');
-          audio.controls = true;
-          audio.src = url;
-          audio.onended = () => URL.revokeObjectURL(url);
-          audioBox.replaceChildren(audio);
-          audio.play().catch(() => {});
-        } catch (e) {
-          $('msg').textContent = e.message;
-          main.disabled = false;
+        };
+        audioBox.append(main);
+        bubble.append(audioBox);
+      }
+      if (m.body) bubble.append(el('p', 'chat__body', m.body));
+      if (m.edited) bubble.append(el('span', 'chat__penanda', '(diedit)'));
+      if (m.can_edit || m.can_delete) {
+        const tindakan = el('div', 'chat__actions');
+        if (m.can_edit) {
+          const b = el('button', 'mini-btn', 'Edit');
+          b.type = 'button';
+          b.onclick = () => bukaDialogEdit('dm', m);
+          tindakan.append(b);
         }
-      };
-      audioBox.append(main);
-      bubble.append(audioBox);
+        if (m.can_delete) {
+          const b = el('button', 'mini-btn mini-btn--danger', 'Padam');
+          b.type = 'button';
+          b.onclick = () => padamKandungan('dm', m);
+          tindakan.append(b);
+        }
+        bubble.append(tindakan);
+      }
     }
-    if (m.body) bubble.append(el('p', 'chat__body', m.body));
     row.append(bubble);
     const t = el('time', 'chat__time', masa(m.created_at));
     t.dateTime = isoMasa(m.created_at);
@@ -1423,21 +1488,19 @@ function renderRoom() {
       : 'Belum ada mesej di ruang ini.'));
   }
   for (const p of roomData.posts) {
-    const artikel = el('article', 'ruang-post');
+    const dipadam = Boolean(p.deleted);
+    const artikel = el('article', 'ruang-post' + (dipadam ? ' ruang-post--dipadam' : ''));
     const head = el('header', 'ruang-post__head');
     head.append(avatar(p.author_username, true), el('strong', '', '@' + p.author_username));
-    const t = el('time', 'ruang-post__time', masa(p.created_at));
+    const t = el('time', 'ruang-post__time', masa(p.created_at) + (p.edited ? ' · (diedit)' : ''));
     t.dateTime = isoMasa(p.created_at);
     head.append(t);
-    artikel.append(head, el('p', 'ruang-post__body', p.body));
-    if (p.can_delete) {
+    artikel.append(head, el('p', 'ruang-post__body' + (dipadam ? ' ruang-post__body--dipadam' : ''),
+      dipadam ? 'Mesej dipadam' : p.body));
+    const tindakan = butangTindakan('room', p);
+    if (tindakan) {
       const foot = el('div', 'ruang-post__foot');
-      const b = el('button', 'mini-btn mini-btn--danger', 'Padam');
-      b.type = 'button';
-      b.onclick = () => {
-        if (confirm('Padam mesej ini?')) act(() => api('/api/room/delete', { id: p.id }), true);
-      };
-      foot.append(b);
+      foot.append(tindakan);
       artikel.append(foot);
     }
     senarai.append(artikel);
@@ -2062,6 +2125,31 @@ $('userForm').addEventListener('submit', (e) => {
     }
   })();
 });
+
+$('editForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!editTarget) return;
+  const body = $('editBody').value.trim();
+  if (!body) {
+    $('editMsg').textContent = 'Mesej tidak boleh kosong.';
+    return;
+  }
+  const btn = e.submitter || $('editForm').querySelector('button[type="submit"]');
+  btn.disabled = true;
+  $('editMsg').textContent = '';
+  (async () => {
+    try {
+      await api(EDIT_API[editTarget.jenis], { id: editTarget.id, body, guest_id: guest });
+      $('editDialog').close();
+      await load();
+    } catch (err) {
+      $('editMsg').textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  })();
+});
+$('editDialog').addEventListener('close', () => { editTarget = null; });
 
 $('peopleForm').addEventListener('submit', (e) => e.preventDefault());
 $('sectionForm').addEventListener('submit', (e) => e.preventDefault());

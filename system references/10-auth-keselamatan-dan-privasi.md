@@ -64,6 +64,9 @@ Reset akaun oleh admin:
 
 - Admin key membenarkan penciptaan akaun, reset, urus saluran dan moderasi.
 - Akaun dengan `role = admin` juga mendapat akses admin selepas log masuk.
+- Admin boleh padam post/komen semua pengguna; edit tetap terhad kepada penulis.
+- Admin **tidak** boleh membaca atau memadam DM orang lain, termasuk melalui
+  admin key. Hanya penghantar boleh edit/padam DM sendiri.
 - Admin key **tidak** memberi akses kepada DM atau ruang peribadi pengguna.
 - Jangan kongsikan admin key melalui WhatsApp atau commit.
 

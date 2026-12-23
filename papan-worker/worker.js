@@ -128,6 +128,46 @@ async function identify(req, env) {
   return { isAdmin: sesi.user.role === 'admin', user: sesi.user, sesi };
 }
 
+/* ---------- Pemilikan dan padam lembut kandungan ---------- */
+
+/**
+ * Pemilik kandungan: pengguna yang log masuk (user_id) atau tetamu yang
+ * mencipta kandungan tanpa akaun (guest_id). Admin bukan pemilik kandungan.
+ */
+function milikPenulis(user, row, guest) {
+  if (user.user) return row.user_id === user.user.id;
+  if (user.isAdmin) return false;
+  return Boolean(guest) && !row.user_id && row.guest_id === guest;
+}
+
+function idPelaku(user) {
+  if (user.user) return user.user.id;
+  if (user.isAdmin) return 'admin-key';
+  return 'guest';
+}
+
+async function padamKomen(db, id, oleh) {
+  const row = await db.prepare('SELECT id FROM comments WHERE id = ? AND deleted_at IS NULL').bind(id).first();
+  if (!row) return false;
+  await db.prepare("DELETE FROM reactions WHERE target_type = 'comment' AND target_id = ?").bind(id).run();
+  await db.prepare('UPDATE comments SET body = ?, deleted_at = ?, deleted_by = ? WHERE id = ?')
+    .bind('', Date.now(), oleh, id).run();
+  return true;
+}
+
+async function padamPost(db, env, id, oleh) {
+  const post = await db.prepare('SELECT id, media_key FROM posts WHERE id = ? AND deleted_at IS NULL').bind(id).first();
+  if (!post) return false;
+  const komen = (await db.prepare('SELECT id FROM comments WHERE post_id = ? AND deleted_at IS NULL')
+    .bind(id).all()).results;
+  for (const k of komen) await padamKomen(db, k.id, oleh);
+  await db.prepare("DELETE FROM reactions WHERE target_type = 'post' AND target_id = ?").bind(id).run();
+  if (post.media_key) await env.MEDIA.delete(post.media_key);
+  await db.prepare("UPDATE posts SET body = '', media_key = NULL, deleted_at = ?, deleted_by = ? WHERE id = ?")
+    .bind(Date.now(), oleh, id).run();
+  return true;
+}
+
 /* ---------- Panggilan suara 1:1 (LiveKit) ---------- */
 
 const PANGGILAN_LUPUT = 2 * 60 * 1000; // isyarat lama dianggap tiada
@@ -269,25 +309,40 @@ export default {
         const workspace = await db.prepare('SELECT * FROM workspaces WHERE id = ?').bind(w).first();
         const show = user.isAdmin ? '' : "AND x.status = 'approved'";
         const sections = await all('SELECT * FROM sections WHERE workspace_id = ? ORDER BY position, title', w);
-        const posts = await all(`SELECT x.id, x.section_id, x.author_name, x.body, x.media_key, x.status, x.created_at
+        const posts = await all(`SELECT x.id, x.section_id, x.author_name, x.body, x.media_key, x.status, x.created_at,
+            x.user_id, x.guest_id, x.edited_at
           FROM posts x JOIN sections s ON s.id = x.section_id
-          WHERE s.workspace_id = ? ${show} ORDER BY x.created_at DESC LIMIT 200`, w);
-        const comments = await all(`SELECT x.id, x.post_id, x.author_name, x.body, x.status, x.created_at
+          WHERE s.workspace_id = ? AND x.deleted_at IS NULL ${show} ORDER BY x.created_at DESC LIMIT 200`, w);
+        const comments = await all(`SELECT x.id, x.post_id, x.author_name, x.body, x.status, x.created_at,
+            x.user_id, x.guest_id, x.edited_at
           FROM comments x JOIN posts p ON p.id = x.post_id JOIN sections s ON s.id = p.section_id
-          WHERE s.workspace_id = ? ${show} ORDER BY x.created_at LIMIT 500`, w);
+          WHERE s.workspace_id = ? AND x.deleted_at IS NULL ${show} ORDER BY x.created_at LIMIT 500`, w);
         const reaksiPos = await all(`SELECT 'post' AS target_type, r.target_id, r.emoji, COUNT(*) AS n,
             SUM(CASE WHEN r.guest_id = ? THEN 1 ELSE 0 END) AS mine
           FROM reactions r JOIN posts p ON p.id = r.target_id JOIN sections s ON s.id = p.section_id
-          WHERE r.target_type = 'post' AND s.workspace_id = ?
+          WHERE r.target_type = 'post' AND p.deleted_at IS NULL AND s.workspace_id = ?
           GROUP BY r.target_id, r.emoji`, g, w);
         const reaksiKomen = await all(`SELECT 'comment' AS target_type, r.target_id, r.emoji, COUNT(*) AS n,
             SUM(CASE WHEN r.guest_id = ? THEN 1 ELSE 0 END) AS mine
           FROM reactions r JOIN comments c ON c.id = r.target_id JOIN posts p ON p.id = c.post_id
           JOIN sections s ON s.id = p.section_id
-          WHERE r.target_type = 'comment' AND s.workspace_id = ?
+          WHERE r.target_type = 'comment' AND c.deleted_at IS NULL AND s.workspace_id = ?
           GROUP BY r.target_id, r.emoji`, g, w);
+        const petaKandungan = (row) => ({
+          ...row,
+          can_edit: milikPenulis(user, row, g),
+          can_delete: milikPenulis(user, row, g) || user.isAdmin,
+        });
         return send({
-          workspace, sections, posts, comments,
+          workspace, sections,
+          posts: posts.map((r) => {
+            const { user_id, guest_id, ...p } = petaKandungan(r);
+            return p;
+          }),
+          comments: comments.map((r) => {
+            const { user_id, guest_id, ...k } = petaKandungan(r);
+            return k;
+          }),
           reactions: [...reaksiPos, ...reaksiKomen],
           isAdmin: user.isAdmin,
         });
@@ -376,7 +431,7 @@ export default {
         if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
         const me = user.user.id;
         const rows = await all(`SELECT dm.id, dm.sender_id, dm.recipient_id, dm.body, dm.media_mime, dm.created_at, dm.read_at,
-            su.username AS sender_username, ru.username AS recipient_username
+            dm.deleted_at, su.username AS sender_username, ru.username AS recipient_username
           FROM direct_messages dm
           JOIN users su ON su.id = dm.sender_id
           JOIN users ru ON ru.id = dm.recipient_id
@@ -394,7 +449,9 @@ export default {
             peta.set(lainId, t);
           }
           t.other = lain;
-          t.last_body = r.body ? String(r.body).slice(0, 90) : (r.media_mime ? '🎤 Voice note' : '');
+          t.last_body = r.deleted_at
+            ? 'Mesej dipadam'
+            : (r.body ? String(r.body).slice(0, 90) : (r.media_mime ? '🎤 Voice note' : ''));
           t.last_at = r.created_at;
           if (r.recipient_id === me && !r.read_at) t.unread += 1;
         }
@@ -411,29 +468,38 @@ export default {
           WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
         if (!other) return send({ error: 'Pengguna tiada' }, 404);
         if (other.id === me) return send({ error: 'Anda tidak boleh menghantar mesej kepada diri sendiri' }, 400);
-        const rows = await all(`SELECT id, sender_id, body, media_mime, media_durasi, created_at FROM direct_messages
+        const rows = await all(`SELECT id, sender_id, body, media_mime, media_durasi, created_at, edited_at, deleted_at
+          FROM direct_messages
           WHERE (sender_id = ? AND recipient_id = ?) OR (sender_id = ? AND recipient_id = ?)
           ORDER BY created_at ASC LIMIT 500`, me, other.id, other.id, me);
         await run('UPDATE direct_messages SET read_at = ? WHERE recipient_id = ? AND sender_id = ? AND read_at IS NULL',
           Date.now(), me, other.id);
         return send({
           other,
-          messages: rows.map((r) => ({
-            id: r.id,
-            body: r.body,
-            created_at: r.created_at,
-            mine: r.sender_id === me,
-            has_media: Boolean(r.media_mime),
-            media_mime: r.media_mime || '',
-            media_durasi: Number(r.media_durasi) || 0,
-          })),
+          messages: rows.map((r) => {
+            const mine = r.sender_id === me;
+            const dipadam = Boolean(r.deleted_at);
+            return {
+              id: r.id,
+              body: dipadam ? '' : r.body,
+              created_at: r.created_at,
+              mine,
+              edited: Boolean(r.edited_at) && !dipadam,
+              deleted: dipadam,
+              has_media: !dipadam && Boolean(r.media_mime),
+              media_mime: dipadam ? '' : (r.media_mime || ''),
+              media_durasi: dipadam ? 0 : (Number(r.media_durasi) || 0),
+              can_edit: mine && !dipadam && Boolean(r.body),
+              can_delete: mine && !dipadam,
+            };
+          }),
         });
       }
 
       if (req.method === 'GET' && path === '/api/dm/media') {
         if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
         const dmId = clean(url.searchParams.get('id'), 60);
-        const row = await db.prepare('SELECT sender_id, recipient_id, media_key, media_mime FROM direct_messages WHERE id = ?')
+        const row = await db.prepare('SELECT sender_id, recipient_id, media_key, media_mime FROM direct_messages WHERE id = ? AND deleted_at IS NULL')
           .bind(dmId).first();
         if (!row || !row.media_key) return send({ error: 'Media tiada' }, 404);
         if (row.sender_id !== user.user.id && row.recipient_id !== user.user.id) {
@@ -463,16 +529,23 @@ export default {
             WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
         }
         if (!owner) return send({ error: 'Ruang tidak ditemui' }, 404);
-        const rows = await all(`SELECT rp.id, rp.owner_id, rp.author_id, rp.body, rp.created_at, u.username AS author_username
+        const rows = await all(`SELECT rp.id, rp.owner_id, rp.author_id, rp.body, rp.created_at, rp.edited_at,
+            rp.deleted_at, u.username AS author_username
           FROM room_posts rp JOIN users u ON u.id = rp.author_id
           WHERE rp.owner_id = ? ORDER BY rp.created_at ASC LIMIT 500`, owner.id);
-        const posts = rows.map((r) => ({
-          id: r.id,
-          body: r.body,
-          created_at: r.created_at,
-          author_username: r.author_username,
-          can_delete: user.isAdmin || r.author_id === me || r.owner_id === me,
-        }));
+        const posts = rows.map((r) => {
+          const dipadam = Boolean(r.deleted_at);
+          return {
+            id: r.id,
+            body: dipadam ? '' : r.body,
+            created_at: r.created_at,
+            author_username: r.author_username,
+            edited: Boolean(r.edited_at) && !dipadam,
+            deleted: dipadam,
+            can_edit: !dipadam && r.author_id === me,
+            can_delete: !dipadam && (user.isAdmin || r.author_id === me || r.owner_id === me),
+          };
+        });
         return send({ owner, posts });
       }
 
@@ -697,6 +770,29 @@ export default {
         return send({ ok: true, status });
       }
 
+      if (path === '/api/dm/edit' || path === '/api/dm/delete') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const dmId = clean(d.id, 60);
+        if (!dmId) return send({ error: 'ID diperlukan' }, 400);
+        const row = await db.prepare('SELECT id, sender_id, media_key, deleted_at FROM direct_messages WHERE id = ?')
+          .bind(dmId).first();
+        if (!row || row.deleted_at) return send({ error: 'Mesej tiada' }, 404);
+        // Hanya penghantar boleh edit/padam. Penerima dan admin lain tidak.
+        if (row.sender_id !== user.user.id) return send({ error: 'Tidak dibenarkan' }, 403);
+        if (path === '/api/dm/edit') {
+          const body = clean(d.body, 2000);
+          if (!body) return send({ error: 'Mesej diperlukan' }, 400);
+          const now = Date.now();
+          await run('UPDATE direct_messages SET body = ?, edited_at = ? WHERE id = ?', body, now, dmId);
+          return send({ ok: true, edited_at: now });
+        }
+        if (row.media_key) await env.MEDIA.delete(row.media_key);
+        await run(`UPDATE direct_messages SET body = '', media_key = NULL, media_mime = NULL,
+          media_durasi = NULL, deleted_at = ?, deleted_by = ? WHERE id = ?`,
+          Date.now(), user.user.id, dmId);
+        return send({ ok: true });
+      }
+
       if (path === '/api/dm') {
         if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
         const me = user.user.id;
@@ -748,15 +844,29 @@ export default {
         return send({ id, created_at: now });
       }
 
+      if (path === '/api/room/edit') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const postId = clean(d.id, 60);
+        const body = clean(d.body, 2000);
+        if (!postId || !body) return send({ error: 'Mesej diperlukan' }, 400);
+        const row = await db.prepare('SELECT id, author_id, deleted_at FROM room_posts WHERE id = ?').bind(postId).first();
+        if (!row || row.deleted_at) return send({ error: 'Mesej tiada' }, 404);
+        if (row.author_id !== user.user.id) return send({ error: 'Tidak dibenarkan' }, 403);
+        const now = Date.now();
+        await run('UPDATE room_posts SET body = ?, edited_at = ? WHERE id = ?', body, now, postId);
+        return send({ ok: true, edited_at: now });
+      }
+
       if (path === '/api/room/delete') {
         if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
         const postId = clean(d.id, 60);
-        const row = await db.prepare('SELECT id, owner_id, author_id FROM room_posts WHERE id = ?').bind(postId).first();
-        if (!row) return send({ error: 'Mesej tiada' }, 404);
+        const row = await db.prepare('SELECT id, owner_id, author_id, deleted_at FROM room_posts WHERE id = ?').bind(postId).first();
+        if (!row || row.deleted_at) return send({ error: 'Mesej tiada' }, 404);
         if (!(user.isAdmin || row.owner_id === user.user.id || row.author_id === user.user.id)) {
           return send({ error: 'Tidak dibenarkan' }, 403);
         }
-        await run('DELETE FROM room_posts WHERE id = ?', postId);
+        await run("UPDATE room_posts SET body = '', deleted_at = ?, deleted_by = ? WHERE id = ?",
+          Date.now(), user.user.id, postId);
         return send({ ok: true });
       }
 
@@ -767,7 +877,7 @@ export default {
         const emoji = String(d.emoji || '');
         if (!EMOJI.has(emoji) || !guest || !targetId) return send({ error: 'Reaksi tidak sah' }, 400);
         const table = targetType === 'post' ? 'posts' : 'comments';
-        const target = await db.prepare(`SELECT id FROM ${table} WHERE id = ?`).bind(targetId).first();
+        const target = await db.prepare(`SELECT id FROM ${table} WHERE id = ? AND deleted_at IS NULL`).bind(targetId).first();
         if (!target) return send({ error: 'Sasaran tiada' }, 404);
         const hasil = await run(
           'INSERT OR IGNORE INTO reactions (id, target_type, target_id, guest_id, emoji, created_at) VALUES (?,?,?,?,?,?)',
@@ -790,7 +900,8 @@ export default {
         const userId = user.user ? user.user.id : null;
         const body = clean(d.body, 2000), guest = clean(d.guest_id, 60);
         const mediaKey = isPost ? clean(d.media_key, 120) : '';
-        const parent = await db.prepare(`SELECT id FROM ${parentTable} WHERE id = ?`).bind(clean(d[column], 60)).first();
+        const parent = await db.prepare(`SELECT id FROM ${parentTable} WHERE id = ? ${isPost ? '' : 'AND deleted_at IS NULL'}`)
+          .bind(clean(d[column], 60)).first();
         if (!nama || !body || !guest || !parent) return send({ error: 'Maklumat tidak lengkap' }, 400);
         if (mediaKey && !MEDIA_KEY.test(mediaKey)) return send({ error: 'Gambar tidak sah' }, 400);
         if (!user.user && !user.isAdmin && RESERVED.test(nama)) return send({ error: 'Nama itu dikhaskan' }, 400);
@@ -808,11 +919,39 @@ export default {
         return send({ id });
       }
 
+      if (path === '/api/post/edit' || path === '/api/comment/edit' ||
+          path === '/api/post/delete' || path === '/api/comment/delete') {
+        const isPost = path.startsWith('/api/post');
+        const table = isPost ? 'posts' : 'comments';
+        const edit = path.endsWith('/edit');
+        const kandunganId = clean(d.id, 60);
+        if (!kandunganId) return send({ error: 'ID diperlukan' }, 400);
+        const row = await db.prepare(`SELECT id, user_id, guest_id, deleted_at FROM ${table} WHERE id = ?`)
+          .bind(kandunganId).first();
+        if (!row || row.deleted_at) return send({ error: 'Mesej tiada' }, 404);
+        const pemilik = milikPenulis(user, row, clean(d.guest_id, 60));
+        if (edit) {
+          const body = clean(d.body, 2000);
+          if (!body) return send({ error: 'Mesej diperlukan' }, 400);
+          if (!pemilik) return send({ error: 'Tidak dibenarkan' }, 403);
+          const now = Date.now();
+          await run(`UPDATE ${table} SET body = ?, edited_at = ? WHERE id = ?`, body, now, kandunganId);
+          return send({ ok: true, edited_at: now });
+        }
+        if (!(pemilik || user.isAdmin)) return send({ error: 'Tidak dibenarkan' }, 403);
+        const ok = isPost
+          ? await padamPost(db, env, kandunganId, idPelaku(user))
+          : await padamKomen(db, kandunganId, idPelaku(user));
+        if (!ok) return send({ error: 'Mesej tiada' }, 404);
+        return send({ ok: true });
+      }
+
       if (!user.isAdmin) return send({ error: 'Admin sahaja' }, 401);
       if (path === '/api/admin/workspace') {
         await run('INSERT OR IGNORE INTO workspaces (id, title) VALUES (?,?)', clean(d.id, 60), clean(d.title, 80));
       } else if (path === '/api/admin/section') {
         await run('INSERT INTO sections (id, workspace_id, title) VALUES (?,?,?)', id, clean(d.workspace_id, 60), clean(d.title, 80));
+        return send({ ok: true, id });
       } else if (path === '/api/admin/section/rename') {
         const secId = clean(d.id, 60);
         const title = clean(d.title, 80);
@@ -862,21 +1001,17 @@ export default {
           crypto.randomUUID(), u.id, await hashHex(`${u.id}:${kod}`), sekarang, luput);
         return send({ user: { username, name, role }, code: kod, expires_at: luput });
       } else if (path === '/api/admin/moderate') {
-        const table = d.type === 'comment' ? 'comments' : 'posts';
-        if (d.action === 'approve') await run(`UPDATE ${table} SET status = 'approved' WHERE id = ?`, d.id);
-        else if (d.action === 'delete') {
-          if (table === 'posts') {
-            const komen = await all('SELECT id FROM comments WHERE post_id = ?', d.id);
-            for (const k of komen) await run("DELETE FROM reactions WHERE target_type = 'comment' AND target_id = ?", k.id);
-            await run("DELETE FROM reactions WHERE target_type = 'post' AND target_id = ?", d.id);
-            const media = await db.prepare('SELECT media_key FROM posts WHERE id = ?').bind(d.id).first();
-            if (media?.media_key) await env.MEDIA.delete(media.media_key);
-            await run('DELETE FROM comments WHERE post_id = ?', d.id);
-          } else {
-            await run("DELETE FROM reactions WHERE target_type = 'comment' AND target_id = ?", d.id);
-          }
-          await run(`DELETE FROM ${table} WHERE id = ?`, d.id);
-        }
+        const idKandungan = clean(d.id, 60);
+        if (!idKandungan) return send({ error: 'ID diperlukan' }, 400);
+        if (d.action === 'approve') {
+          const table = d.type === 'comment' ? 'comments' : 'posts';
+          await run(`UPDATE ${table} SET status = 'approved' WHERE id = ? AND deleted_at IS NULL`, idKandungan);
+        } else if (d.action === 'delete') {
+          const ok = d.type === 'comment'
+            ? await padamKomen(db, idKandungan, idPelaku(user))
+            : await padamPost(db, env, idKandungan, idPelaku(user));
+          if (!ok) return send({ error: 'Mesej tiada' }, 404);
+        } else return send({ error: 'Tindakan tidak sah' }, 400);
       } else return send({ error: 'Tiada' }, 404);
       return send({ ok: true });
     } catch (e) {

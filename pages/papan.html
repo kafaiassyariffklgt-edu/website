@@ -86,6 +86,21 @@
     </form>
   </dialog>
 
+  <dialog id="editDialog" class="papan-dialog" aria-labelledby="editTitle">
+    <form id="editForm">
+      <h2 id="editTitle">Edit kandungan</h2>
+      <p class="papan-dialog__lead" id="editLead">Ubah mesej anda. Kandungan yang diedit akan ditanda “(diedit)”.</p>
+      <label class="papan-field">Mesej
+        <textarea id="editBody" rows="4" maxlength="2000" required placeholder="Tulis sesuatu..."></textarea>
+      </label>
+      <p class="papan-dialog__msg" id="editMsg" role="alert"></p>
+      <div class="papan-dialog__actions">
+        <button type="button" class="btn btn--ghost" data-close>Tutup</button>
+        <button type="submit" class="btn btn--primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="optionsDialog" class="papan-drawer" aria-labelledby="optionsTitle">
     <div class="papan-drawer__head">
       <h2 id="optionsTitle">Pilihan</h2>
