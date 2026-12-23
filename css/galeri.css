@@ -110,7 +110,7 @@
 
 .galeri__dot {
   position: relative;
-  width: 28px;
+  width: 36px;
   height: 44px;
   padding: 0;
   border: 0;
@@ -161,7 +161,7 @@
 @media (max-width: 600px) {
   .galeri__slide img { aspect-ratio: 16 / 9; }
   .galeri__caption { padding: 2rem 0.9rem 0.75rem; font-size: 0.82rem; }
-  .galeri__nav { width: 40px; height: 40px; }
+  .galeri__nav { width: 44px; height: 44px; }
   .galeri__nav--prev { left: 0.4rem; }
   .galeri__nav--next { right: 0.4rem; }
 }

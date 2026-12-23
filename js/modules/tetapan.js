@@ -133,7 +133,7 @@ function paint() {
     button.setAttribute('aria-pressed', String(button.dataset.teks === state.teks));
   });
   el.switches?.forEach((button) => {
-    button.setAttribute('aria-pressed', String(Boolean(state[button.dataset.switch])));
+    button.setAttribute('aria-checked', String(Boolean(state[button.dataset.switch])));
   });
 
   const r = ringkasan();
@@ -174,7 +174,7 @@ function initScrollSpy(root) {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         links.forEach((l) => l.removeAttribute('aria-current'));
-        map.get(entry.target)?.setAttribute('aria-current', 'true');
+        map.get(entry.target)?.setAttribute('aria-current', 'location');
       });
     },
     { rootMargin: '-25% 0px -65% 0px' }

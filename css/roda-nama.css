@@ -539,7 +539,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.65rem 0 0.2rem;
+  min-height: 44px;
+  padding: 0.65rem 0;
   color: var(--c-text-soft);
   font-size: 0.78rem;
   font-weight: 650;

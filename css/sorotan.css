@@ -154,6 +154,7 @@ html.js-ready .sorotan__actions {
   justify-content: flex-start;
   gap: 0.5rem;
   min-width: 0;
+  min-height: 44px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -435,8 +436,8 @@ html.js-ready .sorotan__controls {
 .sorotan__speed {
   display: inline-grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid var(--c-border);
   border-radius: 999px;
@@ -454,8 +455,8 @@ html.js-ready .sorotan__controls {
 }
 
 .sorotan__play {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 44px;
+  height: 44px;
   font-size: 0.72rem;
 }
 
@@ -463,7 +464,7 @@ html.js-ready .sorotan__controls {
 .sorotan__speed {
   width: auto;
   min-width: 3.2rem;
-  height: 2.2rem;
+  height: 44px;
   padding: 0 0.7rem;
   font-size: 0.74rem;
   font-weight: 700;

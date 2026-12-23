@@ -88,6 +88,9 @@
 }
 
 .ref-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: 0.5rem;
   font-weight: 700;
 }

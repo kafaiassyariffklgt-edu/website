@@ -80,6 +80,23 @@
   --shadow-lg: var(--elev-3);
   --ring: 0 0 0 1px var(--c-border);
 
+  /* Bahan kawalan: satu bahasa untuk butang, medan, suis dan panel.
+     --bevel  = cahaya atas + bayang bawah (objek pejal)
+     --inset  = permukaan tenggelam (medan, trek suis, segmen)
+     --press  = tekanan fizikal selepas ditekan
+     --sheen  = kilau menegak lembut untuk permukaan bergradien */
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.82), inset 0 -1px 0 rgba(10, 30, 20, 0.07);
+  --bevel-strong: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(10, 30, 20, 0.16);
+  --inset-1: inset 0 1px 2px rgba(10, 30, 20, 0.08);
+  --inset-2: inset 0 2px 5px rgba(10, 30, 20, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+  --press: inset 0 2px 4px rgba(10, 30, 20, 0.2);
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 46%);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--c-focus) 42%, transparent);
+
+  /* Saiz kawalan: satu sumber untuk sasaran sentuh dan ketinggian medan. */
+  --control-h: var(--tap);
+  --control-h-sm: 40px;
+
   /* Plak logo — bingkai porselin lembut (rujukan: pentas logo besar).
      Latarnya kekal cerah dalam tema gelap, seperti pentas hero. */
   --plaque-bg: radial-gradient(60% 50% at 50% 36%, #ffffff 0%, #f4f6f5 100%);
@@ -200,6 +217,12 @@
     --c-draft-text: #f1dc8a;
     --c-scrim: rgba(0, 0, 0, 0.6);
     --hi: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+    --bevel-strong: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+    --inset-1: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+    --inset-2: inset 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    --press: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+    --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 46%);
     --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
     --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.35);
     --elev-3: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 32px rgba(0, 0, 0, 0.45),
@@ -238,6 +261,12 @@
   --c-draft-text: #f1dc8a;
   --c-scrim: rgba(0, 0, 0, 0.6);
   --hi: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --bevel-strong: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+  --inset-1: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  --inset-2: inset 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --press: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 46%);
   --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
   --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.35);
   --elev-3: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 32px rgba(0, 0, 0, 0.45),
@@ -262,6 +291,7 @@
   --c-border: color-mix(in srgb, var(--c-text) 38%, transparent);
   --c-border-strong: color-mix(in srgb, var(--c-text) 70%, transparent);
   --c-hairline: color-mix(in srgb, var(--c-text) 24%, transparent);
+  --ring: 0 0 0 2px var(--c-border-strong);
 }
 
 /* ── Ketumpatan (padat = lebih banyak kandungan pada skrin) ───────────── */

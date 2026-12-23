@@ -33,7 +33,7 @@ html.teks-besaran { font-size: 125%; }
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0.35rem 0.6rem;
   border-radius: var(--radius-sm);
   color: var(--c-text);
@@ -43,7 +43,7 @@ html.teks-besaran { font-size: 125%; }
 }
 
 .set-nav__link:hover { background: var(--c-hairline); text-decoration: none; }
-.set-nav__link[aria-current="true"] { background: var(--c-primary); color: #fff; }
+.set-nav__link[aria-current="location"] { background: var(--c-primary); color: #fff; }
 
 .set-ico {
   display: inline-grid;
@@ -59,7 +59,7 @@ html.teks-besaran { font-size: 125%; }
 .set-ico svg { width: 15px; height: 15px; }
 .set-ico--lg { width: 40px; height: 40px; border-radius: 10px; }
 .set-ico--lg svg { width: 22px; height: 22px; }
-.set-nav__link[aria-current="true"] .set-ico { background: rgba(255, 255, 255, 0.22); box-shadow: none; }
+.set-nav__link[aria-current="location"] .set-ico { background: rgba(255, 255, 255, 0.22); box-shadow: none; }
 
 /* ── Panel ─────────────────────────────────────────────────────────────── */
 .set-main { display: grid; gap: 2rem; min-width: 0; }
@@ -143,6 +143,13 @@ html.teks-besaran { font-size: 125%; }
 .set-theme__label { font-size: 0.85rem; font-weight: 550; }
 .set-theme[aria-pressed="true"] .set-theme__label { color: var(--c-primary-ink); font-weight: 700; }
 
+.set-theme:focus-visible,
+.set-segment button:focus-visible,
+.set-nav__link:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 3px;
+}
+
 /* ── Kawalan segmen (tenggelam) ────────────────────────────────────────── */
 .set-segment {
   display: grid;
@@ -151,7 +158,7 @@ html.teks-besaran { font-size: 125%; }
   padding: 3px;
   border-radius: 12px;
   background: var(--c-bg-alt);
-  box-shadow: inset 0 1px 3px rgba(10, 30, 20, 0.14);
+  box-shadow: var(--inset-2);
 }
 .set-segment button {
   display: grid;
@@ -177,22 +184,30 @@ html.teks-besaran { font-size: 125%; }
 }
 
 /* ── Suis fizikal ──────────────────────────────────────────────────────── */
+/* Butang 52 × 44 ialah sasaran sentuh; trek 32px dilukis oleh ::before
+   supaya rupa kekal langsing tanpa mengorbankan ketinggian sentuhan. */
 .set-switch {
   position: relative;
   flex: 0 0 auto;
   width: 52px;
-  height: 32px;
+  height: 44px;
   padding: 0;
   border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.set-switch::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
   border-radius: 99px;
   background: color-mix(in srgb, var(--c-text) 22%, var(--c-surface));
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
-  cursor: pointer;
+  box-shadow: var(--inset-1);
   transition: background-color var(--t-base) var(--ease-out);
 }
 .set-switch__knob {
   position: absolute;
-  top: 2px;
+  top: 8px;
   left: 2px;
   width: 28px;
   height: 28px;
@@ -202,9 +217,13 @@ html.teks-besaran { font-size: 125%; }
   transition: transform var(--t-base) var(--ease-press), width var(--t-hover) var(--ease-out);
 }
 .set-switch:active .set-switch__knob { width: 34px; }
-.set-switch[aria-pressed="true"] { background: linear-gradient(180deg, var(--c-primary-light), var(--c-primary)); }
-.set-switch[aria-pressed="true"] .set-switch__knob { transform: translateX(20px); }
-.set-switch[aria-pressed="true"]:active .set-switch__knob { transform: translateX(14px); }
+.set-switch[aria-checked="true"]::before { background: linear-gradient(180deg, var(--c-primary-light), var(--c-primary)); }
+.set-switch[aria-checked="true"] .set-switch__knob { transform: translateX(20px); }
+.set-switch[aria-checked="true"]:active .set-switch__knob { transform: translateX(14px); }
+.set-switch:focus-visible { outline: none; }
+.set-switch:focus-visible::before {
+  box-shadow: var(--inset-1), var(--focus-ring);
+}
 
 /* ── Senarai definisi ──────────────────────────────────────────────────── */
 .set-list { margin: 0; }
@@ -260,8 +279,8 @@ html.teks-besaran { font-size: 125%; }
 @media (max-width: 780px) {
   .set { grid-template-columns: 1fr; gap: 1.25rem; }
   .set-nav, .set-preview, .set-main { grid-column: 1; grid-row: auto; }
-  .set-nav { position: sticky; top: var(--header-h); z-index: 5; display: flex; overflow-x: auto; scrollbar-width: none; border-radius: 99px; padding: 0.3rem; }
-  .set-nav__link { flex: 0 0 auto; border-radius: 99px; white-space: nowrap; }
+  .set-nav { position: sticky; top: var(--header-h); z-index: 5; display: flex; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: none; border-radius: 99px; padding: 0.3rem; }
+  .set-nav__link { flex: 0 0 auto; border-radius: 99px; white-space: nowrap; scroll-snap-align: start; }
   .set-nav__link .set-ico { display: none; }
   .set-preview { order: 2; }
   .set-main { order: 3; }
@@ -270,5 +289,5 @@ html.teks-besaran { font-size: 125%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .set-switch__knob, .set-theme__thumb { transition-duration: 0.01ms !important; }
+  .set-switch::before, .set-switch__knob, .set-theme__thumb { transition-duration: 0.01ms !important; }
 }
