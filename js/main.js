@@ -78,3 +78,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   await jikaWujud('[data-roda-nama]', 'roda-nama', initRodaNama);
   await jikaWujud('#bookshelf', 'perpustakaan', initLibrary);
 });
+
+/* PWA: daftar service worker menggunakan URL manifest sebagai asas. */
+function daftarServiceWorker() {
+  const manifest = document.querySelector('link[rel="manifest"]');
+  if (!manifest || !('serviceWorker' in navigator)) return;
+  const sw = new URL('sw.js', manifest.href);
+  const scope = new URL('./', manifest.href);
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(sw, { scope }).catch(() => {});
+  });
+}
+daftarServiceWorker();
