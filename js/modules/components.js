@@ -457,9 +457,9 @@ export async function mountHeaderFooter() {
             <div class="nav-staff" id="nav-staff">
               <button type="button" class="nav-staff__btn" id="staff-toggle"
                       aria-expanded="false" aria-controls="staff-menu"
-                      aria-label="Kakitangan Sahaja — buka menu akses khas">
+                      aria-label="Staff — buka menu akses khas">
                 ${svg(ICON.login, '0 0 24 24', 'icon icon--login')}
-                <span class="nav-staff__text">Kakitangan Sahaja</span>
+                <span class="nav-staff__text">Staff</span>
                 ${caret}
               </button>
               <div class="nav-staff__panel" id="staff-menu">

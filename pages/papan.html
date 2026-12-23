@@ -25,17 +25,75 @@
       <button id="adminBtn" class="btn btn--ghost" type="button">Mod admin</button>
       <button id="addSection" class="btn btn--primary" type="button" hidden>Tambah section</button>
       <button id="addUser" class="btn btn--primary" type="button" hidden>Urus pengguna</button>
+      <button id="optionsBtn" class="btn btn--ghost" type="button" aria-haspopup="dialog">Pilihan</button>
     </div>
   </header>
 
-  <header class="papan-hero">
-    <p class="papan-kicker">Ruang perbincangan</p>
-    <h1 id="title">Papan KAFA</h1>
-    <p class="papan-sub">Post dan komen dipaparkan selepas diluluskan admin. Nama anda akan dipaparkan bersama post.</p>
-  </header>
-
-  <main id="board" class="wall" aria-label="Papan perbincangan"></main>
+  <div class="papan-layout">
+    <aside class="papan-side" id="papanSide" aria-label="Navigasi komuniti">
+      <button id="sideToggle" class="btn btn--ghost side-toggle" type="button" aria-expanded="false" aria-controls="sideNav">Menu komuniti</button>
+      <nav id="sideNav" class="papan-nav"></nav>
+    </aside>
+    <div class="papan-main">
+      <header class="papan-hero">
+        <p class="papan-kicker" id="kicker">Ruang perbincangan</p>
+        <h1 id="title">Papan KAFA</h1>
+        <p class="papan-sub" id="sub">Post dan komen dipaparkan selepas diluluskan admin. Nama anda akan dipaparkan bersama post.</p>
+      </header>
+      <main id="view" class="papan-view" aria-label="Kandungan komuniti"></main>
+    </div>
+  </div>
   <p id="msg" role="status" aria-live="polite"></p>
+  <button id="fabPost" class="fab-post" type="button" hidden>+ Post</button>
+
+  <dialog id="postDialog" class="papan-dialog" aria-labelledby="postTitle">
+    <form id="postForm">
+      <h2 id="postTitle">Buat post</h2>
+      <p class="papan-dialog__lead">Post akan dipaparkan di wall selepas dihantar. Post guru menunggu kelulusan admin.</p>
+      <label class="papan-field" id="postSectionWrap">Saluran
+        <select id="postSection"></select>
+      </label>
+      <label class="papan-field">Mesej
+        <textarea id="postBody" rows="4" maxlength="2000" required placeholder="Tulis sesuatu..."></textarea>
+      </label>
+      <div class="papan-post-media">
+        <input id="postImage" type="file" accept="image/*" hidden>
+        <button id="postPickImage" class="mini-btn" type="button">📷 Gambar</button>
+        <span id="postPreview" class="composer__preview"></span>
+      </div>
+      <p class="papan-dialog__msg" id="postMsg" role="alert"></p>
+      <div class="papan-dialog__actions">
+        <button type="button" class="btn btn--ghost" data-close>Tutup</button>
+        <button type="submit" class="btn btn--primary">Hantar Post</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="optionsDialog" class="papan-drawer" aria-labelledby="optionsTitle">
+    <div class="papan-drawer__head">
+      <h2 id="optionsTitle">Pilihan</h2>
+      <button id="optionsClose" class="mini-btn" type="button">Tutup</button>
+    </div>
+    <div class="papan-drawer__body">
+      <section class="drawer-card">
+        <h3>Akaun</h3>
+        <p id="drawerUserInfo" class="drawer-info">Tetamu</p>
+        <button id="drawerAuth" class="drawer-item" type="button">Log masuk</button>
+      </section>
+      <section class="drawer-card">
+        <h3>Paparan</h3>
+        <button id="drawerWall" class="drawer-item" type="button">Wall semua saluran</button>
+        <button id="drawerDm" class="drawer-item" type="button">Mesej peribadi</button>
+        <button id="drawerRoom" class="drawer-item" type="button">Ruang saya</button>
+      </section>
+      <section class="drawer-card">
+        <h3>Admin</h3>
+        <button id="drawerAdminKey" class="drawer-item" type="button">Mod admin</button>
+        <button id="drawerSection" class="drawer-item" type="button" hidden>Tambah saluran</button>
+        <button id="drawerUser" class="drawer-item" type="button" hidden>Urus pengguna</button>
+      </section>
+    </div>
+  </dialog>
 
   <dialog id="loginDialog" class="papan-dialog" aria-labelledby="loginTitle">
     <form id="loginForm">
@@ -83,6 +141,20 @@
       <div class="papan-dialog__actions">
         <button type="button" class="btn btn--ghost" data-close>Tutup</button>
         <button type="submit" class="btn btn--primary">Jana kod</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="peopleDialog" class="papan-dialog" aria-labelledby="peopleTitle">
+    <form id="peopleForm">
+      <h2 id="peopleTitle">Mesej baharu</h2>
+      <p class="papan-dialog__lead">Pilih guru untuk mulakan perbualan peribadi. Hanya anda dan beliau boleh melihat mesej ini.</p>
+      <label class="papan-field">Cari username
+        <input id="peopleSearch" type="search" autocomplete="off" placeholder="cth. nama-guru">
+      </label>
+      <div id="peopleList" class="people-list"></div>
+      <div class="papan-dialog__actions">
+        <button type="button" class="btn btn--ghost" data-close>Tutup</button>
       </div>
     </form>
   </dialog>

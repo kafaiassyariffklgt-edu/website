@@ -140,10 +140,11 @@ export default {
         const workspace = await db.prepare('SELECT * FROM workspaces WHERE id = ?').bind(w).first();
         const show = user.isAdmin ? '' : "AND x.status = 'approved'";
         const sections = await all('SELECT * FROM sections WHERE workspace_id = ? ORDER BY position, title', w);
-        const posts = await all(`SELECT x.id, x.section_id, x.author_name, x.body, x.media_key, x.status FROM posts x
-          JOIN sections s ON s.id = x.section_id WHERE s.workspace_id = ? ${show} ORDER BY x.created_at DESC LIMIT 200`, w);
-        const comments = await all(`SELECT x.id, x.post_id, x.author_name, x.body, x.status FROM comments x
-          JOIN posts p ON p.id = x.post_id JOIN sections s ON s.id = p.section_id
+        const posts = await all(`SELECT x.id, x.section_id, x.author_name, x.body, x.media_key, x.status, x.created_at
+          FROM posts x JOIN sections s ON s.id = x.section_id
+          WHERE s.workspace_id = ? ${show} ORDER BY x.created_at DESC LIMIT 200`, w);
+        const comments = await all(`SELECT x.id, x.post_id, x.author_name, x.body, x.status, x.created_at
+          FROM comments x JOIN posts p ON p.id = x.post_id JOIN sections s ON s.id = p.section_id
           WHERE s.workspace_id = ? ${show} ORDER BY x.created_at LIMIT 500`, w);
         const reaksiPos = await all(`SELECT 'post' AS target_type, r.target_id, r.emoji, COUNT(*) AS n,
             SUM(CASE WHEN r.guest_id = ? THEN 1 ELSE 0 END) AS mine
@@ -171,6 +172,89 @@ export default {
 
       if (req.method === 'GET' && path === '/api/auth/config') {
         return send({ google_client_id: env.GOOGLE_CLIENT_ID || '' });
+      }
+
+      /* ---------- Komuniti: senarai ahli, DM dan ruang peribadi ---------- */
+
+      if (req.method === 'GET' && path === '/api/community/people') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const people = await all('SELECT id, username, role FROM users WHERE active = 1 ORDER BY username LIMIT 300');
+        return send({ people, me: user.user.id });
+      }
+
+      if (req.method === 'GET' && path === '/api/dm/threads') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const me = user.user.id;
+        const rows = await all(`SELECT dm.id, dm.sender_id, dm.recipient_id, dm.body, dm.created_at, dm.read_at,
+            su.username AS sender_username, ru.username AS recipient_username
+          FROM direct_messages dm
+          JOIN users su ON su.id = dm.sender_id
+          JOIN users ru ON ru.id = dm.recipient_id
+          WHERE dm.sender_id = ? OR dm.recipient_id = ?
+          ORDER BY dm.created_at ASC LIMIT 1000`, me, me);
+        const peta = new Map();
+        for (const r of rows) {
+          const lainId = r.sender_id === me ? r.recipient_id : r.sender_id;
+          const lain = r.sender_id === me
+            ? { id: r.recipient_id, username: r.recipient_username }
+            : { id: r.sender_id, username: r.sender_username };
+          let t = peta.get(lainId);
+          if (!t) {
+            t = { other: lain, last_body: '', last_at: 0, unread: 0 };
+            peta.set(lainId, t);
+          }
+          t.other = lain;
+          t.last_body = String(r.body).slice(0, 90);
+          t.last_at = r.created_at;
+          if (r.recipient_id === me && !r.read_at) t.unread += 1;
+        }
+        const threads = [...peta.values()].sort((a, b) => b.last_at - a.last_at);
+        return send({ threads });
+      }
+
+      if (req.method === 'GET' && path === '/api/dm') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const me = user.user.id;
+        const ref = clean(url.searchParams.get('u'), 60).toLowerCase();
+        if (!ref) return send({ error: 'Pengguna diperlukan' }, 400);
+        const other = await db.prepare(`SELECT id, username, role FROM users
+          WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
+        if (!other) return send({ error: 'Pengguna tiada' }, 404);
+        if (other.id === me) return send({ error: 'Anda tidak boleh menghantar mesej kepada diri sendiri' }, 400);
+        const rows = await all(`SELECT id, sender_id, body, created_at FROM direct_messages
+          WHERE (sender_id = ? AND recipient_id = ?) OR (sender_id = ? AND recipient_id = ?)
+          ORDER BY created_at ASC LIMIT 500`, me, other.id, other.id, me);
+        await run('UPDATE direct_messages SET read_at = ? WHERE recipient_id = ? AND sender_id = ? AND read_at IS NULL',
+          Date.now(), me, other.id);
+        return send({
+          other,
+          messages: rows.map((r) => ({ id: r.id, body: r.body, created_at: r.created_at, mine: r.sender_id === me })),
+        });
+      }
+
+      if (req.method === 'GET' && path === '/api/room') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const me = user.user.id;
+        const ref = clean(url.searchParams.get('u'), 60).toLowerCase();
+        let owner;
+        if (!ref || ref === 'me' || ref === user.user.username.toLowerCase()) {
+          owner = await db.prepare('SELECT id, username, role FROM users WHERE id = ? AND active = 1').bind(me).first();
+        } else {
+          owner = await db.prepare(`SELECT id, username, role FROM users
+            WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
+        }
+        if (!owner) return send({ error: 'Ruang tidak ditemui' }, 404);
+        const rows = await all(`SELECT rp.id, rp.owner_id, rp.author_id, rp.body, rp.created_at, u.username AS author_username
+          FROM room_posts rp JOIN users u ON u.id = rp.author_id
+          WHERE rp.owner_id = ? ORDER BY rp.created_at ASC LIMIT 500`, owner.id);
+        const posts = rows.map((r) => ({
+          id: r.id,
+          body: r.body,
+          created_at: r.created_at,
+          author_username: r.author_username,
+          can_delete: user.isAdmin || r.author_id === me || r.owner_id === me,
+        }));
+        return send({ owner, posts });
       }
 
       if (req.method !== 'POST' || !allowed) return send({ error: 'Tidak dibenarkan' }, 403);
@@ -213,7 +297,7 @@ export default {
         const token = tokenRaw();
         await run('INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
           crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
-        return send({ token, user: { username: u.username, name: u.name, role: u.role } });
+        return send({ token, user: { id: u.id, username: u.username, name: u.name, role: u.role } });
       }
 
       if (path === '/api/auth/google') {
@@ -247,7 +331,55 @@ export default {
         const token = tokenRaw();
         await run('INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
           crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
-        return send({ token, user: { username: u.username, name: u.name, role: u.role } });
+        return send({ token, user: { id: u.id, username: u.username, name: u.name, role: u.role } });
+      }
+
+      if (path === '/api/dm') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const me = user.user.id;
+        const ref = clean(d.to, 60).toLowerCase();
+        const body = clean(d.body, 2000);
+        if (!ref || !body) return send({ error: 'Mesej tidak lengkap' }, 400);
+        const other = await db.prepare(`SELECT id, username FROM users
+          WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
+        if (!other) return send({ error: 'Pengguna tiada' }, 404);
+        if (other.id === me) return send({ error: 'Anda tidak boleh menghantar mesej kepada diri sendiri' }, 400);
+        const now = Date.now();
+        await run('INSERT INTO direct_messages (id, sender_id, recipient_id, body, created_at) VALUES (?,?,?,?,?)',
+          id, me, other.id, body, now);
+        return send({ id, created_at: now });
+      }
+
+      if (path === '/api/room') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const me = user.user.id;
+        const ref = clean(d.owner, 60).toLowerCase();
+        const body = clean(d.body, 2000);
+        if (!ref || !body) return send({ error: 'Mesej tidak lengkap' }, 400);
+        let owner;
+        if (ref === 'me' || ref === user.user.username.toLowerCase()) {
+          owner = await db.prepare('SELECT id FROM users WHERE id = ? AND active = 1').bind(me).first();
+        } else {
+          owner = await db.prepare(`SELECT id FROM users
+            WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
+        }
+        if (!owner) return send({ error: 'Ruang tidak ditemui' }, 404);
+        const now = Date.now();
+        await run('INSERT INTO room_posts (id, owner_id, author_id, body, created_at) VALUES (?,?,?,?,?)',
+          id, owner.id, me, body, now);
+        return send({ id, created_at: now });
+      }
+
+      if (path === '/api/room/delete') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const postId = clean(d.id, 60);
+        const row = await db.prepare('SELECT id, owner_id, author_id FROM room_posts WHERE id = ?').bind(postId).first();
+        if (!row) return send({ error: 'Mesej tiada' }, 404);
+        if (!(user.isAdmin || row.owner_id === user.user.id || row.author_id === user.user.id)) {
+          return send({ error: 'Tidak dibenarkan' }, 403);
+        }
+        await run('DELETE FROM room_posts WHERE id = ?', postId);
+        return send({ ok: true });
       }
 
       if (path === '/api/react') {

@@ -63,7 +63,7 @@ export function initNav() {
     closeStaff();
   });
 
-  // Drop-down "Kakitangan Sahaja": butang buka/tutup, klik luar & Escape.
+  // Drop-down "Staff": butang buka/tutup, klik luar & Escape.
   staffBtn?.addEventListener('click', (event) => {
     event.preventDefault();
     event.stopPropagation();

@@ -1,4 +1,4 @@
-// Papan perbincangan KAFAI As-Syariff Telok Datok - fasa 1.
+// Papan komuniti KAFAI As-Syariff Telok Datok: saluran kumpulan, mesej peribadi dan ruang guru.
 // Semua kandungan pengguna dipaparkan dengan textContent (bukan innerHTML).
 
 const TEMPATAN = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname);
@@ -15,10 +15,18 @@ const guest = read(localStorage, 'papan_guest') || crypto.randomUUID();
 save(localStorage, 'papan_guest', guest);
 $('name').value = read(localStorage, 'papan_name');
 $('name').oninput = () => save(localStorage, 'papan_name', $('name').value);
+
 let adminKey = read(sessionStorage, 'papan_admin');
 let sesi = null;
 let sessionToken = read(localStorage, 'papan_session');
 let googleDimuat = false;
+let boardData = null;
+let people = [];
+let threads = [];
+let dmData = null;
+let roomData = null;
+const state = { view: 'channel', channel: 'all', dmUser: '', roomUser: 'me' };
+let postMediaKey = '';
 
 async function api(path, data) {
   const headers = {};
@@ -101,11 +109,28 @@ async function mulakanGoogle() {
   document.head.append(s);
 }
 
+/* ---------- Utiliti paparan ---------- */
+
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (text) e.textContent = text;
   if (cls) e.className = cls;
   return e;
+}
+
+const FORMAT_MASA = new Intl.DateTimeFormat('ms-MY', {
+  day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+});
+
+function masa(ts) {
+  const n = Number(ts);
+  if (!Number.isFinite(n) || !n) return '';
+  try { return FORMAT_MASA.format(new Date(n)); } catch { return ''; }
+}
+
+function isoMasa(ts) {
+  const n = Number(ts);
+  return Number.isFinite(n) && n ? new Date(n).toISOString() : '';
 }
 
 function buangKataNama(nama) {
@@ -210,7 +235,7 @@ function barReaksi(jenis, item, semua) {
   return kotak;
 }
 
-/* ---------- Kad ---------- */
+/* ---------- Kad saluran ---------- */
 
 function butangAdmin(jenis, item) {
   const kotak = el('span', 'post__actions');
@@ -295,6 +320,32 @@ function borang(placeholder, hantar, label = 'Hantar', padat = false) {
   return f;
 }
 
+function borangRingkas(placeholder, hantar, label = 'Hantar') {
+  const f = el('form', 'composer');
+  const ta = el('textarea');
+  ta.placeholder = placeholder;
+  ta.maxLength = 2000;
+  ta.rows = 2;
+  ta.setAttribute('aria-label', placeholder);
+
+  const kaki = el('div', 'composer__foot');
+  const btn = el('button', 'btn btn--primary', label);
+  btn.type = 'submit';
+  kaki.append(el('span', 'composer__hint', 'Maks 2000 aksara'), btn);
+  f.append(ta, kaki);
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const teks = ta.value.trim();
+    if (!teks) return;
+    btn.disabled = true;
+    act(async () => {
+      await hantar(teks);
+    }, true).finally(() => { btn.disabled = false; });
+  });
+  return f;
+}
+
 function komen(k, isAdmin, semuaReaksi) {
   const c = el('article', 'comment');
   const utama = el('div', 'comment__main');
@@ -313,10 +364,15 @@ function pos(p, isAdmin, aksen, semuaKomen, semuaReaksi) {
   kepala.style.background = aksen.latar;
   kepala.style.color = aksen.teks;
   const who = el('div', 'post__who');
-  who.append(
-    el('strong', '', p.author_name),
-    el('span', 'post__meta', p.status === 'pending' ? 'Menunggu kelulusan' : 'Post')
-  );
+  const meta = el('span', 'post__meta');
+  meta.append(p.status === 'pending' ? 'Menunggu kelulusan' : 'Post');
+  if (p.created_at) {
+    meta.append(' · ');
+    const t = el('time', '', masa(p.created_at));
+    t.dateTime = isoMasa(p.created_at);
+    meta.append(t);
+  }
+  who.append(el('strong', '', p.author_name), meta);
   kepala.append(avatar(p.author_name), who);
 
   if (p.media_key) {
@@ -340,49 +396,623 @@ function pos(p, isAdmin, aksen, semuaKomen, semuaReaksi) {
   return artikel;
 }
 
-async function act(fn) {
+/* ---------- Muat data ---------- */
+
+async function muatBoard() {
+  boardData = await api('/api/board?w=' + encodeURIComponent(W) + '&g=' + encodeURIComponent(guest));
+  const ids = boardData.sections.map((s) => s.id);
+  if (!state.channel) state.channel = 'all';
+  else if (state.channel !== 'all' && !ids.includes(state.channel)) state.channel = 'all';
+  $('addSection').hidden = !boardData.isAdmin;
+  $('addUser').hidden = !boardData.isAdmin;
+}
+
+async function muatKomuniti() {
+  if (!sesi) {
+    people = [];
+    threads = [];
+    return;
+  }
+  const [p, t] = await Promise.all([api('/api/community/people'), api('/api/dm/threads')]);
+  people = p.people || [];
+  threads = t.threads || [];
+}
+
+async function muatAktif() {
+  dmData = null;
+  roomData = null;
+  if (!sesi) return;
+  if (state.view === 'dm' && state.dmUser) {
+    try {
+      dmData = await api('/api/dm?u=' + encodeURIComponent(state.dmUser));
+      threads = (await api('/api/dm/threads')).threads || [];
+    } catch (e) {
+      state.view = 'channel';
+      state.dmUser = '';
+      $('msg').textContent = e.message;
+    }
+  } else if (state.view === 'room') {
+    const q = state.roomUser && state.roomUser !== 'me' ? '?u=' + encodeURIComponent(state.roomUser) : '';
+    try {
+      roomData = await api('/api/room' + q);
+    } catch (e) {
+      state.view = 'channel';
+      state.roomUser = 'me';
+      $('msg').textContent = e.message;
+    }
+  }
+}
+
+async function load() {
+  await muatBoard();
+  await muatKomuniti();
+  await muatAktif();
+  renderSemua();
+}
+
+async function act(fn, ringan = false) {
   try {
     await fn();
     $('msg').textContent = '';
-    await load();
+    if (ringan) {
+      await muatKomuniti();
+      await muatAktif();
+      renderSemua();
+    } else {
+      await load();
+    }
   } catch (e) {
     $('msg').textContent = e.message;
   }
 }
 
-async function load() {
-  const d = await api('/api/board?w=' + encodeURIComponent(W) + '&g=' + encodeURIComponent(guest));
-  const tajuk = d.workspace ? d.workspace.title : 'Papan belum dicipta';
-  $('title').textContent = tajuk;
-  document.title = `${tajuk} | Papan KAFA`;
-  $('addSection').hidden = !d.isAdmin;
-  $('addUser').hidden = !d.isAdmin;
+/* ---------- Navigasi sisi ---------- */
 
-  const papan = $('board');
-  papan.replaceChildren();
+function itemSide({ label, meta = '', badge = 0, aktif = false, onclick, awalan = '', kelas = '' }) {
+  const b = el('button', 'side-item' + (kelas ? ' ' + kelas : '') + (aktif ? ' is-active' : ''));
+  b.type = 'button';
+  if (aktif) b.setAttribute('aria-current', 'page');
+  const teks = el('span', 'side-item__text');
+  teks.append(el('span', 'side-item__label', (awalan ? awalan + ' ' : '') + label));
+  if (meta) teks.append(el('span', 'side-item__meta', meta));
+  b.append(teks);
+  if (badge > 0) b.append(el('span', 'side-badge', badge > 99 ? '99+' : String(badge)));
+  b.onclick = onclick;
+  return b;
+}
 
-  if (!d.sections.length) {
-    papan.append(el('p', 'empty', d.isAdmin
-      ? 'Belum ada section. Tekan "Tambah section" untuk mula.'
-      : 'Papan ini belum mempunyai section.'));
+function renderSide() {
+  const nav = $('sideNav');
+  nav.replaceChildren();
+
+  const saluran = el('div', 'side-group');
+  saluran.append(el('h2', 'side-title', 'Saluran'));
+  saluran.append(itemSide({
+    label: 'Semua saluran', awalan: '#',
+    aktif: state.view === 'channel' && state.channel === 'all',
+    onclick: () => tukarChannel('all'),
+  }));
+  const sections = boardData?.sections || [];
+  for (const s of sections) {
+    saluran.append(itemSide({
+      label: s.title, awalan: '#',
+      aktif: state.view === 'channel' && state.channel === s.id,
+      onclick: () => tukarChannel(s.id),
+    }));
+  }
+  if (!sections.length) saluran.append(el('p', 'side-hint', 'Belum ada saluran.'));
+  nav.append(saluran);
+
+  const dmGroup = el('div', 'side-group');
+  dmGroup.append(el('h2', 'side-title', 'Mesej Peribadi'));
+  if (!sesi) {
+    dmGroup.append(el('p', 'side-hint', 'Log masuk untuk chat peribadi dengan guru lain.'));
+  } else {
+    dmGroup.append(itemSide({
+      label: 'Mesej baharu', awalan: '+',
+      kelas: 'side-item--new',
+      onclick: bukaDialogAhli,
+    }));
+    if (!threads.length) dmGroup.append(el('p', 'side-hint', 'Belum ada perbualan.'));
+    for (const t of threads) {
+      dmGroup.append(itemSide({
+        label: '@' + t.other.username,
+        meta: t.last_body || '',
+        badge: Number(t.unread) || 0,
+        aktif: state.view === 'dm' && state.dmUser === t.other.username,
+        onclick: () => bukaDM(t.other.username),
+      }));
+    }
+  }
+  nav.append(dmGroup);
+
+  const ruang = el('div', 'side-group');
+  ruang.append(el('h2', 'side-title', 'Ruang Peribadi'));
+  if (!sesi) {
+    ruang.append(el('p', 'side-hint', 'Log masuk untuk buka ruang guru.'));
+  } else {
+    ruang.append(itemSide({
+      label: 'Ruang saya',
+      meta: '@' + sesi.username,
+      aktif: state.view === 'room' && (state.roomUser === 'me' || state.roomUser === sesi.username),
+      onclick: () => bukaRuang('me'),
+    }));
+    const lain = people.filter((p) => p.username !== sesi.username);
+    for (const p of lain) {
+      ruang.append(itemSide({
+        label: '@' + p.username,
+        aktif: state.view === 'room' && state.roomUser === p.username,
+        onclick: () => bukaRuang(p.username),
+      }));
+    }
+    if (!lain.length) ruang.append(el('p', 'side-hint', 'Belum ada guru lain lagi.'));
+  }
+  nav.append(ruang);
+}
+
+function tutupSideMudah() {
+  $('papanSide').classList.remove('is-open');
+  $('sideToggle').setAttribute('aria-expanded', 'false');
+}
+
+function tukarChannel(id) {
+  state.view = 'channel';
+  state.channel = id;
+  dmData = null;
+  roomData = null;
+  $('msg').textContent = '';
+  tutupSideMudah();
+  renderSemua();
+  window.scrollTo(0, 0);
+}
+
+async function bukaDM(username) {
+  state.view = 'dm';
+  state.dmUser = username;
+  tutupSideMudah();
+  await muatAktif();
+  renderSemua();
+  const feed = document.querySelector('.chat__feed');
+  if (feed) feed.scrollTop = feed.scrollHeight;
+}
+
+async function bukaRuang(username) {
+  state.view = 'room';
+  state.roomUser = username || 'me';
+  tutupSideMudah();
+  await muatAktif();
+  renderSemua();
+  window.scrollTo(0, 0);
+}
+
+function lukisSenaraiAhli(tapis) {
+  const list = $('peopleList');
+  list.replaceChildren();
+  const q = String(tapis || '').trim().toLowerCase();
+  const lain = people.filter((p) => p.username !== sesi?.username && (!q || p.username.toLowerCase().includes(q)));
+  if (!lain.length) {
+    list.append(el('p', 'empty', 'Tiada pengguna ditemui.'));
+    return;
+  }
+  for (const p of lain) {
+    const b = el('button', 'people-item');
+    b.type = 'button';
+    b.append(avatar(p.username, true), el('strong', '', '@' + p.username));
+    if (p.role === 'admin') b.append(el('span', 'people-role', 'Admin'));
+    b.onclick = () => {
+      $('peopleDialog').close();
+      bukaDM(p.username);
+    };
+    list.append(b);
+  }
+}
+
+function bukaDialogAhli() {
+  $('peopleSearch').value = '';
+  lukisSenaraiAhli('');
+  $('peopleDialog').showModal();
+  $('peopleSearch').focus();
+}
+
+/* ---------- Paparan utama ---------- */
+
+function paparGate({ kicker, title, sub, text }) {
+  $('kicker').textContent = kicker;
+  $('title').textContent = title;
+  $('sub').textContent = sub;
+  $('fabPost').hidden = true;
+  const view = $('view');
+  view.className = 'papan-view';
+  const box = el('div', 'gate');
+  box.append(el('p', 'gate__title', text));
+  const b = el('button', 'btn btn--primary', 'Log masuk');
+  b.type = 'button';
+  b.onclick = () => $('loginBtn').click();
+  box.append(b);
+  view.replaceChildren(box);
+}
+
+function renderSaluran() {
+  const view = $('view');
+  const d = boardData;
+  if (!d) {
+    $('fabPost').hidden = true;
+    $('kicker').textContent = 'Ruang perbincangan';
+    $('title').textContent = 'Papan KAFA';
+    view.className = 'papan-view';
+    view.replaceChildren(el('p', 'empty', 'Memuatkan papan...'));
+    return;
+  }
+  $('fabPost').hidden = !d.sections.length;
+
+  if (state.channel === 'all') {
+    $('kicker').textContent = 'Saluran kumpulan';
+    $('title').textContent = d.workspace ? d.workspace.title : 'Papan belum dicipta';
+    $('sub').textContent = 'Wall perbincangan · post dan komen dipaparkan selepas diluluskan admin.';
+    if (!d.sections.length) {
+      view.className = 'papan-view';
+      view.replaceChildren(el('p', 'empty', d.isAdmin
+        ? 'Belum ada saluran. Tekan "Tambah section" untuk mula.'
+        : 'Papan ini belum mempunyai saluran.'));
+      return;
+    }
+    view.className = 'papan-view wall';
+    view.replaceChildren();
+    d.sections.forEach((s, i) => {
+      const aksen = AKSEN[i % AKSEN.length];
+      const lajur = el('section', 'wall-col');
+      const kepala = el('header', 'wall-col__head');
+      kepala.style.background = aksen.latar;
+      kepala.style.color = aksen.teks;
+      const senaraiPos = d.posts.filter((p) => p.section_id === s.id);
+      kepala.append(el('h2', 'wall-col__title', s.title), el('span', 'wall-col__count', String(senaraiPos.length)));
+      lajur.append(kepala);
+      if (!senaraiPos.length) lajur.append(el('p', 'empty', 'Belum ada post dalam section ini.'));
+      for (const p of senaraiPos) lajur.append(pos(p, d.isAdmin, aksen, d.comments, d.reactions || []));
+      view.append(lajur);
+    });
     return;
   }
 
-  d.sections.forEach((s, i) => {
-    const aksen = AKSEN[i % AKSEN.length];
-    const lajur = el('section', 'wall-col');
-    const kepala = el('header', 'wall-col__head');
-    kepala.style.background = aksen.latar;
-    kepala.style.color = aksen.teks;
-    const senaraiPos = d.posts.filter((p) => p.section_id === s.id);
-    kepala.append(el('h2', 'wall-col__title', s.title), el('span', 'wall-col__count', String(senaraiPos.length)));
-    lajur.append(kepala, borang('Tulis post...', (x) => api('/api/post', { ...x, section_id: s.id })));
-
-    if (!senaraiPos.length) lajur.append(el('p', 'empty', 'Belum ada post dalam section ini.'));
-    for (const p of senaraiPos) lajur.append(pos(p, d.isAdmin, aksen, d.comments, d.reactions || []));
-    papan.append(lajur);
-  });
+  const s = d.sections.find((x) => x.id === state.channel) || d.sections[0];
+  if (!s) {
+    $('fabPost').hidden = true;
+    $('kicker').textContent = 'Saluran kumpulan';
+    $('title').textContent = d.workspace ? d.workspace.title : 'Papan';
+    $('sub').textContent = 'Belum ada saluran lagi.';
+    view.className = 'papan-view';
+    view.replaceChildren(el('p', 'empty', d.isAdmin
+      ? 'Belum ada saluran. Tekan "Tambah section" untuk mula.'
+      : 'Papan ini belum mempunyai saluran.'));
+    return;
+  }
+  state.channel = s.id;
+  const idx = d.sections.indexOf(s);
+  const aksen = AKSEN[idx % AKSEN.length];
+  $('kicker').textContent = 'Saluran kumpulan';
+  $('title').textContent = '# ' + s.title;
+  $('sub').textContent = 'Saluran kumpulan · post dan komen dipaparkan selepas diluluskan admin.';
+  view.className = 'papan-view';
+  view.replaceChildren();
+  const senaraiPos = d.posts.filter((p) => p.section_id === s.id);
+  const kepala = el('header', 'wall-col__head wall-grid__head');
+  kepala.style.background = aksen.latar;
+  kepala.style.color = aksen.teks;
+  kepala.append(el('h2', 'wall-col__title', s.title), el('span', 'wall-col__count', String(senaraiPos.length)));
+  view.append(kepala);
+  const grid = el('div', 'wall-grid');
+  if (!senaraiPos.length) grid.append(el('p', 'empty', 'Belum ada post dalam saluran ini.'));
+  for (const p of senaraiPos) grid.append(pos(p, d.isAdmin, aksen, d.comments, d.reactions || []));
+  view.append(grid);
 }
+
+function renderDM() {
+  $('fabPost').hidden = true;
+  if (!sesi) {
+    paparGate({
+      kicker: 'Mesej peribadi',
+      title: 'Mesej Peribadi',
+      sub: 'Chat peribadi antara guru.',
+      text: 'Log masuk untuk menghantar mesej peribadi kepada guru lain.',
+    });
+    return;
+  }
+  const view = $('view');
+  $('kicker').textContent = 'Mesej peribadi';
+  if (!state.dmUser) {
+    $('title').textContent = 'Mesej Peribadi';
+    $('sub').textContent = 'Pilih perbualan di sebelah atau mulakan mesej baharu.';
+    view.className = 'papan-view';
+    const box = el('div', 'gate');
+    box.append(el('p', 'gate__title', 'Belum ada perbualan dipilih.'));
+    const b = el('button', 'btn btn--primary', 'Mesej baharu');
+    b.type = 'button';
+    b.onclick = bukaDialogAhli;
+    box.append(b);
+    view.replaceChildren(box);
+    return;
+  }
+  if (!dmData || dmData.other.username !== state.dmUser) {
+    $('title').textContent = '@' + state.dmUser;
+    $('sub').textContent = 'Mesej peribadi.';
+    view.className = 'papan-view';
+    view.replaceChildren(el('p', 'empty', 'Perbualan tidak dapat dimuatkan.'));
+    return;
+  }
+
+  const other = dmData.other;
+  $('title').textContent = '@' + other.username;
+  $('sub').textContent = `Mesej peribadi · hanya anda dan @${other.username} boleh melihat perbualan ini.`;
+  view.className = 'papan-view chat';
+
+  const feed = el('div', 'chat__feed');
+  if (!dmData.messages.length) feed.append(el('p', 'empty', `Mulakan perbualan dengan @${other.username}.`));
+  for (const m of dmData.messages) {
+    const row = el('div', 'chat__msg' + (m.mine ? ' is-mine' : ''));
+    const bubble = el('div', 'chat__bubble');
+    bubble.append(
+      el('span', 'chat__who', m.mine ? 'Anda' : '@' + other.username),
+      el('p', 'chat__body', m.body)
+    );
+    row.append(bubble);
+    const t = el('time', 'chat__time', masa(m.created_at));
+    t.dateTime = isoMasa(m.created_at);
+    row.append(t);
+    feed.append(row);
+  }
+
+  const form = borangRingkas(
+    `Tulis mesej kepada @${other.username}...`,
+    (body) => api('/api/dm', { to: other.username, body })
+  );
+  view.replaceChildren(feed, form);
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function renderRoom() {
+  $('fabPost').hidden = true;
+  if (!sesi) {
+    paparGate({
+      kicker: 'Ruang peribadi',
+      title: 'Ruang Peribadi',
+      sub: 'Ruang peribadi setiap guru.',
+      text: 'Log masuk untuk membuka ruang peribadi guru.',
+    });
+    return;
+  }
+  const view = $('view');
+  $('kicker').textContent = 'Ruang peribadi';
+  if (!roomData) {
+    $('title').textContent = 'Ruang Peribadi';
+    $('sub').textContent = 'Pilih ruang guru di sebelah.';
+    view.className = 'papan-view';
+    view.replaceChildren(el('p', 'empty', 'Ruang tidak dapat dimuatkan.'));
+    return;
+  }
+
+  const owner = roomData.owner;
+  const sendiri = owner.username === sesi.username;
+  $('title').textContent = sendiri ? 'Ruang saya' : 'Ruang @' + owner.username;
+  $('sub').textContent = sendiri
+    ? 'Ruang peribadi anda. Guru lain boleh melawat dan meninggalkan mesej di sini.'
+    : `Ruang peribadi @${owner.username}. Tinggalkan mesej untuk beliau.`;
+  view.className = 'papan-view ruang';
+
+  const form = borangRingkas(
+    sendiri ? 'Tulis mesej di ruang anda...' : `Tulis mesej di ruang @${owner.username}...`,
+    (body) => api('/api/room', { owner: owner.username, body })
+  );
+
+  const senarai = el('div', 'ruang__list');
+  if (!roomData.posts.length) {
+    senarai.append(el('p', 'empty', sendiri
+      ? 'Belum ada mesej di ruang anda. Guru lain boleh tinggalkan mesej di sini.'
+      : 'Belum ada mesej di ruang ini.'));
+  }
+  for (const p of roomData.posts) {
+    const artikel = el('article', 'ruang-post');
+    const head = el('header', 'ruang-post__head');
+    head.append(avatar(p.author_username, true), el('strong', '', '@' + p.author_username));
+    const t = el('time', 'ruang-post__time', masa(p.created_at));
+    t.dateTime = isoMasa(p.created_at);
+    head.append(t);
+    artikel.append(head, el('p', 'ruang-post__body', p.body));
+    if (p.can_delete) {
+      const foot = el('div', 'ruang-post__foot');
+      const b = el('button', 'mini-btn mini-btn--danger', 'Padam');
+      b.type = 'button';
+      b.onclick = () => {
+        if (confirm('Padam mesej ini?')) act(() => api('/api/room/delete', { id: p.id }), true);
+      };
+      foot.append(b);
+      artikel.append(foot);
+    }
+    senarai.append(artikel);
+  }
+  view.replaceChildren(form, senarai);
+}
+
+function renderView() {
+  if (state.view === 'dm') renderDM();
+  else if (state.view === 'room') renderRoom();
+  else renderSaluran();
+}
+
+function kemasDrawer() {
+  const masuk = Boolean(sesi);
+  $('drawerUserInfo').textContent = masuk
+    ? '@' + sesi.username + (sesi.role === 'admin' ? ' · Admin' : ' · Guru')
+    : (adminKey ? 'Mod admin aktif' : 'Tetamu');
+  $('drawerAuth').textContent = masuk ? 'Keluar' : 'Log masuk';
+  const admin = Boolean(boardData?.isAdmin);
+  $('drawerSection').hidden = !admin;
+  $('drawerUser').hidden = !admin;
+}
+
+function renderSemua() {
+  renderSide();
+  renderView();
+  kemasDrawer();
+}
+
+/* ---------- Dialog + Post dan panel pilihan ---------- */
+
+function bukaDialogPost() {
+  if (!boardData) return;
+  const sections = boardData.sections || [];
+  if (!sections.length) {
+    $('msg').textContent = boardData.isAdmin
+      ? 'Belum ada saluran. Tekan "Tambah section" dahulu.'
+      : 'Belum ada saluran untuk dihantar.';
+    return;
+  }
+  $('postMsg').textContent = '';
+  $('postBody').value = '';
+  $('postImage').value = '';
+  $('postPreview').replaceChildren();
+  postMediaKey = '';
+  $('postPickImage').disabled = false;
+  $('postPickImage').textContent = '📷 Gambar';
+
+  const sel = $('postSection');
+  sel.replaceChildren();
+  for (const s of sections) {
+    const o = el('option', '', s.title);
+    o.value = s.id;
+    sel.append(o);
+  }
+  const tetap = state.view === 'channel' && state.channel !== 'all' ? state.channel : '';
+  if (tetap) sel.value = tetap;
+  $('postSectionWrap').hidden = Boolean(tetap);
+  $('postDialog').showModal();
+  $('postBody').focus();
+}
+
+/* ---------- Interaksi ---------- */
+
+$('sideToggle').onclick = () => {
+  const buka = !$('papanSide').classList.contains('is-open');
+  $('papanSide').classList.toggle('is-open', buka);
+  $('sideToggle').setAttribute('aria-expanded', String(buka));
+};
+
+$('optionsBtn').onclick = () => {
+  kemasDrawer();
+  $('optionsDialog').showModal();
+};
+
+$('optionsClose').onclick = () => $('optionsDialog').close();
+
+$('drawerAuth').onclick = () => {
+  $('optionsDialog').close();
+  if (sesi) $('logoutBtn').click();
+  else $('loginBtn').click();
+};
+
+$('drawerWall').onclick = () => {
+  $('optionsDialog').close();
+  tukarChannel('all');
+};
+
+$('drawerDm').onclick = () => {
+  $('optionsDialog').close();
+  if (sesi && !state.dmUser && threads.length) state.dmUser = threads[0].other.username;
+  bukaDM(state.dmUser || '');
+};
+
+$('drawerRoom').onclick = () => {
+  $('optionsDialog').close();
+  bukaRuang('me');
+};
+
+$('drawerAdminKey').onclick = () => {
+  $('optionsDialog').close();
+  $('adminBtn').click();
+};
+
+$('drawerSection').onclick = () => {
+  $('optionsDialog').close();
+  $('addSection').click();
+};
+
+$('drawerUser').onclick = () => {
+  $('optionsDialog').close();
+  $('addUser').click();
+};
+
+$('fabPost').onclick = bukaDialogPost;
+
+$('postPickImage').onclick = () => $('postImage').click();
+
+$('postImage').onchange = async () => {
+  const file = $('postImage').files && $('postImage').files[0];
+  if (!file) return;
+  const btn = $('postPickImage');
+  btn.disabled = true;
+  btn.textContent = 'Memuat naik...';
+  $('postMsg').textContent = '';
+  try {
+    postMediaKey = await muatNaikGambar(await sediaGambar(file));
+    const im = el('img');
+    im.src = `${API}/media/${postMediaKey}`;
+    im.alt = 'Pratonton gambar';
+    const buang = el('button', 'mini-btn mini-btn--danger', 'Buang');
+    buang.type = 'button';
+    buang.onclick = () => {
+      postMediaKey = '';
+      $('postPreview').replaceChildren();
+    };
+    $('postPreview').replaceChildren(im, buang);
+  } catch (e) {
+    $('postMsg').textContent = e.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📷 Gambar';
+    $('postImage').value = '';
+  }
+};
+
+$('postForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const sectionId = $('postSection').value;
+  const body = $('postBody').value.trim();
+  if (!sesi && !$('name').value.trim()) {
+    $('postMsg').textContent = 'Isi nama anda di bar atas dahulu.';
+    return;
+  }
+  if (!sectionId) {
+    $('postMsg').textContent = 'Pilih saluran.';
+    return;
+  }
+  if (!body) {
+    $('postMsg').textContent = 'Tulis sesuatu dahulu.';
+    return;
+  }
+  const btn = e.submitter || $('postForm').querySelector('button[type="submit"]');
+  btn.disabled = true;
+  (async () => {
+    try {
+      await api('/api/post', {
+        name: $('name').value.trim(),
+        guest_id: guest,
+        body,
+        media_key: postMediaKey,
+        section_id: sectionId,
+      });
+      const lulus = Boolean(adminKey || sesi?.role === 'admin');
+      $('postDialog').close();
+      $('postBody').value = '';
+      postMediaKey = '';
+      $('postPreview').replaceChildren();
+      await load();
+      if (!lulus) $('msg').textContent = 'Post dihantar dan menunggu kelulusan admin.';
+    } catch (err) {
+      $('postMsg').textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  })();
+});
 
 $('adminBtn').onclick = () => act(async () => {
   adminKey = prompt('Kunci admin') || '';
@@ -400,7 +1030,7 @@ $('adminBtn').onclick = () => act(async () => {
 });
 
 $('addSection').onclick = () => {
-  const tajuk = prompt('Nama section');
+  const tajuk = prompt('Nama saluran');
   if (tajuk) act(() => api('/api/admin/section', { workspace_id: W, title: tajuk }));
 };
 
@@ -410,14 +1040,24 @@ $('loginBtn').onclick = () => {
   $('loginId').focus();
 };
 
-$('logoutBtn').onclick = () => act(async () => {
-  try { await api('/api/auth/logout', {}); } catch {}
-  try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
-  sessionToken = '';
-  save(localStorage, 'papan_session', '');
-  sesi = null;
-  kemasUI();
-});
+$('logoutBtn').onclick = () => {
+  (async () => {
+    try { await api('/api/auth/logout', {}); } catch {}
+    try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
+    sessionToken = '';
+    save(localStorage, 'papan_session', '');
+    sesi = null;
+    state.view = 'channel';
+    state.dmUser = '';
+    state.roomUser = 'me';
+    dmData = null;
+    roomData = null;
+    people = [];
+    threads = [];
+    kemasUI();
+    try { await load(); } catch (e) { $('msg').textContent = e.message; }
+  })();
+};
 
 $('loginForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -473,6 +1113,9 @@ $('userForm').addEventListener('submit', (e) => {
   })();
 });
 
+$('peopleForm').addEventListener('submit', (e) => e.preventDefault());
+$('peopleSearch').oninput = () => lukisSenaraiAhli($('peopleSearch').value);
+
 document.querySelectorAll('[data-close]').forEach((b) => {
   b.onclick = () => b.closest('dialog').close();
 });
@@ -481,6 +1124,10 @@ document.querySelectorAll('[data-close]').forEach((b) => {
   await muatSesi();
   kemasUI();
   mulakanGoogle();
-  await load().catch((e) => { $('msg').textContent = 'Gagal memuatkan: ' + e.message; });
+  try {
+    await load();
+  } catch (e) {
+    $('msg').textContent = 'Gagal memuatkan: ' + e.message;
+  }
   if (!sesi && new URLSearchParams(location.search).has('login')) $('loginBtn').click();
 })();
