@@ -27,6 +27,7 @@ let dmData = null;
 let roomData = null;
 const state = { view: 'channel', channel: 'all', dmUser: '', roomUser: 'me' };
 let postMediaKey = '';
+let loginMethod = 'code';
 
 async function api(path, data) {
   const headers = {};
@@ -844,8 +845,11 @@ function kemasDrawer() {
     ? '@' + sesi.username + (sesi.role === 'admin' ? ' · Admin' : ' · Guru')
     : (adminKey ? 'Mod admin aktif' : 'Tetamu');
   $('drawerAuth').textContent = masuk ? 'Keluar' : 'Log masuk';
+  $('drawerPassword').hidden = !masuk;
+  if (masuk) $('drawerPassword').textContent = sesi.has_password ? 'Tukar kata laluan' : 'Tetapkan kata laluan';
   const admin = Boolean(boardData?.isAdmin);
   $('drawerSection').hidden = !admin;
+  $('drawerManageSection').hidden = !admin;
   $('drawerUser').hidden = !admin;
 }
 
@@ -853,6 +857,94 @@ function renderSemua() {
   renderSide();
   renderView();
   kemasDrawer();
+}
+
+/* ---------- Kata laluan, log masuk dan urus saluran ---------- */
+
+function tetapLoginMethod(m) {
+  loginMethod = m === 'password' ? 'password' : 'code';
+  const pass = loginMethod === 'password';
+  $('loginTabCode').classList.toggle('is-active', !pass);
+  $('loginTabCode').setAttribute('aria-pressed', String(!pass));
+  $('loginTabPass').classList.toggle('is-active', pass);
+  $('loginTabPass').setAttribute('aria-pressed', String(pass));
+  $('loginCodeWrap').hidden = pass;
+  $('loginPassWrap').hidden = !pass;
+  $('loginCode').required = !pass;
+  $('loginPassword').required = pass;
+  $('loginHint').textContent = pass
+    ? 'Lupa kata laluan? Minta admin jana kod sekali guna untuk reset.'
+    : 'Kod sekali guna sah 7 hari dan hanya untuk satu log masuk.';
+  $('loginMsg').textContent = '';
+}
+
+function bukaDialogPassword() {
+  if (!sesi) return;
+  const ada = Boolean(sesi.has_password);
+  $('passwordTitle').textContent = ada ? 'Tukar kata laluan' : 'Tetapkan kata laluan';
+  $('passwordLead').textContent = ada
+    ? 'Masukkan kata laluan baharu pilihan anda. Kata laluan lama tidak lagi sah selepas disimpan.'
+    : 'Tetapkan kata laluan sendiri. Selepas ini anda boleh log masuk guna e-mel/username dan kata laluan ini.';
+  $('passwordForm').reset();
+  $('passwordMsg').textContent = '';
+  $('passwordDialog').showModal();
+  $('newPassword').focus();
+}
+
+function lukisSenaraiSaluran() {
+  const list = $('sectionList');
+  list.replaceChildren();
+  const sections = boardData?.sections || [];
+  if (!sections.length) {
+    list.append(el('p', 'empty', 'Belum ada saluran.'));
+    return;
+  }
+  for (const s of sections) {
+    const row = el('div', 'section-row');
+    const inp = el('input');
+    inp.value = s.title;
+    inp.maxLength = 80;
+    inp.setAttribute('aria-label', 'Nama saluran');
+    const simpan = el('button', 'mini-btn', 'Simpan');
+    simpan.type = 'button';
+    simpan.onclick = async () => {
+      const tajuk = inp.value.trim();
+      if (!tajuk) {
+        $('sectionMsg').textContent = 'Nama saluran diperlukan.';
+        return;
+      }
+      try {
+        await api('/api/admin/section/rename', { id: s.id, title: tajuk });
+        $('sectionMsg').textContent = 'Nama saluran disimpan.';
+        await load();
+        lukisSenaraiSaluran();
+      } catch (e) {
+        $('sectionMsg').textContent = e.message;
+      }
+    };
+    const padam = el('button', 'mini-btn mini-btn--danger', 'Padam');
+    padam.type = 'button';
+    padam.onclick = async () => {
+      if (!confirm(`Padam saluran "${s.title}" dan semua post, komen serta gambarnya?`)) return;
+      try {
+        await api('/api/admin/section/delete', { id: s.id });
+        if (state.channel === s.id) state.channel = 'all';
+        $('sectionMsg').textContent = 'Saluran dipadam.';
+        await load();
+        lukisSenaraiSaluran();
+      } catch (e) {
+        $('sectionMsg').textContent = e.message;
+      }
+    };
+    row.append(inp, simpan, padam);
+    list.append(row);
+  }
+}
+
+function bukaDialogSaluran() {
+  $('sectionMsg').textContent = '';
+  lukisSenaraiSaluran();
+  $('sectionDialog').showModal();
 }
 
 /* ---------- Dialog + Post dan panel pilihan ---------- */
@@ -907,6 +999,16 @@ $('drawerAuth').onclick = () => {
   $('optionsDialog').close();
   if (sesi) $('logoutBtn').click();
   else $('loginBtn').click();
+};
+
+$('drawerPassword').onclick = () => {
+  $('optionsDialog').close();
+  bukaDialogPassword();
+};
+
+$('drawerManageSection').onclick = () => {
+  $('optionsDialog').close();
+  bukaDialogSaluran();
 };
 
 $('drawerWall').onclick = () => {
@@ -1035,10 +1137,13 @@ $('addSection').onclick = () => {
 };
 
 $('loginBtn').onclick = () => {
-  $('loginMsg').textContent = '';
+  tetapLoginMethod(loginMethod);
   $('loginDialog').showModal();
   $('loginId').focus();
 };
+
+$('loginTabCode').onclick = () => tetapLoginMethod('code');
+$('loginTabPass').onclick = () => tetapLoginMethod('password');
 
 $('logoutBtn').onclick = () => {
   (async () => {
@@ -1066,7 +1171,9 @@ $('loginForm').addEventListener('submit', (e) => {
   $('loginMsg').textContent = '';
   (async () => {
     try {
-      const d = await api('/api/auth/code', { identifier: $('loginId').value, code: $('loginCode').value });
+      const d = loginMethod === 'password'
+        ? await api('/api/auth/password-login', { identifier: $('loginId').value, password: $('loginPassword').value })
+        : await api('/api/auth/code', { identifier: $('loginId').value, code: $('loginCode').value });
       sessionToken = d.token;
       save(localStorage, 'papan_session', sessionToken);
       sesi = d.user;
@@ -1076,6 +1183,37 @@ $('loginForm').addEventListener('submit', (e) => {
       await load();
     } catch (err) {
       $('loginMsg').textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  })();
+});
+
+$('passwordForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const p1 = $('newPassword').value;
+  const p2 = $('confirmPassword').value;
+  if (p1.length < 8) {
+    $('passwordMsg').textContent = 'Kata laluan mesti sekurang-kurangnya 8 aksara.';
+    return;
+  }
+  if (p1 !== p2) {
+    $('passwordMsg').textContent = 'Kata laluan dan pengesahan tidak sepadan.';
+    return;
+  }
+  const btn = e.submitter || $('passwordForm').querySelector('button[type="submit"]');
+  btn.disabled = true;
+  $('passwordMsg').textContent = '';
+  (async () => {
+    try {
+      const d = await api('/api/auth/password', { password: p1 });
+      if (sesi) sesi.has_password = Boolean(d.has_password ?? true);
+      $('passwordDialog').close();
+      $('passwordForm').reset();
+      kemasDrawer();
+      $('msg').textContent = 'Kata laluan disimpan. Log masuk seterusnya boleh guna e-mel/username dan kata laluan anda.';
+    } catch (err) {
+      $('passwordMsg').textContent = err.message;
     } finally {
       btn.disabled = false;
     }
@@ -1114,6 +1252,7 @@ $('userForm').addEventListener('submit', (e) => {
 });
 
 $('peopleForm').addEventListener('submit', (e) => e.preventDefault());
+$('sectionForm').addEventListener('submit', (e) => e.preventDefault());
 $('peopleSearch').oninput = () => lukisSenaraiAhli($('peopleSearch').value);
 
 document.querySelectorAll('[data-close]').forEach((b) => {
@@ -1121,6 +1260,7 @@ document.querySelectorAll('[data-close]').forEach((b) => {
 });
 
 (async () => {
+  tetapLoginMethod('code');
   await muatSesi();
   kemasUI();
   mulakanGoogle();

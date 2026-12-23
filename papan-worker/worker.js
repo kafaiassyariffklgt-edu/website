@@ -5,6 +5,9 @@ const MEDIA_MAX = 3 * 1024 * 1024;
 const MEDIA_KEY = /^media\/\d{4}\/\d{2}\/[a-f0-9-]+\.(jpg|png|webp|gif)$/;
 const SESI_HARI = 30;
 const KOD_HARI = 7;
+const PBKDF2_ITER = 100000;
+const KATA_MIN = 8;
+const KATA_MAX = 128;
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
 
 /* ---------- Auth: token, hash dan sesi ---------- */
@@ -35,18 +38,39 @@ async function hashHex(teks) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+function hexDariBytes(bytes) {
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function hashKataLaluan(kata, salt) {
+  const kunci = await crypto.subtle.importKey('raw', enc.encode(kata), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: dariB64url(salt), iterations: PBKDF2_ITER, hash: 'SHA-256' },
+    kunci,
+    256
+  );
+  return hexDariBytes(bits);
+}
+
 async function sesiDaripadaReq(req, env) {
   const padanan = /^Bearer\s+(.+)$/i.exec(req.headers.get('Authorization') || '');
   const token = padanan?.[1]?.trim();
   if (!token) return null;
   const row = await env.DB.prepare(`SELECT s.id AS sesi_id, s.expires_at, s.revoked_at,
-      u.id, u.email, u.username, u.name, u.role, u.active
+      u.id, u.email, u.username, u.name, u.role, u.active, u.password_hash
     FROM sessions s JOIN users u ON u.id = s.user_id
     WHERE s.token_hash = ?`).bind(await hashHex(token)).first();
   if (!row || row.revoked_at || row.expires_at < Date.now() || !row.active) return null;
   return {
     sesiId: row.sesi_id,
-    user: { id: row.id, email: row.email, username: row.username, name: row.name, role: row.role },
+    user: {
+      id: row.id,
+      email: row.email,
+      username: row.username,
+      name: row.name,
+      role: row.role,
+      has_password: Boolean(row.password_hash),
+    },
   };
 }
 
@@ -297,7 +321,44 @@ export default {
         const token = tokenRaw();
         await run('INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
           crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
-        return send({ token, user: { id: u.id, username: u.username, name: u.name, role: u.role } });
+        return send({
+          token,
+          user: { id: u.id, username: u.username, name: u.name, role: u.role, has_password: Boolean(u.password_hash) },
+        });
+      }
+
+      if (path === '/api/auth/password-login') {
+        const kenal = clean(d.identifier, 120).toLowerCase();
+        const kata = String(d.password ?? '');
+        if (!kenal || !kata) return send({ error: 'ID dan kata laluan diperlukan' }, 400);
+        const u = await db.prepare('SELECT * FROM users WHERE lower(email) = ? OR username = ?').bind(kenal, kenal).first();
+        if (!u || !u.active || !u.password_hash || !u.password_salt) {
+          return send({ error: 'ID atau kata laluan tidak sah' }, 401);
+        }
+        if (kata.length > KATA_MAX) return send({ error: 'ID atau kata laluan tidak sah' }, 401);
+        const hash = await hashKataLaluan(kata, u.password_salt);
+        if (hash !== u.password_hash) return send({ error: 'ID atau kata laluan tidak sah' }, 401);
+        const token = tokenRaw();
+        await run('INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
+          crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
+        return send({
+          token,
+          user: { id: u.id, username: u.username, name: u.name, role: u.role, has_password: true },
+        });
+      }
+
+      if (path === '/api/auth/password') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const kata = String(d.password ?? '');
+        if (kata.length < KATA_MIN) return send({ error: 'Kata laluan mesti sekurang-kurangnya 8 aksara' }, 400);
+        if (kata.length > KATA_MAX) return send({ error: 'Kata laluan terlalu panjang (maks 128 aksara)' }, 400);
+        const salt = tokenRaw(16);
+        const hash = await hashKataLaluan(kata, salt);
+        const now = Date.now();
+        await run('UPDATE users SET password_hash = ?, password_salt = ?, password_updated_at = ? WHERE id = ?',
+          hash, salt, now, user.user.id);
+        await run('UPDATE login_codes SET used_at = ? WHERE user_id = ? AND used_at IS NULL', now, user.user.id);
+        return send({ ok: true, has_password: true });
       }
 
       if (path === '/api/auth/google') {
@@ -331,7 +392,10 @@ export default {
         const token = tokenRaw();
         await run('INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
           crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
-        return send({ token, user: { id: u.id, username: u.username, name: u.name, role: u.role } });
+        return send({
+          token,
+          user: { id: u.id, username: u.username, name: u.name, role: u.role, has_password: Boolean(u.password_hash) },
+        });
       }
 
       if (path === '/api/dm') {
@@ -435,6 +499,26 @@ export default {
         await run('INSERT OR IGNORE INTO workspaces (id, title) VALUES (?,?)', clean(d.id, 60), clean(d.title, 80));
       } else if (path === '/api/admin/section') {
         await run('INSERT INTO sections (id, workspace_id, title) VALUES (?,?,?)', id, clean(d.workspace_id, 60), clean(d.title, 80));
+      } else if (path === '/api/admin/section/rename') {
+        const secId = clean(d.id, 60);
+        const title = clean(d.title, 80);
+        if (!secId || !title) return send({ error: 'Nama saluran diperlukan' }, 400);
+        const hasil = await run('UPDATE sections SET title = ? WHERE id = ?', title, secId);
+        if (!hasil.meta.changes) return send({ error: 'Saluran tiada' }, 404);
+      } else if (path === '/api/admin/section/delete') {
+        const secId = clean(d.id, 60);
+        const sec = await db.prepare('SELECT id FROM sections WHERE id = ?').bind(secId).first();
+        if (!sec) return send({ error: 'Saluran tiada' }, 404);
+        const posts = await all('SELECT id, media_key FROM posts WHERE section_id = ?', secId);
+        for (const p of posts) {
+          const komen = await all('SELECT id FROM comments WHERE post_id = ?', p.id);
+          for (const k of komen) await run("DELETE FROM reactions WHERE target_type = 'comment' AND target_id = ?", k.id);
+          await run("DELETE FROM reactions WHERE target_type = 'post' AND target_id = ?", p.id);
+          if (p.media_key) await env.MEDIA.delete(p.media_key);
+        }
+        await run('DELETE FROM comments WHERE post_id IN (SELECT id FROM posts WHERE section_id = ?)', secId);
+        await run('DELETE FROM posts WHERE section_id = ?', secId);
+        await run('DELETE FROM sections WHERE id = ?', secId);
       } else if (path === '/api/admin/user') {
         const email = clean(d.email, 120).toLowerCase();
         const username = clean(d.username, 40).toLowerCase();
@@ -444,18 +528,23 @@ export default {
           return send({ error: 'E-mel atau username tidak sah' }, 400);
         }
         let u = await db.prepare('SELECT * FROM users WHERE email = ? OR username = ?').bind(email, username).first();
+        const sekarang = Date.now();
         if (u) {
           if (u.email !== email || u.username !== username) return send({ error: 'E-mel atau username sudah digunakan' }, 409);
-          await run('UPDATE users SET name = ?, role = ?, active = 1 WHERE id = ?', name, role, u.id);
+          // Jana kod untuk pengguna sedia ada = reset kata laluan + tamatkan sesi lama.
+          await run(`UPDATE users SET name = ?, role = ?, active = 1,
+            password_hash = NULL, password_salt = NULL, password_updated_at = NULL WHERE id = ?`, name, role, u.id);
+          await run('UPDATE sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL', sekarang, u.id);
+          await run('UPDATE login_codes SET used_at = ? WHERE user_id = ? AND used_at IS NULL', sekarang, u.id);
         } else {
           u = { id: crypto.randomUUID() };
           await run('INSERT INTO users (id, email, username, name, role, active, created_at) VALUES (?,?,?,?,?,1,?)',
-            u.id, email, username, name, role, Date.now());
+            u.id, email, username, name, role, sekarang);
         }
         const kod = kodRaw();
-        const luput = Date.now() + KOD_HARI * 86400000;
+        const luput = sekarang + KOD_HARI * 86400000;
         await run('INSERT INTO login_codes (id, user_id, code_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
-          crypto.randomUUID(), u.id, await hashHex(`${u.id}:${kod}`), Date.now(), luput);
+          crypto.randomUUID(), u.id, await hashHex(`${u.id}:${kod}`), sekarang, luput);
         return send({ user: { username, name, role }, code: kod, expires_at: luput });
       } else if (path === '/api/admin/moderate') {
         const table = d.type === 'comment' ? 'comments' : 'posts';

@@ -150,6 +150,37 @@ a { color: var(--p-emerald-ink); }
 .papan-dialog h2 { margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; }
 
 .papan-dialog__lead { margin: 0 0 0.2rem; color: var(--p-muted); font-size: 0.8rem; line-height: 1.45; }
+.papan-dialog__hint { margin: 0; color: var(--p-muted); font-size: 0.72rem; line-height: 1.4; }
+
+.papan-method {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border: 1px solid var(--p-line);
+  border-radius: 999px;
+  background: #f7f3ea;
+}
+
+.papan-method__btn {
+  flex: 1;
+  padding: 0.4rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--p-muted);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.papan-method__btn.is-active {
+  background: #fff;
+  color: var(--p-emerald-ink);
+  box-shadow: 0 1px 3px rgba(80, 50, 30, 0.12);
+}
+
+.papan-method__btn:focus-visible { outline: 2px solid var(--p-emerald); outline-offset: 1px; }
 
 .papan-field {
   display: flex;
@@ -772,6 +803,20 @@ a { color: var(--p-emerald-ink); }
 /* ---------- Dialog senarai ahli ---------- */
 
 .people-list { display: flex; flex-direction: column; gap: 0.35rem; max-height: 260px; overflow-y: auto; }
+
+.section-row { display: flex; align-items: center; gap: 0.35rem; }
+.section-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--p-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--p-ink);
+  font: inherit;
+  font-size: 0.8rem;
+}
+.section-row input:focus-visible { outline: 2px solid var(--p-emerald); outline-offset: 1px; }
 
 .people-item {
   display: flex;
