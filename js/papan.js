@@ -25,7 +25,7 @@ let people = [];
 let threads = [];
 let dmData = null;
 let roomData = null;
-const state = { view: 'channel', channel: 'all', dmUser: '', roomUser: 'me' };
+const state = { view: 'channel', channel: 'all', dmUser: '', roomUser: 'me', voiceRoom: '' };
 let postMediaKey = '';
 let forcedPw = false;
 let editTarget = null;
@@ -43,6 +43,19 @@ const panggilan = {
   pesan: '',
 };
 let sdkLiveKit = null;
+
+/* Bilik suara berkumpulan (LiveKit): signaling D1 + audio SFU. */
+const suara = {
+  senarai: [],
+  bilik: null,
+  poll: null,
+  lk: null,
+  peranan: '',
+  mic: false,
+  sig: '',
+  sambung: false,
+  cubaPada: 0,
+};
 
 /* Notifikasi DM dalam tab: polling ringan + bunyi + badge tajuk. */
 const TAJUK_ASAL = document.title;
@@ -785,6 +798,23 @@ function renderSide() {
     if (!lain.length) ruang.append(el('p', 'side-hint', 'Belum ada guru lain lagi.'));
   }
   nav.append(ruang);
+
+  const kumpulanSuara = el('div', 'side-group');
+  kumpulanSuara.append(el('h2', 'side-title', 'Bilik Suara'));
+  if (!sesi) {
+    kumpulanSuara.append(el('p', 'side-hint', 'Log masuk untuk bual suara dengan guru lain.'));
+  } else if (!bolehKomuniti()) {
+    kumpulanSuara.append(el('p', 'side-hint', 'Tetapkan kata laluan anda untuk membuka bilik suara.'));
+  } else {
+    kumpulanSuara.append(itemSide({
+      label: 'Bilik suara',
+      awalan: '🎙',
+      meta: state.voiceRoom && suara.bilik ? 'Dalam bilik: ' + suara.bilik.title : '',
+      aktif: state.view === 'voice',
+      onclick: () => { bukaBilikSuara(); },
+    }));
+  }
+  nav.append(kumpulanSuara);
 }
 
 function tutupSideMudah() {
@@ -1331,6 +1361,440 @@ function renderPanggilan() {
   }
 }
 
+/* ---------- Bilik suara berkumpulan (LiveKit) ---------- */
+
+const SUARA_POLL_MS = 4000;
+
+function labelSuara(role) {
+  return role === 'host' ? 'Hos' : role === 'speaker' ? 'Speaker' : 'Pendengar';
+}
+
+function hentiPollSuara() {
+  if (suara.poll) clearInterval(suara.poll);
+  suara.poll = null;
+}
+
+function putusAudioSuara() {
+  if (suara.lk) {
+    try { suara.lk.disconnect(); } catch {}
+  }
+  suara.lk = null;
+  suara.peranan = '';
+  suara.mic = false;
+  $('voiceAudio')?.replaceChildren();
+}
+
+async function muatSenaraiSuara() {
+  if (!bolehKomuniti()) {
+    suara.senarai = [];
+    return;
+  }
+  suara.senarai = (await api('/api/voice/rooms')).rooms || [];
+}
+
+/** Selaraskan mikrofon tempatan dengan peranan dan keadaan mute di pelayan. */
+async function kemasMicSuara() {
+  if (!suara.lk || !suara.bilik?.me) return;
+  const saya = suara.bilik.me;
+  const boleh = saya.role === 'host' || saya.role === 'speaker';
+  const nyala = boleh && !saya.muted;
+  if (suara.mic === nyala) return;
+  try {
+    await suara.lk.localParticipant.setMicrophoneEnabled(nyala);
+    suara.mic = nyala;
+  } catch (e) {
+    suara.mic = false;
+    if (nyala) $('msg').textContent = 'Mikrofon tidak dibenarkan: ' + e.message;
+  }
+}
+
+/** Sambung audio LiveKit. Paksa = putus dan sambung semula (peranan berubah). */
+async function sambungAudioSuara(paksa = false) {
+  const bilik = suara.bilik;
+  if (!bilik || bilik.status !== 'live' || !bilik.me) return;
+  const peranan = bilik.me.role;
+  if (!paksa && suara.lk && suara.peranan === peranan) {
+    await kemasMicSuara();
+    return;
+  }
+  if (suara.sambung) return;
+  suara.sambung = true;
+  putusAudioSuara();
+  try {
+    const t = await api('/api/voice/token', { room_id: bilik.id });
+    const LK = await muatLiveKit();
+    const room = new LK.Room({ adaptiveStream: true, dynacast: true });
+    room.on(LK.RoomEvent.TrackSubscribed, (track) => {
+      if (track.kind !== 'audio') return;
+      const audio = track.attach();
+      audio.autoplay = true;
+      $('voiceAudio').append(audio);
+      audio.play?.().catch(() => {});
+    });
+    room.on(LK.RoomEvent.TrackUnsubscribed, (track) => {
+      track.detach().forEach((e) => e.remove());
+    });
+    room.on(LK.RoomEvent.Disconnected, () => {
+      if (suara.lk === room) {
+        suara.lk = null;
+        suara.peranan = '';
+        suara.mic = false;
+      }
+    });
+    await room.connect(t.url, t.token);
+    try { await room.startAudio(); } catch {}
+    suara.lk = room;
+    suara.peranan = t.role || peranan;
+    suara.cubaPada = 0;
+    await kemasMicSuara();
+  } catch (e) {
+    $('msg').textContent = 'Audio bilik: ' + e.message;
+  } finally {
+    suara.sambung = false;
+  }
+}
+
+function mulaPollSuara() {
+  hentiPollSuara();
+  suara.poll = setInterval(() => { semakBilikSuara(); }, SUARA_POLL_MS);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && suara.poll) semakBilikSuara();
+});
+
+async function semakBilikSuara() {
+  const id = state.voiceRoom;
+  if (!id || !bolehKomuniti()) return;
+  try {
+    const d = await api('/api/voice/room?id=' + encodeURIComponent(id));
+    const bilik = d.room;
+    if (!bilik) return;
+    suara.bilik = bilik;
+    if (bilik.status !== 'live' || !bilik.me) {
+      const sebab = bilik.status !== 'live'
+        ? 'Bilik suara telah ditamatkan oleh hos.'
+        : 'Anda telah dikeluarkan daripada bilik suara.';
+      hentiPollSuara();
+      putusAudioSuara();
+      state.voiceRoom = '';
+      suara.bilik = null;
+      suara.sig = '';
+      $('msg').textContent = sebab;
+      try { await muatSenaraiSuara(); } catch {}
+      renderSemua();
+      return;
+    }
+    const sig = JSON.stringify({
+      role: bilik.me.role,
+      muted: bilik.me.muted,
+      hand: bilik.me.hand_raised,
+      locked: bilik.locked,
+      status: bilik.status,
+      peserta: bilik.participants.map((p) => [p.user_id, p.role, p.hand_raised, p.muted]),
+    });
+    const berubah = sig !== suara.sig;
+    suara.sig = sig;
+    if (suara.lk && suara.peranan !== bilik.me.role) {
+      await sambungAudioSuara(true);
+    } else if (!suara.lk && Date.now() - suara.cubaPada > 15000) {
+      // Sambung semula selepas terputus, dengan had cubaan setiap 15s.
+      suara.cubaPada = Date.now();
+      await sambungAudioSuara();
+    } else {
+      await kemasMicSuara();
+    }
+    if (berubah && state.view === 'voice') renderVoice();
+  } catch (e) {
+    if (e.status === 401 || e.status === 403 || e.status === 404) {
+      hentiPollSuara();
+      putusAudioSuara();
+      state.voiceRoom = '';
+      suara.bilik = null;
+      suara.sig = '';
+      $('msg').textContent = e.status === 401
+        ? 'Sesi tamat. Log masuk semula untuk menyertai bilik suara.'
+        : 'Bilik suara tidak lagi tersedia.';
+      renderSemua();
+    }
+  }
+}
+
+async function masukBilikSuara(id) {
+  if (!bolehKomuniti()) {
+    if (sesi) bukaDialogPassword(true);
+    else $('loginBtn').click();
+    return;
+  }
+  try {
+    await api('/api/voice/join', { room_id: id });
+    state.view = 'voice';
+    state.voiceRoom = id;
+    tutupSideMudah();
+    suara.bilik = (await api('/api/voice/room?id=' + encodeURIComponent(id))).room;
+    suara.sig = '';
+    try { await muatSenaraiSuara(); } catch {}
+    renderSemua();
+    mulaPollSuara();
+    await sambungAudioSuara();
+  } catch (e) {
+    $('msg').textContent = e.message;
+  }
+}
+
+async function ciptaBilikSuara(tajuk) {
+  const d = await api('/api/voice/room', { title: tajuk });
+  state.view = 'voice';
+  state.voiceRoom = d.room.id;
+  suara.bilik = d.room;
+  suara.sig = '';
+  try { await muatSenaraiSuara(); } catch {}
+  renderSemua();
+  mulaPollSuara();
+  await sambungAudioSuara();
+}
+
+async function keluarBilikSuara(hantar = true) {
+  const id = state.voiceRoom;
+  hentiPollSuara();
+  putusAudioSuara();
+  state.voiceRoom = '';
+  suara.bilik = null;
+  suara.sig = '';
+  if (hantar && id) {
+    try { await api('/api/voice/leave', { room_id: id }); } catch {}
+  }
+  try { await muatSenaraiSuara(); } catch {}
+  renderSemua();
+}
+
+async function bukaBilikSuara() {
+  state.view = 'voice';
+  tutupSideMudah();
+  if (state.voiceRoom) mulaPollSuara();
+  try { await muatSenaraiSuara(); } catch (e) { $('msg').textContent = e.message; }
+  if (state.voiceRoom) {
+    try {
+      suara.bilik = (await api('/api/voice/room?id=' + encodeURIComponent(state.voiceRoom))).room;
+      suara.sig = '';
+    } catch (e) {
+      $('msg').textContent = e.message;
+    }
+  }
+  renderSemua();
+}
+
+async function tindakanSuara(fn) {
+  try {
+    await fn();
+    $('msg').textContent = '';
+    if (state.voiceRoom) {
+      suara.bilik = (await api('/api/voice/room?id=' + encodeURIComponent(state.voiceRoom))).room;
+      suara.sig = '';
+      if (suara.bilik?.me) await sambungAudioSuara();
+    }
+    renderSemua();
+  } catch (e) {
+    $('msg').textContent = e.message;
+  }
+}
+
+function butangSuara(label, onclick, kelas = '') {
+  const b = el('button', 'mini-btn voice-btn' + (kelas ? ' ' + kelas : ''), label);
+  b.type = 'button';
+  b.onclick = onclick;
+  return b;
+}
+
+function renderVoice() {
+  $('fabPost').hidden = true;
+  if (!bolehKomuniti()) {
+    paparGateKomuniti('Bilik suara', 'Bilik Suara', 'Bual suara berkumpulan staf.');
+    return;
+  }
+  if (state.voiceRoom) renderBilikSuara();
+  else renderSenaraiBilikSuara();
+}
+
+function renderSenaraiBilikSuara() {
+  const view = $('view');
+  $('kicker').textContent = 'Bual suara';
+  $('title').textContent = 'Bilik Suara';
+  $('sub').textContent = 'Buka bilik sendiri atau sertai bilik staf lain. Hos mengawal speaker, mic dan kunci bilik.';
+  view.className = 'papan-view voice';
+
+  const borang = el('form', 'voice-create');
+  const input = el('input', 'voice-create__input');
+  input.maxLength = 80;
+  input.placeholder = 'Tajuk bilik, cth. Taklimat mingguan guru';
+  input.setAttribute('aria-label', 'Tajuk bilik suara');
+  input.required = true;
+  const btn = el('button', 'btn btn--primary', 'Buka bilik');
+  btn.type = 'submit';
+  borang.append(input, btn);
+  borang.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const tajuk = input.value.trim();
+    if (!tajuk) { input.focus(); return; }
+    btn.disabled = true;
+    ciptaBilikSuara(tajuk)
+      .catch((err) => { $('msg').textContent = err.message; })
+      .finally(() => { btn.disabled = false; });
+  });
+
+  const senarai = el('div', 'voice-list');
+  if (!suara.senarai.length) senarai.append(el('p', 'empty', 'Belum ada bilik suara aktif. Buka yang pertama.'));
+  for (const b of suara.senarai) {
+    const kad = el('article', 'voice-card');
+    const info = el('div', 'voice-card__info');
+    info.append(el('h2', 'voice-card__title', b.title));
+    info.append(el('p', 'voice-card__meta', `@${b.host.username} · ${b.speakers} speaker · ${b.listeners} pendengar`));
+    if (b.locked) info.append(el('span', 'voice-badge voice-badge--lock', '🔒 Dikunci'));
+    kad.append(info);
+    const buka = el('button', 'btn btn--primary', state.voiceRoom === b.id ? 'Kembali' : 'Sertai');
+    buka.type = 'button';
+    buka.onclick = () => masukBilikSuara(b.id);
+    kad.append(buka);
+    senarai.append(kad);
+  }
+
+  const muat = el('button', 'mini-btn voice-btn', 'Muat semula');
+  muat.type = 'button';
+  muat.onclick = async () => {
+    try { await muatSenaraiSuara(); renderSemua(); } catch (e) { $('msg').textContent = e.message; }
+  };
+  view.replaceChildren(borang, senarai, muat);
+}
+
+function barisPesertaSuara(p, bilik, isHost) {
+  const baris = el('article', 'voice-person');
+  baris.append(avatar(p.username, true));
+  const info = el('div', 'voice-person__info');
+  info.append(el('strong', '', '@' + p.username));
+  info.append(el('span', 'voice-person__role', labelSuara(p.role)));
+  if (p.hand_raised) info.append(el('span', 'voice-badge voice-badge--hand', '✋ Tangan diangkat'));
+  if (p.muted && p.role !== 'listener') info.append(el('span', 'voice-badge voice-badge--mute', '🔇 Senyap'));
+  baris.append(info);
+
+  if (isHost && !p.is_host) {
+    const tindakan = el('div', 'voice-person__actions');
+    if (p.role === 'listener') {
+      tindakan.append(butangSuara('Naikkan', () => tindakanSuara(() =>
+        api('/api/voice/role', { room_id: bilik.id, user_id: p.user_id, role: 'speaker' }))));
+    } else {
+      tindakan.append(butangSuara('Turunkan', () => tindakanSuara(() =>
+        api('/api/voice/role', { room_id: bilik.id, user_id: p.user_id, role: 'listener' }))));
+      tindakan.append(butangSuara(p.muted ? 'Buka mic' : 'Senyapkan', () => tindakanSuara(() =>
+        api('/api/voice/mute', { room_id: bilik.id, user_id: p.user_id, muted: !p.muted }))));
+    }
+    tindakan.append(butangSuara('Keluarkan', () => {
+      if (!confirm(`Keluarkan @${p.username} daripada bilik suara?`)) return;
+      tindakanSuara(() => api('/api/voice/remove', { room_id: bilik.id, user_id: p.user_id }));
+    }, 'mini-btn--danger'));
+    baris.append(tindakan);
+  }
+  return baris;
+}
+
+function renderBilikSuara() {
+  const view = $('view');
+  const bilik = suara.bilik;
+  $('kicker').textContent = 'Bual suara';
+  $('title').textContent = bilik ? bilik.title : 'Bilik Suara';
+  $('sub').textContent = bilik
+    ? `Hos @${bilik.host.username} · ${bilik.locked ? 'bilik dikunci' : 'bilik terbuka'} · audio LiveKit.`
+    : 'Memuatkan bilik…';
+  view.className = 'papan-view voice';
+  if (!bilik) {
+    view.replaceChildren(el('p', 'empty', 'Memuatkan bilik suara...'));
+    return;
+  }
+  if (bilik.status !== 'live') {
+    const box = el('div', 'gate');
+    box.append(el('p', 'gate__title', 'Bilik suara telah tamat.'));
+    const b = el('button', 'btn btn--primary', 'Kembali ke senarai');
+    b.type = 'button';
+    b.onclick = () => keluarBilikSuara(false).catch(() => {});
+    box.append(b);
+    view.replaceChildren(box);
+    return;
+  }
+
+  const saya = bilik.me;
+  const isHost = Boolean(saya && saya.is_host);
+  const kepala = el('div', 'voice-head');
+  if (bilik.locked) kepala.append(el('span', 'voice-badge voice-badge--lock', '🔒 Bilik dikunci'));
+  const status = el('p', 'voice-status');
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  status.textContent = saya
+    ? `Anda dalam bilik sebagai ${labelSuara(saya.role)}${saya.muted ? ' · mikrofon disenyapkan' : ''}.`
+    : 'Anda belum menyertai bilik ini.';
+  kepala.append(status);
+
+  const kawalan = el('div', 'voice-controls');
+  if (!saya) {
+    const masuk = el('button', 'btn btn--primary', bilik.locked ? 'Bilik dikunci' : 'Sertai bilik');
+    masuk.type = 'button';
+    masuk.disabled = bilik.locked;
+    masuk.onclick = () => masukBilikSuara(bilik.id);
+    kawalan.append(masuk);
+  } else {
+    if (saya.role === 'listener') {
+      const tangan = el('button', 'btn btn--ghost', saya.hand_raised ? '✋ Turunkan tangan' : '✋ Angkat tangan');
+      tangan.type = 'button';
+      tangan.setAttribute('aria-pressed', String(saya.hand_raised));
+      tangan.onclick = () => tindakanSuara(() => api('/api/voice/hand', { room_id: bilik.id, raised: !saya.hand_raised }));
+      kawalan.append(tangan);
+    }
+    if (saya.role !== 'listener') {
+      const mic = el('button', 'btn btn--ghost', saya.muted ? '🔇 Buka mikrofon' : '🎤 Senyapkan');
+      mic.type = 'button';
+      mic.setAttribute('aria-pressed', String(saya.muted));
+      mic.onclick = () => tindakanSuara(() => api('/api/voice/mute', { room_id: bilik.id, muted: !saya.muted }));
+      kawalan.append(mic);
+    }
+    if (isHost) {
+      const kunci = el('button', 'btn btn--ghost', bilik.locked ? '🔓 Buka kunci' : '🔒 Kunci bilik');
+      kunci.type = 'button';
+      kunci.setAttribute('aria-pressed', String(bilik.locked));
+      kunci.onclick = () => tindakanSuara(() => api('/api/voice/lock', { room_id: bilik.id, locked: !bilik.locked }));
+      kawalan.append(kunci);
+      const tamat = el('button', 'btn btn--ghost voice-btn--danger', '⏹ Tamatkan bilik');
+      tamat.type = 'button';
+      tamat.onclick = () => {
+        if (!confirm('Tamatkan bilik suara untuk semua peserta?')) return;
+        (async () => {
+          try {
+            await api('/api/voice/end', { room_id: bilik.id });
+            await keluarBilikSuara(false);
+            $('msg').textContent = 'Bilik suara ditamatkan.';
+          } catch (e) { $('msg').textContent = e.message; }
+        })();
+      };
+      kawalan.append(tamat);
+    }
+    const keluar = el('button', 'btn btn--ghost voice-btn--danger', 'Keluar');
+    keluar.type = 'button';
+    keluar.onclick = () => keluarBilikSuara();
+    kawalan.append(keluar);
+  }
+
+  const pentas = el('section', 'voice-group');
+  pentas.append(el('h2', 'voice-group__title', 'Pentas suara'));
+  const atas = bilik.participants.filter((p) => p.role === 'host' || p.role === 'speaker');
+  if (!atas.length) pentas.append(el('p', 'empty', 'Belum ada speaker.'));
+  for (const p of atas) pentas.append(barisPesertaSuara(p, bilik, isHost));
+
+  const pendengar = bilik.participants.filter((p) => p.role === 'listener');
+  const bawah = el('section', 'voice-group');
+  bawah.append(el('h2', 'voice-group__title', `Pendengar (${pendengar.length})`));
+  if (!pendengar.length) bawah.append(el('p', 'empty', 'Belum ada pendengar.'));
+  for (const p of pendengar) bawah.append(barisPesertaSuara(p, bilik, isHost));
+
+  view.replaceChildren(kepala, kawalan, pentas, bawah);
+}
+
 function renderDM() {
   $('fabPost').hidden = true;
   if (!bolehKomuniti()) {
@@ -1511,6 +1975,7 @@ function renderRoom() {
 function renderView() {
   if (state.view === 'dm') renderDM();
   else if (state.view === 'room') renderRoom();
+  else if (state.view === 'voice') renderVoice();
   else renderSaluran();
 }
 
@@ -1841,6 +2306,11 @@ $('drawerRoom').onclick = () => {
   bukaRuang('me');
 };
 
+$('drawerVoice').onclick = () => {
+  $('optionsDialog').close();
+  bukaBilikSuara();
+};
+
 $('drawerAdminKey').onclick = () => {
   $('optionsDialog').close();
   $('adminBtn').click();
@@ -1985,6 +2455,15 @@ kemasKiniSampleLogin();
 
 $('logoutBtn').onclick = () => {
   (async () => {
+    if (state.voiceRoom) {
+      try { await api('/api/voice/leave', { room_id: state.voiceRoom }); } catch {}
+    }
+    hentiPollSuara();
+    putusAudioSuara();
+    state.voiceRoom = '';
+    suara.bilik = null;
+    suara.sig = '';
+    suara.senarai = [];
     try { await api('/api/auth/logout', {}); } catch {}
     try { window.google?.accounts?.id?.disableAutoSelect(); } catch {}
     if (panggilan.fasa !== 'idle' || panggilan.room) {

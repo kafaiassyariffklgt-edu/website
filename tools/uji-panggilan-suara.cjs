@@ -11,7 +11,7 @@ const crypto = require('node:crypto');
 
 const API = process.env.PAPAN_API || 'http://127.0.0.1:8787';
 const ORIGIN = process.env.PAPAN_ORIGIN || 'http://127.0.0.1:6573';
-const AKAR = __dirname;
+const AKAR = path.resolve(__dirname, '..');
 
 function bacaDevVars() {
   const fail = path.join(AKAR, 'papan-worker', '.dev.vars');

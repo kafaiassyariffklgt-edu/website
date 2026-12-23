@@ -19,6 +19,9 @@ Binding (`wrangler.toml`):
 | `ADMIN_EMAILS` | var | Kosong sehingga dikonfigurasi |
 | `ADMIN_KEY` | secret | Kunci admin (API `X-Admin-Key`) |
 | `FIRST_LOGIN_PASSWORD` | secret | Kata laluan pertama (min 8 aksara) |
+| `LIVEKIT_URL` | secret | URL LiveKit untuk panggilan dan bilik suara |
+| `LIVEKIT_API_KEY` | secret | Kunci API LiveKit (JWT) |
+| `LIVEKIT_API_SECRET` | secret | Rahsia HMAC token LiveKit |
 
 **Jangan** masukkan nilai rahsia dalam dokumen, kod atau commit.
 
@@ -86,6 +89,27 @@ Request
 | POST | `/api/room/edit` | Edit mesej ruang sendiri |
 | POST | `/api/room/delete` | Padam mesej ruang (penulis/pemilik ruang/admin) |
 
+### Bilik suara berkumpulan (LiveKit)
+
+| Kaedah | Laluan | Fungsi |
+|---|---|---|
+| GET | `/api/voice/rooms` | Senarai bilik suara aktif + kiraan speaker/pendengar |
+| GET | `/api/voice/room?id=` | Keadaan bilik + peserta (polling 4s) |
+| POST | `/api/voice/room` | Cipta bilik (pencipta = hos) |
+| POST | `/api/voice/join` | Sertai sebagai pendengar (hos kekal hos) |
+| POST | `/api/voice/leave` | Keluar; hos keluar menamatkan bilik |
+| POST | `/api/voice/hand` | Angkat/turun tangan |
+| POST | `/api/voice/role` | Hos naik/turun speaker (`speaker`/`listener`) |
+| POST | `/api/voice/mute` | Hos mute peserta; peserta mute diri |
+| POST | `/api/voice/remove` | Hos keluarkan peserta |
+| POST | `/api/voice/lock` | Hos kunci/buka bilik |
+| POST | `/api/voice/end` | Hos tamatkan bilik |
+| POST | `/api/voice/token` | Token LiveKit: peserta aktif sahaja; listener `canPublish=false` |
+
+Semua laluan bilik suara memerlukan sesi pengguna yang disahkan. Semakan hos,
+speaker dan pendengar dibuat di pelayan daripada baris `voice_participants`,
+bukan daripada nilai yang dihantar klien.
+
 ### Admin
 
 | Kaedah | Laluan | Fungsi |
@@ -122,6 +146,10 @@ login_codes(id, user_id, code_hash, created_at, expires_at, used_at)
 direct_messages(id, sender_id, recipient_id, body, created_at, read_at,
                 media_key, media_mime, media_durasi, edited_at, deleted_at, deleted_by)
 room_posts(id, owner_id, author_id, body, created_at, edited_at, deleted_at, deleted_by)
+calls(room PK, caller_id, callee_id, status, created_at, updated_at)
+voice_rooms(id, title, host_id, status, locked, created_at, ended_at)
+voice_participants(id, room_id, user_id, role, hand_raised, muted,
+                   joined_at, last_seen_at, left_at, UNIQUE(room_id, user_id))
 ```
 
 Nota:
@@ -148,6 +176,7 @@ Nota:
 007-voice-dm.sql
 008-calls.sql
 009-edit-delete.sql
+010-voice-rooms.sql
 ```
 
 Gunakan:

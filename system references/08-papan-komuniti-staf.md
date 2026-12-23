@@ -83,6 +83,12 @@ laluan sendiri disimpan.
 - **Reaksi** daripada set tetap: 👍 ❤️ 😄 🎉 👏 🙏.
 - **DM** antara staf. Hanya penghantar boleh edit/padam DM; penerima tidak
   boleh edit, dan admin tidak boleh baca/padam DM.
+- **Panggilan suara 1:1** dalam DM melalui LiveKit (token hanya untuk dua
+  peserta perbualan).
+- **Bilik suara berkumpulan** (gaya Clubhouse): hos membuka bilik, staf lain
+  menyertai sebagai pendengar, angkat tangan untuk bercakap, dan hos boleh
+  menaikkan/menurunkan speaker, mute, mengeluarkan peserta, mengunci dan
+  menamatkan bilik. Keadaan signaling disimpan dalam D1; audio melalui LiveKit.
 - **Ruang guru** untuk post peribadi. Penulis boleh edit/padam; pemilik ruang
   atau admin boleh padam.
 - Kandungan yang diedit ditanda “(diedit)”. DM dan mesej ruang yang dipadam
@@ -126,6 +132,9 @@ laluan sendiri disimpan.
 - `audit-papan.cjs` — limpahan, sasaran sentuh dan ralat konsol desktop/mudah alih.
 - `tools/uji-edit-padam-papan.cjs` — API edit/padam: pemilikan, admin, DM,
   ruang guru, tetamu dan pembersihan media/reaksi (perlu Worker tempatan hidup).
+- `tools/uji-panggilan-suara.cjs` — API panggilan 1:1 dan token LiveKit.
+- `tools/uji-bilik-suara.cjs` — API bilik suara berkumpulan: peranan, token,
+  tangan, promote/demote, mute, kunci, keluarkan dan tamatkan bilik.
 
 ## 10. Had diketahui
 

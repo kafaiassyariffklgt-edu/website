@@ -186,8 +186,8 @@ function livekitSedia(env) {
   return Boolean(env.LIVEKIT_URL && env.LIVEKIT_API_KEY && env.LIVEKIT_API_SECRET);
 }
 
-/** JWT HS256 untuk LiveKit: iss=API key, sub=id pengguna, grant bilik DM. */
-async function tokenLiveKit(env, user, room) {
+/** JWT HS256 untuk LiveKit: iss=API key, sub=id pengguna, grant bilik. */
+async function tokenLiveKit(env, user, room, { canPublish = true } = {}) {
   const sekarang = Math.floor(Date.now() / 1000);
   const header = { alg: 'HS256', typ: 'JWT' };
   const payload = {
@@ -199,9 +199,9 @@ async function tokenLiveKit(env, user, room) {
     video: {
       room,
       roomJoin: true,
-      canPublish: true,
+      canPublish,
       canSubscribe: true,
-      canPublishData: true,
+      canPublishData: canPublish,
     },
   };
   const data = b64urlJson(header) + '.' + b64urlJson(payload);
@@ -214,6 +214,75 @@ async function tokenLiveKit(env, user, room) {
 async function penggunaAktif(db, ref) {
   return db.prepare(`SELECT id, username FROM users
     WHERE active = 1 AND (id = ? OR username = ?)`).bind(ref, ref).first();
+}
+
+/* ---------- Bilik suara berkumpulan (LiveKit) ---------- */
+
+const SUARA_LUSUH_MS = 90 * 1000; // tiada denyut selama ini = dianggap keluar
+const SUARA_DENYUT_MS = 20 * 1000; // had tulis last_seen
+const SUARA_MAKS_PESERTA = 50;
+const SUARA_TAJUK_MAKS = 80;
+
+function namaBilikSuara(id) {
+  return 'voice-' + id;
+}
+
+/** Baris peserta aktif: belum keluar dan denyut belum luput. */
+async function pesertaSuaraAktif(db, roomId, userId, sekarang = Date.now()) {
+  return db.prepare(`SELECT * FROM voice_participants
+    WHERE room_id = ? AND user_id = ? AND left_at IS NULL AND last_seen_at >= ?`)
+    .bind(roomId, userId, sekarang - SUARA_LUSUH_MS).first();
+}
+
+/** Tulis denyut peserta, maksimum sekali setiap SUARA_DENYUT_MS. */
+async function denyutPesertaSuara(db, roomId, userId, sekarang) {
+  await db.prepare(`UPDATE voice_participants SET last_seen_at = ?
+    WHERE room_id = ? AND user_id = ? AND left_at IS NULL AND last_seen_at < ?`)
+    .bind(sekarang, roomId, userId, sekarang - SUARA_DENYUT_MS).run();
+}
+
+async function bilikSuara(db, roomId) {
+  return db.prepare(`SELECT r.*, u.username AS host_username
+    FROM voice_rooms r JOIN users u ON u.id = r.host_id WHERE r.id = ?`).bind(roomId).first();
+}
+
+/** Keadaan bilik untuk dipaparkan. Hanya username staf, tiada e-mel. */
+async function keadaanBilikSuara(db, roomId, viewerId, sekarang = Date.now()) {
+  const bilik = await bilikSuara(db, roomId);
+  if (!bilik) return null;
+  const rows = (await db.prepare(`SELECT p.user_id, p.role, p.hand_raised, p.muted, p.joined_at,
+      u.username
+    FROM voice_participants p JOIN users u ON u.id = p.user_id
+    WHERE p.room_id = ? AND p.left_at IS NULL AND p.last_seen_at >= ?
+    ORDER BY CASE p.role WHEN 'host' THEN 0 WHEN 'speaker' THEN 1 ELSE 2 END, p.joined_at`)
+    .bind(roomId, sekarang - SUARA_LUSUH_MS).all()).results;
+  const peserta = rows.map((r) => ({
+    user_id: r.user_id,
+    username: r.username,
+    role: r.role,
+    hand_raised: Boolean(r.hand_raised),
+    muted: Boolean(r.muted),
+    joined_at: r.joined_at,
+    is_host: r.user_id === bilik.host_id,
+  }));
+  return {
+    id: bilik.id,
+    title: bilik.title,
+    host: { id: bilik.host_id, username: bilik.host_username },
+    status: bilik.status,
+    locked: Boolean(bilik.locked),
+    created_at: bilik.created_at,
+    ended_at: bilik.ended_at,
+    participants: peserta,
+    me: peserta.find((p) => p.user_id === viewerId) || null,
+  };
+}
+
+/** Peserta aktif dalam bilik lain (satu bilik pada satu masa). */
+async function bilikLainPeserta(db, userId, kecualiId, sekarang) {
+  return db.prepare(`SELECT room_id FROM voice_participants
+    WHERE user_id = ? AND room_id <> ? AND left_at IS NULL AND last_seen_at >= ?
+    LIMIT 1`).bind(userId, kecualiId, sekarang - SUARA_LUSUH_MS).first();
 }
 
 /* ---------- Google ID token (fasa 2, bila GOOGLE_CLIENT_ID diisi) ---------- */
@@ -576,6 +645,46 @@ export default {
         });
       }
 
+      /* ---------- Bilik suara berkumpulan: baca ---------- */
+
+      if (req.method === 'GET' && path === '/api/voice/rooms') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const sekarang = Date.now();
+        const lusuh = sekarang - SUARA_LUSUH_MS;
+        const rows = await all(`SELECT r.id, r.title, r.host_id, r.locked, r.created_at,
+            u.username AS host_username,
+            (SELECT COUNT(*) FROM voice_participants p
+              WHERE p.room_id = r.id AND p.left_at IS NULL AND p.last_seen_at >= ?
+                AND p.role IN ('host','speaker')) AS speakers,
+            (SELECT COUNT(*) FROM voice_participants p
+              WHERE p.room_id = r.id AND p.left_at IS NULL AND p.last_seen_at >= ?
+                AND p.role = 'listener') AS listeners
+          FROM voice_rooms r JOIN users u ON u.id = r.host_id
+          WHERE r.status = 'live' ORDER BY r.created_at DESC LIMIT 50`, lusuh, lusuh);
+        return send({
+          rooms: rows.map((r) => ({
+            id: r.id,
+            title: r.title,
+            host: { id: r.host_id, username: r.host_username },
+            locked: Boolean(r.locked),
+            created_at: r.created_at,
+            speakers: Number(r.speakers) || 0,
+            listeners: Number(r.listeners) || 0,
+          })),
+        });
+      }
+
+      if (req.method === 'GET' && path === '/api/voice/room') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const roomId = clean(url.searchParams.get('id'), 60);
+        if (!roomId) return send({ error: 'ID bilik diperlukan' }, 400);
+        const sekarang = Date.now();
+        await denyutPesertaSuara(db, roomId, user.user.id, sekarang);
+        const bilik = await keadaanBilikSuara(db, roomId, user.user.id, sekarang);
+        if (!bilik) return send({ error: 'Bilik tidak ditemui' }, 404);
+        return send({ room: bilik });
+      }
+
       if (req.method !== 'POST' || !allowed) return send({ error: 'Tidak dibenarkan' }, 403);
 
       if (path === '/api/auth/logout') {
@@ -768,6 +877,194 @@ export default {
         const status = action === 'accept' ? 'accepted' : action === 'reject' ? 'rejected' : 'ended';
         await run('UPDATE calls SET status = ?, updated_at = ? WHERE room = ?', status, sekarang, room);
         return send({ ok: true, status });
+      }
+
+      /* ---------- Bilik suara berkumpulan: tindakan ---------- */
+
+      if (path === '/api/voice/room') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        if (!livekitSedia(env)) return send({ error: 'Bilik suara belum dikonfigurasi' }, 503);
+        const tajuk = clean(d.title, SUARA_TAJUK_MAKS);
+        if (!tajuk) return send({ error: 'Tajuk bilik diperlukan' }, 400);
+        const sekarang = Date.now();
+        const lain = await db.prepare(`SELECT room_id FROM voice_participants
+          WHERE user_id = ? AND left_at IS NULL AND last_seen_at >= ? LIMIT 1`)
+          .bind(user.user.id, sekarang - SUARA_LUSUH_MS).first();
+        if (lain) {
+          return send({ error: 'Anda sudah berada dalam bilik suara lain. Keluar dahulu.', code: 'SUDAH_DALAM_BILIK', room_id: lain.room_id }, 409);
+        }
+        const roomId = crypto.randomUUID();
+        await run(`INSERT INTO voice_rooms (id, title, host_id, status, locked, created_at)
+          VALUES (?,?,?,?,0,?)`, roomId, tajuk, user.user.id, 'live', sekarang);
+        await run(`INSERT INTO voice_participants
+          (id, room_id, user_id, role, hand_raised, muted, joined_at, last_seen_at)
+          VALUES (?,?,?,?,0,0,?,?)`, crypto.randomUUID(), roomId, user.user.id, 'host', sekarang, sekarang);
+        return send({ room: await keadaanBilikSuara(db, roomId, user.user.id, sekarang) });
+      }
+
+      if (path === '/api/voice/join') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        if (!livekitSedia(env)) return send({ error: 'Bilik suara belum dikonfigurasi' }, 503);
+        const roomId = clean(d.room_id, 60);
+        if (!roomId) return send({ error: 'ID bilik diperlukan' }, 400);
+        const bilik = await bilikSuara(db, roomId);
+        if (!bilik) return send({ error: 'Bilik tidak ditemui' }, 404);
+        if (bilik.status !== 'live') return send({ error: 'Bilik suara telah tamat' }, 410);
+        const sekarang = Date.now();
+        const sedia = await pesertaSuaraAktif(db, roomId, user.user.id, sekarang);
+        if (sedia) {
+          await run('UPDATE voice_participants SET last_seen_at = ? WHERE id = ?', sekarang, sedia.id);
+          return send({ room: await keadaanBilikSuara(db, roomId, user.user.id, sekarang) });
+        }
+        if (bilik.locked && bilik.host_id !== user.user.id) {
+          return send({ error: 'Bilik suara dikunci oleh hos' }, 403);
+        }
+        const lain = await bilikLainPeserta(db, user.user.id, roomId, sekarang);
+        if (lain) {
+          return send({ error: 'Anda sudah berada dalam bilik suara lain. Keluar dahulu.', code: 'SUDAH_DALAM_BILIK', room_id: lain.room_id }, 409);
+        }
+        const { n } = await db.prepare(`SELECT COUNT(*) AS n FROM voice_participants
+          WHERE room_id = ? AND left_at IS NULL AND last_seen_at >= ?`)
+          .bind(roomId, sekarang - SUARA_LUSUH_MS).first();
+        if (Number(n) >= SUARA_MAKS_PESERTA) return send({ error: 'Bilik suara penuh' }, 429);
+        const peranan = bilik.host_id === user.user.id ? 'host' : 'listener';
+        await run(`INSERT INTO voice_participants
+          (id, room_id, user_id, role, hand_raised, muted, joined_at, last_seen_at)
+          VALUES (?,?,?,?,0,0,?,?)
+          ON CONFLICT(room_id, user_id) DO UPDATE SET role = excluded.role,
+            hand_raised = 0, muted = 0, joined_at = excluded.joined_at,
+            last_seen_at = excluded.last_seen_at, left_at = NULL`,
+          crypto.randomUUID(), roomId, user.user.id, peranan, sekarang, sekarang);
+        return send({ room: await keadaanBilikSuara(db, roomId, user.user.id, sekarang) });
+      }
+
+      if (path === '/api/voice/leave') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const roomId = clean(d.room_id, 60);
+        if (!roomId) return send({ error: 'ID bilik diperlukan' }, 400);
+        const bilik = await bilikSuara(db, roomId);
+        const sekarang = Date.now();
+        await run('UPDATE voice_participants SET left_at = ? WHERE room_id = ? AND user_id = ? AND left_at IS NULL',
+          sekarang, roomId, user.user.id);
+        let tamat = false;
+        if (bilik && bilik.host_id === user.user.id && bilik.status === 'live') {
+          await run("UPDATE voice_rooms SET status = 'ended', ended_at = ? WHERE id = ?", sekarang, roomId);
+          await run('UPDATE voice_participants SET left_at = ? WHERE room_id = ? AND left_at IS NULL', sekarang, roomId);
+          tamat = true;
+        }
+        return send({ ok: true, ended: tamat });
+      }
+
+      if (path === '/api/voice/hand') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const roomId = clean(d.room_id, 60);
+        const sekarang = Date.now();
+        const p = roomId ? await pesertaSuaraAktif(db, roomId, user.user.id, sekarang) : null;
+        if (!p) return send({ error: 'Anda bukan peserta bilik ini' }, 403);
+        const naik = d.raised ? 1 : 0;
+        await run('UPDATE voice_participants SET hand_raised = ?, last_seen_at = ? WHERE id = ?', naik, sekarang, p.id);
+        return send({ ok: true, hand_raised: Boolean(naik) });
+      }
+
+      if (path === '/api/voice/role') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const roomId = clean(d.room_id, 60);
+        const targetId = clean(d.user_id, 60);
+        const role = d.role === 'speaker' ? 'speaker' : d.role === 'listener' ? 'listener' : '';
+        if (!roomId || !targetId || !role) return send({ error: 'Maklumat tidak lengkap' }, 400);
+        const bilik = await bilikSuara(db, roomId);
+        if (!bilik) return send({ error: 'Bilik tidak ditemui' }, 404);
+        if (bilik.host_id !== user.user.id) return send({ error: 'Hanya hos boleh mengubah peranan' }, 403);
+        if (targetId === bilik.host_id) return send({ error: 'Peranan hos tidak boleh diubah' }, 400);
+        const sekarang = Date.now();
+        const target = await pesertaSuaraAktif(db, roomId, targetId, sekarang);
+        if (!target) return send({ error: 'Peserta tidak ditemui' }, 404);
+        await run('UPDATE voice_participants SET role = ?, hand_raised = 0, muted = ? WHERE id = ?',
+          role, role === 'speaker' ? target.muted : 0, target.id);
+        return send({ ok: true, role });
+      }
+
+      if (path === '/api/voice/mute') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const roomId = clean(d.room_id, 60);
+        const targetId = clean(d.user_id, 60) || user.user.id;
+        if (!roomId) return send({ error: 'ID bilik diperlukan' }, 400);
+        const bilik = await bilikSuara(db, roomId);
+        if (!bilik) return send({ error: 'Bilik tidak ditemui' }, 404);
+        const isHost = bilik.host_id === user.user.id;
+        if (!isHost && targetId !== user.user.id) return send({ error: 'Tidak dibenarkan' }, 403);
+        const sekarang = Date.now();
+        const target = await pesertaSuaraAktif(db, roomId, targetId, sekarang);
+        if (!target) return send({ error: 'Peserta tidak ditemui' }, 404);
+        const muted = d.muted ? 1 : 0;
+        await run('UPDATE voice_participants SET muted = ? WHERE id = ?', muted, target.id);
+        return send({ ok: true, muted: Boolean(muted) });
+      }
+
+      if (path === '/api/voice/remove') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const roomId = clean(d.room_id, 60);
+        const targetId = clean(d.user_id, 60);
+        if (!roomId || !targetId) return send({ error: 'Maklumat tidak lengkap' }, 400);
+        const bilik = await bilikSuara(db, roomId);
+        if (!bilik) return send({ error: 'Bilik tidak ditemui' }, 404);
+        if (bilik.host_id !== user.user.id) return send({ error: 'Hanya hos boleh mengeluarkan peserta' }, 403);
+        if (targetId === bilik.host_id) return send({ error: 'Hos tidak boleh dikeluarkan' }, 400);
+        const sekarang = Date.now();
+        const target = await pesertaSuaraAktif(db, roomId, targetId, sekarang);
+        if (!target) return send({ error: 'Peserta tidak ditemui' }, 404);
+        await run('UPDATE voice_participants SET left_at = ? WHERE id = ?', sekarang, target.id);
+        return send({ ok: true });
+      }
+
+      if (path === '/api/voice/lock') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const roomId = clean(d.room_id, 60);
+        if (!roomId) return send({ error: 'ID bilik diperlukan' }, 400);
+        const bilik = await bilikSuara(db, roomId);
+        if (!bilik) return send({ error: 'Bilik tidak ditemui' }, 404);
+        if (bilik.host_id !== user.user.id) return send({ error: 'Hanya hos boleh mengunci bilik' }, 403);
+        const locked = d.locked ? 1 : 0;
+        await run('UPDATE voice_rooms SET locked = ? WHERE id = ?', locked, roomId);
+        return send({ ok: true, locked: Boolean(locked) });
+      }
+
+      if (path === '/api/voice/end') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const roomId = clean(d.room_id, 60);
+        if (!roomId) return send({ error: 'ID bilik diperlukan' }, 400);
+        const bilik = await bilikSuara(db, roomId);
+        if (!bilik) return send({ error: 'Bilik tidak ditemui' }, 404);
+        if (bilik.host_id !== user.user.id) return send({ error: 'Hanya hos boleh menamatkan bilik' }, 403);
+        const sekarang = Date.now();
+        await run("UPDATE voice_rooms SET status = 'ended', ended_at = ? WHERE id = ? AND status = 'live'", sekarang, roomId);
+        await run('UPDATE voice_participants SET left_at = ? WHERE room_id = ? AND left_at IS NULL', sekarang, roomId);
+        return send({ ok: true });
+      }
+
+      if (path === '/api/voice/token') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        if (!livekitSedia(env)) return send({ error: 'Bilik suara belum dikonfigurasi' }, 503);
+        const roomId = clean(d.room_id, 60);
+        if (!roomId) return send({ error: 'ID bilik diperlukan' }, 400);
+        const bilik = await bilikSuara(db, roomId);
+        if (!bilik || bilik.status !== 'live') return send({ error: 'Bilik suara tidak aktif' }, 403);
+        const sekarang = Date.now();
+        const p = await pesertaSuaraAktif(db, roomId, user.user.id, sekarang);
+        if (!p) return send({ error: 'Anda bukan peserta bilik ini' }, 403);
+        await run('UPDATE voice_participants SET last_seen_at = ? WHERE id = ?', sekarang, p.id);
+        // Hos/speaker boleh terbit; pendengar hanya subscribe. Mute hos ialah
+        // kawalan sosial di klien kerana grant LiveKit tidak boleh diubah
+        // selepas peserta bersambung.
+        const bolehTerbit = p.role === 'host' || p.role === 'speaker';
+        const token = await tokenLiveKit(env, user.user, namaBilikSuara(bilik.id), { canPublish: bolehTerbit });
+        return send({
+          url: env.LIVEKIT_URL,
+          room: namaBilikSuara(bilik.id),
+          token,
+          role: p.role,
+          muted: Boolean(p.muted),
+        });
       }
 
       if (path === '/api/dm/edit' || path === '/api/dm/delete') {
