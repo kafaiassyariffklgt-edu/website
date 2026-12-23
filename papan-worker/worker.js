@@ -52,6 +52,18 @@ async function hashKataLaluan(kata, salt) {
   return hexDariBytes(bits);
 }
 
+async function samaRahsia(a, b) {
+  const [ha, hb] = await Promise.all([hashHex(a), hashHex(b)]);
+  let beza = 0;
+  for (let i = 0; i < ha.length; i += 1) beza |= ha.charCodeAt(i) ^ hb.charCodeAt(i);
+  return beza === 0;
+}
+
+function rahsiaPertama(env) {
+  const s = String(env.FIRST_LOGIN_PASSWORD || '');
+  return s.length >= 8 ? s : '';
+}
+
 async function sesiDaripadaReq(req, env) {
   const padanan = /^Bearer\s+(.+)$/i.exec(req.headers.get('Authorization') || '');
   const token = padanan?.[1]?.trim();
@@ -70,6 +82,7 @@ async function sesiDaripadaReq(req, env) {
       name: row.name,
       role: row.role,
       has_password: Boolean(row.password_hash),
+      must_set_password: !row.password_hash,
     },
   };
 }
@@ -158,6 +171,16 @@ export default {
     const all = async (sql, ...args) => (await db.prepare(sql).bind(...args).all()).results;
 
     try {
+      // Pengguna yang belum menetapkan kata laluan sendiri hanya boleh melihat papan,
+      // menetapkan kata laluan dan log keluar. Ciri komuniti lain dikunci sehingga selesai.
+      const perluTukar = Boolean(user.user?.must_set_password);
+      const dibenarSemasaTukar = path === '/api/auth/me' || path === '/api/auth/config' ||
+        path === '/api/auth/logout' || path === '/api/auth/password' ||
+        (req.method === 'GET' && path === '/api/board');
+      if (perluTukar && !dibenarSemasaTukar) {
+        return send({ error: 'Sila tetapkan kata laluan anda dahulu.', code: 'MUST_SET_PASSWORD' }, 403);
+      }
+
       if (req.method === 'GET' && path === '/api/board') {
         const w = clean(url.searchParams.get('w'), 60);
         const g = clean(url.searchParams.get('g'), 60);
@@ -195,7 +218,28 @@ export default {
       }
 
       if (req.method === 'GET' && path === '/api/auth/config') {
-        return send({ google_client_id: env.GOOGLE_CLIENT_ID || '' });
+        return send({
+          google_client_id: env.GOOGLE_CLIENT_ID || '',
+          first_login_enabled: Boolean(rahsiaPertama(env)),
+        });
+      }
+
+      if (req.method === 'GET' && path === '/api/admin/users') {
+        if (!user.isAdmin) return send({ error: 'Admin sahaja' }, 401);
+        const rows = await all(`SELECT id, username, name, role, active, created_at, password_updated_at,
+            (password_hash IS NOT NULL) AS has_password
+          FROM users ORDER BY created_at DESC LIMIT 300`);
+        return send({
+          users: rows.map((r) => ({
+            id: r.id,
+            username: r.username,
+            name: r.name,
+            role: r.role,
+            active: Boolean(r.active),
+            has_password: Boolean(r.has_password),
+            password_updated_at: r.password_updated_at,
+          })),
+        });
       }
 
       /* ---------- Komuniti: senarai ahli, DM dan ruang peribadi ---------- */
@@ -323,7 +367,10 @@ export default {
           crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
         return send({
           token,
-          user: { id: u.id, username: u.username, name: u.name, role: u.role, has_password: Boolean(u.password_hash) },
+          user: {
+            id: u.id, username: u.username, name: u.name, role: u.role,
+            has_password: Boolean(u.password_hash), must_set_password: !u.password_hash,
+          },
         });
       }
 
@@ -332,18 +379,30 @@ export default {
         const kata = String(d.password ?? '');
         if (!kenal || !kata) return send({ error: 'ID dan kata laluan diperlukan' }, 400);
         const u = await db.prepare('SELECT * FROM users WHERE lower(email) = ? OR username = ?').bind(kenal, kenal).first();
-        if (!u || !u.active || !u.password_hash || !u.password_salt) {
-          return send({ error: 'ID atau kata laluan tidak sah' }, 401);
-        }
+        if (!u || !u.active) return send({ error: 'ID atau kata laluan tidak sah' }, 401);
         if (kata.length > KATA_MAX) return send({ error: 'ID atau kata laluan tidak sah' }, 401);
-        const hash = await hashKataLaluan(kata, u.password_salt);
-        if (hash !== u.password_hash) return send({ error: 'ID atau kata laluan tidak sah' }, 401);
+        let sah = false;
+        if (u.password_hash && u.password_salt) {
+          const hash = await hashKataLaluan(kata, u.password_salt);
+          sah = hash === u.password_hash;
+        } else {
+          // Akaun baharu / selepas reset: kata laluan pertama (default) daripada Worker secret.
+          const pertama = rahsiaPertama(env);
+          if (!pertama) {
+            return send({ error: 'Akaun belum menetapkan kata laluan. Sila log masuk guna kod sekali guna daripada admin.' }, 401);
+          }
+          sah = await samaRahsia(kata, pertama);
+        }
+        if (!sah) return send({ error: 'ID atau kata laluan tidak sah' }, 401);
         const token = tokenRaw();
         await run('INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at) VALUES (?,?,?,?,?)',
           crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
         return send({
           token,
-          user: { id: u.id, username: u.username, name: u.name, role: u.role, has_password: true },
+          user: {
+            id: u.id, username: u.username, name: u.name, role: u.role,
+            has_password: Boolean(u.password_hash), must_set_password: !u.password_hash,
+          },
         });
       }
 
@@ -358,7 +417,7 @@ export default {
         await run('UPDATE users SET password_hash = ?, password_salt = ?, password_updated_at = ? WHERE id = ?',
           hash, salt, now, user.user.id);
         await run('UPDATE login_codes SET used_at = ? WHERE user_id = ? AND used_at IS NULL', now, user.user.id);
-        return send({ ok: true, has_password: true });
+        return send({ ok: true, has_password: true, must_set_password: false });
       }
 
       if (path === '/api/auth/google') {
@@ -394,7 +453,10 @@ export default {
           crypto.randomUUID(), u.id, await hashHex(token), Date.now(), Date.now() + SESI_HARI * 86400000);
         return send({
           token,
-          user: { id: u.id, username: u.username, name: u.name, role: u.role, has_password: Boolean(u.password_hash) },
+          user: {
+            id: u.id, username: u.username, name: u.name, role: u.role,
+            has_password: Boolean(u.password_hash), must_set_password: !u.password_hash,
+          },
         });
       }
 

@@ -27,7 +27,10 @@ let dmData = null;
 let roomData = null;
 const state = { view: 'channel', channel: 'all', dmUser: '', roomUser: 'me' };
 let postMediaKey = '';
-let loginMethod = 'code';
+let loginMethod = 'password';
+let forcedPw = false;
+
+const bolehKomuniti = () => Boolean(sesi && sesi.has_password);
 
 async function api(path, data) {
   const headers = {};
@@ -36,7 +39,12 @@ async function api(path, data) {
   if (data) headers['Content-Type'] = 'application/json';
   const res = await fetch(API + path, { headers, method: data ? 'POST' : 'GET', body: data && JSON.stringify(data) });
   const out = await res.json();
-  if (!res.ok) throw new Error(out.error);
+  if (!res.ok) {
+    const err = new Error(out.error);
+    err.code = out.code;
+    err.status = res.status;
+    throw err;
+  }
   return out;
 }
 
@@ -70,9 +78,32 @@ async function loginGoogle(res) {
     $('loginDialog').close();
     kemasUI();
     await load();
+    if (!sesi.has_password) bukaDialogPassword(true);
   } catch (err) {
     $('loginMsg').textContent = err.message;
   }
+}
+
+function pautanLogin() {
+  const u = new URL(location.href);
+  u.searchParams.set('login', '1');
+  return u.toString();
+}
+
+function pautanKongsiWhatsApp(username, code) {
+  // wa.me tanpa nombor membuka pemilih penerima dalam WhatsApp.
+  const mesej = [
+    'Assalamualaikum. Akaun Papan KAFA anda telah disediakan.',
+    '',
+    `Username: ${username}`,
+    `Kod sekali guna: ${code} (sah 7 hari, sekali guna)`,
+    'Atau guna username + kata laluan pertama yang admin berikan.',
+    '',
+    `Log masuk: ${pautanLogin()}`,
+    'Selepas log masuk, anda wajib menetapkan kata laluan sendiri sebelum menggunakan saluran, DM dan ruang peribadi.',
+    'Jangan kongsi mesej ini di grup awam.',
+  ].join('\n');
+  return `https://wa.me/?text=${encodeURIComponent(mesej)}`;
 }
 
 async function mulakanGoogle() {
@@ -409,7 +440,7 @@ async function muatBoard() {
 }
 
 async function muatKomuniti() {
-  if (!sesi) {
+  if (!bolehKomuniti()) {
     people = [];
     threads = [];
     return;
@@ -422,7 +453,7 @@ async function muatKomuniti() {
 async function muatAktif() {
   dmData = null;
   roomData = null;
-  if (!sesi) return;
+  if (!bolehKomuniti()) return;
   if (state.view === 'dm' && state.dmUser) {
     try {
       dmData = await api('/api/dm?u=' + encodeURIComponent(state.dmUser));
@@ -446,8 +477,15 @@ async function muatAktif() {
 
 async function load() {
   await muatBoard();
-  await muatKomuniti();
-  await muatAktif();
+  if (sesi && !sesi.has_password) {
+    people = [];
+    threads = [];
+    dmData = null;
+    roomData = null;
+  } else {
+    await muatKomuniti();
+    await muatAktif();
+  }
   renderSemua();
 }
 
@@ -508,6 +546,8 @@ function renderSide() {
   dmGroup.append(el('h2', 'side-title', 'Mesej Peribadi'));
   if (!sesi) {
     dmGroup.append(el('p', 'side-hint', 'Log masuk untuk chat peribadi dengan guru lain.'));
+  } else if (!bolehKomuniti()) {
+    dmGroup.append(el('p', 'side-hint', 'Tetapkan kata laluan anda untuk membuka mesej peribadi.'));
   } else {
     dmGroup.append(itemSide({
       label: 'Mesej baharu', awalan: '+',
@@ -531,6 +571,8 @@ function renderSide() {
   ruang.append(el('h2', 'side-title', 'Ruang Peribadi'));
   if (!sesi) {
     ruang.append(el('p', 'side-hint', 'Log masuk untuk buka ruang guru.'));
+  } else if (!bolehKomuniti()) {
+    ruang.append(el('p', 'side-hint', 'Tetapkan kata laluan anda untuk membuka ruang peribadi.'));
   } else {
     ruang.append(itemSide({
       label: 'Ruang saya',
@@ -609,6 +651,11 @@ function lukisSenaraiAhli(tapis) {
 }
 
 function bukaDialogAhli() {
+  if (!bolehKomuniti()) {
+    if (sesi) bukaDialogPassword(true);
+    else $('loginBtn').click();
+    return;
+  }
   $('peopleSearch').value = '';
   lukisSenaraiAhli('');
   $('peopleDialog').showModal();
@@ -617,7 +664,7 @@ function bukaDialogAhli() {
 
 /* ---------- Paparan utama ---------- */
 
-function paparGate({ kicker, title, sub, text }) {
+function paparGate({ kicker, title, sub, text, label = 'Log masuk', action }) {
   $('kicker').textContent = kicker;
   $('title').textContent = title;
   $('sub').textContent = sub;
@@ -626,11 +673,29 @@ function paparGate({ kicker, title, sub, text }) {
   view.className = 'papan-view';
   const box = el('div', 'gate');
   box.append(el('p', 'gate__title', text));
-  const b = el('button', 'btn btn--primary', 'Log masuk');
+  const b = el('button', 'btn btn--primary', label);
   b.type = 'button';
-  b.onclick = () => $('loginBtn').click();
+  b.onclick = action || (() => $('loginBtn').click());
   box.append(b);
   view.replaceChildren(box);
+}
+
+function paparGateKomuniti(kicker, title, sub) {
+  if (!sesi) {
+    paparGate({
+      kicker, title, sub,
+      text: title === 'Ruang Peribadi'
+        ? 'Log masuk untuk membuka ruang peribadi guru.'
+        : 'Log masuk untuk menghantar mesej peribadi kepada guru lain.',
+    });
+    return;
+  }
+  paparGate({
+    kicker, title, sub,
+    text: 'Tetapkan kata laluan anda dahulu untuk membuka ciri komuniti ini.',
+    label: 'Tetapkan kata laluan',
+    action: () => bukaDialogPassword(true),
+  });
 }
 
 function renderSaluran() {
@@ -709,13 +774,8 @@ function renderSaluran() {
 
 function renderDM() {
   $('fabPost').hidden = true;
-  if (!sesi) {
-    paparGate({
-      kicker: 'Mesej peribadi',
-      title: 'Mesej Peribadi',
-      sub: 'Chat peribadi antara guru.',
-      text: 'Log masuk untuk menghantar mesej peribadi kepada guru lain.',
-    });
+  if (!bolehKomuniti()) {
+    paparGateKomuniti('Mesej peribadi', 'Mesej Peribadi', 'Chat peribadi antara guru.');
     return;
   }
   const view = $('view');
@@ -772,13 +832,8 @@ function renderDM() {
 
 function renderRoom() {
   $('fabPost').hidden = true;
-  if (!sesi) {
-    paparGate({
-      kicker: 'Ruang peribadi',
-      title: 'Ruang Peribadi',
-      sub: 'Ruang peribadi setiap guru.',
-      text: 'Log masuk untuk membuka ruang peribadi guru.',
-    });
+  if (!bolehKomuniti()) {
+    paparGateKomuniti('Ruang peribadi', 'Ruang Peribadi', 'Ruang peribadi setiap guru.');
     return;
   }
   const view = $('view');
@@ -842,7 +897,8 @@ function renderView() {
 function kemasDrawer() {
   const masuk = Boolean(sesi);
   $('drawerUserInfo').textContent = masuk
-    ? '@' + sesi.username + (sesi.role === 'admin' ? ' · Admin' : ' · Guru')
+    ? '@' + sesi.username + (sesi.role === 'admin' ? ' · Admin' : ' · Guru') +
+      (sesi.has_password ? ' · Akaun disahkan' : ' · Belum tetapkan kata laluan')
     : (adminKey ? 'Mod admin aktif' : 'Tetamu');
   $('drawerAuth').textContent = masuk ? 'Keluar' : 'Log masuk';
   $('drawerPassword').hidden = !masuk;
@@ -873,22 +929,55 @@ function tetapLoginMethod(m) {
   $('loginCode').required = !pass;
   $('loginPassword').required = pass;
   $('loginHint').textContent = pass
-    ? 'Lupa kata laluan? Minta admin jana kod sekali guna untuk reset.'
+    ? 'Kali pertama: guna username + kata laluan pertama daripada admin. Lupa kata laluan? Minta admin jana kod reset.'
     : 'Kod sekali guna sah 7 hari dan hanya untuk satu log masuk.';
   $('loginMsg').textContent = '';
 }
 
-function bukaDialogPassword() {
+function bukaDialogPassword(forced = false) {
   if (!sesi) return;
+  forcedPw = Boolean(forced || !sesi.has_password);
   const ada = Boolean(sesi.has_password);
-  $('passwordTitle').textContent = ada ? 'Tukar kata laluan' : 'Tetapkan kata laluan';
-  $('passwordLead').textContent = ada
-    ? 'Masukkan kata laluan baharu pilihan anda. Kata laluan lama tidak lagi sah selepas disimpan.'
-    : 'Tetapkan kata laluan sendiri. Selepas ini anda boleh log masuk guna e-mel/username dan kata laluan ini.';
+  $('passwordTitle').textContent = forcedPw ? 'Tetapkan kata laluan anda' : (ada ? 'Tukar kata laluan' : 'Tetapkan kata laluan');
+  $('passwordLead').textContent = forcedPw
+    ? 'Anda perlu menetapkan kata laluan sendiri sebelum meneruskan. Kata laluan ini akan digunakan untuk log masuk seterusnya.'
+    : (ada
+      ? 'Masukkan kata laluan baharu pilihan anda. Kata laluan lama tidak lagi sah selepas disimpan.'
+      : 'Tetapkan kata laluan sendiri. Selepas ini anda boleh log masuk guna e-mel/username dan kata laluan ini.');
+  $('passwordHint').textContent = forcedPw
+    ? 'Selepas disimpan, akaun anda disahkan dan semua ciri komuniti dibuka.'
+    : 'Minimum 8 aksara. Jangan kongsi kata laluan dengan orang lain.';
+  $('passwordClose').hidden = forcedPw;
   $('passwordForm').reset();
   $('passwordMsg').textContent = '';
-  $('passwordDialog').showModal();
+  if (!$('passwordDialog').open) $('passwordDialog').showModal();
   $('newPassword').focus();
+}
+
+async function muatSenaraiPengguna() {
+  const list = $('userList');
+  list.replaceChildren(el('p', 'empty', 'Memuatkan...'));
+  try {
+    const d = await api('/api/admin/users');
+    list.replaceChildren();
+    const users = d.users || [];
+    if (!users.length) {
+      list.append(el('p', 'empty', 'Belum ada pengguna.'));
+      return;
+    }
+    for (const u of users) {
+      const row = el('div', 'user-row');
+      row.append(el('strong', '', '@' + u.username));
+      row.append(el('span', 'user-row__role', u.role === 'admin' ? 'Admin' : 'Guru'));
+      const st = el('span', 'user-status ' + (u.has_password ? 'user-status--ok' : 'user-status--pending'),
+        u.has_password ? 'Disahkan' : 'Belum tetapkan');
+      if (u.has_password && u.password_updated_at) st.title = 'Kata laluan ditetapkan ' + masa(u.password_updated_at);
+      row.append(st);
+      list.append(row);
+    }
+  } catch (e) {
+    list.replaceChildren(el('p', 'empty', e.message));
+  }
 }
 
 function lukisSenaraiSaluran() {
@@ -1042,6 +1131,17 @@ $('drawerUser').onclick = () => {
   $('addUser').click();
 };
 
+function bukaPanduan() {
+  if (!$('guideDialog').open) $('guideDialog').showModal();
+}
+
+$('loginGuide').onclick = bukaPanduan;
+$('drawerGuide').onclick = () => {
+  $('optionsDialog').close();
+  bukaPanduan();
+};
+$('guideForm').addEventListener('submit', (e) => e.preventDefault());
+
 $('fabPost').onclick = bukaDialogPost;
 
 $('postPickImage').onclick = () => $('postImage').click();
@@ -1181,12 +1281,32 @@ $('loginForm').addEventListener('submit', (e) => {
       $('loginForm').reset();
       kemasUI();
       await load();
+      if (!sesi.has_password) bukaDialogPassword(true);
     } catch (err) {
       $('loginMsg').textContent = err.message;
     } finally {
       btn.disabled = false;
     }
   })();
+});
+
+function kunciDialogWajib(e) {
+  if (forcedPw && $('passwordDialog').open && e.key === 'Escape') {
+    e.preventDefault();
+    e.stopPropagation();
+    $('newPassword').focus();
+  }
+}
+document.addEventListener('keydown', kunciDialogWajib, true);
+$('passwordDialog').addEventListener('cancel', (e) => {
+  if (forcedPw) e.preventDefault();
+});
+$('passwordDialog').addEventListener('close', () => {
+  // Sesetengah pelayar menghantar cancel tidak boleh-batal; buka semula jika masih wajib.
+  if (forcedPw && sesi && !sesi.has_password) {
+    $('passwordDialog').showModal();
+    $('newPassword').focus();
+  }
 });
 
 $('passwordForm').addEventListener('submit', (e) => {
@@ -1206,14 +1326,25 @@ $('passwordForm').addEventListener('submit', (e) => {
   $('passwordMsg').textContent = '';
   (async () => {
     try {
+      const wasForced = forcedPw;
       const d = await api('/api/auth/password', { password: p1 });
-      if (sesi) sesi.has_password = Boolean(d.has_password ?? true);
+      if (sesi) {
+        sesi.has_password = Boolean(d.has_password ?? true);
+        sesi.must_set_password = false;
+      }
+      forcedPw = false;
       $('passwordDialog').close();
       $('passwordForm').reset();
       kemasDrawer();
-      $('msg').textContent = 'Kata laluan disimpan. Log masuk seterusnya boleh guna e-mel/username dan kata laluan anda.';
+      if (wasForced) {
+        $('msg').textContent = 'Kata laluan disimpan. Akaun anda disahkan.';
+        await load();
+      } else {
+        $('msg').textContent = 'Kata laluan disimpan. Log masuk seterusnya boleh guna e-mel/username dan kata laluan anda.';
+      }
     } catch (err) {
-      $('passwordMsg').textContent = err.message;
+      if ($('passwordDialog').open) $('passwordMsg').textContent = err.message;
+      else $('msg').textContent = err.message;
     } finally {
       btn.disabled = false;
     }
@@ -1224,6 +1355,7 @@ $('addUser').onclick = () => {
   $('userMsg').textContent = '';
   $('userResult').hidden = true;
   $('userDialog').showModal();
+  muatSenaraiPengguna();
 };
 
 $('userForm').addEventListener('submit', (e) => {
@@ -1238,11 +1370,13 @@ $('userForm').addEventListener('submit', (e) => {
         name: $('newName').value,
         role: $('newRole').value,
       });
-      $('userResult').hidden = false;
       $('resultUser').textContent = '@' + d.user.username;
       $('resultCode').textContent = d.code;
+      $('shareWhatsApp').href = pautanKongsiWhatsApp(d.user.username, d.code);
+      $('userResult').hidden = false;
       $('userMsg').textContent = '';
       $('userForm').reset();
+      muatSenaraiPengguna();
     } catch (err) {
       $('userMsg').textContent = err.message;
     } finally {
@@ -1260,7 +1394,7 @@ document.querySelectorAll('[data-close]').forEach((b) => {
 });
 
 (async () => {
-  tetapLoginMethod('code');
+  tetapLoginMethod(loginMethod);
   await muatSesi();
   kemasUI();
   mulakanGoogle();
@@ -1269,5 +1403,6 @@ document.querySelectorAll('[data-close]').forEach((b) => {
   } catch (e) {
     $('msg').textContent = 'Gagal memuatkan: ' + e.message;
   }
-  if (!sesi && new URLSearchParams(location.search).has('login')) $('loginBtn').click();
+  if (sesi && !sesi.has_password) bukaDialogPassword(true);
+  else if (!sesi && new URLSearchParams(location.search).has('login')) $('loginBtn').click();
 })();

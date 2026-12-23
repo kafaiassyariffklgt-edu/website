@@ -255,7 +255,7 @@ function menuItem(item) {
     <div class="nav__split">
       <a href="${siteHref(item.href)}"${current ? ' aria-current="page"' : ''}>${item.label}</a>
       <button type="button" class="nav__caret-btn" aria-expanded="false"
-              aria-label="Tunjuk submenu ${esc(item.label)}" aria-haspopup="true">
+              aria-label="Tunjuk submenu ${esc(item.label)}">
         ${caret}
       </button>
     </div>
@@ -470,7 +470,7 @@ export async function mountHeaderFooter() {
                   <span class="nav-staff__icon">${svg(ICON.login, '0 0 24 24', 'icon')}</span>
                   <span>
                     <strong>Log masuk guru &amp; admin</strong>
-                    <small>Guna akaun Google atau kod sekali guna</small>
+                    <small>Guna username + kata laluan atau kod reset</small>
                   </span>
                 </a>
                 <a class="nav-staff__item" href="${siteHref('pages/papan.html')}">
