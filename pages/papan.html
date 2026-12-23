@@ -104,26 +104,29 @@
   <dialog id="loginDialog" class="papan-dialog" aria-labelledby="loginTitle">
     <form id="loginForm">
       <h2 id="loginTitle">Log masuk</h2>
-      <p class="papan-dialog__lead">Log masuk dengan akaun Google, kata laluan anda (termasuk kata laluan pertama daripada admin), atau kod sekali guna.</p>
+      <p class="papan-dialog__lead">Log masuk dengan akaun Google atau username dan kata laluan anda. Kali pertama, guna kata laluan pertama daripada admin.</p>
       <div class="papan-google" id="googleWrap" hidden>
         <div id="googleBtn"></div>
-        <p class="papan-or"><span>atau guna kata laluan / kod</span></p>
+        <p class="papan-or"><span>atau guna username / e-mel</span></p>
       </div>
-      <div class="papan-method" role="group" aria-label="Cara log masuk">
-        <button id="loginTabCode" class="papan-method__btn is-active" type="button" aria-pressed="true">Kod sekali guna</button>
-        <button id="loginTabPass" class="papan-method__btn" type="button" aria-pressed="false">Kata laluan</button>
+      <div class="papan-field">
+        <label for="loginId">E-mel atau username</label>
+        <input id="loginId" autocomplete="username" required
+               placeholder="ustaz-namaanda"
+               data-sample="ustaz-namaanda"
+               data-sample-alt="ustazah-namaanda"
+               data-sample-alt-prefix="ustazah">
+        <span class="papan-field__sample" id="loginIdSample" aria-hidden="true">Contoh: ustaz-namaanda</span>
       </div>
-      <label class="papan-field">E-mel atau username
-        <input id="loginId" autocomplete="username" required>
+      <label class="papan-field">Kata laluan
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
       </label>
-      <label class="papan-field" id="loginCodeWrap">Kod sekali guna
-        <input id="loginCode" autocomplete="one-time-code" autocapitalize="characters" required>
-      </label>
-      <label class="papan-field" id="loginPassWrap" hidden>Kata laluan
-        <input id="loginPassword" type="password" autocomplete="current-password">
-      </label>
-      <p class="papan-dialog__hint" id="loginHint"></p>
+      <p class="papan-dialog__hint" id="loginHint">Kali pertama: username + kata laluan pertama daripada admin. Selepas log masuk, anda wajib menetapkan kata laluan sendiri.</p>
       <p class="papan-dialog__msg" id="loginMsg" role="alert"></p>
+      <p class="papan-dialog__foot">
+        <a class="papan-textbtn" id="loginReset" href="https://wasap.my/60182150108"
+           target="_blank" rel="noopener noreferrer">Lupa kata laluan? Klik untuk reset password pada admin</a>
+      </p>
       <p class="papan-dialog__foot">
         <button id="loginGuide" class="papan-textbtn" type="button">Panduan pengguna &amp; kata laluan pertama</button>
       </p>
@@ -204,10 +207,9 @@
         <ol class="guide-steps">
           <li>Admin mendaftarkan akaun anda dengan e-mel dan username. Anda akan dihubungi melalui <strong>WhatsApp</strong>.</li>
           <li>Buka <code>papan.html?login=1</code> dan tekan <strong>Log masuk</strong>.</li>
-          <li>Pilih tab <strong>Kata laluan</strong>. Kali pertama, masukkan <strong>username</strong> dan <strong>kata laluan pertama</strong> yang diberikan admin.</li>
-          <li>Sistem akan meminta anda menetapkan <strong>kata laluan sendiri</strong> (minimum 8 aksara). Langkah ini wajib sebelum anda boleh menggunakan saluran, DM dan ruang peribadi.</li>
-          <li>Selepas disimpan, akaun anda <strong>disahkan</strong>. Log masuk seterusnya guna e-mel/username + kata laluan sendiri.</li>
-          <li><strong>Lupa kata laluan?</strong> Hubungi admin melalui WhatsApp. Admin akan menghantar kod reset; pilih tab <strong>Kod sekali guna</strong>, masukkan kod, kemudian tetapkan kata laluan baharu.</li>
+          <li>Masukkan <strong>username</strong> dan <strong>kata laluan pertama</strong> yang diberikan admin. Kali pertama, sistem akan meminta anda menetapkan <strong>kata laluan sendiri</strong> (minimum 8 aksara). Langkah ini wajib sebelum anda boleh menggunakan saluran, DM dan ruang peribadi.</li>
+          <li>Selepas disimpan, akaun anda <strong>disahkan</strong>. Log masuk seterusnya guna username/e-mel + kata laluan sendiri.</li>
+          <li><strong>Lupa kata laluan?</strong> Klik pautan <strong>“Lupa kata laluan? Klik untuk reset password pada admin”</strong> pada dialog log masuk untuk menghubungi admin melalui WhatsApp (018-215 0108). Admin akan set semula akaun; anda kemudian log masuk dengan kata laluan pertama dan menetapkan kata laluan baharu.</li>
         </ol>
       </section>
       <section class="guide-block">
@@ -215,9 +217,9 @@
         <ol class="guide-steps">
           <li>Buka <strong>Pilihan</strong> → <strong>Mod admin</strong> → masukkan kunci admin.</li>
           <li>Buka <strong>Urus pengguna</strong>, isi e-mel, username, nama dan peranan, kemudian tekan <strong>Jana kod</strong>.</li>
-          <li>Hubungi guru melalui WhatsApp. Berikan username, kata laluan pertama dan/atau kod sekali guna. Butang <strong>Kongsi melalui WhatsApp</strong> membantu menyediakan mesej.</li>
+          <li>Hubungi guru melalui WhatsApp. Berikan username dan kata laluan pertama. Jika guru lupa kata laluan, minta mereka klik pautan reset WhatsApp pada dialog log masuk.</li>
           <li>Semak <strong>Status pengguna</strong> dalam dialog Urus pengguna: <em>Disahkan</em> bermaksud guru sudah menetapkan kata laluan sendiri; <em>Belum tetapkan</em> bermaksud masih menunggu.</li>
-          <li><strong>Reset kata laluan:</strong> isi semula e-mel dan username yang sama, tekan <strong>Jana kod</strong>. Kata laluan lama terbatal dan semua sesi lama ditamatkan. Hubungi guru melalui WhatsApp dengan kod baharu.</li>
+          <li><strong>Reset kata laluan:</strong> isi semula e-mel dan username yang sama, tekan <strong>Jana kod</strong>. Kata laluan lama terbatal dan semua sesi lama ditamatkan. Selepas itu guru boleh log masuk semula dengan kata laluan pertama dan menetapkan kata laluan baharu.</li>
         </ol>
       </section>
       <p class="papan-dialog__hint">Jangan kongsi kata laluan pertama di grup awam. Minta setiap guru menukarnya serta-merta selepas log masuk pertama.</p>

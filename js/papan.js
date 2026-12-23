@@ -27,7 +27,6 @@ let dmData = null;
 let roomData = null;
 const state = { view: 'channel', channel: 'all', dmUser: '', roomUser: 'me' };
 let postMediaKey = '';
-let loginMethod = 'password';
 let forcedPw = false;
 
 const bolehKomuniti = () => Boolean(sesi && sesi.has_password);
@@ -917,21 +916,17 @@ function renderSemua() {
 
 /* ---------- Kata laluan, log masuk dan urus saluran ---------- */
 
-function tetapLoginMethod(m) {
-  loginMethod = m === 'password' ? 'password' : 'code';
-  const pass = loginMethod === 'password';
-  $('loginTabCode').classList.toggle('is-active', !pass);
-  $('loginTabCode').setAttribute('aria-pressed', String(!pass));
-  $('loginTabPass').classList.toggle('is-active', pass);
-  $('loginTabPass').setAttribute('aria-pressed', String(pass));
-  $('loginCodeWrap').hidden = pass;
-  $('loginPassWrap').hidden = !pass;
-  $('loginCode').required = !pass;
-  $('loginPassword').required = pass;
-  $('loginHint').textContent = pass
-    ? 'Kali pertama: guna username + kata laluan pertama daripada admin. Lupa kata laluan? Minta admin jana kod reset.'
-    : 'Kod sekali guna sah 7 hari dan hanya untuk satu log masuk.';
-  $('loginMsg').textContent = '';
+function kemasKiniSampleLogin() {
+  const input = $('loginId');
+  const sample = $('loginIdSample');
+  if (!input || !sample) return;
+  const asas = input.dataset.sample || 'ustaz-namaanda';
+  const alt = input.dataset.sampleAlt || 'ustazah-namaanda';
+  const prefixAlt = input.dataset.sampleAltPrefix || 'ustazah';
+  const nilai = input.value.trim().toLowerCase();
+  const contoh = nilai.startsWith(prefixAlt) ? alt : asas;
+  input.placeholder = contoh;
+  sample.textContent = `Contoh: ${contoh}`;
 }
 
 function bukaDialogPassword(forced = false) {
@@ -1237,13 +1232,12 @@ $('addSection').onclick = () => {
 };
 
 $('loginBtn').onclick = () => {
-  tetapLoginMethod(loginMethod);
   $('loginDialog').showModal();
   $('loginId').focus();
 };
 
-$('loginTabCode').onclick = () => tetapLoginMethod('code');
-$('loginTabPass').onclick = () => tetapLoginMethod('password');
+$('loginId').addEventListener('input', kemasKiniSampleLogin);
+kemasKiniSampleLogin();
 
 $('logoutBtn').onclick = () => {
   (async () => {
@@ -1271,9 +1265,7 @@ $('loginForm').addEventListener('submit', (e) => {
   $('loginMsg').textContent = '';
   (async () => {
     try {
-      const d = loginMethod === 'password'
-        ? await api('/api/auth/password-login', { identifier: $('loginId').value, password: $('loginPassword').value })
-        : await api('/api/auth/code', { identifier: $('loginId').value, code: $('loginCode').value });
+      const d = await api('/api/auth/password-login', { identifier: $('loginId').value, password: $('loginPassword').value });
       sessionToken = d.token;
       save(localStorage, 'papan_session', sessionToken);
       sesi = d.user;
@@ -1394,7 +1386,6 @@ document.querySelectorAll('[data-close]').forEach((b) => {
 });
 
 (async () => {
-  tetapLoginMethod(loginMethod);
   await muatSesi();
   kemasUI();
   mulakanGoogle();
