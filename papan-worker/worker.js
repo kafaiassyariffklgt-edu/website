@@ -64,17 +64,47 @@ function rahsiaPertama(env) {
   return s.length >= 8 ? s : '';
 }
 
+/** Status rekod sesi untuk paparan admin/pengguna. */
+function statusSesi(row, sekarang = Date.now()) {
+  if (row.revoked_at) {
+    if (row.ended_reason === 'reset') return 'reset';
+    if (row.ended_reason === 'logout') return 'keluar';
+    return 'ditamatkan';
+  }
+  if (row.expires_at && row.expires_at <= sekarang) return 'luput';
+  return 'aktif';
+}
+
+function ringkasanSesi(list) {
+  const aktif = list.filter((s) => s.status === 'aktif').length;
+  return { semua: list.length, aktif, tamat: list.length - aktif };
+}
+
 async function sesiDaripadaReq(req, env) {
   const padanan = /^Bearer\s+(.+)$/i.exec(req.headers.get('Authorization') || '');
   const token = padanan?.[1]?.trim();
   if (!token) return null;
-  const row = await env.DB.prepare(`SELECT s.id AS sesi_id, s.expires_at, s.revoked_at,
+  const row = await env.DB.prepare(`SELECT s.id AS sesi_id, s.created_at AS sesi_created,
+      s.last_seen_at, s.expires_at, s.revoked_at,
       u.id, u.email, u.username, u.name, u.role, u.active, u.password_hash
     FROM sessions s JOIN users u ON u.id = s.user_id
     WHERE s.token_hash = ?`).bind(await hashHex(token)).first();
-  if (!row || row.revoked_at || row.expires_at < Date.now() || !row.active) return null;
+  const sekarang = Date.now();
+  if (!row || row.revoked_at || row.expires_at < sekarang || !row.active) return null;
+
+  // "Akhir aktif" ditulis maksimum sekali setiap 5 minit supaya setiap
+  // permintaan tidak menghasilkan tulisan D1.
+  const akhirAktif = row.last_seen_at || sekarang;
+  if (!row.last_seen_at || sekarang - row.last_seen_at > 5 * 60 * 1000) {
+    await env.DB.prepare('UPDATE sessions SET last_seen_at = ? WHERE id = ?')
+      .bind(sekarang, row.sesi_id)
+      .run();
+  }
+
   return {
     sesiId: row.sesi_id,
+    created_at: row.sesi_created,
+    last_seen_at: akhirAktif,
     user: {
       id: row.id,
       email: row.email,
@@ -176,6 +206,7 @@ export default {
       const perluTukar = Boolean(user.user?.must_set_password);
       const dibenarSemasaTukar = path === '/api/auth/me' || path === '/api/auth/config' ||
         path === '/api/auth/logout' || path === '/api/auth/password' ||
+        path === '/api/auth/sessions' ||
         (req.method === 'GET' && path === '/api/board');
       if (perluTukar && !dibenarSemasaTukar) {
         return send({ error: 'Sila tetapkan kata laluan anda dahulu.', code: 'MUST_SET_PASSWORD' }, 403);
@@ -217,6 +248,23 @@ export default {
         return send({ user: sesi.user });
       }
 
+      if (req.method === 'GET' && path === '/api/auth/sessions') {
+        if (!user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const rows = await all(`SELECT id, created_at, last_seen_at, expires_at, revoked_at, ended_reason
+          FROM sessions WHERE user_id = ? ORDER BY created_at DESC LIMIT 100`, user.user.id);
+        const sekarang = Date.now();
+        const sessions = rows.map((r) => ({
+          created_at: r.created_at,
+          last_seen_at: r.last_seen_at,
+          expires_at: r.expires_at,
+          revoked_at: r.revoked_at,
+          ended_reason: r.ended_reason || null,
+          status: statusSesi(r, sekarang),
+          is_current: r.id === user.sesi?.sesiId,
+        }));
+        return send({ sessions, ringkasan: ringkasanSesi(sessions) });
+      }
+
       if (req.method === 'GET' && path === '/api/auth/config') {
         return send({
           google_client_id: env.GOOGLE_CLIENT_ID || '',
@@ -240,6 +288,29 @@ export default {
             password_updated_at: r.password_updated_at,
           })),
         });
+      }
+
+      if (req.method === 'GET' && path === '/api/admin/sessions') {
+        if (!user.isAdmin) return send({ error: 'Admin sahaja' }, 401);
+        const username = clean(url.searchParams.get('username'), 40).toLowerCase();
+        const rows = await all(`SELECT s.id, s.created_at, s.last_seen_at, s.expires_at,
+            s.revoked_at, s.ended_reason, u.username, u.name, u.role
+          FROM sessions s JOIN users u ON u.id = s.user_id
+          ${username ? 'WHERE u.username = ?' : ''}
+          ORDER BY s.created_at DESC LIMIT 300`, ...(username ? [username] : []));
+        const sekarang = Date.now();
+        const sessions = rows.map((r) => ({
+          username: r.username,
+          name: r.name,
+          role: r.role,
+          created_at: r.created_at,
+          last_seen_at: r.last_seen_at,
+          expires_at: r.expires_at,
+          revoked_at: r.revoked_at,
+          ended_reason: r.ended_reason || null,
+          status: statusSesi(r, sekarang),
+        }));
+        return send({ sessions, ringkasan: ringkasanSesi(sessions) });
       }
 
       /* ---------- Komuniti: senarai ahli, DM dan ruang peribadi ---------- */
@@ -329,7 +400,10 @@ export default {
 
       if (path === '/api/auth/logout') {
         const sesi = await sesiDaripadaReq(req, env);
-        if (sesi) await run('UPDATE sessions SET revoked_at = ? WHERE id = ?', Date.now(), sesi.sesiId);
+        if (sesi) {
+          await run('UPDATE sessions SET revoked_at = ?, ended_reason = ? WHERE id = ? AND revoked_at IS NULL',
+            Date.now(), 'logout', sesi.sesiId);
+        }
         return send({ ok: true });
       }
 
@@ -596,7 +670,8 @@ export default {
           // Jana kod untuk pengguna sedia ada = reset kata laluan + tamatkan sesi lama.
           await run(`UPDATE users SET name = ?, role = ?, active = 1,
             password_hash = NULL, password_salt = NULL, password_updated_at = NULL WHERE id = ?`, name, role, u.id);
-          await run('UPDATE sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL', sekarang, u.id);
+          await run('UPDATE sessions SET revoked_at = ?, ended_reason = ? WHERE user_id = ? AND revoked_at IS NULL',
+            sekarang, 'reset', u.id);
           await run('UPDATE login_codes SET used_at = ? WHERE user_id = ? AND used_at IS NULL', sekarang, u.id);
         } else {
           u = { id: crypto.randomUUID() };

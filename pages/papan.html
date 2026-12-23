@@ -44,6 +44,7 @@
     </div>
   </div>
   <p id="msg" role="status" aria-live="polite"></p>
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="false"></div>
   <button id="fabPost" class="fab-post" type="button" hidden>+ Post</button>
 
   <dialog id="postDialog" class="papan-dialog" aria-labelledby="postTitle">
@@ -80,12 +81,14 @@
         <p id="drawerUserInfo" class="drawer-info">Tetamu</p>
         <button id="drawerAuth" class="drawer-item" type="button">Log masuk</button>
         <button id="drawerPassword" class="drawer-item" type="button" hidden>Tetapkan kata laluan</button>
+        <button id="drawerSessions" class="drawer-item" type="button" hidden>Rekod log masuk</button>
       </section>
       <section class="drawer-card">
         <h3>Paparan</h3>
         <button id="drawerWall" class="drawer-item" type="button">Wall semua saluran</button>
         <button id="drawerDm" class="drawer-item" type="button">Mesej peribadi</button>
         <button id="drawerRoom" class="drawer-item" type="button">Ruang saya</button>
+        <button id="drawerSound" class="drawer-item" type="button">Bunyi mesej: On</button>
       </section>
       <section class="drawer-card">
         <h3>Admin</h3>
@@ -93,6 +96,7 @@
         <button id="drawerSection" class="drawer-item" type="button" hidden>Tambah saluran</button>
         <button id="drawerManageSection" class="drawer-item" type="button" hidden>Urus saluran</button>
         <button id="drawerUser" class="drawer-item" type="button" hidden>Urus pengguna</button>
+        <button id="drawerAdminSessions" class="drawer-item" type="button" hidden>Rekod semua staf</button>
       </section>
       <section class="drawer-card">
         <h3>Bantuan</h3>
@@ -183,6 +187,25 @@
       <div class="papan-dialog__actions">
         <button type="button" class="btn btn--ghost" data-close>Tutup</button>
         <button type="submit" class="btn btn--primary">Jana kod</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sessionsDialog" class="papan-dialog papan-guide" aria-labelledby="sessionsTitle">
+    <form id="sessionsForm">
+      <h2 id="sessionsTitle">Rekod log masuk</h2>
+      <p class="papan-dialog__lead" id="sessionsLead">Sejarah sesi masuk dan keluar. Tiada alamat IP atau data peranti direkodkan.</p>
+      <label class="papan-field" id="sessionsFilterWrap" hidden>Tapis username
+        <input id="sessionsFilter" type="search" placeholder="cth. ustaz-aiman" autocomplete="off">
+      </label>
+      <div class="sessions-summary">
+        <p id="sessionsRingkasan" aria-live="polite">Memuatkan…</p>
+        <button id="sessionsRefresh" class="mini-btn" type="button">Muat semula</button>
+      </div>
+      <div id="sessionsList" class="session-list"></div>
+      <p class="papan-dialog__msg" id="sessionsMsg" role="alert"></p>
+      <div class="papan-dialog__actions">
+        <button type="button" class="btn btn--ghost" data-close>Tutup</button>
       </div>
     </form>
   </dialog>

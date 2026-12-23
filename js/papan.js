@@ -29,6 +29,14 @@ const state = { view: 'channel', channel: 'all', dmUser: '', roomUser: 'me' };
 let postMediaKey = '';
 let forcedPw = false;
 
+/* Notifikasi DM dalam tab: polling ringan + bunyi + badge tajuk. */
+const TAJUK_ASAL = document.title;
+const BUNYI_KEY = 'papan_bunyi';
+let bunyiAktif = read(localStorage, BUNYI_KEY) !== '0';
+let audioCtx = null;
+let baselineDM = null;
+let pollDM = null;
+
 const bolehKomuniti = () => Boolean(sesi && sesi.has_password);
 
 async function api(path, data) {
@@ -65,6 +73,8 @@ function kemasUI() {
   $('loginBtn').hidden = masuk;
   $('logoutBtn').hidden = !masuk;
   $('name').closest('label').hidden = masuk;
+  if (bolehKomuniti()) mulaPantauDM();
+  else hentiPantauDM();
 }
 
 async function loginGoogle(res) {
@@ -157,6 +167,16 @@ function masa(ts) {
   const n = Number(ts);
   if (!Number.isFinite(n) || !n) return '';
   try { return FORMAT_MASA.format(new Date(n)); } catch { return ''; }
+}
+
+const FORMAT_MASA_PENUH = new Intl.DateTimeFormat('ms-MY', {
+  day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+});
+
+function masaPenuh(ts) {
+  const n = Number(ts);
+  if (!Number.isFinite(n) || !n) return '—';
+  try { return FORMAT_MASA_PENUH.format(new Date(n)); } catch { return '—'; }
 }
 
 function isoMasa(ts) {
@@ -486,6 +506,124 @@ async function load() {
     await muatAktif();
   }
   renderSemua();
+}
+
+/* ---------- Notifikasi DM dalam tab ---------- */
+
+function dapatkanAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx) audioCtx = new AC();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+
+function mainkanBunyi() {
+  if (!bunyiAktif) return;
+  const ctx = dapatkanAudio();
+  if (!ctx || ctx.state !== 'running') return;
+  const now = ctx.currentTime;
+  [880, 1174.66].forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const t = now + i * 0.12;
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.06, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.18);
+  });
+}
+
+// AudioContext hanya dibenarkan berbunyi selepas satu gerak isyarat pengguna.
+document.addEventListener('pointerdown', () => { if (bunyiAktif) dapatkanAudio(); }, { once: true });
+document.addEventListener('keydown', () => { if (bunyiAktif) dapatkanAudio(); }, { once: true });
+
+function kemasTajukDM(jumlah) {
+  document.title = jumlah > 0 ? `(${jumlah}) ${TAJUK_ASAL}` : TAJUK_ASAL;
+}
+
+function tunaikanToast(judul, username) {
+  const host = $('toastHost');
+  if (!host) return;
+  const item = el('div', 'toast');
+  item.append(el('span', 'toast__icon', '💬'));
+
+  const body = el('div', 'toast__body');
+  body.append(el('strong', '', judul));
+  if (username) body.append(el('span', '', '@' + username));
+  item.append(body);
+
+  if (username) {
+    const buka = el('button', 'mini-btn', 'Buka');
+    buka.type = 'button';
+    buka.onclick = () => { item.remove(); bukaDM(username); };
+    item.append(buka);
+  }
+
+  const tutup = el('button', 'mini-btn', '×');
+  tutup.type = 'button';
+  tutup.setAttribute('aria-label', 'Tutup notifikasi');
+  tutup.onclick = () => item.remove();
+  item.append(tutup);
+
+  host.append(item);
+  setTimeout(() => item.remove(), 9000);
+}
+
+function setBaselineDM(list) {
+  baselineDM = new Map();
+  for (const t of list) {
+    const nama = t.other?.username;
+    if (nama) baselineDM.set(nama, Number(t.unread) || 0);
+  }
+}
+
+async function semakDMBaru() {
+  if (!bolehKomuniti()) return;
+  try {
+    const list = (await api('/api/dm/threads')).threads || [];
+    const jumlah = list.reduce((n, t) => n + (Number(t.unread) || 0), 0);
+    kemasTajukDM(jumlah);
+
+    if (!baselineDM) {
+      setBaselineDM(list);
+      return;
+    }
+
+    for (const t of list) {
+      const nama = t.other?.username;
+      if (!nama) continue;
+      const sebelum = baselineDM.get(nama) || 0;
+      const kini = Number(t.unread) || 0;
+      const sedangBuka = state.view === 'dm' && state.dmUser === nama && !document.hidden;
+      if (kini > sebelum && !sedangBuka) {
+        mainkanBunyi();
+        tunaikanToast('Mesej baharu', nama);
+      }
+      baselineDM.set(nama, kini);
+    }
+  } catch {
+    // Polling senyap: ralat rangkaian tidak mengganggu papan.
+  }
+}
+
+function mulaPantauDM() {
+  if (pollDM) clearInterval(pollDM);
+  baselineDM = null;
+  pollDM = setInterval(semakDMBaru, 25000);
+  semakDMBaru();
+}
+
+function hentiPantauDM() {
+  if (pollDM) clearInterval(pollDM);
+  pollDM = null;
+  baselineDM = null;
+  kemasTajukDM(0);
 }
 
 async function act(fn, ringan = false) {
@@ -901,11 +1039,14 @@ function kemasDrawer() {
     : (adminKey ? 'Mod admin aktif' : 'Tetamu');
   $('drawerAuth').textContent = masuk ? 'Keluar' : 'Log masuk';
   $('drawerPassword').hidden = !masuk;
+  $('drawerSessions').hidden = !masuk;
+  $('drawerSound').textContent = 'Bunyi mesej: ' + (bunyiAktif ? 'On' : 'Off');
   if (masuk) $('drawerPassword').textContent = sesi.has_password ? 'Tukar kata laluan' : 'Tetapkan kata laluan';
   const admin = Boolean(boardData?.isAdmin);
   $('drawerSection').hidden = !admin;
   $('drawerManageSection').hidden = !admin;
   $('drawerUser').hidden = !admin;
+  $('drawerAdminSessions').hidden = !admin;
 }
 
 function renderSemua() {
@@ -1031,6 +1172,101 @@ function bukaDialogSaluran() {
   $('sectionDialog').showModal();
 }
 
+/* ---------- Rekod log masuk ---------- */
+
+const LABEL_SESI = {
+  aktif: 'Aktif',
+  keluar: 'Keluar',
+  reset: 'Reset admin',
+  luput: 'Luput',
+  ditamatkan: 'Ditamatkan',
+};
+
+let sesiAdminMode = false;
+let sesiData = [];
+
+function tempohSesi(ms) {
+  const n = Math.max(0, Number(ms) || 0);
+  const min = Math.floor(n / 60000);
+  if (min < 1) return '< 1 min';
+  if (min < 60) return `${min} min`;
+  const jam = Math.floor(min / 60);
+  if (jam < 24) return `${jam}j ${min % 60}m`;
+  const hari = Math.floor(jam / 24);
+  return `${hari}h ${jam % 24}j`;
+}
+
+function lukisSenaraiSesi() {
+  const list = $('sessionsList');
+  const q = sesiAdminMode ? $('sessionsFilter').value.trim().toLowerCase() : '';
+  const data = q
+    ? sesiData.filter((s) =>
+        String(s.username || '').toLowerCase().includes(q) ||
+        String(s.name || '').toLowerCase().includes(q))
+    : sesiData;
+
+  const aktif = data.filter((s) => s.status === 'aktif').length;
+  $('sessionsRingkasan').textContent =
+    `Jumlah ${data.length} · Aktif ${aktif} · Tamat ${data.length - aktif}`;
+
+  list.replaceChildren();
+  if (!data.length) {
+    list.append(el('p', 'empty', q ? 'Tiada sesi sepadan dengan tapisan.' : 'Belum ada rekod sesi.'));
+    return;
+  }
+
+  for (const s of data) {
+    const item = el('article', 'session-item' + (s.is_current ? ' session-item--current' : ''));
+    const head = el('div', 'session-item__head');
+    head.append(el('strong', '', sesiAdminMode ? '@' + s.username : (s.is_current ? 'Sesi semasa' : 'Sesi')));
+    head.append(el('span', 'session-badge session-badge--' + s.status, LABEL_SESI[s.status] || s.status));
+    if (sesiAdminMode && s.name) head.append(el('span', 'session-item__meta', s.name));
+    item.append(head);
+
+    const akhir = s.revoked_at || s.last_seen_at || s.expires_at || Date.now();
+    const labelAkhir = s.revoked_at
+      ? 'Tamat: ' + masaPenuh(s.revoked_at)
+      : s.status === 'luput'
+        ? 'Luput: ' + masaPenuh(s.expires_at)
+        : 'Akhir aktif: ' + masaPenuh(s.last_seen_at || s.created_at);
+
+    item.append(el('p', 'session-item__meta',
+      'Masuk: ' + masaPenuh(s.created_at) + ' · ' + labelAkhir +
+      ' · Tempoh: ' + tempohSesi(akhir - s.created_at)));
+    list.append(item);
+  }
+}
+
+async function muatSesiSenarai() {
+  $('sessionsMsg').textContent = '';
+  $('sessionsList').replaceChildren(el('p', 'empty', 'Memuatkan…'));
+  try {
+    const d = sesiAdminMode ? await api('/api/admin/sessions') : await api('/api/auth/sessions');
+    sesiData = Array.isArray(d.sessions) ? d.sessions : [];
+    lukisSenaraiSesi();
+  } catch (e) {
+    $('sessionsList').replaceChildren();
+    $('sessionsRingkasan').textContent = 'Gagal memuatkan.';
+    $('sessionsMsg').textContent = e.message;
+  }
+}
+
+function bukaDialogSesi(adminMode = false) {
+  if (!sesi && !boardData?.isAdmin) {
+    $('loginBtn').click();
+    return;
+  }
+  if (adminMode && !boardData?.isAdmin) return;
+  sesiAdminMode = adminMode;
+  $('sessionsLead').textContent = adminMode
+    ? 'Semua sesi staf: masa masuk, akhir aktif, tamat dan tempoh. Tiada alamat IP atau data peranti direkodkan.'
+    : 'Sejarah sesi masuk dan keluar untuk akaun anda. Tiada alamat IP atau data peranti direkodkan.';
+  $('sessionsFilterWrap').hidden = !adminMode;
+  $('sessionsFilter').value = '';
+  if (!$('sessionsDialog').open) $('sessionsDialog').showModal();
+  muatSesiSenarai();
+}
+
 /* ---------- Dialog + Post dan panel pilihan ---------- */
 
 function bukaDialogPost() {
@@ -1090,6 +1326,16 @@ $('drawerPassword').onclick = () => {
   bukaDialogPassword();
 };
 
+$('drawerSound').onclick = () => {
+  bunyiAktif = !bunyiAktif;
+  save(localStorage, BUNYI_KEY, bunyiAktif ? '1' : '0');
+  $('drawerSound').textContent = 'Bunyi mesej: ' + (bunyiAktif ? 'On' : 'Off');
+  if (bunyiAktif) {
+    dapatkanAudio();
+    mainkanBunyi();
+  }
+};
+
 $('drawerManageSection').onclick = () => {
   $('optionsDialog').close();
   bukaDialogSaluran();
@@ -1125,6 +1371,20 @@ $('drawerUser').onclick = () => {
   $('optionsDialog').close();
   $('addUser').click();
 };
+
+$('drawerSessions').onclick = () => {
+  $('optionsDialog').close();
+  bukaDialogSesi(false);
+};
+
+$('drawerAdminSessions').onclick = () => {
+  $('optionsDialog').close();
+  bukaDialogSesi(true);
+};
+
+$('sessionsRefresh').onclick = muatSesiSenarai;
+$('sessionsFilter').oninput = lukisSenaraiSesi;
+$('sessionsForm').addEventListener('submit', (e) => e.preventDefault());
 
 function bukaPanduan() {
   if (!$('guideDialog').open) $('guideDialog').showModal();
