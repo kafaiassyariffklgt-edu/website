@@ -395,6 +395,7 @@ export default {
         if (!obj.value) return send({ error: 'Media tiada' }, 404);
         return new Response(obj.value, {
           headers: {
+            ...headers,
             'Content-Type': row.media_mime || obj.metadata?.mime || 'application/octet-stream',
             'Cache-Control': 'private, no-store',
             'X-Content-Type-Options': 'nosniff',
