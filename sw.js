@@ -1,8 +1,10 @@
-/* sw.js — service worker asas KAFAI As-Syariff.
+/* sw.js - service worker asas KAFAI As-Syariff.
    Shell di-cache; API dan media tidak pernah di-cache.
+   Data awam (/data/) dan aset Papan (js/papan.js, css/papan.css) guna
+   network-first supaya kemas kini program dan ciri Papan terus kelihatan.
    Naikkan VERSI apabila shell berubah. */
 
-const VERSI = 'kafai-v1';
+const VERSI = 'kafai-v2';
 const SHELL = [
   './index.html',
   './css/style.css',
@@ -10,6 +12,12 @@ const SHELL = [
   './assets/img/pwa/papan-192.png',
   './assets/img/pwa/papan-512.png',
 ];
+
+/** Laluan yang mesti cuba rangkaian dahulu, cache sebagai sandaran luar talian. */
+function networkFirst(url) {
+  const p = url.pathname;
+  return p.includes('/data/') || p.endsWith('/js/papan.js') || p.endsWith('/css/papan.css');
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -41,12 +49,34 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(VERSI).then((cache) => cache.put(req, copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(VERSI).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() =>
-          caches.match(req).then((cached) => cached || caches.match('./index.html'))
+          caches
+            .match(req, { ignoreSearch: true })
+            .then((cached) => cached || caches.match('./index.html'))
+            .then((cached) => cached || Response.error())
+        )
+    );
+    return;
+  }
+
+  if (networkFirst(url)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(VERSI).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((cached) => cached || Response.error())
         )
     );
     return;
@@ -58,11 +88,11 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
-            caches.open(VERSI).then((cache) => cache.put(req, copy));
+            caches.open(VERSI).then((cache) => cache.put(req, copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => cached);
+        .catch(() => cached || Response.error());
       return cached || network;
     })
   );
