@@ -91,6 +91,7 @@ Harness CDP ini digunakan semasa pembangunan dan disimpan di luar repo:
 | `uji-login-ui.cjs` | Dialog log masuk Papan | Tiada tab kod, sampel username dinamik, pautan reset |
 | `uji-default-pw-local.cjs` | API auth tempatan | 32 semakan |
 | `uji-default-pw-ui.cjs` | Aliran UI Papan | 22 semakan |
+| `tools/uji-senarai-semak-papan.cjs` | API senarai semak persediaan Papan | 20 semakan; perlu Worker tempatan |
 
 Nota: harness menggunakan Chrome headless pada port debug berbeza dan pelayan
 statik tempatan. Jalankan `node tools/serve.mjs` dan Worker tempatan dahulu jika

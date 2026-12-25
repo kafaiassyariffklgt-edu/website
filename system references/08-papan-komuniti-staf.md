@@ -46,6 +46,7 @@ Dialog utama:
 - Post baharu.
 - Pilihan/drawer.
 - Senarai ahli/DM.
+- Masa program (pop-up kiraan masa dashboard milestone).
 
 ## 3. Keadaan akses
 
@@ -53,8 +54,8 @@ Dialog utama:
 |---|---|
 | Pelawat tanpa sesi | Melihat papan awam (jika ada) dan butang log masuk; komuniti terkunci |
 | Log masuk tanpa kata laluan sendiri | Hanya `/api/auth/me`, config, logout, password dan `GET /api/board`; sidebar/DM/ruang dikunci |
-| Akaun disahkan | Semua ciri komuniti: saluran, post, komen, reaksi, DM, ruang guru |
-| Admin | Semua di atas + panel admin |
+| Akaun disahkan | Semua ciri komuniti: saluran, post, komen, reaksi, DM, ruang guru, tambah/tanda senarai semak |
+| Admin | Semua di atas + panel admin dan urus saluran |
 
 Selepas log masuk pertama, dialog kata laluan **wajib** muncul dan tidak boleh
 ditutup dengan Escape atau butang tutup. Komuniti dibuka hanya selepas kata
@@ -81,6 +82,21 @@ laluan sendiri disimpan.
 - **Komen** pada post. Penulis boleh edit/padam komen sendiri; admin boleh
   padam semua komen.
 - **Reaksi** daripada set tetap: 👍 ❤️ 😄 🎉 👏 🙏.
+- **Dashboard milestone program** di atas paparan utama (semua pengguna):
+  membaca `data/aktiviti.json` awam dan memaparkan program terdekat, kiraan
+  masa yang dikemas kini setiap saat, laluan gaya kereta api dengan stesen
+  tarikh program, garis masa (6 program akan datang) dan bar kemajuan yang
+  bergerak dari program lepas ke program terdekat. Menekan kad, jam, stesen
+  atau baris garis masa membuka pop-up `#masaProgramDialog` dengan kiraan
+  hari/jam/minit/saat serta butiran tarikh, masa, lokasi dan kategori. Semua
+  teks dibina dengan `textContent`.
+- **Senarai semak persediaan** (`checklist_groups`, `checklist_items`) di bawah
+  setiap saluran: seksyen bertajuk, item dengan kotak tick dan sub-item/nota
+  persediaan satu aras. Guru yang log masuk dan sudah menetapkan kata laluan
+  boleh tambah seksyen/item/sub-item dan menanda selesai; pencipta atau admin
+  boleh tukar tajuk seksyen dan padam item. Tetamu hanya boleh melihat.
+  Item yang ditanda menyimpan `done_by` dan `done_at`; padam adalah padam lembut.
+  Memadam saluran turut membersihkan senarai semaknya.
 - **DM** antara staf. Hanya penghantar boleh edit/padam DM; penerima tidak
   boleh edit, dan admin tidak boleh baca/padam DM.
 - **Panggilan suara 1:1** dalam DM melalui LiveKit (token hanya untuk dua
@@ -93,8 +109,9 @@ laluan sendiri disimpan.
   atau admin boleh padam.
 - Kandungan yang diedit ditanda “(diedit)”. DM dan mesej ruang yang dipadam
   dipaparkan sebagai “Mesej dipadam”; post/komen yang dipadam tidak dipaparkan.
-- **Panel admin**: cipta akaun, reset kata laluan, urus saluran (tukar nama,
-  padam + bersihkan media), semak status pengguna (Disahkan / Belum tetapkan).
+- **Panel admin**: cipta akaun, reset kata laluan, urus saluran (tambah, tukar
+  nama, padam + bersihkan media dan senarai semak), semak status pengguna
+  (Disahkan / Belum tetapkan).
 
 ## 6. Data dan keadaan klien
 
@@ -133,8 +150,11 @@ laluan sendiri disimpan.
 - `tools/uji-edit-padam-papan.cjs` — API edit/padam: pemilikan, admin, DM,
   ruang guru, tetamu dan pembersihan media/reaksi (perlu Worker tempatan hidup).
 - `tools/uji-panggilan-suara.cjs` — API panggilan 1:1 dan token LiveKit.
-- `tools/uji-bilik-suara.cjs` — API bilik suara berkumpulan: peranan, token,
+- `tools/uji-bilik-suara.cjs` - API bilik suara berkumpulan: peranan, token,
   tangan, promote/demote, mute, kunci, keluarkan dan tamatkan bilik.
+- `tools/uji-senarai-semak-papan.cjs` - API senarai semak persediaan: cipta
+  seksyen/item/sub-item, tick, keizinan pencipta/admin, had satu aras
+  sub-item dan pembersihan apabila saluran dipadam (perlu Worker tempatan).
 
 ## 10. Had diketahui
 

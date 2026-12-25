@@ -397,6 +397,23 @@ export default {
           JOIN sections s ON s.id = p.section_id
           WHERE r.target_type = 'comment' AND c.deleted_at IS NULL AND s.workspace_id = ?
           GROUP BY r.target_id, r.emoji`, g, w);
+        let checklistGroups = [];
+        let checklistItems = [];
+        try {
+          checklistGroups = await all(`SELECT g.id, g.section_id, g.title, g.created_by, g.created_at
+            FROM checklist_groups g JOIN sections s ON s.id = g.section_id
+            WHERE s.workspace_id = ? AND g.deleted_at IS NULL
+            ORDER BY g.created_at, g.id LIMIT 500`, w);
+          checklistItems = await all(`SELECT i.id, i.group_id, i.parent_id, i.title, i.done, i.done_by,
+              i.done_at, i.created_by, i.created_at
+            FROM checklist_items i JOIN checklist_groups g ON g.id = i.group_id
+            JOIN sections s ON s.id = g.section_id
+            WHERE s.workspace_id = ? AND i.deleted_at IS NULL AND g.deleted_at IS NULL
+            ORDER BY i.created_at, i.id LIMIT 1500`, w);
+        } catch (e) {
+          // Skema belum dimigrasi: papan asas tetap berfungsi.
+          console.error('checklist:', e);
+        }
         const petaKandungan = (row) => ({
           ...row,
           can_edit: milikPenulis(user, row, g),
@@ -413,6 +430,8 @@ export default {
             return k;
           }),
           reactions: [...reaksiPos, ...reaksiKomen],
+          checklist_groups: checklistGroups,
+          checklist_items: checklistItems.map((r) => ({ ...r, done: Boolean(r.done) })),
           isAdmin: user.isAdmin,
         });
       }
@@ -1243,6 +1262,107 @@ export default {
         return send({ ok: true });
       }
 
+      /* ---------- Senarai semak persediaan (staf disahkan / admin) ---------- */
+
+      if (path.startsWith('/api/checklist/')) {
+        if (!user.isAdmin && !user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+        const namaPelaku = user.user ? user.user.username : 'admin';
+        const bolehPadamSemak = (baris) =>
+          user.isAdmin || (user.user && baris.created_by === user.user.username);
+
+        if (path === '/api/checklist/group') {
+          const sectionId = clean(d.section_id, 60);
+          const title = clean(d.title, 120);
+          if (!sectionId || !title) return send({ error: 'Saluran dan tajuk seksyen diperlukan' }, 400);
+          const section = await db.prepare('SELECT id FROM sections WHERE id = ?').bind(sectionId).first();
+          if (!section) return send({ error: 'Saluran tiada' }, 404);
+          const { n } = await db.prepare('SELECT COUNT(*) AS n FROM checklist_groups WHERE section_id = ? AND deleted_at IS NULL')
+            .bind(sectionId).first();
+          if (Number(n) >= 100) return send({ error: 'Terlalu banyak seksyen senarai semak' }, 400);
+          await run('INSERT INTO checklist_groups (id, section_id, title, created_by, created_at) VALUES (?,?,?,?,?)',
+            id, sectionId, title, namaPelaku, Date.now());
+          return send({ ok: true, id });
+        }
+
+        if (path === '/api/checklist/group/rename') {
+          const groupId = clean(d.id, 60);
+          const title = clean(d.title, 120);
+          if (!groupId || !title) return send({ error: 'Tajuk seksyen diperlukan' }, 400);
+          const group = await db.prepare('SELECT id, created_by FROM checklist_groups WHERE id = ? AND deleted_at IS NULL')
+            .bind(groupId).first();
+          if (!group) return send({ error: 'Seksyen tiada' }, 404);
+          if (!bolehPadamSemak(group)) return send({ error: 'Tidak dibenarkan' }, 403);
+          await run('UPDATE checklist_groups SET title = ? WHERE id = ?', title, groupId);
+          return send({ ok: true });
+        }
+
+        if (path === '/api/checklist/group/delete') {
+          const groupId = clean(d.id, 60);
+          const group = await db.prepare('SELECT id, created_by FROM checklist_groups WHERE id = ? AND deleted_at IS NULL')
+            .bind(groupId).first();
+          if (!group) return send({ error: 'Seksyen tiada' }, 404);
+          if (!bolehPadamSemak(group)) return send({ error: 'Tidak dibenarkan' }, 403);
+          const now = Date.now();
+          await run('UPDATE checklist_items SET deleted_at = ? WHERE group_id = ? AND deleted_at IS NULL', now, groupId);
+          await run('UPDATE checklist_groups SET deleted_at = ? WHERE id = ?', now, groupId);
+          return send({ ok: true });
+        }
+
+        if (path === '/api/checklist/item') {
+          const groupId = clean(d.group_id, 60);
+          const parentId = clean(d.parent_id, 60) || null;
+          const title = clean(d.title, 200);
+          if (!groupId || !title) return send({ error: 'Seksyen dan teks item diperlukan' }, 400);
+          const group = await db.prepare(`SELECT g.id FROM checklist_groups g
+            JOIN sections s ON s.id = g.section_id
+            WHERE g.id = ? AND g.deleted_at IS NULL`).bind(groupId).first();
+          if (!group) return send({ error: 'Seksyen tiada' }, 404);
+          if (parentId) {
+            const parent = await db.prepare(`SELECT id, group_id, parent_id FROM checklist_items
+              WHERE id = ? AND deleted_at IS NULL`).bind(parentId).first();
+            if (!parent || parent.group_id !== groupId || parent.parent_id) {
+              return send({ error: 'Sub-item mesti di bawah item utama dalam seksyen yang sama' }, 400);
+            }
+          }
+          const { n } = await db.prepare('SELECT COUNT(*) AS n FROM checklist_items WHERE group_id = ? AND deleted_at IS NULL')
+            .bind(groupId).first();
+          if (Number(n) >= 300) return send({ error: 'Senarai semak terlalu panjang' }, 400);
+          const newId = crypto.randomUUID();
+          await run(`INSERT INTO checklist_items
+            (id, group_id, parent_id, title, created_by, created_at) VALUES (?,?,?,?,?,?)`,
+          newId, groupId, parentId, title, namaPelaku, Date.now());
+          return send({ ok: true, id: newId });
+        }
+
+        if (path === '/api/checklist/item/toggle') {
+          const itemId = clean(d.id, 60);
+          if (!itemId) return send({ error: 'ID item diperlukan' }, 400);
+          const item = await db.prepare(`SELECT i.id FROM checklist_items i
+            JOIN checklist_groups g ON g.id = i.group_id
+            WHERE i.id = ? AND i.deleted_at IS NULL AND g.deleted_at IS NULL`).bind(itemId).first();
+          if (!item) return send({ error: 'Item tiada' }, 404);
+          const done = d.done === true || d.done === 1 || d.done === 'true' ? 1 : 0;
+          const now = done ? Date.now() : null;
+          await run('UPDATE checklist_items SET done = ?, done_by = ?, done_at = ? WHERE id = ?',
+            done, done ? namaPelaku : null, now, itemId);
+          return send({ ok: true, id: itemId, done: Boolean(done), done_by: done ? namaPelaku : null, done_at: now });
+        }
+
+        if (path === '/api/checklist/item/delete') {
+          const itemId = clean(d.id, 60);
+          const item = await db.prepare(`SELECT i.id, i.group_id, i.created_by FROM checklist_items i
+            JOIN checklist_groups g ON g.id = i.group_id
+            WHERE i.id = ? AND i.deleted_at IS NULL AND g.deleted_at IS NULL`).bind(itemId).first();
+          if (!item) return send({ error: 'Item tiada' }, 404);
+          if (!bolehPadamSemak(item)) return send({ error: 'Tidak dibenarkan' }, 403);
+          const now = Date.now();
+          await run('UPDATE checklist_items SET deleted_at = ? WHERE group_id = ? AND parent_id = ? AND deleted_at IS NULL',
+            now, item.group_id, itemId);
+          await run('UPDATE checklist_items SET deleted_at = ? WHERE id = ?', now, itemId);
+          return send({ ok: true });
+        }
+      }
+
       if (!user.isAdmin) return send({ error: 'Admin sahaja' }, 401);
       if (path === '/api/admin/workspace') {
         await run('INSERT OR IGNORE INTO workspaces (id, title) VALUES (?,?)', clean(d.id, 60), clean(d.title, 80));
@@ -1268,6 +1388,13 @@ export default {
         }
         await run('DELETE FROM comments WHERE post_id IN (SELECT id FROM posts WHERE section_id = ?)', secId);
         await run('DELETE FROM posts WHERE section_id = ?', secId);
+        try {
+          await run('DELETE FROM checklist_items WHERE group_id IN (SELECT id FROM checklist_groups WHERE section_id = ?)', secId);
+          await run('DELETE FROM checklist_groups WHERE section_id = ?', secId);
+        } catch (e) {
+          // Skema belum dimigrasi: padam saluran asas tetap diteruskan.
+          console.error('checklist cleanup:', e);
+        }
         await run('DELETE FROM sections WHERE id = ?', secId);
       } else if (path === '/api/admin/user') {
         const email = clean(d.email, 120).toLowerCase();

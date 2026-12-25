@@ -1,0 +1,55 @@
+{
+  "slug": "hari-kutipan-yuran-2027",
+  "tajuk": "Hari Kutipan Yuran 2027",
+  "kategori": "Sekolah",
+  "ringkas": "Hari kutipan yuran sesi 2027 di sekolah; guru dan urus setia hadir awal untuk persediaan.",
+  "pengenalan": "Hari kutipan yuran 2027 di KAFAI As-Syariff Telok Datok. Guru dan urus setia diminta hadir awal untuk persediaan, termasuk penyediaan wang kecil bagi baki bayaran buku secara tunai.",
+  "tarikh_mula": "2027-01-02",
+  "tarikh_tamat": "2027-01-02",
+  "masa": "Datang awal untuk persediaan",
+  "lokasi": "KAFAI As-Syariff Telok Datok",
+  "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+  "sasaran": "Guru, staf, ibu bapa dan penjaga",
+  "status": "disahkan",
+  "tema": "Hari Kutipan Yuran 2027",
+  "slot": [
+    {
+      "no": 1,
+      "tajuk": "Persediaan awal hari kutipan yuran 2027"
+    },
+    {
+      "no": 2,
+      "tajuk": "Kutipan yuran 2027 dan baki bayaran buku tunai"
+    }
+  ],
+  "tindakan": [
+    "Guru dan urus setia diminta hadir awal untuk persediaan hari kutipan yuran 2027.",
+    "Sediakan wang kecil untuk baki bayaran buku secara tunai.",
+    "Butiran pembayaran yuran 2027 akan dimaklumkan oleh pihak sekolah."
+  ],
+  "tentatif": [
+    {
+      "hari": 1,
+      "tarikh": "2027-01-02",
+      "tajuk": "Hari Kutipan Yuran 2027",
+      "item": [
+        {
+          "slot": 1,
+          "tajuk": "Datang awal untuk persediaan",
+          "jenis": "rutin"
+        },
+        {
+          "slot": 2,
+          "tajuk": "Kutipan yuran 2027",
+          "butiran": [
+            "Sediakan wang kecil untuk baki bayaran buku secara tunai."
+          ],
+          "jenis": "slot"
+        }
+      ]
+    }
+  ],
+  "nota": "Masa tepat dan kaedah pembayaran akan dimaklumkan oleh pihak sekolah. Status kehadiran dan cuti guru tidak disiarkan di laman awam.",
+  "dikemaskini": "2026-12-25",
+  "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+}

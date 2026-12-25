@@ -1,0 +1,52 @@
+{
+  "slug": "mesyuarat-guru-kali-1-2027",
+  "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
+  "kategori": "Mesyuarat",
+  "ringkas": "Mesyuarat gabungan guru, kurikulum, HEM, kokurikulum dan panitia kali pertama bagi sesi 2027.",
+  "pengenalan": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027 diadakan pada 30 Disember 2026, 9.00 pagi. Setiap unit diminta menyediakan cadangan program, tarikh dan tempat mengikut unit masing-masing untuk perbincangan.",
+  "tarikh_mula": "2026-12-30",
+  "tarikh_tamat": "2026-12-30",
+  "masa": "9.00 pagi",
+  "lokasi": "KAFAI As-Syariff Telok Datok",
+  "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+  "sasaran": "Semua guru KAFAI As-Syariff",
+  "status": "disahkan",
+  "tema": "Mesyuarat Kali 1/2027",
+  "slot": [
+    {
+      "no": 1,
+      "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027"
+    },
+    {
+      "no": 2,
+      "tajuk": "Pembentangan cadangan program, tarikh dan tempat mengikut unit"
+    }
+  ],
+  "tindakan": [
+    "Semua guru dimohon hadir pada 30 Disember 2026, 9.00 pagi.",
+    "Setiap unit menyediakan cadangan program, tarikh dan tempat untuk dibentangkan dalam mesyuarat."
+  ],
+  "tentatif": [
+    {
+      "hari": 1,
+      "tarikh": "2026-12-30",
+      "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
+      "item": [
+        {
+          "masa": "9.00 pagi",
+          "slot": 1,
+          "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
+          "jenis": "slot"
+        },
+        {
+          "slot": 2,
+          "tajuk": "Cadangan program, tarikh dan tempat mengikut unit",
+          "jenis": "slot"
+        }
+      ]
+    }
+  ],
+  "nota": "Program dalaman guru. Butiran perbincangan dan minit mesyuarat tidak disiarkan di laman awam. Status kehadiran dan cuti guru juga tidak disiarkan.",
+  "dikemaskini": "2026-12-25",
+  "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+}

@@ -727,6 +727,490 @@ function itemSide({ label, meta = '', badge = 0, aktif = false, onclick, awalan 
   return b;
 }
 
+/* Program akan datang: dibaca terus daripada data/aktiviti.json awam. */
+
+const BULAN_PROGRAM = [
+  'Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun',
+  'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis',
+];
+const programPapan = { status: 'memuatkan', items: [], semua: [], timer: null };
+
+function tarikhMalaysiaPapan() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kuala_Lumpur',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date());
+    const nilai = Object.fromEntries(
+      parts.filter((p) => p.type !== 'literal').map((p) => [p.type, p.value])
+    );
+    return `${nilai.year}-${nilai.month}-${nilai.day}`;
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+function pecahTarikhProgram(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return null;
+  return { tahun: Number(m[1]), bulan: Number(m[2]), hari: Number(m[3]) };
+}
+
+function formatTarikhProgram(mula, tamat) {
+  const a = pecahTarikhProgram(mula);
+  const b = pecahTarikhProgram(tamat || mula);
+  if (!a) return '';
+  if (!b || (a.tahun === b.tahun && a.bulan === b.bulan && a.hari === b.hari)) {
+    return `${a.hari} ${BULAN_PROGRAM[a.bulan - 1]} ${a.tahun}`;
+  }
+  if (a.tahun === b.tahun && a.bulan === b.bulan) {
+    return `${a.hari}-${b.hari} ${BULAN_PROGRAM[b.bulan - 1]} ${b.tahun}`;
+  }
+  if (a.tahun === b.tahun) {
+    return `${a.hari} ${BULAN_PROGRAM[a.bulan - 1]} - ${b.hari} ${BULAN_PROGRAM[b.bulan - 1]} ${a.tahun}`;
+  }
+  return `${a.hari} ${BULAN_PROGRAM[a.bulan - 1]} ${a.tahun} - ${b.hari} ${BULAN_PROGRAM[b.bulan - 1]} ${b.tahun}`;
+}
+
+function binaKumpulanProgram() {
+  const kumpulan = el('section', 'side-group side-program-group');
+  kumpulan.id = 'sideProgramGroup';
+  kumpulan.setAttribute('aria-labelledby', 'sideProgramTitle');
+  const tajuk = el('h2', 'side-title', 'Program akan datang');
+  tajuk.id = 'sideProgramTitle';
+  kumpulan.append(tajuk);
+
+  if (programPapan.status === 'memuatkan') {
+    kumpulan.append(el('p', 'side-hint', 'Memuatkan program...'));
+    return kumpulan;
+  }
+  if (programPapan.status === 'ralat') {
+    kumpulan.append(el('p', 'side-hint', 'Program tidak dapat dimuatkan buat masa ini.'));
+  } else if (!programPapan.items.length) {
+    kumpulan.append(el('p', 'side-hint', 'Tiada program akan datang direkodkan.'));
+  } else {
+    const senarai = el('div', 'side-program-list');
+    const hariIni = tarikhMalaysiaPapan();
+    programPapan.items.slice(0, 4).forEach((item, index) => {
+      const pautan = el('a', 'side-program');
+      pautan.href = 'program.html?slug=' + encodeURIComponent(item.slug || item.id || '');
+      const meta = el('span', 'side-program__meta');
+      meta.append(el('span', 'side-program__date', formatTarikhProgram(item.tarikh, item.tarikh_tamat)));
+      if (index === 0) meta.append(el('span', 'side-program__flag', 'Terdekat'));
+      if (item.tarikh <= hariIni && item.tarikh_tamat >= hariIni) {
+        meta.append(el('span', 'side-program__flag side-program__flag--now', 'Hari ini'));
+      }
+      pautan.append(meta);
+      pautan.append(el('span', 'side-program__title', item.tajuk || 'Program'));
+      if (item.kategori) pautan.append(el('span', 'side-program__cat', item.kategori));
+      senarai.append(pautan);
+    });
+    kumpulan.append(senarai);
+    if (programPapan.items.length > 4) {
+      kumpulan.append(el('p', 'side-hint', `+${programPapan.items.length - 4} program lain di halaman Takwim.`));
+    }
+  }
+
+  const pautan = el('div', 'side-program__links');
+  const takwim = el('a', '', 'Takwim penuh');
+  takwim.href = 'takwim.html';
+  const semua = el('a', '', 'Semua program');
+  semua.href = 'program.html';
+  pautan.append(takwim, semua);
+  kumpulan.append(pautan);
+  return kumpulan;
+}
+
+function segarSemulaProgramSide() {
+  const lama = $('sideProgramGroup');
+  if (lama) lama.replaceWith(binaKumpulanProgram());
+}
+
+/* Dashboard milestone program: laluan kereta api, garis masa dan pop-up masa. */
+
+const HARI_MINGGU_PROGRAM = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+const programDash = { route: null, dialogItem: null };
+
+function hariMingguProgram(iso) {
+  const t = pecahTarikhProgram(iso);
+  if (!t) return '';
+  return HARI_MINGGU_PROGRAM[new Date(Date.UTC(t.tahun, t.bulan - 1, t.hari)).getUTCDay()];
+}
+
+function epokMalaysia(iso, jam = 0, minit = 0) {
+  const t = pecahTarikhProgram(iso);
+  if (!t) return NaN;
+  return Date.UTC(t.tahun, t.bulan - 1, t.hari, jam - 8, minit, 0, 0);
+}
+
+function parseJulatMasa(teks) {
+  const s = String(teks || '').toLowerCase();
+  const re = /(\d{1,2})[.:](\d{2})\s*(pagi|tengah hari|petang|malam)?/g;
+  const hasil = [];
+  let m;
+  while ((m = re.exec(s)) && hasil.length < 2) {
+    let jam = Number(m[1]);
+    const minit = Number(m[2]);
+    const sesi = m[3] || '';
+    if (sesi === 'petang' || sesi === 'malam' || sesi === 'tengah hari') jam += jam < 12 ? 12 : 0;
+    else if (sesi === 'pagi' && jam === 12) jam = 0;
+    if (jam > 23 || minit > 59) continue;
+    hasil.push({ jam, minit });
+  }
+  return hasil;
+}
+
+function masaProgram(item) {
+  const julat = parseJulatMasa(item.masa);
+  const mula = julat[0]
+    ? epokMalaysia(item.tarikh, julat[0].jam, julat[0].minit)
+    : epokMalaysia(item.tarikh, 0, 0);
+  let tamat;
+  if (item.tarikh_tamat && item.tarikh_tamat > item.tarikh) {
+    tamat = epokMalaysia(item.tarikh_tamat, 23, 59) + 59999;
+  } else if (julat[1]) {
+    tamat = epokMalaysia(item.tarikh, julat[1].jam, julat[1].minit) + 59999;
+  } else {
+    tamat = epokMalaysia(item.tarikh, 23, 59) + 59999;
+  }
+  if (!(tamat > mula)) tamat = mula + 3600000;
+  return { mula, tamat };
+}
+
+function statusMasaProgram(item, now = Date.now()) {
+  const { mula, tamat } = masaProgram(item);
+  const hariIni = tarikhMalaysiaPapan();
+  if (item.tarikh <= hariIni && hariIni <= item.tarikh_tamat) {
+    return { fasa: now < mula ? 'akan' : 'kini', mula, tamat };
+  }
+  return { fasa: now < mula ? 'akan' : 'lepas', mula, tamat };
+}
+
+function kiraanProgram(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  return {
+    hari: Math.floor(total / 86400),
+    jam: Math.floor((total % 86400) / 3600),
+    minit: Math.floor((total % 3600) / 60),
+    saat: total % 60,
+  };
+}
+
+function duaDigit(n) { return String(n).padStart(2, '0'); }
+
+function teksKiraan(ms) {
+  const k = kiraanProgram(ms);
+  const jam = `${duaDigit(k.jam)}:${duaDigit(k.minit)}:${duaDigit(k.saat)}`;
+  return k.hari > 0 ? `${k.hari} hari ${jam}` : jam;
+}
+
+function labelStatusProgram(item) {
+  const hariIni = tarikhMalaysiaPapan();
+  if (item.tarikh <= hariIni && hariIni <= item.tarikh_tamat) return 'Hari ini';
+  const a = pecahTarikhProgram(item.tarikh);
+  const t = pecahTarikhProgram(hariIni);
+  if (!a || !t) return '';
+  const beza = Math.round(
+    (Date.UTC(a.tahun, a.bulan - 1, a.hari) - Date.UTC(t.tahun, t.bulan - 1, t.hari)) / 86400000
+  );
+  if (beza <= 0) return 'Hari ini';
+  if (beza === 1) return 'Esok';
+  return `${beza} hari lagi`;
+}
+
+function asasKemajuanProgram(item) {
+  const lepas = (programPapan.semua || [])
+    .filter((p) => p.tarikh_tamat < item.tarikh)
+    .sort((a, b) => a.tarikh_tamat.localeCompare(b.tarikh_tamat));
+  if (lepas.length) {
+    const akhir = lepas[lepas.length - 1];
+    const tamat = masaProgram(akhir).tamat;
+    if (tamat < masaProgram(item).mula) return { asas: tamat, label: akhir };
+  }
+  return { asas: masaProgram(item).mula - 7 * 86400000, label: null };
+}
+
+function kemajuanKeProgram(item, now = Date.now()) {
+  const status = statusMasaProgram(item, now);
+  if (status.fasa !== 'akan') return 1;
+  const { asas } = asasKemajuanProgram(item);
+  const julat = status.mula - asas;
+  if (!(julat > 0)) return 1;
+  return Math.min(1, Math.max(0, (now - asas) / julat));
+}
+
+function binaLaluanProgram(items) {
+  const tunjuk = items.slice(0, 4);
+  const next = tunjuk[0];
+  const asas = asasKemajuanProgram(next);
+  const jumlah = tunjuk.length + 1;
+  const pusat = (i) => ((i + 0.5) / jumlah) * 100;
+  const mulaPos = pusat(0);
+  const posNext = pusat(1);
+  const akhirPos = pusat(jumlah - 1);
+  const frac = kemajuanKeProgram(next);
+  const x = mulaPos + frac * (posNext - mulaPos);
+
+  const route = el('div', 'dash-route');
+  route.setAttribute('aria-hidden', 'true');
+  const inner = el('div', 'dash-route__inner');
+  inner.dataset.mula = String(mulaPos);
+  inner.dataset.next = String(posNext);
+  inner.style.setProperty('--dash-start', mulaPos.toFixed(2) + '%');
+  inner.style.setProperty('--dash-end', akhirPos.toFixed(2) + '%');
+  inner.style.setProperty('--dash-x', x.toFixed(2) + '%');
+  programDash.route = inner;
+
+  inner.append(el('div', 'dash-route__rail'));
+  inner.append(el('div', 'dash-route__fill'));
+  const train = el('div', 'dash-route__train');
+  train.id = 'dashRouteTrain';
+  train.append(el('span', 'dash-route__train-icon', '🚆'));
+  inner.append(train);
+
+  const stesen = el('ol', 'dash-route__stations');
+  const asal = el('li', 'dash-station dash-station--origin');
+  asal.append(el('span', 'dash-station__dot'));
+  const labelAsal = el('span', 'dash-station__label');
+  if (asas.label) {
+    labelAsal.append(el('span', 'dash-station__date', formatTarikhProgram(asas.label.tarikh, asas.label.tarikh_tamat)));
+    labelAsal.append(el('span', 'dash-station__title', asas.label.tajuk || 'Program lepas'));
+  } else {
+    labelAsal.append(el('span', 'dash-station__date', 'Hari ini'));
+    labelAsal.append(el('span', 'dash-station__title', 'Mula laluan'));
+  }
+  asal.append(labelAsal);
+  stesen.append(asal);
+
+  tunjuk.forEach((item, i) => {
+    const li = el(
+      'li',
+      'dash-station dash-station--program'
+        + (i === 0 ? ' dash-station--next' : '')
+        + (i === tunjuk.length - 1 ? ' dash-station--last' : '')
+    );
+    li.onclick = () => bukaDialogMasaProgram(item);
+    li.append(el('span', 'dash-station__dot'));
+    const label = el('span', 'dash-station__label');
+    label.append(el('span', 'dash-station__date', formatTarikhProgram(item.tarikh, item.tarikh_tamat)));
+    label.append(el('span', 'dash-station__title', item.tajuk || 'Program'));
+    li.append(label);
+    stesen.append(li);
+  });
+  inner.append(stesen);
+  route.append(inner);
+  return route;
+}
+
+function lukisDashProgram() {
+  const sec = $('dashboardProgram');
+  if (!sec) return;
+  const head = sec.querySelector('.dash-program__head');
+  [...sec.children].forEach((anak) => { if (anak !== head) anak.remove(); });
+  programDash.route = null;
+
+  if (programPapan.status === 'memuatkan') {
+    sec.append(el('p', 'dash-program__empty', 'Memuatkan laluan program...'));
+    return;
+  }
+  if (programPapan.status === 'ralat') {
+    sec.append(el('p', 'dash-program__empty', 'Laluan program tidak dapat dimuatkan buat masa ini.'));
+    return;
+  }
+  const items = programPapan.items || [];
+  if (!items.length) {
+    sec.append(el('p', 'dash-program__empty', 'Tiada program akan datang direkodkan buat masa ini.'));
+    return;
+  }
+
+  const next = items[0];
+  const status = statusMasaProgram(next);
+  const ringkas = el('div', 'dash-program__summary');
+
+  const kad = el('button', 'dash-program__next');
+  kad.type = 'button';
+  kad.setAttribute('aria-haspopup', 'dialog');
+  kad.onclick = () => bukaDialogMasaProgram(next);
+  kad.append(el(
+    'span',
+    'dash-program__badge',
+    labelStatusProgram(next) === 'Hari ini' ? 'Hari ini' : 'Program terdekat'
+  ));
+  kad.append(el('strong', 'dash-program__next-title', next.tajuk || 'Program'));
+  const metaTeks = [
+    formatTarikhProgram(next.tarikh, next.tarikh_tamat),
+    next.masa,
+    next.kategori,
+  ].filter(Boolean).join(' · ');
+  kad.append(el('span', 'dash-program__next-meta', metaTeks));
+  ringkas.append(kad);
+
+  const jam = el('button', 'dash-program__clock');
+  jam.type = 'button';
+  jam.setAttribute('aria-haspopup', 'dialog');
+  jam.setAttribute('aria-label', `Buka pop-up masa untuk ${next.tajuk || 'program terdekat'}`);
+  jam.onclick = () => bukaDialogMasaProgram(next);
+  jam.append(el('span', 'dash-program__clock-label', status.fasa === 'kini' ? 'Program hari ini' : 'Kiraan masa'));
+  const nilai = el('strong', 'dash-program__clock-value');
+  nilai.id = 'dashCountdown';
+  nilai.textContent = status.fasa === 'akan'
+    ? teksKiraan(status.mula - Date.now())
+    : status.fasa === 'kini' ? 'Hari ini' : 'Selesai';
+  jam.append(nilai);
+  ringkas.append(jam);
+  sec.append(ringkas);
+
+  sec.append(binaLaluanProgram(items));
+
+  const senarai = el('ol', 'dash-timeline');
+  items.slice(0, 6).forEach((item, index) => {
+    const li = el('li', 'dash-timeline__row' + (index === 0 ? ' is-next' : ''));
+    const btn = el('button', 'dash-timeline__item');
+    btn.type = 'button';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.onclick = () => bukaDialogMasaProgram(item);
+    btn.append(el('span', 'dash-timeline__node'));
+    const badan = el('span', 'dash-timeline__body');
+    const tarikh = formatTarikhProgram(item.tarikh, item.tarikh_tamat);
+    const hari = hariMingguProgram(item.tarikh);
+    badan.append(el('span', 'dash-timeline__date', hari ? `${hari}, ${tarikh}` : tarikh));
+    badan.append(el('strong', 'dash-timeline__title', item.tajuk || 'Program'));
+    const meta = [item.kategori, item.masa].filter(Boolean).join(' · ');
+    if (meta) badan.append(el('span', 'dash-timeline__meta', meta));
+    btn.append(badan);
+    btn.append(el('span', 'dash-timeline__badge', labelStatusProgram(item)));
+    li.append(btn);
+    senarai.append(li);
+  });
+  sec.append(senarai);
+
+  if (items.length > 6) {
+    sec.append(el('p', 'dash-program__more', `+${items.length - 6} program lain di halaman Takwim.`));
+  }
+
+  const kaki = el('div', 'dash-program__foot');
+  kaki.append(el('p', 'dash-program__hint', 'Tekan stesen atau kad untuk pop-up masa program.'));
+  const pautan = el('div', 'dash-program__links');
+  const takwim = el('a', '', 'Takwim penuh');
+  takwim.href = 'takwim.html';
+  const semua = el('a', '', 'Semua program');
+  semua.href = 'program.html';
+  pautan.append(takwim, semua);
+  kaki.append(pautan);
+  sec.append(kaki);
+}
+
+function kemasJamProgram() {
+  const next = programPapan.items && programPapan.items[0];
+  if (!next) return;
+  const now = Date.now();
+  const status = statusMasaProgram(next, now);
+  const kira = $('dashCountdown');
+  if (kira) {
+    kira.textContent = status.fasa === 'akan'
+      ? teksKiraan(status.mula - now)
+      : status.fasa === 'kini' ? 'Hari ini' : 'Selesai';
+  }
+  if (programDash.route) {
+    const frac = kemajuanKeProgram(next, now);
+    const mulaPos = Number(programDash.route.dataset.mula) || 0;
+    const posNext = Number(programDash.route.dataset.next) || 0;
+    const x = mulaPos + frac * (posNext - mulaPos);
+    programDash.route.style.setProperty('--dash-x', x.toFixed(2) + '%');
+  }
+  kemasDialogMasaProgram(now);
+}
+
+function mulakanJamProgram() {
+  if (programPapan.timer) clearInterval(programPapan.timer);
+  programPapan.timer = setInterval(kemasJamProgram, 1000);
+}
+
+function bukaDialogMasaProgram(item) {
+  if (!item) return;
+  programDash.dialogItem = item;
+  const lencana = labelStatusProgram(item);
+  $('masaProgramStatus').textContent = [item.kategori, lencana].filter(Boolean).join(' · ');
+  $('masaProgramTitle').textContent = item.tajuk || 'Program';
+  const tarikh = formatTarikhProgram(item.tarikh, item.tarikh_tamat);
+  const hari = hariMingguProgram(item.tarikh);
+  $('masaDialogTarikh').textContent = hari ? `${hari}, ${tarikh}` : tarikh;
+  $('masaDialogMasa').textContent = item.masa || 'Sepanjang hari';
+  $('masaDialogLokasi').textContent = item.lokasi || 'KAFAI As-Syariff Telok Datok';
+  $('masaDialogKategori').textContent = item.kategori || 'Program';
+  $('masaDialogHint').textContent = item.ringkas || item.caption || '';
+  const pautan = $('masaDialogLink');
+  pautan.href = 'program.html?slug=' + encodeURIComponent(item.slug || item.id || '');
+  pautan.hidden = !(item.slug || item.id);
+  if (!$('masaProgramDialog').open) $('masaProgramDialog').showModal();
+  kemasDialogMasaProgram(Date.now());
+}
+
+function kemasDialogMasaProgram(now = Date.now()) {
+  const item = programDash.dialogItem;
+  const dialog = $('masaProgramDialog');
+  if (!item || !dialog || !dialog.open) return;
+  const kira = $('masaDialogKira');
+  const label = $('masaDialogLabel');
+  if (!kira || !label) return;
+  const status = statusMasaProgram(item, now);
+  if (status.fasa === 'akan') {
+    const k = kiraanProgram(status.mula - now);
+    const unit = [['Hari', k.hari], ['Jam', k.jam], ['Minit', k.minit], ['Saat', k.saat]];
+    const seg = unit.map(([nama, nilai]) => {
+      const kotak = el('span', 'masa-dialog__seg');
+      kotak.append(el('strong', 'masa-dialog__nilai', duaDigit(nilai)));
+      kotak.append(el('span', 'masa-dialog__unit', nama));
+      return kotak;
+    });
+    kira.replaceChildren(...seg);
+    label.textContent = 'Kiraan masa ke program';
+  } else if (status.fasa === 'kini') {
+    kira.replaceChildren(el('span', 'masa-dialog__kini', 'Hari ini'));
+    label.textContent = 'Program sedang berlangsung';
+  } else {
+    kira.replaceChildren(el('span', 'masa-dialog__kini', 'Selesai'));
+    label.textContent = 'Program telah selesai';
+  }
+}
+
+async function muatProgramPapan() {
+  try {
+    const res = await fetch('../data/aktiviti.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error('Data program tidak sah.');
+    const hariIni = tarikhMalaysiaPapan();
+    const disahkan = data
+      .filter((item) => item && item.status === 'disahkan' && item.tarikh)
+      .map((item) => {
+        const tarikh = String(item.tarikh);
+        const tamatMentah = String(item.tarikh_tamat || '');
+        return {
+          ...item,
+          tarikh,
+          tarikh_tamat: tamatMentah && tamatMentah >= tarikh ? tamatMentah : tarikh,
+        };
+      })
+      .sort((a, b) => a.tarikh.localeCompare(b.tarikh));
+    programPapan.semua = disahkan;
+    programPapan.items = disahkan.filter(
+      (item) => item.status_program !== 'selesai' && item.tarikh_tamat >= hariIni
+    );
+    programPapan.status = 'siap';
+  } catch (err) {
+    console.error('Program akan datang: gagal memuatkan data -', err.message);
+    programPapan.status = 'ralat';
+    programPapan.items = [];
+    programPapan.semua = [];
+  }
+  lukisDashProgram();
+  mulakanJamProgram();
+  segarSemulaProgramSide();
+}
+
 function renderSide() {
   const nav = $('sideNav');
   nav.replaceChildren();
@@ -815,6 +1299,7 @@ function renderSide() {
     }));
   }
   nav.append(kumpulanSuara);
+  nav.append(binaKumpulanProgram());
 }
 
 function tutupSideMudah() {
@@ -922,6 +1407,226 @@ function paparGateKomuniti(kicker, title, sub) {
   });
 }
 
+/* ---------- Senarai semak persediaan ---------- */
+
+function bolehEditSemak() {
+  return Boolean(boardData?.isAdmin || (sesi && sesi.has_password));
+}
+
+function bolehPadamSemak(row) {
+  return Boolean(boardData?.isAdmin || (sesi && row.created_by === sesi.username));
+}
+
+function semakCheckbox(item, bolehEdit) {
+  const kotak = el('input');
+  kotak.type = 'checkbox';
+  kotak.checked = Boolean(item.done);
+  kotak.disabled = !bolehEdit;
+  kotak.setAttribute('aria-label', 'Tanda selesai: ' + item.title);
+  if (item.done && item.done_by) kotak.title = 'Disemak oleh @' + item.done_by;
+  kotak.onchange = async () => {
+    const done = kotak.checked;
+    kotak.disabled = true;
+    try {
+      await api('/api/checklist/item/toggle', { id: item.id, done });
+      await load();
+      $('msg').textContent = '';
+    } catch (e) {
+      kotak.checked = !done;
+      kotak.disabled = !bolehEdit;
+      $('msg').textContent = e.message;
+    }
+  };
+  return kotak;
+}
+
+function butangPadamSemakItem(item) {
+  const b = el('button', 'mini-btn mini-btn--danger', 'Padam');
+  b.type = 'button';
+  b.setAttribute('aria-label', 'Padam item: ' + item.title);
+  b.onclick = () => {
+    if (confirm(`Padam item "${item.title}"?`)) {
+      act(() => api('/api/checklist/item/delete', { id: item.id }));
+    }
+  };
+  return b;
+}
+
+function barisSemakSub(item, opsi) {
+  const li = el('li', 'semak-item semak-item--sub' + (item.done ? ' is-done' : ''));
+  const baris = el('div', 'semak-item__row');
+  const label = el('label', 'semak-check');
+  label.append(semakCheckbox(item, opsi.bolehEdit), el('span', 'semak-item__text', item.title));
+  baris.append(label);
+  if (opsi.penuh && opsi.bolehEdit && bolehPadamSemak(item)) baris.append(butangPadamSemakItem(item));
+  li.append(baris);
+  return li;
+}
+
+function barisSemakItem(item, subs, groupId, opsi) {
+  const li = el('li', 'semak-item' + (item.done ? ' is-done' : ''));
+  const baris = el('div', 'semak-item__row');
+  const label = el('label', 'semak-check');
+  label.append(semakCheckbox(item, opsi.bolehEdit), el('span', 'semak-item__text', item.title));
+  baris.append(label);
+  if (item.done && item.done_by) baris.append(el('span', 'semak-item__by', '@' + item.done_by));
+  if (opsi.penuh && opsi.bolehEdit && bolehPadamSemak(item)) baris.append(butangPadamSemakItem(item));
+  li.append(baris);
+
+  if (subs.length || (opsi.penuh && opsi.bolehEdit)) {
+    if (subs.length) {
+      const subUl = el('ul', 'semak-sub');
+      for (const sub of subs) subUl.append(barisSemakSub(sub, opsi));
+      li.append(subUl);
+    }
+    if (opsi.penuh && opsi.bolehEdit) {
+      const detail = el('details', 'semak-sub-add');
+      detail.append(el('summary', '', '+ Sub-item / nota'));
+      const form = el('form', 'semak-add semak-add--sub');
+      const inp = el('input', 'semak-add__input');
+      inp.type = 'text';
+      inp.maxLength = 200;
+      inp.placeholder = 'Tambah sub-item atau nota persediaan...';
+      inp.setAttribute('aria-label', 'Tambah sub-item untuk ' + item.title);
+      const btn = el('button', 'mini-btn', 'Tambah');
+      btn.type = 'submit';
+      form.append(inp, btn);
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = inp.value.trim();
+        if (!title) return;
+        btn.disabled = true;
+        await act(() => api('/api/checklist/item', { group_id: groupId, parent_id: item.id, title }));
+        btn.disabled = false;
+      });
+      detail.append(form);
+      li.append(detail);
+    }
+  }
+  return li;
+}
+
+function panelSemak(sectionId, penuh = true) {
+  const groups = (boardData?.checklist_groups || []).filter((g) => g.section_id === sectionId);
+  const items = boardData?.checklist_items || [];
+  const bolehEdit = bolehEditSemak();
+  if (!penuh && !groups.length) return null;
+
+  const panel = el('section', 'semak');
+  panel.setAttribute('aria-label', 'Senarai semak persediaan');
+  const kepala = el('header', 'semak__head');
+  const kiri = el('div', 'semak__title-wrap');
+  kiri.append(el('p', 'semak__kicker', 'Persediaan'), el('h3', 'semak__title', 'Senarai semak'));
+  const idGroups = new Set(groups.map((g) => g.id));
+  const semua = items.filter((i) => idGroups.has(i.group_id));
+  const siap = semua.filter((i) => i.done).length;
+  kepala.append(kiri, el('span', 'semak__progress', `${siap}/${semua.length} selesai`));
+  panel.append(kepala);
+
+  if (!bolehEdit) {
+    panel.append(el('p', 'semak__hint', 'Log masuk sebagai staf untuk menanda atau menambah senarai semak.'));
+  }
+  if (!groups.length) {
+    panel.append(el('p', 'semak__empty', bolehEdit
+      ? 'Belum ada senarai semak. Tambah seksyen di bawah.'
+      : 'Belum ada senarai semak untuk saluran ini.'));
+  }
+
+  for (const g of groups) {
+    const kotak = el('article', 'semak-group');
+    const gh = el('header', 'semak-group__head');
+    const itemsG = items.filter((i) => i.group_id === g.id);
+    const siapG = itemsG.filter((i) => i.done).length;
+    gh.append(
+      el('h4', 'semak-group__title', g.title),
+      el('span', 'semak-group__count', `${siapG}/${itemsG.length}`)
+    );
+    if (penuh && bolehPadamSemak(g)) {
+      const btnTajuk = el('button', 'mini-btn', 'Tajuk');
+      btnTajuk.type = 'button';
+      btnTajuk.setAttribute('aria-label', 'Tukar tajuk seksyen: ' + g.title);
+      btnTajuk.onclick = () => {
+        const baru = prompt('Tukar tajuk seksyen:', g.title);
+        if (baru && baru.trim() && baru.trim() !== g.title) {
+          act(() => api('/api/checklist/group/rename', { id: g.id, title: baru.trim().slice(0, 120) }));
+        }
+      };
+      const btnPadam = el('button', 'mini-btn mini-btn--danger', 'Padam');
+      btnPadam.type = 'button';
+      btnPadam.onclick = () => {
+        if (confirm(`Padam seksyen "${g.title}" dan semua item senarai semak?`)) {
+          act(() => api('/api/checklist/group/delete', { id: g.id }));
+        }
+      };
+      gh.append(btnTajuk, btnPadam);
+    }
+    kotak.append(gh);
+
+    const top = itemsG.filter((i) => !i.parent_id);
+    if (!top.length) {
+      kotak.append(el('p', 'semak__empty', 'Belum ada item.'));
+    } else {
+      const ul = el('ul', 'semak-list');
+      for (const item of top) {
+        const subs = itemsG.filter((i) => i.parent_id === item.id);
+        ul.append(barisSemakItem(item, subs, g.id, { penuh, bolehEdit }));
+      }
+      kotak.append(ul);
+    }
+
+    if (penuh && bolehEdit) {
+      const form = el('form', 'semak-add');
+      const inp = el('input', 'semak-add__input');
+      inp.type = 'text';
+      inp.maxLength = 200;
+      inp.placeholder = 'Tambah item semak...';
+      inp.setAttribute('aria-label', 'Tambah item senarai semak');
+      const btn = el('button', 'mini-btn', 'Tambah');
+      btn.type = 'submit';
+      form.append(inp, btn);
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = inp.value.trim();
+        if (!title) return;
+        btn.disabled = true;
+        await act(() => api('/api/checklist/item', { group_id: g.id, title }));
+        btn.disabled = false;
+      });
+      kotak.append(form);
+    }
+    panel.append(kotak);
+  }
+
+  if (penuh && bolehEdit) {
+    const form = el('form', 'semak-add semak-add--group');
+    const inp = el('input', 'semak-add__input');
+    inp.type = 'text';
+    inp.maxLength = 120;
+    inp.placeholder = 'Tambah seksyen / tajuk senarai semak...';
+    inp.setAttribute('aria-label', 'Tajuk seksyen senarai semak baharu');
+    const btn = el('button', 'btn btn--primary', 'Tambah seksyen');
+    btn.type = 'submit';
+    form.append(inp, btn);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = inp.value.trim();
+      if (!title) return;
+      btn.disabled = true;
+      await act(() => api('/api/checklist/group', { section_id: sectionId, title }));
+      btn.disabled = false;
+    });
+    panel.append(form);
+  }
+
+  if (!penuh) {
+    const btn = el('button', 'mini-btn', bolehEdit ? 'Buka saluran untuk urus' : 'Buka saluran');
+    btn.type = 'button';
+    btn.onclick = () => tukarChannel(sectionId);
+    panel.append(btn);
+  }
+  return panel;
+}
+
 function renderSaluran() {
   const view = $('view');
   const d = boardData;
@@ -957,6 +1662,8 @@ function renderSaluran() {
       const senaraiPos = d.posts.filter((p) => p.section_id === s.id);
       kepala.append(el('h2', 'wall-col__title', s.title), el('span', 'wall-col__count', String(senaraiPos.length)));
       lajur.append(kepala);
+      const semakRingkas = panelSemak(s.id, false);
+      if (semakRingkas) lajur.append(semakRingkas);
       if (!senaraiPos.length) lajur.append(el('p', 'empty', 'Belum ada post dalam section ini.'));
       for (const p of senaraiPos) lajur.append(pos(p, d.isAdmin, aksen, d.comments, d.reactions || []));
       view.append(lajur);
@@ -990,6 +1697,7 @@ function renderSaluran() {
   kepala.style.color = aksen.teks;
   kepala.append(el('h2', 'wall-col__title', s.title), el('span', 'wall-col__count', String(senaraiPos.length)));
   view.append(kepala);
+  view.append(panelSemak(s.id, true));
   const grid = el('div', 'wall-grid');
   if (!senaraiPos.length) grid.append(el('p', 'empty', 'Belum ada post dalam saluran ini.'));
   for (const p of senaraiPos) grid.append(pos(p, d.isAdmin, aksen, d.comments, d.reactions || []));
@@ -2634,6 +3342,9 @@ $('peopleForm').addEventListener('submit', (e) => e.preventDefault());
 $('sectionForm').addEventListener('submit', (e) => e.preventDefault());
 $('peopleSearch').oninput = () => lukisSenaraiAhli($('peopleSearch').value);
 
+$('masaProgramForm').addEventListener('submit', (e) => e.preventDefault());
+$('masaProgramDialog').addEventListener('close', () => { programDash.dialogItem = null; });
+
 document.querySelectorAll('[data-close]').forEach((b) => {
   b.onclick = () => b.closest('dialog').close();
 });
@@ -2642,6 +3353,7 @@ document.querySelectorAll('[data-close]').forEach((b) => {
   await muatSesi();
   kemasUI();
   mulakanGoogle();
+  muatProgramPapan();
   try {
     await load();
   } catch (e) {

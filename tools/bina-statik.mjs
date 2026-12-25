@@ -151,8 +151,7 @@ function kadProgram(item, { awalan, pautanProgram, terdekat, hariIni }) {
   const dataFasa = disahkan && fasa ? ` data-fasa="${esc(fasa)}"` : '';
 
   return `<article class="card program-card${terdekat ? ' is-nearest' : ''}" data-tarikh="${esc(item.tarikh || '')}" data-tamat="${esc(tamat || '')}"${dataFasa}>
-    ${flag}${media}
-    <div class="program-card__row">
+${flag || media ? `    ${flag}${media}\n` : ''}    <div class="program-card__row">
       <div class="program-card__stub" aria-hidden="true">
         <span class="program-card__day">${esc(stub.hari)}</span>
         <span class="program-card__month">${esc(stub.bulan)}</span>

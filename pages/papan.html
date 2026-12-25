@@ -44,6 +44,15 @@
         <h1 id="title">Papan KAFA</h1>
         <p class="papan-sub" id="sub">Post dan komen dipaparkan selepas diluluskan admin. Nama anda akan dipaparkan bersama post.</p>
       </header>
+      <section id="dashboardProgram" class="dash-program" aria-labelledby="dashProgramTitle">
+        <header class="dash-program__head">
+          <div>
+            <p class="dash-program__kicker">Laluan persediaan</p>
+            <h2 class="dash-program__title" id="dashProgramTitle">Milestone program</h2>
+          </div>
+        </header>
+        <p class="dash-program__empty">Memuatkan laluan program...</p>
+      </section>
       <main id="view" class="papan-view" aria-label="Kandungan komuniti"></main>
     </div>
   </div>
@@ -246,11 +255,31 @@
   <dialog id="sectionDialog" class="papan-dialog" aria-labelledby="sectionTitle">
     <form id="sectionForm">
       <h2 id="sectionTitle">Urus saluran</h2>
-      <p class="papan-dialog__lead">Tukar nama atau padam saluran. Memadam saluran akan memadam semua post, komen dan gambar di dalamnya.</p>
+      <p class="papan-dialog__lead">Tukar nama atau padam saluran. Memadam saluran akan memadam semua post, komen, gambar dan senarai semak di dalamnya.</p>
       <div id="sectionList" class="people-list"></div>
       <p class="papan-dialog__msg" id="sectionMsg" role="alert"></p>
       <div class="papan-dialog__actions">
         <button type="button" class="btn btn--ghost" data-close>Tutup</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="masaProgramDialog" class="papan-dialog masa-dialog" aria-labelledby="masaProgramTitle">
+    <form id="masaProgramForm">
+      <p class="masa-dialog__kicker" id="masaProgramStatus">Masa program</p>
+      <h2 id="masaProgramTitle">Masa program</h2>
+      <div class="masa-dialog__countdown" id="masaDialogKira" aria-hidden="true"></div>
+      <p class="masa-dialog__label" id="masaDialogLabel">Kiraan masa</p>
+      <dl class="masa-dialog__facts">
+        <div><dt>Tarikh</dt><dd id="masaDialogTarikh"></dd></div>
+        <div><dt>Masa</dt><dd id="masaDialogMasa"></dd></div>
+        <div><dt>Lokasi</dt><dd id="masaDialogLokasi"></dd></div>
+        <div><dt>Kategori</dt><dd id="masaDialogKategori"></dd></div>
+      </dl>
+      <p class="papan-dialog__hint" id="masaDialogHint"></p>
+      <div class="papan-dialog__actions">
+        <a class="btn btn--ghost masa-dialog__link" id="masaDialogLink" href="program.html">Halaman program</a>
+        <button type="button" class="btn btn--primary" data-close>Tutup</button>
       </div>
     </form>
   </dialog>
@@ -269,9 +298,27 @@
         </ol>
       </section>
       <section class="guide-block">
+        <h3>Senarai semak persediaan</h3>
+        <ol class="guide-steps">
+          <li>Buka satu <strong>saluran</strong> untuk melihat panel <strong>Senarai semak</strong> di bawah tajuk saluran.</li>
+          <li>Guru yang sudah log masuk dan disahkan boleh menanda kotak tick, menambah item serta menambah <strong>sub-item / nota</strong> di bawah setiap item.</li>
+          <li>Tambah seksyen senarai semak dengan tajuk sendiri (contoh: <em>Dokumen &amp; borang</em>) menggunakan medan di bahagian bawah panel.</li>
+          <li>Penulis item atau admin boleh menukar tajuk seksyen dan memadam item. Tetamu hanya boleh melihat senarai semak.</li>
+        </ol>
+      </section>
+      <section class="guide-block">
+        <h3>Dashboard milestone program</h3>
+        <ol class="guide-steps">
+          <li>Panel <strong>Milestone program</strong> di atas paparan memaparkan program terdekat, kiraan masa dan garis masa semua program akan datang.</li>
+          <li>Bar bergerak dan ikon kereta api menunjukkan kemajuan ke program terdekat; kiraan masa dikemas kini setiap saat.</li>
+          <li>Tekan kotak <strong>Kiraan masa</strong> atau mana-mana stesen tarikh pada garis masa untuk membuka pop-up masa penuh program.</li>
+        </ol>
+      </section>
+      <section class="guide-block">
         <h3>Untuk admin</h3>
         <ol class="guide-steps">
           <li>Buka <strong>Pilihan</strong> → <strong>Mod admin</strong> → masukkan kunci admin.</li>
+          <li>Guna <strong>Tambah section</strong> untuk mencipta saluran baharu dan <strong>Urus saluran</strong> untuk menukar nama atau memadam saluran.</li>
           <li>Buka <strong>Urus pengguna</strong>, isi e-mel, username, nama dan peranan, kemudian tekan <strong>Jana kod</strong>.</li>
           <li>Hubungi guru melalui WhatsApp. Berikan username dan kata laluan pertama. Jika guru lupa kata laluan, minta mereka klik pautan reset WhatsApp pada dialog log masuk.</li>
           <li>Semak <strong>Status pengguna</strong> dalam dialog Urus pengguna: <em>Disahkan</em> bermaksud guru sudah menetapkan kata laluan sendiri; <em>Belum tetapkan</em> bermaksud masih menunggu.</li>

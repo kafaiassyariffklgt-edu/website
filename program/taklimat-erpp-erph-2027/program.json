@@ -1,0 +1,71 @@
+{
+  "slug": "taklimat-erpp-erph-2027",
+  "tajuk": "Taklimat ERPP & ERPH 2027",
+  "kategori": "Kursus",
+  "ringkas": "Taklimat dan penyediaan ERPP serta ERPH 2027, termasuk ERPH Minggu 0 sebelum sesi persekolahan.",
+  "pengenalan": "Taklimat ERPP dan ERPH 2027 untuk guru-guru KAFAI As-Syariff Telok Datok. Sesi ini memberi tumpuan kepada penyediaan ERPP 2027, ERPH Minggu 0 sebelum sesi persekolahan dan muat naik item berkaitan ke ERPH 2027. Peserta diminta membawa laptop atau iPad.",
+  "tarikh_mula": "2026-12-29",
+  "tarikh_tamat": "2026-12-29",
+  "masa": "9.00 pagi",
+  "lokasi": "KAFAI As-Syariff Telok Datok",
+  "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+  "sasaran": "Semua guru KAFAI As-Syariff",
+  "status": "disahkan",
+  "tema": "ERPP & ERPH 2027",
+  "slot": [
+    {
+      "no": 1,
+      "tajuk": "Taklimat ERPP dan ERPH 2027"
+    },
+    {
+      "no": 2,
+      "tajuk": "Penyediaan ERPP 2027"
+    },
+    {
+      "no": 3,
+      "tajuk": "Penyediaan ERPH Minggu 0"
+    },
+    {
+      "no": 4,
+      "tajuk": "Muat naik item ke ERPH 2027"
+    }
+  ],
+  "tindakan": [
+    "Semua guru dimohon hadir pada 29 Disember 2026, 9.00 pagi.",
+    "Bawa laptop atau iPad untuk kegunaan sepanjang sesi.",
+    "Siapkan ERPP 2027, ERPH Minggu 0 dan muat naik item berkaitan ke ERPH 2027."
+  ],
+  "tentatif": [
+    {
+      "hari": 1,
+      "tarikh": "2026-12-29",
+      "tajuk": "Taklimat ERPP & ERPH 2027",
+      "item": [
+        {
+          "masa": "9.00 pagi",
+          "slot": 1,
+          "tajuk": "Taklimat ERPP dan ERPH 2027",
+          "jenis": "slot"
+        },
+        {
+          "slot": 2,
+          "tajuk": "Penyediaan ERPP 2027",
+          "jenis": "slot"
+        },
+        {
+          "slot": 3,
+          "tajuk": "Penyediaan ERPH Minggu 0",
+          "jenis": "slot"
+        },
+        {
+          "slot": 4,
+          "tajuk": "Muat naik item ke ERPH 2027",
+          "jenis": "slot"
+        }
+      ]
+    }
+  ],
+  "nota": "Program dalaman guru. Peserta perlu membawa laptop atau iPad. Status kehadiran dan cuti guru tidak disiarkan di laman awam.",
+  "dikemaskini": "2026-12-25",
+  "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+}

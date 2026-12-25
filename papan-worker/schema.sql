@@ -5,6 +5,31 @@ CREATE TABLE IF NOT EXISTS comments (id TEXT PRIMARY KEY, post_id TEXT NOT NULL,
 CREATE TABLE IF NOT EXISTS reactions (id TEXT PRIMARY KEY, target_type TEXT NOT NULL, target_id TEXT NOT NULL, guest_id TEXT NOT NULL, emoji TEXT NOT NULL, created_at INTEGER NOT NULL, UNIQUE(target_type, target_id, guest_id, emoji));
 CREATE INDEX IF NOT EXISTS idx_reactions_target ON reactions(target_type, target_id);
 
+CREATE TABLE IF NOT EXISTS checklist_groups (
+  id TEXT PRIMARY KEY,
+  section_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  created_by TEXT,
+  created_at INTEGER NOT NULL,
+  deleted_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_checklist_groups_section ON checklist_groups(section_id, created_at);
+
+CREATE TABLE IF NOT EXISTS checklist_items (
+  id TEXT PRIMARY KEY,
+  group_id TEXT NOT NULL,
+  parent_id TEXT,
+  title TEXT NOT NULL,
+  done INTEGER NOT NULL DEFAULT 0,
+  done_by TEXT,
+  done_at INTEGER,
+  created_by TEXT,
+  created_at INTEGER NOT NULL,
+  deleted_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_checklist_items_group ON checklist_items(group_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_checklist_items_parent ON checklist_items(parent_id);
+
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
   email TEXT NOT NULL UNIQUE,

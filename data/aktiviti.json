@@ -252,5 +252,80 @@
         "kapsyen": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bersama anugerah Program LADAP Guru 2026."
       }
     ]
+  },
+  {
+    "id": 17,
+    "slug": "taklimat-yuran-2027",
+    "tarikh": "2026-12-28",
+    "tajuk": "Taklimat Yuran 2027 & Penyelesaian Dokumen Yuran 2026",
+    "kategori": "Mesyuarat",
+    "status": "disahkan",
+    "laporan": "pages/program.html?slug=taklimat-yuran-2027",
+    "ringkas": "Taklimat Yuran 2027 dan penyelesaian dokumen serahan serta tunggakan yuran 2026 untuk guru.",
+    "caption": "Taklimat Yuran 2027 untuk guru-guru KAFAI As-Syariff, diikuti penyelesaian borang serahan dan tunggakan yuran 2026, pengesahan resit serta penyediaan fail serahan yuran dan resit.",
+    "masa": "9.00 pagi",
+    "lokasi": "KAFAI As-Syariff Telok Datok",
+    "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+    "folder": "taklimat-yuran-2027"
+  },
+  {
+    "id": 18,
+    "slug": "taklimat-erpp-erph-2027",
+    "tarikh": "2026-12-29",
+    "tajuk": "Taklimat ERPP & ERPH 2027",
+    "kategori": "Kursus",
+    "status": "disahkan",
+    "laporan": "pages/program.html?slug=taklimat-erpp-erph-2027",
+    "ringkas": "Taklimat dan penyediaan ERPP serta ERPH 2027, termasuk ERPH Minggu 0 sebelum sesi persekolahan.",
+    "caption": "Taklimat ERPP dan ERPH 2027 untuk guru-guru KAFAI As-Syariff, termasuk penyediaan ERPP 2027, ERPH Minggu 0 dan muat naik item berkaitan ke ERPH 2027.",
+    "masa": "9.00 pagi",
+    "lokasi": "KAFAI As-Syariff Telok Datok",
+    "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+    "folder": "taklimat-erpp-erph-2027"
+  },
+  {
+    "id": 19,
+    "slug": "mesyuarat-guru-kali-1-2027",
+    "tarikh": "2026-12-30",
+    "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
+    "kategori": "Mesyuarat",
+    "status": "disahkan",
+    "laporan": "pages/program.html?slug=mesyuarat-guru-kali-1-2027",
+    "ringkas": "Mesyuarat gabungan guru, kurikulum, HEM, kokurikulum dan panitia kali pertama bagi sesi 2027.",
+    "caption": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027 pada 30 Disember 2026, 9.00 pagi. Setiap unit menyediakan cadangan program, tarikh dan tempat mengikut unit masing-masing.",
+    "masa": "9.00 pagi",
+    "lokasi": "KAFAI As-Syariff Telok Datok",
+    "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+    "folder": "mesyuarat-guru-kali-1-2027"
+  },
+  {
+    "id": 20,
+    "slug": "persediaan-kelas-gotong-royong-2026",
+    "tarikh": "2026-12-31",
+    "tajuk": "Persediaan Kelas & Gotong-royong Sekolah",
+    "kategori": "Aktiviti",
+    "status": "disahkan",
+    "laporan": "pages/program.html?slug=persediaan-kelas-gotong-royong-2026",
+    "ringkas": "Penyediaan jadual kelas, carta organisasi, paparan nama murid dan gotong-royong persekitaran sekolah.",
+    "caption": "Hari persediaan kelas dan gotong-royong pada 31 Disember 2026, 9.00 pagi. Guru menyiapkan jadual kelas, carta organisasi kelas dan paparan nama murid di pintu kelas, serta membersihkan kawasan kelas dan persekitaran sekolah bersama JPS.",
+    "masa": "9.00 pagi",
+    "lokasi": "KAFAI As-Syariff Telok Datok",
+    "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+    "folder": "persediaan-kelas-gotong-royong-2026"
+  },
+  {
+    "id": 21,
+    "slug": "hari-kutipan-yuran-2027",
+    "tarikh": "2027-01-02",
+    "tajuk": "Hari Kutipan Yuran 2027",
+    "kategori": "Sekolah",
+    "status": "disahkan",
+    "laporan": "pages/program.html?slug=hari-kutipan-yuran-2027",
+    "ringkas": "Hari kutipan yuran sesi 2027 di sekolah; guru dan urus setia hadir awal untuk persediaan.",
+    "caption": "Hari Kutipan Yuran 2027 pada 2 Januari 2027 (Sabtu) di KAFAI As-Syariff Telok Datok. Guru dan urus setia diminta hadir awal untuk persediaan, termasuk penyediaan wang kecil bagi baki bayaran buku secara tunai.",
+    "masa": "Datang awal untuk persediaan",
+    "lokasi": "KAFAI As-Syariff Telok Datok",
+    "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+    "folder": "hari-kutipan-yuran-2027"
   }
 ]

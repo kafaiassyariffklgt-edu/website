@@ -1,0 +1,62 @@
+{
+  "slug": "persediaan-kelas-gotong-royong-2026",
+  "tajuk": "Persediaan Kelas & Gotong-royong Sekolah",
+  "kategori": "Aktiviti",
+  "ringkas": "Penyediaan jadual kelas, carta organisasi, paparan nama murid dan gotong-royong persekitaran sekolah.",
+  "pengenalan": "Hari persediaan kelas dan gotong-royong bersama guru-guru KAFAI As-Syariff Telok Datok. Guru menyiapkan jadual kelas, carta organisasi kelas dan bahan paparan kelas; paparan nama murid disediakan di pintu kelas masing-masing. Aktiviti gotong-royong meliputi kawasan kelas dan persekitaran sekolah dengan jemputan bersama JPS.",
+  "tarikh_mula": "2026-12-31",
+  "tarikh_tamat": "2026-12-31",
+  "masa": "9.00 pagi",
+  "lokasi": "KAFAI As-Syariff Telok Datok",
+  "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+  "sasaran": "Semua guru KAFAI As-Syariff",
+  "status": "disahkan",
+  "tema": "Persediaan Kelas 2027",
+  "slot": [
+    {
+      "no": 1,
+      "tajuk": "Penyediaan jadual kelas dan carta organisasi kelas"
+    },
+    {
+      "no": 2,
+      "tajuk": "Paparan nama murid di pintu kelas"
+    },
+    {
+      "no": 3,
+      "tajuk": "Gotong-royong kawasan kelas dan persekitaran sekolah"
+    }
+  ],
+  "tindakan": [
+    "Semua guru dimohon hadir pada 31 Disember 2026, 9.00 pagi.",
+    "Siapkan jadual kelas, carta organisasi kelas dan paparan nama murid di pintu kelas masing-masing.",
+    "Gotong-royong melibatkan kawasan kelas dan persekitaran sekolah; JPS dijemput bersama."
+  ],
+  "tentatif": [
+    {
+      "hari": 1,
+      "tarikh": "2026-12-31",
+      "tajuk": "Persediaan Kelas & Gotong-royong Sekolah",
+      "item": [
+        {
+          "masa": "9.00 pagi",
+          "slot": 1,
+          "tajuk": "Penyediaan jadual kelas dan carta organisasi kelas",
+          "jenis": "slot"
+        },
+        {
+          "slot": 2,
+          "tajuk": "Paparan nama murid di pintu kelas",
+          "jenis": "slot"
+        },
+        {
+          "slot": 3,
+          "tajuk": "Gotong-royong kawasan kelas dan persekitaran sekolah",
+          "jenis": "slot"
+        }
+      ]
+    }
+  ],
+  "nota": "Program dalaman guru. Tiada nama murid disiarkan di laman awam. Status kehadiran dan cuti guru tidak disiarkan.",
+  "dikemaskini": "2026-12-25",
+  "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+}

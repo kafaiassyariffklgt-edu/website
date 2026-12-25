@@ -1,0 +1,71 @@
+{
+  "slug": "taklimat-yuran-2027",
+  "tajuk": "Taklimat Yuran 2027 & Penyelesaian Dokumen Yuran 2026",
+  "kategori": "Mesyuarat",
+  "ringkas": "Taklimat Yuran 2027 dan penyelesaian dokumen serahan serta tunggakan yuran 2026 untuk guru.",
+  "pengenalan": "Taklimat Yuran 2027 untuk guru-guru KAFAI As-Syariff Telok Datok, diikuti sesi penyelesaian borang serahan dan tunggakan yuran 2026. Guru turut mengesahkan resit 2026 dan menyediakan fail serahan yuran serta resit untuk diserahkan kepada Ketua Guru.",
+  "tarikh_mula": "2026-12-28",
+  "tarikh_tamat": "2026-12-28",
+  "masa": "9.00 pagi",
+  "lokasi": "KAFAI As-Syariff Telok Datok",
+  "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+  "sasaran": "Semua guru KAFAI As-Syariff",
+  "status": "disahkan",
+  "tema": "Yuran 2027 & Penyelesaian Yuran 2026",
+  "slot": [
+    {
+      "no": 1,
+      "tajuk": "Taklimat Yuran 2027"
+    },
+    {
+      "no": 2,
+      "tajuk": "Penyelesaian borang serahan dan tunggakan yuran 2026"
+    },
+    {
+      "no": 3,
+      "tajuk": "Cop resit 2026 dan serahan kepada Ketua Guru"
+    },
+    {
+      "no": 4,
+      "tajuk": "Penyediaan fail serahan yuran dan resit 2026"
+    }
+  ],
+  "tindakan": [
+    "Semua guru dimohon hadir pada 28 Disember 2026, 9.00 pagi.",
+    "Bawa dan lengkapkan borang serahan serta rekod yuran 2026 yang berkaitan.",
+    "Pastikan resit 2026 dicop dan fail serahan yuran serta resit disediakan untuk diserahkan kepada Ketua Guru."
+  ],
+  "tentatif": [
+    {
+      "hari": 1,
+      "tarikh": "2026-12-28",
+      "tajuk": "Taklimat Yuran 2027 & Penyelesaian Dokumen Yuran 2026",
+      "item": [
+        {
+          "masa": "9.00 pagi",
+          "slot": 1,
+          "tajuk": "Taklimat Yuran 2027",
+          "jenis": "slot"
+        },
+        {
+          "slot": 2,
+          "tajuk": "Penyelesaian borang serahan dan tunggakan yuran 2026",
+          "jenis": "slot"
+        },
+        {
+          "slot": 3,
+          "tajuk": "Cop resit 2026 dan serahan kepada Ketua Guru",
+          "jenis": "slot"
+        },
+        {
+          "slot": 4,
+          "tajuk": "Penyediaan fail serahan yuran dan resit 2026",
+          "jenis": "slot"
+        }
+      ]
+    }
+  ],
+  "nota": "Program dalaman guru. Status kehadiran dan cuti guru tidak disiarkan di laman awam.",
+  "dikemaskini": "2026-12-25",
+  "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+}

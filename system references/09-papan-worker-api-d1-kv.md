@@ -51,7 +51,7 @@ Request
 
 | Kaedah | Laluan | Fungsi |
 |---|---|---|
-| GET | `/api/board` | Workspace, saluran, post, komen, reaksi |
+| GET | `/api/board` | Workspace, saluran, post, komen, reaksi, `checklist_groups`, `checklist_items` |
 | GET | `/media/<key>` | Baca media dari KV |
 | POST | `/api/post` | Cipta post |
 | POST | `/api/post/edit` | Edit post sendiri |
@@ -110,6 +110,22 @@ Semua laluan bilik suara memerlukan sesi pengguna yang disahkan. Semakan hos,
 speaker dan pendengar dibuat di pelayan daripada baris `voice_participants`,
 bukan daripada nilai yang dihantar klien.
 
+### Senarai semak persediaan
+
+| Kaedah | Laluan | Fungsi |
+|---|---|---|
+| POST | `/api/checklist/group` | Cipta seksyen bertajuk dalam saluran (`section_id`, `title`) |
+| POST | `/api/checklist/group/rename` | Tukar tajuk seksyen (pencipta/admin) |
+| POST | `/api/checklist/group/delete` | Padam lembut seksyen + item (pencipta/admin) |
+| POST | `/api/checklist/item` | Tambah item (`group_id`, `title`) atau sub-item (`parent_id`, satu aras) |
+| POST | `/api/checklist/item/toggle` | Tanda selesai/batal (`id`, `done`); simpan `done_by`/`done_at` |
+| POST | `/api/checklist/item/delete` | Padam lembut item + sub-item (pencipta/admin) |
+
+Semua laluan tulis senarai semak memerlukan sesi pengguna yang sudah
+menetapkan kata laluan sendiri, atau `X-Admin-Key`. Tetamu tanpa sesi mendapat
+`401`. Item tidak boleh bersarang melebihi satu aras sub-item. Had: 100 seksyen
+setiap saluran dan 300 item setiap seksyen.
+
 ### Admin
 
 | Kaedah | Laluan | Fungsi |
@@ -152,6 +168,17 @@ voice_participants(id, room_id, user_id, role, hand_raised, muted,
                    joined_at, last_seen_at, left_at, UNIQUE(room_id, user_id))
 ```
 
+Jadual senarai semak (migrasi `011-checklist.sql`):
+
+```text
+checklist_groups(id, section_id, title, created_by, created_at, deleted_at)
+checklist_items(id, group_id, parent_id, title, done, done_by, done_at,
+                created_by, created_at, deleted_at)
+```
+
+`parent_id` kosong untuk item utama dan merujuk item utama dalam `group_id`
+yang sama untuk sub-item (satu aras sahaja).
+
 Nota:
 
 - Tiada kunci asing dinyatakan dalam skema; integriti dikendalikan oleh kod.
@@ -164,6 +191,9 @@ Nota:
 - Pemilikan disemak di pelayan: post/komen oleh penulis (atau `guest_id` untuk
   tetamu), admin boleh padam; DM hanya penghantar (admin tidak boleh baca/padam);
   ruang oleh penulis, pemilik ruang atau admin.
+- Senarai semak: semua guru disahkan boleh tambah dan tick; tukar tajuk/padam
+  seksyen atau item hanya pencipta atau admin. Padam saluran memadamkan
+  `checklist_items` dan `checklist_groups` saluran itu.
 
 ## 5. Migrasi
 
@@ -177,6 +207,7 @@ Nota:
 008-calls.sql
 009-edit-delete.sql
 010-voice-rooms.sql
+011-checklist.sql
 ```
 
 Gunakan:
