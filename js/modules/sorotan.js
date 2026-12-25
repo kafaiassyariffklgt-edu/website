@@ -3,7 +3,9 @@
  *
  * Tiga kad kelihatan pada satu masa. Kad hadapan bergerak keluar untuk
  * mendedahkan kad di belakang; keterangan gambar dipaparkan di bawah slaid.
- * Program sorotan bernombor diambil daripada data/aktiviti.json.
+ * Sorotan dipilih automatik daripada 10 program disahkan dengan tarikh
+ * terkini dalam data/aktiviti.json. Program tanpa gambar menggunakan poster
+ * tipografi terbina.
  */
 
 import { getJSON, formatDate } from './utils.js';
@@ -12,6 +14,7 @@ import { initAnyFlipSlider } from './anyflip.js';
 
 const DEFAULT_INTERVAL = 7000;
 const ANIMATION_MS = 560;
+const SOROTAN_MAKS = 10;
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3];
 const DEFAULT_SPEED_INDEX = SPEEDS.indexOf(1);
 
@@ -19,12 +22,53 @@ function formatSpeed(value) {
   return `${value}×`;
 }
 
-function formatProgramDate(iso) {
+function formatProgramDate(iso, tamat) {
   if (!iso) return '';
   const date = new Date(`${iso}T00:00:00`);
   if (Number.isNaN(date.getTime())) return String(iso);
-  const weekday = new Intl.DateTimeFormat('ms-MY', { weekday: 'long' }).format(date);
-  return `${formatDate(iso)} (${weekday})`;
+  const weekdayFmt = new Intl.DateTimeFormat('ms-MY', { weekday: 'long' });
+  const weekday = weekdayFmt.format(date);
+  const isoB = tamat || iso;
+  const dateB = new Date(`${isoB}T00:00:00`);
+  if (Number.isNaN(dateB.getTime()) || isoB === iso) {
+    return `${formatDate(iso)} (${weekday})`;
+  }
+  const weekdayB = weekdayFmt.format(dateB);
+  const [tahunA, bulanA, hariA] = iso.split('-').map(Number);
+  const [tahunB, bulanB, hariB] = isoB.split('-').map(Number);
+  if (tahunA === tahunB && bulanA === bulanB && hariA && hariB) {
+    return `${hariA}–${formatDate(isoB)} (${weekday} & ${weekdayB})`;
+  }
+  return `${formatDate(iso)} – ${formatDate(isoB)} (${weekday} & ${weekdayB})`;
+}
+
+function gambarSorotan(record) {
+  const senarai =
+    Array.isArray(record?.sorotanGambar) && record.sorotanGambar.length
+      ? record.sorotanGambar
+      : record?.gambar;
+  return Array.isArray(senarai) ? senarai.filter((image) => image && image.src) : [];
+}
+
+function senaraiSorotan(items, had = SOROTAN_MAKS) {
+  if (!Array.isArray(items)) return [];
+  return items
+    .filter(
+      (item) =>
+        item &&
+        item.status === 'disahkan' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(String(item.tarikh || ''))
+    )
+    .sort((a, b) => {
+      const tarikh = String(b.tarikh).localeCompare(String(a.tarikh));
+      if (tarikh) return tarikh;
+      const tamat = String(b.tarikh_tamat || b.tarikh).localeCompare(
+        String(a.tarikh_tamat || a.tarikh)
+      );
+      if (tamat) return tamat;
+      return (Number(b.id) || 0) - (Number(a.id) || 0);
+    })
+    .slice(0, had);
 }
 
 function setupSlideshow(root) {
@@ -270,6 +314,48 @@ function createSlide(image, index) {
   return figure;
 }
 
+function createPoster(record) {
+  const figure = document.createElement('figure');
+  figure.className = 'sorotan__slide';
+  figure.dataset.sorotanSlide = '';
+  figure.dataset.caption = record.ringkas || record.caption || record.tajuk || '';
+  figure.setAttribute('aria-hidden', 'true');
+
+  const poster = document.createElement('div');
+  poster.className = 'sorotan__poster';
+
+  const top = document.createElement('div');
+  top.className = 'sorotan__poster-top';
+  const brand = document.createElement('span');
+  brand.className = 'sorotan__poster-brand';
+  brand.textContent = 'KAFAI As-Syariff';
+  const tag = document.createElement('span');
+  tag.className = 'sorotan__poster-tag';
+  tag.textContent = 'Sorotan program';
+  top.append(brand, tag);
+
+  const main = document.createElement('div');
+  main.className = 'sorotan__poster-main';
+  const date = document.createElement('span');
+  date.className = 'sorotan__poster-date';
+  date.textContent = formatProgramDate(record.tarikh, record.tarikh_tamat);
+  const title = document.createElement('strong');
+  title.className = 'sorotan__poster-title';
+  title.textContent = record.tajuk || '';
+  main.append(date, title);
+
+  const foot = document.createElement('div');
+  foot.className = 'sorotan__poster-foot';
+  const meta = document.createElement('span');
+  meta.className = 'sorotan__poster-meta';
+  meta.textContent = [record.kategori, record.lokasi].filter(Boolean).join(' · ');
+  foot.append(meta);
+
+  poster.append(top, main, foot);
+  figure.appendChild(poster);
+  return figure;
+}
+
 function applyProgram(section, slideshow, panel, record) {
   const setText = (selector, value) => {
     const element = section.querySelector(selector);
@@ -280,7 +366,7 @@ function applyProgram(section, slideshow, panel, record) {
 
   const date = section.querySelector('[data-sorotan-date]');
   if (date) {
-    date.textContent = formatProgramDate(record.tarikh);
+    date.textContent = formatProgramDate(record.tarikh, record.tarikh_tamat);
     if (record.tarikh) date.setAttribute('datetime', record.tarikh);
     else date.removeAttribute('datetime');
   }
@@ -335,10 +421,8 @@ function applyProgram(section, slideshow, panel, record) {
     }
   }
 
-  const gallery = Array.isArray(record.gambar)
-    ? record.gambar.filter((image) => image && image.src)
-    : [];
-  slideshow.setSlides(gallery.map(createSlide));
+  const gallery = gambarSorotan(record);
+  slideshow.setSlides(gallery.length ? gallery.map(createSlide) : [createPoster(record)]);
 
   const region = section.querySelector('[data-sorotan-slideshow]');
   if (region) region.setAttribute('aria-label', `Galeri gambar ${record.tajuk || ''}`);
@@ -389,37 +473,29 @@ function setupFeatured(section, slideshow, panel) {
     .then((items) => {
       if (!Array.isArray(items)) return;
 
-      const featured = items
-        .filter(
-          (item) =>
-            item &&
-            item.status !== 'ditarik' &&
-            Number.isInteger(item.sorotan) &&
-            item.sorotan > 0 &&
-            Array.isArray(item.gambar) &&
-            item.gambar.length
-        )
-        .sort((a, b) => a.sorotan - b.sorotan);
-
+      const featured = senaraiSorotan(items);
       if (!featured.length) return;
 
       // Satu sorotan sahaja: pemilih nombor dan pager tidak memberi nilai.
       if (featured.length === 1) {
         picker.hidden = true;
         pager?.setAttribute('hidden', '');
+      } else {
+        picker.hidden = false;
       }
 
       picker.replaceChildren();
-      featured.forEach((record) => {
+      featured.forEach((record, index) => {
+        const nombor = index + 1;
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'sorotan__pick';
-        button.dataset.sorotan = String(record.sorotan);
-        button.textContent = String(record.sorotan).padStart(2, '0');
-        button.title = record.tajuk || '';
+        button.dataset.sorotan = String(nombor);
+        button.textContent = String(nombor).padStart(2, '0');
+        button.title = `${nombor}. ${record.tajuk || ''}`;
         button.setAttribute(
           'aria-label',
-          `Sorotan ${record.sorotan}: ${record.tajuk || ''}`
+          `Sorotan ${nombor} daripada ${featured.length}: ${record.tajuk || ''}`
         );
         button.setAttribute('aria-pressed', 'false');
         button.addEventListener('click', () => activate(record));
@@ -433,7 +509,7 @@ function setupFeatured(section, slideshow, panel) {
         picker.querySelectorAll('button').forEach((button) => {
           button.setAttribute(
             'aria-pressed',
-            String(button.dataset.sorotan === String(record.sorotan))
+            String(Number(button.dataset.sorotan) === currentIndex + 1)
           );
         });
         applyProgram(section, slideshow, panel, record);

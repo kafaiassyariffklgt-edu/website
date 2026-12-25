@@ -25,8 +25,15 @@ Fail: `js/modules/sorotan.js`, `css/sorotan.css`, markup `index.html`.
   tertutup; label bertukar “Butiran program” ↔ “Sembunyikan butiran”.
 - Kawalan sebelumnya/seterusnya, main/jeda dan kelajuan menggunakan saiz
   sasaran yang munasabah (44px selepas kemas kini).
-- Data sorotan datang daripada `data/aktiviti.json` dan aset poster dalam
-  `assets/img/sorotan/`.
+- Sorotan dipilih automatik: 10 program `disahkan` dengan tarikh terkini
+  daripada `data/aktiviti.json` (tarikh mula menurun, kemudian tarikh tamat dan
+  id). Tiada penanda manual `sorotan` diperlukan.
+- `index.html` statik dijana dengan program pertama; `js/modules/sorotan.js`
+  memuatkan senarai penuh dan membina pemilih bernombor 01–10.
+- Program tanpa gambar menggunakan poster tipografi `.sorotan__poster`;
+  program dengan `sorotanGambar` (atau `gambar`) memaparkan slaid foto 4:5.
+- `node tools/program.mjs bina` menyelaraskan bahagian sorotan statik dengan
+  data semasa; `semak` gagal jika tidak selaras.
 - Reduced motion mematikan autoplay/peralihan.
 
 ## 3. Pentas 3D hero

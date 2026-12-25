@@ -6,9 +6,10 @@
  *   tambah  cipta program/<slug>/{program,semasa,laporan}.json dan entri
  *           data/aktiviti.json, selaras statistik + konteks bot, jana HTML
  *           statik dan jalankan semakan laman.
- *   kemas   kemas kini program sedia ada (medan, tarikh, gambar, sorotan,
+ *   kemas   kemas kini program sedia ada (medan, tarikh, gambar,
  *           semasa/laporan melalui --dari fail.json).
- *   bina    selaras statistik/index dan jana semula semua bahagian statik.
+ *   bina    selaras statistik/index (termasuk 10 sorotan tarikh terkini) dan
+ *           jana semula semua bahagian statik.
  *   semak   jalankan semakan penuh (bina --semak, konteks, check-site, motion).
  *   senarai papar senarai program.
  *
@@ -19,13 +20,16 @@
  *     --slug program-motivasi-2027
  *   node tools/program.mjs tambah --dari spesifikasi-program.json
  *   node tools/program.mjs tambah --dari spesifikasi.json --gambar \
- *     assets/img/sorotan/program-2027.svg --sorotan
+ *     assets/img/sorotan/program-2027.svg
  *   node tools/program.mjs semak
+ *
+ * Sorotan program dipilih automatik: 10 program disahkan dengan tarikh
+ * terkini (tarikh mula menurun) digunakan untuk slaid dan pemilih di index.html.
  *
  * Spesifikasi --dari (fail JSON): medan aktiviti/program di peringkat atas
  * (tajuk, slug, tarikh, tarikh_tamat/tamat, kategori, status, ringkas, caption,
  * pengenalan, masa, lokasi, penganjur, sasaran, sumber, gambar[{src,alt,kapsyen}],
- * sorotan, laporan), pilihan "program" untuk medan lanjutan program.json
+ * laporan), pilihan "program" untuk medan lanjutan program.json
  * (tema, peserta, slot, tindakan, tentatif, tentatif_nota, nota), "semasa"
  * untuk menindih semasa.json, dan "laporanJson" untuk menindih laporan.json.
  */
@@ -65,8 +69,6 @@ Pilihan tambah/kemas:
   --ringkas, --caption, --pengenalan, --masa, --lokasi
   --penganjur, --sasaran, --sumber, --tema
   --gambar <laluan-relatif-akar>, --alt, --kapsyen   (gambar kad/sorotan)
-  --sorotan               Jadikan satu-satunya program sorotan (perlu gambar)
-  --batal-sorotan         (kemas) Buang status sorotan program ini
   --kehadiran, --petikan, --petikan-oleh, --anyflip-url
   --draf                  Sama seperti --status draf
   --dry-run               Tunjuk perubahan tanpa menulis fail
@@ -74,7 +76,7 @@ Pilihan tambah/kemas:
   --push                  Commit & push melalui push.js (repo mesti bersih dahulu)
 `;
 const BOLEAN = new Set([
-  'sorotan', 'batal-sorotan', 'draf', 'push', 'dry-run', 'tanpa-semak',
+  'draf', 'push', 'dry-run', 'tanpa-semak',
   'bantuan', 'help', 'tanpa-interaktif',
 ]);
 const FLAG_MEDAN = {
@@ -139,6 +141,20 @@ function formatTarikhHari(iso) {
   const hari = HARI[new Date(Date.UTC(p.tahun, p.bulan - 1, p.hari)).getUTCDay()];
   return `${formatTarikh(iso)} (${hari})`;
 }
+function formatTarikhHariJulat(mula, tamat) {
+  const a = pecahTarikh(mula);
+  const b = pecahTarikh(tamat || mula);
+  if (!a) return formatTarikh(mula);
+  const hariA = HARI[new Date(Date.UTC(a.tahun, a.bulan - 1, a.hari)).getUTCDay()];
+  if (!b || (a.tahun === b.tahun && a.bulan === b.bulan && a.hari === b.hari)) {
+    return `${formatTarikh(mula)} (${hariA})`;
+  }
+  const hariB = HARI[new Date(Date.UTC(b.tahun, b.bulan - 1, b.hari)).getUTCDay()];
+  const teks = a.tahun === b.tahun && a.bulan === b.bulan
+    ? `${a.hari}–${formatTarikh(tamat)}`
+    : `${formatTarikh(mula)} – ${formatTarikh(tamat)}`;
+  return `${teks} (${hariA} & ${hariB})`;
+}
 function wajibTeks(nilai, nama) {
   const teks = String(nilai ?? '').trim();
   if (!teks) throw new Error(`Medan '${nama}' wajib diisi.`);
@@ -195,8 +211,6 @@ async function bacaSpesimen(pilihan) {
   }
   if (pilihan.alt !== undefined && pilihan.alt !== true) spec.alt = String(pilihan.alt);
   if (pilihan.kapsyen !== undefined && pilihan.kapsyen !== true) spec.kapsyen = String(pilihan.kapsyen);
-  if (pilihan.sorotan === true) spec.sorotan = true;
-  if (pilihan['batal-sorotan'] === true) spec._batalSorotan = true;
   return spec;
 }
 function normalisasiGambar(spec, tajuk) {
@@ -218,12 +232,6 @@ function normalisasiGambar(spec, tajuk) {
     const kapsyen = String(item.kapsyen ?? spec.kapsyen ?? alt).trim() || alt;
     return { src, alt, kapsyen };
   });
-}
-function isSorotanNilai(nilai) {
-  if (nilai === true) return true;
-  if (typeof nilai === 'number') return Number.isInteger(nilai) && nilai > 0;
-  if (typeof nilai === 'string') return /^(1|true|ya|y)$/i.test(nilai.trim());
-  return false;
 }
 function semasaLalai({ tarikh, tamat }, hariIniIni) {
   const status = hariIniIni < tarikh ? 'belum_mula' : hariIniIni <= tamat ? 'aktif' : 'selesai';
@@ -276,10 +284,6 @@ function siapkanRekodBaru(spec, aktiviti, hariIniIni) {
   const pengenalan = String(spec.pengenalan ?? caption).trim() || caption;
   const sumber = String(spec.sumber ?? 'Kalendar program sekolah (data awam).').trim();
   const gambar = normalisasiGambar(spec, tajuk);
-  const isSorotan = isSorotanNilai(spec.sorotan);
-  if (isSorotan && !gambar.length) {
-    throw new Error('Program sorotan memerlukan sekurang-kurangnya satu gambar (--gambar <laluan>).');
-  }
   const maxId = aktiviti.reduce((m, i) => Math.max(m, Number.isInteger(i?.id) ? i.id : 0), 0);
   const id = maxId + 1;
   const teks = (k) => {
@@ -294,7 +298,6 @@ function siapkanRekodBaru(spec, aktiviti, hariIniIni) {
     tajuk,
     kategori,
     status,
-    ...(isSorotan ? { sorotan: 1 } : {}),
     laporan: teks('laporan') || `pages/program.html?slug=${slug}`,
     ringkas,
     caption,
@@ -333,7 +336,26 @@ function siapkanRekodBaru(spec, aktiviti, hariIniIni) {
     laporanLalai({ tamat }, hariIniIni),
     isObj(spec.laporanJson) ? spec.laporanJson : isObj(spec.laporan_json) ? spec.laporan_json : {},
   );
-  return { entry, program, semasa, laporan, isSorotan };
+  return { entry, program, semasa, laporan };
+}
+const SOROTAN_MAKS = 10;
+function gambarSorotan(item) {
+  const senarai = Array.isArray(item?.sorotanGambar) && item.sorotanGambar.length
+    ? item.sorotanGambar
+    : item?.gambar;
+  return Array.isArray(senarai) ? senarai.filter((g) => g && g.src) : [];
+}
+function senaraiSorotan(aktiviti, had = SOROTAN_MAKS) {
+  return aktiviti
+    .filter((i) => i && i.status === 'disahkan' && pecahTarikh(i.tarikh))
+    .sort((a, b) => {
+      const tarikh = String(b.tarikh).localeCompare(String(a.tarikh));
+      if (tarikh) return tarikh;
+      const tamat = String(b.tarikh_tamat || b.tarikh).localeCompare(String(a.tarikh_tamat || a.tarikh));
+      if (tamat) return tamat;
+      return (Number(b.id) || 0) - (Number(a.id) || 0);
+    })
+    .slice(0, had);
 }
 function gambarSlideHtml(gambar, index) {
   const posisi = ['is-front', 'is-mid', 'is-back'][Math.min(index, 2)];
@@ -347,10 +369,30 @@ function gambarSlideHtml(gambar, index) {
                        alt="${escAttr(gambar.alt || '')}">
                 </figure>`;
 }
+function posterSlideHtml(rec, index) {
+  const posisi = ['is-front', 'is-mid', 'is-back'][Math.min(index, 2)];
+  const caption = rec.ringkas || rec.caption || rec.tajuk || '';
+  const tanggal = formatTarikhHariJulat(rec.tarikh, rec.tarikh_tamat);
+  const meta = [rec.kategori, rec.lokasi].filter(Boolean).join(' · ');
+  return `<figure class="sorotan__slide ${posisi}" data-sorotan-slide
+                        data-caption="${escAttr(caption)}">
+                  <div class="sorotan__poster">
+                    <div class="sorotan__poster-top">
+                      <span class="sorotan__poster-brand">KAFAI As-Syariff</span>
+                      <span class="sorotan__poster-tag">Sorotan program</span>
+                    </div>
+                    <div class="sorotan__poster-main">
+                      <span class="sorotan__poster-date">${esc(tanggal)}</span>
+                      <strong class="sorotan__poster-title">${esc(rec.tajuk || '')}</strong>
+                    </div>
+                    <div class="sorotan__poster-foot">
+                      <span class="sorotan__poster-meta">${esc(meta)}</span>
+                    </div>
+                  </div>
+                </figure>`;
+}
 function kemasSorotanHtml(html, aktiviti) {
-  const featured = aktiviti
-    .filter((i) => i && i.status !== 'ditarik' && Number.isInteger(i.sorotan) && i.sorotan > 0 && Array.isArray(i.gambar) && i.gambar.length)
-    .sort((a, b) => a.sorotan - b.sorotan);
+  const featured = senaraiSorotan(aktiviti);
   if (!featured.length) {
     return html.replace(/(<section class="sorotan"[^>]*?)(?:\s+hidden)?(\s+data-sorotan>)/, '$1 hidden$2');
   }
@@ -358,9 +400,11 @@ function kemasSorotanHtml(html, aktiviti) {
   const paras = String(rec.caption ?? '').trim().split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   const lead = String(rec.ringkas ?? '').trim() || paras[0] || '';
   const detail = paras.slice(1, 3).join('\n\n');
-  const images = rec.gambar.filter((g) => g && g.src);
-  const utama = images[0] || { src: '', alt: '', kapsyen: '' };
-  const caption = utama.kapsyen || utama.alt || '';
+  const images = gambarSorotan(rec);
+  const utama = images[0] || null;
+  const caption = utama
+    ? (utama.kapsyen || utama.alt || '')
+    : (String(rec.ringkas ?? '').trim() || paras[0] || rec.tajuk || '');
   let out = html.replace(/(<section class="sorotan"[^>]*?)\s+hidden(\s+data-sorotan>)/, '$1$2');
   const ganti = (nama, corak, pengganti) => {
     if (!corak.test(out)) throw new Error(`index.html: corak sorotan '${nama}' tidak dijumpai.`);
@@ -368,10 +412,11 @@ function kemasSorotanHtml(html, aktiviti) {
   };
   ganti('tajuk', /(<h2 class="sorotan__title" id="sorotan-title" data-sorotan-title>)[\s\S]*?(<\/h2>)/,
     (_, a, b) => `${a}${esc(rec.tajuk)}${b}`);
+  const tanggal = formatTarikhHariJulat(rec.tarikh, rec.tarikh_tamat);
   ganti('tarikh', /(<time datetime=")[^"]*(" data-sorotan-date>)[\s\S]*?(<\/time>)/,
-    (_, a, b, c) => `${a}${escAttr(rec.tarikh || '')}${b}${esc(formatTarikhHari(rec.tarikh))}${c}`);
+    (_, a, b, c) => `${a}${escAttr(rec.tarikh || '')}${b}${esc(tanggal)}${c}`);
   const fakta = [
-    ['tarikh', '', rec.tarikh ? formatTarikhHari(rec.tarikh) : '', '[data-sorotan-date]'],
+    ['tarikh', '', rec.tarikh ? tanggal : '', '[data-sorotan-date]'],
     ['masa', 'time', rec.masa || '', '[data-sorotan-time]'],
     ['tempat', 'place', rec.lokasi || '', '[data-sorotan-place]'],
     ['kehadiran', 'attendance', rec.kehadiran == null ? '' : String(rec.kehadiran), '[data-sorotan-attendance]'],
@@ -397,8 +442,8 @@ function kemasSorotanHtml(html, aktiviti) {
     (_, a, sp) => `${a}${laporan ? '' : ' hidden'}>\n                  <a class="btn" href="${escAttr(laporan || 'pages/program.html')}"${sp}data-sorotan-report>Buka butiran program</a>\n                </div>`);
   ganti('aria-label', /(<div class="sorotan__slideshow"[\s\S]*?aria-label=")[^"]*(")/,
     (_, a, b) => `${a}${escAttr(`Galeri gambar ${rec.tajuk || ''}`)}${b}`);
-  ganti('stage', /(<div class="sorotan__stage" data-sorotan-stage>)[\s\S]*?(<\/div>)/,
-    (_, a, b) => `${a}\n                ${images.map(gambarSlideHtml).join('\n                ')}\n              ${b}`);
+  ganti('stage', /(<div class="sorotan__stage" data-sorotan-stage>)[\s\S]*?\s*(?=<\/div>\s*\n\s*<div class="sorotan__controls")/,
+    (_, a) => `${a}\n                ${images.length ? images.map(gambarSlideHtml).join('\n                ') : posterSlideHtml(rec, 0)}\n              `);
   ganti('kiraan', /(<p class="sorotan__count" data-sorotan-count>)[\s\S]*?(<\/p>)/,
     (_, a, b) => `${a}1 / ${images.length || 1}${b}`);
   ganti('kapsyen', /(<p class="sorotan__caption" data-sorotan-caption aria-live="polite">)[\s\S]*?(<\/p>)/,
@@ -569,9 +614,6 @@ async function arahanTambah(pilihan) {
     console.log(JSON.stringify({ entry: rekod.entry, program: rekod.program, semasa: rekod.semasa, laporan: rekod.laporan }, null, 2));
     return;
   }
-  if (rekod.isSorotan) {
-    for (const item of aktiviti) if (item) delete item.sorotan;
-  }
   aktiviti.push(rekod.entry);
   const folder = path.join(F.programDir, rekod.entry.slug);
   await mkdir(folder, { recursive: true });
@@ -582,10 +624,10 @@ async function arahanTambah(pilihan) {
     tulisJson(F.aktiviti, aktiviti),
   ]);
   await selarasStatistikIndex(aktiviti);
-  if (rekod.isSorotan) await selarasSorotanIndex(aktiviti);
+  await selarasSorotanIndex(aktiviti);
   await binaDanSemak({ semak: !pilihan['tanpa-semak'] });
   if (pilihan.push) pushGit(`Tambah program ${rekod.entry.tajuk} (${rekod.entry.slug})`);
-  console.log(`Siap: program/${rekod.entry.slug}/ dicipta sebagai ${rekod.isSorotan ? 'sorotan' : 'program biasa'}.`);
+  console.log(`Siap: program/${rekod.entry.slug}/ dicipta.`);
 }
 async function arahanKemas(pilihan, posisi) {
   const aktiviti = await bacaJson(F.aktiviti);
@@ -661,19 +703,6 @@ async function arahanKemas(pilihan, posisi) {
     const gambar = normalisasiGambar({ ...spec, gambar: spec.gambar }, entry.tajuk);
     if (gambar.length) { entry.gambar = gambar; program.gambar = gambar; } else { delete entry.gambar; delete program.gambar; }
   }
-  let sorotanBerubah = false;
-  if (spec._batalSorotan === true || (ada('sorotan') && !isSorotanNilai(spec.sorotan))) {
-    delete entry.sorotan;
-    sorotanBerubah = true;
-  }
-  if (isSorotanNilai(spec.sorotan)) {
-    if (!Array.isArray(entry.gambar) || !entry.gambar.length) {
-      throw new Error('Program sorotan memerlukan sekurang-kurangnya satu gambar (--gambar <laluan>).');
-    }
-    entry.sorotan = 1;
-    for (const item of aktiviti) if (item && item.slug !== slug) delete item.sorotan;
-    sorotanBerubah = true;
-  }
   const lanjutan = medanProgramLanjutan(spec);
   for (const [k, v] of Object.entries(lanjutan)) {
     if (v === undefined) continue;
@@ -706,7 +735,7 @@ async function arahanKemas(pilihan, posisi) {
     await tulisJson(laporanPath, laporan);
   }
   await selarasStatistikIndex(aktiviti);
-  if (sorotanBerubah || entry.sorotan) await selarasSorotanIndex(aktiviti);
+  await selarasSorotanIndex(aktiviti);
   await binaDanSemak({ semak: !pilihan['tanpa-semak'] });
   if (pilihan.push) pushGit(`Kemas kini program ${entry.tajuk} (${slug})`);
   console.log(`Siap: program/${slug} dikemas kini.`);
@@ -724,10 +753,11 @@ async function arahanSemak() {
 }
 async function arahanSenarai() {
   const aktiviti = (await bacaJson(F.aktiviti)).filter((i) => i && i.status !== 'ditarik');
+  const featured = new Set(senaraiSorotan(aktiviti).map((i) => i.slug));
   aktiviti.sort((a, b) => String(a.tarikh).localeCompare(String(b.tarikh)) || String(a.id).localeCompare(String(b.id)));
   console.log(`${'ID'.padStart(3)}  ${'TARIKH'.padEnd(10)}  ${'STATUS'.padEnd(8)}  S  SLUG / TAJUK`);
   for (const i of aktiviti) {
-    console.log(`${String(i.id ?? '-').padStart(3)}  ${String(i.tarikh ?? '-').padEnd(10)}  ${String(i.status ?? '-').padEnd(8)}  ${i.sorotan ? '*' : ' '}  ${i.slug} - ${i.tajuk}`);
+    console.log(`${String(i.id ?? '-').padStart(3)}  ${String(i.tarikh ?? '-').padEnd(10)}  ${String(i.status ?? '-').padEnd(8)}  ${featured.has(i.slug) ? '*' : ' '}  ${i.slug} - ${i.tajuk}`);
   }
   console.log(`Jumlah: ${aktiviti.length} program.`);
 }
