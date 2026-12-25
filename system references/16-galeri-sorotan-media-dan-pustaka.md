@@ -25,16 +25,34 @@ Fail: `js/modules/sorotan.js`, `css/sorotan.css`, markup `index.html`.
   tertutup; label bertukar “Butiran program” ↔ “Sembunyikan butiran”.
 - Kawalan sebelumnya/seterusnya, main/jeda dan kelajuan menggunakan saiz
   sasaran yang munasabah (44px selepas kemas kini).
-- Sorotan dipilih automatik: 10 program `disahkan` dengan tarikh terkini
-  daripada `data/aktiviti.json` (tarikh mula menurun, kemudian tarikh tamat dan
-  id). Tiada penanda manual `sorotan` diperlukan.
-- `index.html` statik dijana dengan program pertama; `js/modules/sorotan.js`
-  memuatkan senarai penuh dan membina pemilih bernombor 01–10.
-- Program tanpa gambar menggunakan poster tipografi `.sorotan__poster`;
-  program dengan `sorotanGambar` (atau `gambar`) memaparkan slaid foto 4:5.
+- Sorotan dipilih automatik: SEMUA program `disahkan` dengan tarikh sah
+  (bukan had 10) daripada `data/aktiviti.json` (tarikh mula menurun, kemudian
+  tarikh tamat dan id). Tiada penanda manual `sorotan` diperlukan. `senaraiSorotan`
+  disalin di `tools/program.mjs` dan `js/modules/sorotan.js` — mesti kekal sepadan.
+- `index.html` statik dijana oleh `tools/program.mjs` (contohnya 01 / 21):
+  - plat nombor urutan `.sorotan__seq` (`data-sorotan-seq`) di sebelah label
+    `Sorotan program`, dan `data-sorotan-total` di kepala indeks;
+  - **rel indeks fizikal** `<ol class="sorotan__rail" data-sorotan-rail>` di
+    bawah dua lajur: setiap `<li>` mengandungi `<a class="sorotan__card">`
+    (stub tarikh hari/bulan/tahun bergaris putus-putus, tag kategori, tajuk
+    dua baris, nombor `01`) dengan `data-sorotan-item="slug"`; item aktif
+    menggunakan `aria-current="true"`.
+  - Tanpa JavaScript, setiap kad ialah pautan terus ke butiran program
+    (`pages/program.html?slug=…`). Dengan JavaScript, klik biasa (tanpa
+    Ctrl/Meta/Shift/Alt atau klik tengah) menukar sorotan di tempat, pager
+    mengitar semua program (21) dan menatal rel kepada kad aktif (melompat
+    serta-merta jika reduced motion). Klik dengan kekunci pengubah dibiarkan
+    membuka pautan.
+  - Jika rel statik tidak sepadan dengan data semasa, `js/modules/sorotan.js`
+    membina semula kad daripada data yang sama.
+- Program tanpa gambar menggunakan poster tipografi `.sorotan__poster`:
+  bingkai cetak inset (`::before`), tekstur kertas halus (`::after`), nombor
+  siri `01 / 21` di kaki poster, dan jenama daripada `data/site.json`
+  (`organisasi.nama_singkat`, dihantar melalui `data-sorotan-brand` pada
+  `<section>`). Markup penjana dan `createPoster` dalam JS mesti sepadan.
 - `node tools/program.mjs bina` menyelaraskan bahagian sorotan statik dengan
   data semasa; `semak` gagal jika tidak selaras.
-- Reduced motion mematikan autoplay/peralihan.
+- Reduced motion mematikan autoplay/peralihan dan tatal licin rel.
 
 ## 3. Pentas 3D hero
 

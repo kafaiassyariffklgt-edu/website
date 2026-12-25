@@ -1,5 +1,7 @@
 /* ==========================================================================
    sorotan.css — sorotan program di halaman utama
+   DNA "Lencana": kertas tebal, bayang berlapis, satu aksen zamrud, emas
+   sebagai penanda kecil. Semua program disahkan dipaparkan dalam rel indeks.
    ========================================================================== */
 
 .sorotan {
@@ -31,7 +33,7 @@
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
   background: var(--c-surface);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+  box-shadow: var(--elev-1), var(--bevel);
 }
 
 .sorotan__kicker-row {
@@ -47,56 +49,29 @@
   margin: 0;
 }
 
-.sorotan__picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.sorotan__pick {
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.8rem;
-  height: 1.8rem;
-  padding: 0 0.4rem;
-  border: 1px solid var(--c-border);
-  border-radius: 999px;
-  background: var(--c-surface);
-  color: var(--c-text-soft);
-  font: inherit;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition:
-    background-color var(--t-color) var(--ease-out),
-    border-color var(--t-color) var(--ease-out),
-    color var(--t-color) var(--ease-out);
-}
-
-.sorotan__pick:hover {
-  border-color: var(--c-primary);
-  color: var(--c-primary);
-}
-
-.sorotan__pick[aria-pressed="true"] {
-  border-color: var(--c-primary);
-  background: var(--c-primary);
-  color: #fff;
-}
-
-.sorotan__pick:focus-visible {
-  outline: 2px solid var(--c-primary);
-  outline-offset: 2px;
-}
-
 .sorotan__kicker .card__tag {
   padding: 0;
   background: transparent;
   color: var(--c-primary);
   font-size: 0.6rem;
   letter-spacing: 0.18em;
+}
+
+/* Plat nombor urutan (terukir halus). */
+.sorotan__seq {
+  margin: 0;
+  padding: 0.26rem 0.62rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-surface-2);
+  box-shadow: var(--inset-1);
+  color: var(--c-text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .sorotan__title {
@@ -107,6 +82,7 @@
   letter-spacing: -0.015em;
   color: var(--c-primary-dark);
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .sorotan__facts {
@@ -201,33 +177,35 @@ html.js-ready .sorotan__actions {
 .sorotan__pager-btn {
   display: inline-grid;
   place-items: center;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: 1px solid var(--c-border);
   border-radius: 999px;
   background: var(--c-surface);
+  box-shadow: var(--bevel);
   color: var(--c-primary-dark);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   line-height: 1;
   cursor: pointer;
   transition:
     transform var(--t-hover) var(--ease-out),
     background-color var(--t-color) var(--ease-out),
     border-color var(--t-color) var(--ease-out),
-    color var(--t-color) var(--ease-out);
+    color var(--t-color) var(--ease-out),
+    box-shadow var(--t-color) var(--ease-out);
 }
 
 .sorotan__pager-btn:hover {
   border-color: var(--c-primary);
   background: var(--c-primary);
-  color: #fff;
-  transform: translateY(-1px);
+  color: var(--c-on-primary);
+  transform: translateY(calc(var(--lift-y) * -1));
 }
 
 .sorotan__pager-btn:active {
-  transform: scale(0.96);
+  transform: scale(var(--press-scale));
 }
 
 .sorotan__pager-btn:focus-visible {
@@ -347,6 +325,20 @@ html.js-ready .sorotan.is-open .sorotan__details {
   user-select: none;
 }
 
+/* Bayang lantai di bawah timbunan kad. */
+.sorotan__stage::before {
+  content: "";
+  position: absolute;
+  right: 7%;
+  bottom: -1.15rem;
+  left: 7%;
+  height: 2rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(10 30 20 / 0.2), transparent 70%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
 .sorotan__slide {
   position: absolute;
   inset: 0;
@@ -355,7 +347,7 @@ html.js-ready .sorotan.is-open .sorotan__details {
   border: 1px solid var(--c-border);
   border-radius: var(--radius);
   background: var(--c-surface);
-  box-shadow: var(--shadow);
+  box-shadow: var(--elev-2);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -378,35 +370,45 @@ html.js-ready .sorotan.is-open .sorotan__details {
   -webkit-user-drag: none;
 }
 
-/* Poster tipografi untuk program tanpa gambar. */
+/* Poster tipografi untuk program tanpa gambar — seperti cetakan fizikal. */
 .sorotan__poster {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
   height: 100%;
-  padding: clamp(1.25rem, 4.5vw, 2.1rem);
+  padding: clamp(1.35rem, 4.4vw, 2.2rem);
   overflow: hidden;
   background:
-    radial-gradient(circle at 88% 16%, rgb(255 255 255 / 0.16), transparent 34%),
-    linear-gradient(150deg, var(--c-footer-bg) 0%, var(--c-primary-hover) 58%, var(--c-primary) 100%);
+    radial-gradient(circle at 88% 12%, rgb(255 255 255 / 0.15), transparent 36%),
+    linear-gradient(158deg, var(--c-footer-bg) 0%, var(--c-primary-hover) 60%, var(--c-primary) 100%);
   color: var(--c-on-dark);
   text-align: left;
+  isolation: isolate;
 }
 
+/* Bingkai cetak halus. */
+.sorotan__poster::before {
+  content: "";
+  position: absolute;
+  inset: clamp(0.55rem, 1.6vw, 0.85rem);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: calc(var(--radius) - 3px);
+  pointer-events: none;
+}
+
+/* Tekstur kertas halus. */
 .sorotan__poster::after {
   content: "";
   position: absolute;
-  right: -18%;
-  bottom: -12%;
-  width: 62%;
-  aspect-ratio: 1;
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1.4rem rgb(255 255 255 / 0.05),
-    0 0 0 2.8rem rgb(255 255 255 / 0.035);
+  inset: 0;
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.1) 0.6px, transparent 0.7px),
+    radial-gradient(rgb(0 0 0 / 0.18) 0.6px, transparent 0.7px);
+  background-size: 6px 6px, 9px 9px;
+  background-position: 0 0, 3px 4px;
+  opacity: 0.6;
   pointer-events: none;
 }
 
@@ -449,37 +451,64 @@ html.js-ready .sorotan.is-open .sorotan__details {
 .sorotan__poster-main {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 .sorotan__poster-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--c-gold);
-  font-size: clamp(0.76rem, 1.6vw, 0.92rem);
+  font-size: clamp(0.72rem, 1.5vw, 0.88rem);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+}
+
+.sorotan__poster-date::before {
+  content: "";
+  width: 1.15rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
 }
 
 .sorotan__poster-title {
   color: var(--c-on-dark);
   font-family: var(--font-head);
-  font-size: clamp(1.3rem, 0.95rem + 1.6vw, 2.15rem);
-  line-height: 1.16;
+  font-size: clamp(1.25rem, 0.95rem + 1.45vw, 2rem);
+  line-height: 1.17;
   letter-spacing: -0.015em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
 .sorotan__poster-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
   padding-top: 0.9rem;
   border-top: 1px solid rgb(255 255 255 / 0.22);
 }
 
 .sorotan__poster-meta {
+  min-width: 0;
   color: var(--c-on-dark);
-  font-size: 0.74rem;
-  line-height: 1.5;
+  font-size: 0.72rem;
+  line-height: 1.45;
   opacity: 0.86;
+}
+
+.sorotan__poster-no {
+  flex: none;
+  color: var(--c-gold);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .sorotan__slide.is-front,
@@ -529,7 +558,7 @@ html.js-ready .sorotan.is-open .sorotan__details {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  margin-top: 1rem;
+  margin-top: 1.6rem;
 }
 
 html.js-ready .sorotan__controls {
@@ -547,8 +576,8 @@ html.js-ready .sorotan__controls {
   border: 1px solid var(--c-border);
   border-radius: 999px;
   background: var(--c-surface);
+  box-shadow: var(--elev-1), var(--bevel);
   color: var(--c-primary-dark);
-  box-shadow: var(--shadow);
   font: inherit;
   line-height: 1;
   cursor: pointer;
@@ -560,8 +589,6 @@ html.js-ready .sorotan__controls {
 }
 
 .sorotan__play {
-  width: 44px;
-  height: 44px;
   font-size: 0.72rem;
 }
 
@@ -569,7 +596,6 @@ html.js-ready .sorotan__controls {
 .sorotan__speed {
   width: auto;
   min-width: 3.2rem;
-  height: 44px;
   padding: 0 0.7rem;
   font-size: 0.74rem;
   font-weight: 700;
@@ -582,14 +608,14 @@ html.js-ready .sorotan__controls {
 .sorotan__speed:hover {
   border-color: var(--c-primary);
   background: var(--c-primary);
-  color: #fff;
-  transform: translateY(-1px);
+  color: var(--c-on-primary);
+  transform: translateY(calc(var(--lift-y) * -1));
 }
 
 .sorotan__nav:active,
 .sorotan__play:active,
 .sorotan__speed:active {
-  transform: scale(0.96);
+  transform: scale(var(--press-scale));
 }
 
 .sorotan__nav:focus-visible,
@@ -620,12 +646,232 @@ html.js-ready .sorotan__controls {
 }
 
 /* --------------------------------------------------------------------------
+   Indeks sorotan — rel kad fizikal (senarai penuh program disahkan)
+   -------------------------------------------------------------------------- */
+
+.sorotan__index {
+  margin-top: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+  padding-top: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
+  border-top: 1px solid var(--c-border);
+}
+
+.sorotan__index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin: 0 0 0.85rem;
+}
+
+.sorotan__index-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--c-text);
+}
+
+.sorotan__index-meta {
+  margin: 0;
+  color: var(--c-text-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.sorotan__rail {
+  display: flex;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.2rem 0.2rem 0.9rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border-strong) transparent;
+}
+
+.sorotan__rail::-webkit-scrollbar {
+  height: 8px;
+}
+
+.sorotan__rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sorotan__rail::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--c-border-strong);
+  background-clip: content-box;
+}
+
+.sorotan__rail > li {
+  display: flex;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+/* Kad indeks: stub tarikh bertepi perforasi + badan program. */
+.sorotan__card {
+  display: grid;
+  grid-template-columns: 3.8rem minmax(0, 1fr);
+  align-items: stretch;
+  width: 13.75rem;
+  min-height: 4.9rem;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  box-shadow: var(--elev-1), var(--bevel);
+  color: var(--c-text);
+  text-decoration: none;
+  transition:
+    transform var(--t-hover) var(--ease-out),
+    border-color var(--t-color) var(--ease-out),
+    background-color var(--t-color) var(--ease-out),
+    box-shadow var(--t-color) var(--ease-out);
+}
+
+.sorotan__card:hover {
+  border-color: var(--c-border-strong);
+  box-shadow: var(--elev-2), var(--bevel);
+  transform: translateY(calc(var(--lift-y) * -2));
+}
+
+.sorotan__card:active {
+  transform: scale(var(--press-scale-sm));
+}
+
+.sorotan__card:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
+
+.sorotan__card[aria-current="true"] {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+  box-shadow: var(--elev-2), inset 0 0 0 1px var(--c-primary);
+}
+
+.sorotan__card-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.04rem;
+  padding: 0.45rem 0.25rem;
+  border-right: 1px dashed var(--c-border-strong);
+  background: var(--c-surface-2);
+  color: var(--c-primary-dark);
+  text-align: center;
+}
+
+.sorotan__card-day {
+  font-family: var(--font-head);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sorotan__card-month {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sorotan__card-year {
+  color: var(--c-text-soft);
+  font-size: 0.56rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sorotan__card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.28rem;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+}
+
+.sorotan__card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.sorotan__card-tag {
+  overflow: hidden;
+  color: var(--c-text-soft);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sorotan__card-num {
+  flex: none;
+  color: var(--c-text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sorotan__card-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--c-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+}
+
+.sorotan__card[aria-current="true"] .sorotan__card-stub {
+  border-right-color: var(--c-primary);
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+.sorotan__card[aria-current="true"] .sorotan__card-year {
+  color: var(--c-on-primary);
+  opacity: 0.78;
+}
+
+.sorotan__card[aria-current="true"] .sorotan__card-tag,
+.sorotan__card[aria-current="true"] .sorotan__card-num {
+  color: var(--c-primary-ink);
+}
+
+/* --------------------------------------------------------------------------
    Responsif
    -------------------------------------------------------------------------- */
 
 @media (max-width: 1000px) {
   .sorotan__inner {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sorotan__slideshow {
+    width: min(100%, 520px);
   }
 }
 
@@ -644,6 +890,15 @@ html.js-ready .sorotan__controls {
 
   .sorotan__slide.is-back {
     transform: translate3d(-14px, -28px, 0) rotateY(4deg) scale(0.88) rotate(-2.5deg);
+  }
+
+  .sorotan__pager-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .sorotan__card {
+    width: 12.75rem;
   }
 }
 

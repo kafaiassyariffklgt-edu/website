@@ -1,11 +1,15 @@
 /**
- * sorotan.js — slaid gambar bertindan untuk sorotan program di halaman utama.
+ * sorotan.js — slaid gambar bertindan dan indeks sorotan program di halaman utama.
  *
  * Tiga kad kelihatan pada satu masa. Kad hadapan bergerak keluar untuk
  * mendedahkan kad di belakang; keterangan gambar dipaparkan di bawah slaid.
- * Sorotan dipilih automatik daripada 10 program disahkan dengan tarikh
- * terkini dalam data/aktiviti.json. Program tanpa gambar menggunakan poster
- * tipografi terbina.
+ * Sorotan diambil automatik daripada SEMUA program disahkan yang bertarikh
+ * dalam data/aktiviti.json (tarikh mula menurun) — tiada had bilangan.
+ *
+ * Indeks sorotan (senarai kad berperingkat) dijana secara statik oleh
+ * tools/program.mjs daripada data yang sama; modul ini hanya mengikat
+ * interaksi, menyelaraskan keadaan aktif dan membina semula senarai jika
+ * data berbeza. Program tanpa gambar menggunakan poster tipografi terbina.
  */
 
 import { getJSON, formatDate } from './utils.js';
@@ -14,12 +18,21 @@ import { initAnyFlipSlider } from './anyflip.js';
 
 const DEFAULT_INTERVAL = 7000;
 const ANIMATION_MS = 560;
-const SOROTAN_MAKS = 10;
+const POSTER_TAG = 'Sorotan program';
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3];
 const DEFAULT_SPEED_INDEX = SPEEDS.indexOf(1);
+const BULAN_PENDEK = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
 
 function formatSpeed(value) {
   return `${value}×`;
+}
+
+function pad2(value) {
+  return String(value).padStart(2, '0');
+}
+
+function nomborSorotan(n, jumlah) {
+  return `${pad2(n)} / ${pad2(jumlah)}`;
 }
 
 function formatProgramDate(iso, tamat) {
@@ -42,6 +55,38 @@ function formatProgramDate(iso, tamat) {
   return `${formatDate(iso)} – ${formatDate(isoB)} (${weekday} & ${weekdayB})`;
 }
 
+function pecahTarikh(iso) {
+  const [tahun, bulan, hari] = String(iso || '').split('-').map(Number);
+  if (!tahun || !bulan || !hari) return null;
+  return { tahun, bulan, hari };
+}
+
+function stubTarikh(mula, tamat) {
+  const a = pecahTarikh(mula);
+  if (!a) return { hari: '—', bulan: 'Tarikh', tahun: 'belum' };
+  const b = pecahTarikh(tamat) || a;
+  let hari;
+  let bulan;
+  if (a.bulan === b.bulan && a.tahun === b.tahun) {
+    hari = a.hari === b.hari ? String(a.hari) : `${a.hari}–${b.hari}`;
+    bulan = BULAN_PENDEK[b.bulan - 1];
+  } else if (a.tahun === b.tahun) {
+    hari = `${a.hari}–${b.hari}`;
+    bulan = `${BULAN_PENDEK[a.bulan - 1]}–${BULAN_PENDEK[b.bulan - 1]}`;
+  } else {
+    hari = String(a.hari);
+    bulan = `${BULAN_PENDEK[a.bulan - 1]} ${String(a.tahun).slice(2)}`;
+  }
+  return { hari, bulan, tahun: String(b.tahun) };
+}
+
+function pautanButiran(record) {
+  const laporan = String(record?.laporan || '').trim().replace(/^\/+/, '');
+  if (laporan) return laporan;
+  const slug = String(record?.slug || record?.id || '').trim();
+  return slug ? `pages/program.html?slug=${encodeURIComponent(slug)}` : 'pages/program.html';
+}
+
 function gambarSorotan(record) {
   const senarai =
     Array.isArray(record?.sorotanGambar) && record.sorotanGambar.length
@@ -50,7 +95,7 @@ function gambarSorotan(record) {
   return Array.isArray(senarai) ? senarai.filter((image) => image && image.src) : [];
 }
 
-function senaraiSorotan(items, had = SOROTAN_MAKS) {
+function senaraiSorotan(items) {
   if (!Array.isArray(items)) return [];
   return items
     .filter(
@@ -67,8 +112,7 @@ function senaraiSorotan(items, had = SOROTAN_MAKS) {
       );
       if (tamat) return tamat;
       return (Number(b.id) || 0) - (Number(a.id) || 0);
-    })
-    .slice(0, had);
+    });
 }
 
 function setupSlideshow(root) {
@@ -314,7 +358,7 @@ function createSlide(image, index) {
   return figure;
 }
 
-function createPoster(record) {
+function createPoster(record, index, total, brand) {
   const figure = document.createElement('figure');
   figure.className = 'sorotan__slide';
   figure.dataset.sorotanSlide = '';
@@ -326,13 +370,13 @@ function createPoster(record) {
 
   const top = document.createElement('div');
   top.className = 'sorotan__poster-top';
-  const brand = document.createElement('span');
-  brand.className = 'sorotan__poster-brand';
-  brand.textContent = 'KAFAI As-Syariff';
+  const brandEl = document.createElement('span');
+  brandEl.className = 'sorotan__poster-brand';
+  brandEl.textContent = brand || '';
   const tag = document.createElement('span');
   tag.className = 'sorotan__poster-tag';
-  tag.textContent = 'Sorotan program';
-  top.append(brand, tag);
+  tag.textContent = POSTER_TAG;
+  top.append(brandEl, tag);
 
   const main = document.createElement('div');
   main.className = 'sorotan__poster-main';
@@ -349,19 +393,69 @@ function createPoster(record) {
   const meta = document.createElement('span');
   meta.className = 'sorotan__poster-meta';
   meta.textContent = [record.kategori, record.lokasi].filter(Boolean).join(' · ');
-  foot.append(meta);
+  const no = document.createElement('span');
+  no.className = 'sorotan__poster-no';
+  no.setAttribute('aria-hidden', 'true');
+  no.textContent = nomborSorotan(index + 1, total);
+  foot.append(meta, no);
 
   poster.append(top, main, foot);
   figure.appendChild(poster);
   return figure;
 }
 
-function applyProgram(section, slideshow, panel, record) {
+function binaKadRel(record, index) {
+  const li = document.createElement('li');
+  const card = document.createElement('a');
+  card.className = 'sorotan__card';
+  card.href = siteHref(pautanButiran(record));
+  card.dataset.sorotanItem = String(record.slug || record.id || '');
+  if (index === 0) card.setAttribute('aria-current', 'true');
+
+  const stub = stubTarikh(record.tarikh, record.tarikh_tamat);
+  const stubEl = document.createElement('span');
+  stubEl.className = 'sorotan__card-stub';
+  stubEl.setAttribute('aria-hidden', 'true');
+  const day = document.createElement('span');
+  day.className = 'sorotan__card-day';
+  day.textContent = stub.hari;
+  const month = document.createElement('span');
+  month.className = 'sorotan__card-month';
+  month.textContent = stub.bulan;
+  const year = document.createElement('span');
+  year.className = 'sorotan__card-year';
+  year.textContent = stub.tahun;
+  stubEl.append(day, month, year);
+
+  const body = document.createElement('span');
+  body.className = 'sorotan__card-body';
+  const head = document.createElement('span');
+  head.className = 'sorotan__card-head';
+  const tag = document.createElement('span');
+  tag.className = 'sorotan__card-tag';
+  tag.textContent = record.kategori || '';
+  const num = document.createElement('span');
+  num.className = 'sorotan__card-num';
+  num.setAttribute('aria-hidden', 'true');
+  num.textContent = pad2(index + 1);
+  head.append(tag, num);
+  const title = document.createElement('span');
+  title.className = 'sorotan__card-title';
+  title.textContent = record.tajuk || '';
+  body.append(head, title);
+
+  card.append(stubEl, body);
+  li.append(card);
+  return li;
+}
+
+function applyProgram(section, slideshow, panel, record, index, total, brand) {
   const setText = (selector, value) => {
     const element = section.querySelector(selector);
     if (element) element.textContent = value || '';
   };
 
+  setText('[data-sorotan-seq]', nomborSorotan(index + 1, total));
   setText('[data-sorotan-title]', record.tajuk);
 
   const date = section.querySelector('[data-sorotan-date]');
@@ -413,16 +507,14 @@ function applyProgram(section, slideshow, panel, record) {
   const reportRow = section.querySelector('[data-sorotan-report-row]');
   const reportLink = section.querySelector('[data-sorotan-report]');
   if (reportRow && reportLink) {
-    if (record.laporan) {
-      reportLink.href = siteHref(record.laporan);
-      reportRow.hidden = false;
-    } else {
-      reportRow.hidden = true;
-    }
+    reportLink.href = siteHref(pautanButiran(record));
+    reportRow.hidden = false;
   }
 
   const gallery = gambarSorotan(record);
-  slideshow.setSlides(gallery.length ? gallery.map(createSlide) : [createPoster(record)]);
+  slideshow.setSlides(
+    gallery.length ? gallery.map(createSlide) : [createPoster(record, index, total, brand)]
+  );
 
   const region = section.querySelector('[data-sorotan-slideshow]');
   if (region) region.setAttribute('aria-label', `Galeri gambar ${record.tajuk || ''}`);
@@ -461,72 +553,104 @@ function setupProgramPanel(section) {
 }
 
 function setupFeatured(section, slideshow, panel) {
-  const picker = section.querySelector('[data-sorotan-picker]');
-  if (!picker) return;
-
+  const rail = section.querySelector('[data-sorotan-rail]');
   const pager = section.querySelector('[data-sorotan-pager]');
   const prevProgram = section.querySelector('[data-sorotan-program-prev]');
   const nextProgram = section.querySelector('[data-sorotan-program-next]');
+  const totalEl = section.querySelector('[data-sorotan-total]');
+  const brand = section.dataset.sorotanBrand || '';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let featured = [];
+  let cards = [];
   let currentIndex = 0;
 
   getJSON('/data/aktiviti.json')
     .then((items) => {
       if (!Array.isArray(items)) return;
 
-      const featured = senaraiSorotan(items);
+      featured = senaraiSorotan(items);
       if (!featured.length) return;
 
-      // Satu sorotan sahaja: pemilih nombor dan pager tidak memberi nilai.
-      if (featured.length === 1) {
-        picker.hidden = true;
-        pager?.setAttribute('hidden', '');
-      } else {
-        picker.hidden = false;
+      if (totalEl) totalEl.textContent = String(featured.length);
+
+      if (rail) {
+        const sedia = Array.from(rail.querySelectorAll('[data-sorotan-item]'));
+        const sepadan =
+          sedia.length === featured.length &&
+          sedia.every(
+            (el, i) =>
+              el.dataset.sorotanItem === String(featured[i].slug || featured[i].id || '')
+          );
+        if (!sepadan) {
+          rail.replaceChildren(...featured.map((record, index) => binaKadRel(record, index)));
+        }
+
+        cards = Array.from(rail.querySelectorAll('[data-sorotan-item]'));
+        cards.forEach((card, index) => {
+          card.addEventListener('click', (event) => {
+            if (
+              event.defaultPrevented ||
+              event.button !== 0 ||
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            ) {
+              return;
+            }
+            event.preventDefault();
+            activate(index);
+          });
+        });
       }
 
-      picker.replaceChildren();
-      featured.forEach((record, index) => {
-        const nombor = index + 1;
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'sorotan__pick';
-        button.dataset.sorotan = String(nombor);
-        button.textContent = String(nombor).padStart(2, '0');
-        button.title = `${nombor}. ${record.tajuk || ''}`;
-        button.setAttribute(
-          'aria-label',
-          `Sorotan ${nombor} daripada ${featured.length}: ${record.tajuk || ''}`
-        );
-        button.setAttribute('aria-pressed', 'false');
-        button.addEventListener('click', () => activate(record));
-        picker.appendChild(button);
-      });
-
-      function activate(record) {
-        const index = featured.indexOf(record);
-        if (index !== -1) currentIndex = index;
-
-        picker.querySelectorAll('button').forEach((button) => {
-          button.setAttribute(
-            'aria-pressed',
-            String(Number(button.dataset.sorotan) === currentIndex + 1)
-          );
+      function scrollRailTo(card) {
+        if (!rail || !card) return;
+        const cardRect = card.getBoundingClientRect();
+        const railRect = rail.getBoundingClientRect();
+        const left = rail.scrollLeft + (cardRect.left - railRect.left);
+        rail.scrollTo({
+          left: Math.max(0, left),
+          behavior: reducedMotion.matches ? 'auto' : 'smooth',
         });
-        applyProgram(section, slideshow, panel, record);
+      }
+
+      function activate(index, { scroll = false } = {}) {
+        if (!featured.length) return;
+        currentIndex = ((index % featured.length) + featured.length) % featured.length;
+
+        cards.forEach((card, i) => {
+          if (i === currentIndex) card.setAttribute('aria-current', 'true');
+          else card.removeAttribute('aria-current');
+        });
+
+        applyProgram(
+          section,
+          slideshow,
+          panel,
+          featured[currentIndex],
+          currentIndex,
+          featured.length,
+          brand
+        );
+
+        if (scroll) scrollRailTo(cards[currentIndex]);
       }
 
       function step(direction) {
-        currentIndex = (currentIndex + direction + featured.length) % featured.length;
-        activate(featured[currentIndex]);
+        activate(currentIndex + direction, { scroll: true });
       }
 
       if (featured.length > 1) {
         pager?.removeAttribute('hidden');
         prevProgram?.addEventListener('click', () => step(-1));
         nextProgram?.addEventListener('click', () => step(1));
+      } else {
+        pager?.setAttribute('hidden', '');
       }
 
-      activate(featured[0]);
+      activate(0);
     })
     .catch((error) => {
       console.error('Sorotan: gagal memuat data -', error.message);
@@ -542,7 +666,7 @@ export function initSorotan() {
   if (!slideshow) return;
 
   setupFeatured(section, slideshow, panel);
-  
+
   // Load AnyFlip slides after initial setup
   initAnyFlipSlider('[data-sorotan-stage]');
 }
