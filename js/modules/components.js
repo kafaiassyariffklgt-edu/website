@@ -53,6 +53,7 @@ const BASE_MENU = [
     href: '/pages/pendaftaran.html',
     sub: [
       { label: 'Panduan pendaftaran', href: '/pages/pendaftaran.html' },
+      { label: 'Maklumat yuran 2026', href: '/pages/yuran.html' },
       { label: 'Dokumen diperlukan', href: '/pages/pendaftaran.html#dokumen' },
       { label: 'Soalan lazim waris', href: '/pages/pendaftaran.html#soalan-lazim' },
     ],
@@ -98,6 +99,7 @@ const FOOTER_LINKS = [
   { label: 'Program', href: '/pages/program.html' },
   { label: 'Takwim', href: '/pages/takwim.html' },
   { label: 'Pendaftaran', href: '/pages/pendaftaran.html' },
+  { label: 'Yuran', href: '/pages/yuran.html' },
   { label: 'Bahan bacaan', href: '/pages/bahan-bacaan.html' },
   { label: 'Jaringan', href: '/pages/jaringan.html' },
   { label: 'Berita', href: '/pages/berita.html' },
@@ -161,7 +163,7 @@ const FALLBACK = {
     portal_jais: 'https://pendidikan.jais.gov.my/',
   },
   pengumuman:
-    'Laman web rasmi KAFA Integrasi As-Syariff Telok Datok (BYT1005). Pendaftaran dan pertanyaan waris: lihat halaman Pendaftaran.',
+    'Laman web rasmi KAFA Integrasi As-Syariff Telok Datok (BYT1005). Pendaftaran dan yuran Tahun 2026: lihat halaman Pendaftaran dan Yuran.',
   status: 'rasmi',
 };
 

@@ -41,7 +41,7 @@ fail peribadi di akar **bukan** kandungan projek yang diterbitkan.
 | `pages/` | 16 halaman HTML dalam + `papan.html` | Penyunting kandungan, pembangun UI |
 | `css/` | 24 modul CSS + `style.css` | Pereka/pembangun UI |
 | `js/` | `main.js`, `paths.js`, `papan.js`, `modules/`, `vendor/` | Pembangun frontend |
-| `data/` | 17 fail JSON awam | Pentadbir data sekolah |
+| `data/` | Fail JSON awam (termasuk `yuran.json`) | Pentadbir data sekolah |
 | `assets/` | Imej, SVG, fon, media | Pereka/pentadbir media |
 | `program/` | Folder program berfasa + templat | Penyelaras program |
 | `web-api-module/` | Klien masa/kalendar/solat | Pembangun masa & solat |
@@ -117,7 +117,8 @@ Fail berikut dijana semula oleh alat; jangan sunting dengan tangan:
   `web-api-module/scripts/`.
 
 `data/search-index.json` dan bahagian statik lain boleh dijana oleh
-`tools/bina-statik.mjs`; semak sebelum menyunting manual.
+`tools/bina-statik.mjs`; bahagian yuran dijana oleh `tools/bina-yuran.mjs`.
+Semak sebelum menyunting manual.
 
 ## 7. Saiz dan skala
 

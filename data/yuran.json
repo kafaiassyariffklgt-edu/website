@@ -1,0 +1,119 @@
+{
+  "tahun": 2026,
+  "status": "disahkan",
+  "dikemaskini": "2026-12-25",
+  "tajuk": "Yuran Sekolah Tahun 2026",
+  "sumber": "Poster rasmi \"YURAN SEKOLAH TAHUN 2026\" KAFA Integrasi As-Syariff Telok Datok — Pakej A (Bahagian A: Yuran Sekolah) dan Pakej B (Bahagian B: Sumbangan Ahli Jemaah Pengurusan Sekolah).",
+  "skop": "Jadual Tahun 2026 yang telah disahkan. Jadual yuran Tahun 2027 belum diterbitkan dalam data awam; sila rujuk pihak sekolah.",
+  "mata_uang": "RM",
+  "tahun_tahun": [
+    { "kunci": "t1", "label": "Tahun 1", "singkatan": "T1" },
+    { "kunci": "t2", "label": "Tahun 2", "singkatan": "T2" },
+    { "kunci": "t3", "label": "Tahun 3", "singkatan": "T3" },
+    { "kunci": "t4", "label": "Tahun 4", "singkatan": "T4" },
+    { "kunci": "t5", "label": "Tahun 5", "singkatan": "T5" },
+    { "kunci": "t6", "label": "Tahun 6", "singkatan": "T6" }
+  ],
+  "bahagian": [
+    {
+      "id": "pakej-a",
+      "kod": "Pakej A",
+      "tajuk": "Bahagian A — Yuran Sekolah",
+      "ringkasan": "Bayaran asas persekolahan mengikut tahun.",
+      "item": [
+        {
+          "bil": 1,
+          "nama": "Pendaftaran",
+          "nota": "Tahun 1 sahaja",
+          "nilai": { "t1": 18, "t2": null, "t3": null, "t4": null, "t5": null, "t6": null }
+        },
+        {
+          "bil": 2,
+          "nama": "Bayaran Tambahan",
+          "nilai": { "t1": 18, "t2": 18, "t3": 18, "t4": 18, "t5": 18, "t6": 18 }
+        },
+        {
+          "bil": 3,
+          "nama": "Kurikulum",
+          "nilai": { "t1": 18, "t2": 18, "t3": 18, "t4": 18, "t5": 18, "t6": 18 }
+        },
+        {
+          "bil": 4,
+          "nama": "Kokurikulum",
+          "nilai": { "t1": 12, "t2": 12, "t3": 12, "t4": 12, "t5": 12, "t6": 12 }
+        },
+        {
+          "bil": 5,
+          "nama": "Keceriaan",
+          "nilai": { "t1": 6, "t2": 6, "t3": 6, "t4": 6, "t5": 6, "t6": 6 }
+        },
+        {
+          "bil": 6,
+          "nama": "Kebajikan",
+          "nilai": { "t1": 4, "t2": 4, "t3": 4, "t4": 4, "t5": 4, "t6": 4 }
+        },
+        {
+          "bil": 7,
+          "nama": "UPKK",
+          "nota": "Tahun 5 sahaja",
+          "nilai": { "t1": null, "t2": null, "t3": null, "t4": null, "t5": 10, "t6": null }
+        }
+      ],
+      "jumlah": { "t1": 76, "t2": 58, "t3": 58, "t4": 58, "t5": 68, "t6": 58 },
+      "catatan": [
+        "Bayaran Pendaftaran dikenakan bagi semua murid Darjah 1 dan pendaftaran baru."
+      ]
+    },
+    {
+      "id": "pakej-b",
+      "kod": "Pakej B",
+      "tajuk": "Bahagian B — Sumbangan Ahli Jemaah Pengurusan Sekolah",
+      "ringkasan": "Sumbangan ahli jemaah pengurusan sekolah mengikut tahun.",
+      "item": [
+        {
+          "bil": 1,
+          "nama": "Yuran Khas KAFA",
+          "nota": "RM20.00 × 11 bulan",
+          "nilai": { "t1": 220, "t2": 220, "t3": 220, "t4": 220, "t5": 220, "t6": 220 }
+        },
+        {
+          "bil": 2,
+          "nama": "Kelas Tambahan Setahun",
+          "nilai": { "t1": 60, "t2": 60, "t3": 100, "t4": 100, "t5": 100, "t6": 100 }
+        },
+        {
+          "bil": 3,
+          "nama": "Motivasi dan Seminar",
+          "nilai": { "t1": null, "t2": null, "t3": null, "t4": null, "t5": 30, "t6": 30 }
+        },
+        {
+          "bil": 4,
+          "nama": "Hari Kecemerlangan / Pelbagai",
+          "nilai": { "t1": 20, "t2": 20, "t3": 20, "t4": 20, "t5": 20, "t6": 20 }
+        }
+      ],
+      "jumlah": { "t1": 300, "t2": 300, "t3": 340, "t4": 340, "t5": 370, "t6": 370 },
+      "catatan": [
+        "Bayaran sumbangan Ahli Jemaah Pengurusan telah dipersetujui dan ditetapkan pada Mesyuarat Agung yang lepas (25.07.2025)."
+      ]
+    }
+  ],
+  "jumlah_keseluruhan": { "t1": 376, "t2": 358, "t3": 398, "t4": 398, "t5": 438, "t6": 428 },
+  "bayaran": {
+    "tajuk": "Cara bayaran",
+    "kaedah": [
+      { "nama": "Tunai / Cash", "keterangan": "Bayaran tunai." },
+      { "nama": "Pindahan atas talian / Online", "keterangan": "Pindahan ke akaun Bank Islam sekolah." }
+    ],
+    "bank": {
+      "nama": "Bank Islam",
+      "no_akaun": "12074010033972",
+      "pemegang": "KAFA INTEGRASI AS-SYARIFF"
+    },
+    "bukti": "Sila sertakan slip / resit sebagai bukti pembayaran."
+  },
+  "catatan": [
+    "Semua nilai dalam Ringgit Malaysia (RM). Tanda “–” bermaksud tiada bayaran bagi item tersebut pada tahun berkenaan.",
+    "Jadual ini hanya merangkumi Tahun 2026. Sebarang perubahan atau jadual tahun baharu akan dimaklumkan melalui saluran rasmi sekolah."
+  ]
+}

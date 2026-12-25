@@ -1,5 +1,5 @@
 {
-  "dikemaskini": "2026-12-21",
+  "dikemaskini": "2026-12-25",
   "halaman": [
     { "url": "/", "tajuk": "Utama", "keterangan": "Laman web rasmi KAFAI As-Syariff Telok Datok." },
     { "url": "/pages/tentang.html", "tajuk": "Tentang Sekolah", "keterangan": "Profil, sejarah, motto, status pendaftaran, statistik sekolah dan arkib AJK 2012–2014." },
@@ -8,6 +8,7 @@
     { "url": "/pages/program.html", "tajuk": "Program", "keterangan": "Kalendar program sekolah, dikemas kini 24 November 2026." },
     { "url": "/pages/takwim.html", "tajuk": "Takwim Persekolahan", "keterangan": "Kalendar 12 bulan, jadual penuh program sekolah dan kiraan detik program seterusnya." },
     { "url": "/pages/pendaftaran.html", "tajuk": "Pendaftaran", "keterangan": "Syarat kemasukan, dokumen diperlukan, waktu operasi dan soalan lazim waris." },
+    { "url": "/pages/yuran.html", "tajuk": "Yuran Sekolah 2026", "keterangan": "Jadual yuran Tahun 2026: Pakej A (Yuran Sekolah), Pakej B (Sumbangan Ahli Jemaah Pengurusan Sekolah), jumlah mengikut tahun, akaun Bank Islam dan kaedah bayaran." },
     { "url": "/pages/pencapaian.html", "tajuk": "Pencapaian", "keterangan": "Dasar paparan pencapaian, pentaksiran dan status rekod." },
     { "url": "/pages/kokurikulum.html", "tajuk": "Kokurikulum", "keterangan": "Program sahsiah dan status senarai unit kokurikulum." },
     { "url": "/pages/prasarana.html", "tajuk": "Prasarana", "keterangan": "Bangunan sendiri sejak 2007, lokasi dan status maklumat kemudahan." },

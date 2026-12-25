@@ -11,6 +11,7 @@
 | `pages/program.html` | Program Sekolah | Kad program, penapis, butiran `?slug=` | index |
 | `pages/takwim.html` | Takwim Persekolahan | Kalendar bulan, senarai, panel hari, penapis | index |
 | `pages/pendaftaran.html` | Pendaftaran Murid | Panduan, dokumen, soalan lazim, WhatsApp | index |
+| `pages/yuran.html` | Yuran Sekolah 2026 | Ringkasan A+B, jadual Pakej A/B, akaun Bank Islam, kaedah bayaran | index |
 | `pages/pencapaian.html` | Pencapaian | Rekod pencapaian yang disahkan | index |
 | `pages/kokurikulum.html` | Kokurikulum | Unit dan aktiviti kokurikulum | index |
 | `pages/prasarana.html` | Prasarana | Kemudahan sekolah | index |
@@ -61,6 +62,10 @@ Nota:
 - `pages/papan.html` ialah pengecualian: ia memuatkan `css/papan.css` dan
   `js/papan.js` sahaja, bukan `style.css`/`main.js`.
 - `pages/tetapan.html` memuatkan `main.js` tanpa skrip inline.
+- `pages/yuran.html` mempunyai bahagian statik (ringkasan, jadual dan akaun
+  bank) yang dijana daripada `data/yuran.json` oleh `node tools/bina-yuran.mjs`.
+  Jangan sunting markup di antara penanda `<!-- statik:yuran-* -->` dengan
+  tangan; ubah JSON dan jana semula.
 - Skrip tema awal dimasukkan dalam `<head>` oleh `tools/tema-awal.js` semasa
   halaman dibina/dikemas kini.
 

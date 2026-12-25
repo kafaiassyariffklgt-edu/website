@@ -26,6 +26,7 @@
 @import "chatbot.css";
 @import "takwim.css";
 @import "roda-nama.css";
+@import "yuran.css";
 @import "orientasi.css";
 ```
 
@@ -61,6 +62,7 @@ Urutan ini bermaksud:
 | `chatbot.css` | Widget chatbot terapung | `.asyabot`, `.asyabot-launcher` |
 | `takwim.css` | Kalendar persekolahan | `.takwim-*` |
 | `roda-nama.css` | Roda Nama | `.roda-*` |
+| `yuran.css` | Halaman Yuran Sekolah 2026 | `.yuran-*` |
 | `orientasi.css` | Penyesuaian landskap/tinggi rendah | media queries |
 | `papan.css` | **Berdiri sendiri** untuk Papan staf | `.papan-*`, `.post`, `.side-*`, `.reaksi` |
 | `style.css` | Titik masuk import sahaja | tiada kelas |

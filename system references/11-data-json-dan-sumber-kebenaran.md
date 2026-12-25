@@ -12,6 +12,7 @@ kebenaran untuk nombor, teks dan senarai yang dipaparkan di banyak halaman.
 | `statistik.json` | objek | Statistik agregat murid/guru/kelas | Halaman utama, Tentang, chatbot |
 | `kepimpinan.json` | objek | Senarai jawatan dan nama yang disahkan | Halaman Kepimpinan |
 | `kurikulum.json` | objek | Mata pelajaran, tahap, UPKK, sahsiah, peperiksaan | Halaman Kurikulum |
+| `yuran.json` | objek | Yuran Sekolah Tahun 2026: Pakej A/B, jumlah per tahun, akaun bank, kaedah bayaran | `bina-yuran.mjs`, halaman Yuran, chatbot |
 | `aktiviti.json` | array | Semua program: tarikh, kategori, status, slug, folder | Program, Takwim, ticker, sorotan |
 | `program.json` | array | Kalendar ringkas program | Rujukan/tooling |
 | `cuti.json` | objek | Cuti persekolahan KPM mengikut sesi | Takwim, masa/dot |
@@ -92,6 +93,22 @@ ditanda “Menunggu pengesahan”, bukan direka.
 Mengandungi angka agregat (murid, guru, kelas, tahun ditubuhkan, bangunan
 sendiri, sesi, asrama). Nilai belum disahkan ditanda sebagai belum disahkan.
 
+### `yuran.json`
+
+Sumber kebenaran tunggal untuk halaman Yuran:
+
+- `tahun`, `status` (`disahkan`), `dikemaskini`, `tajuk`, `sumber`, `skop`
+- `tahun_tahun[]`: `{ kunci, label, singkatan }` — lajur Tahun 1 hingga 6
+- `bahagian[]`: dua pakej (`pakej-a`, `pakej-b`) dengan `item[]` (`nilai` per
+  `kunci` tahun; `null` bermaksud "–" pada poster) dan `jumlah` per tahun
+- `jumlah_keseluruhan`: jumlah A+B per tahun
+- `bayaran`: `kaedah[]`, `bank { nama, no_akaun, pemegang }`, `bukti`
+- `catatan[]`: nota tambahan (contoh Mesyuarat Agung 25.07.2025)
+
+`tools/bina-yuran.mjs` menyemak jumlah setiap pakej dan jumlah A+B sebelum
+menjana jadual ke `pages/yuran.html`. Skop hanya Tahun 2026; jadual 2027 belum
+diterbitkan dan tidak boleh direka.
+
 ## 3. Penjana dan pengesahan
 
 | Arahan | Fungsi |
@@ -102,6 +119,8 @@ sendiri, sesi, asrama). Nilai belum disahkan ditanda sebagai belum disahkan.
 | `node tools/bina-pangkalan-data.mjs --semak` | Semak sahaja |
 | `node tools/bina-sitemap.mjs` | Jana `sitemap.xml` dan `robots.txt` |
 | `node tools/bina-sitemap.mjs --semak` | Semak sahaja |
+| `node tools/bina-yuran.mjs` | Jana jadual dan akaun bank dalam `pages/yuran.html` daripada `data/yuran.json` |
+| `node tools/bina-yuran.mjs --semak` | Semak sahaja (gagal jika halaman lapuk) |
 | `node tools/bina-statik.mjs` | Bina bahagian statik/program |
 | `python tools/check-site.py` | Semak pautan, aset, JSON, import, metadata |
 
@@ -134,6 +153,6 @@ Uji halaman yang memaparkan nilai berkenaan, kemudian commit.
 ## 6. Data yang masih belum disahkan
 
 Senarai penuh ada dalam `docs/senarai-semak-data-sekolah.md`: tarikh
-penubuhan, bangunan sendiri, visi/misi rasmi, waktu pejabat, yuran, status
-Tahfiz, takwim 2027, pencapaian UPKK dan senarai kemudahan. Jangan isi dengan
-tekaan.
+penubuhan, bangunan sendiri, visi/misi rasmi, waktu pejabat, yuran Tahun 2027,
+status Tahfiz, takwim 2027, pencapaian UPKK dan senarai kemudahan. Yuran Tahun
+2026 telah disahkan dalam `data/yuran.json`. Jangan isi dengan tekaan.

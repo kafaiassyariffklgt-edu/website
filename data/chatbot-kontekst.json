@@ -59,8 +59,13 @@
     },
     {
       "tajuk": "Pendaftaran dan yuran",
-      "teks": "Sekolah menerima murid Tahun 1 hingga Tahun 6 pada sesi petang. Dokumen pendaftaran: Sijil Lahir murid, MyKid murid, salinan kad pengenalan ibu bapa dan rekod Sekolah Rendah Kebangsaan. Dokumen diserahkan terus kepada pejabat sekolah, bukan melalui borang laman web. Tarikh pendaftaran, kekosongan kelas dan yuran BELUM DISAHKAN dalam data awam; jangan reka jumlah yuran atau tarikh. Arahkan pengguna ke halaman Pendaftaran dan menghubungi sekolah melalui telefon pejabat 03-3187 8498, WhatsApp 013-665 6964 atau e-mel kafaiassyariff.klgt@gmail.com.",
+      "teks": "Sekolah menerima murid Tahun 1 hingga Tahun 6 pada sesi petang. Dokumen pendaftaran: Sijil Lahir murid, MyKid murid, salinan kad pengenalan ibu bapa dan rekod Sekolah Rendah Kebangsaan. Dokumen diserahkan terus kepada pejabat sekolah, bukan melalui borang laman web. Tarikh pendaftaran dan kekosongan kelas BELUM DISAHKAN dalam data awam; jangan reka tarikh. Yuran Tahun 2026 telah disahkan dan dipaparkan di halaman Yuran (lihat fakta 'Yuran sekolah 2026'); jadual yuran Tahun 2027 belum diterbitkan. Arahkan pengguna ke halaman Yuran dan Pendaftaran, serta menghubungi sekolah melalui telefon pejabat 03-3187 8498, WhatsApp 013-665 6964 atau e-mel kafaiassyariff.klgt@gmail.com.",
       "sumber": "pages/pendaftaran.html"
+    },
+    {
+      "tajuk": "Yuran sekolah 2026",
+      "teks": "Jadual yuran Tahun 2026 yang disahkan merangkumi Pakej A (Bahagian A - Yuran Sekolah) dan Pakej B (Bahagian B - Sumbangan Ahli Jemaah Pengurusan Sekolah). Jumlah keseluruhan A+B mengikut tahun: Tahun 1 RM376 (A RM76 + B RM300), Tahun 2 RM358 (A RM58 + B RM300), Tahun 3 RM398 (A RM58 + B RM340), Tahun 4 RM398 (A RM58 + B RM340), Tahun 5 RM438 (A RM68 + B RM370), Tahun 6 RM428 (A RM58 + B RM370). Pakej A: Pendaftaran RM18 (Tahun 1 sahaja; bayaran pendaftaran dikenakan bagi semua murid Darjah 1 dan pendaftaran baru), Bayaran Tambahan RM18, Kurikulum RM18, Kokurikulum RM12, Keceriaan RM6, Kebajikan RM4, UPKK RM10 (Tahun 5 sahaja). Pakej B: Yuran Khas KAFA RM20 x 11 bulan = RM220, Kelas Tambahan Setahun (Tahun 1-2 RM60, Tahun 3-6 RM100), Motivasi dan Seminar RM30 (Tahun 5 dan 6 sahaja), Hari Kecemerlangan/Pelbagai RM20; sumbangan Pakej B dipersetujui dan ditetapkan pada Mesyuarat Agung 25.07.2025. Cara bayaran: Tunai/Cash atau pindahan atas talian/Online ke akaun Bank Islam No. 12074010033972 (Account Holder: KAFA INTEGRASI AS-SYARIFF); sertakan slip/resit sebagai bukti pembayaran. Jadual yuran Tahun 2027 BELUM diterbitkan dalam data awam; jangan reka angka 2027. Rujuk pages/yuran.html.",
+      "sumber": "pages/yuran.html"
     },
     {
       "tajuk": "Kokurikulum dan prasarana",
@@ -128,6 +133,11 @@
       "tajuk": "Pendaftaran",
       "url": "pages/pendaftaran.html",
       "keterangan": "Syarat kemasukan, dokumen diperlukan, waktu operasi dan soalan lazim waris."
+    },
+    {
+      "tajuk": "Yuran Sekolah 2026",
+      "url": "pages/yuran.html",
+      "keterangan": "Jadual yuran Tahun 2026 (Pakej A dan Pakej B), jumlah mengikut tahun, akaun Bank Islam dan kaedah bayaran."
     },
     {
       "tajuk": "Pencapaian",

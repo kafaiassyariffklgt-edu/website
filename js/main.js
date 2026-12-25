@@ -30,6 +30,7 @@ import { initChatbot } from './modules/chatbot/index.js';
 import { initDataBind } from './modules/data-bind.js';
 import { initGaleri } from './modules/galeri.js';
 import { initStage } from './modules/stage.js';
+import { initYuran } from './modules/yuran.js';
 
 document.documentElement.classList.add('js-ready');
 
@@ -76,6 +77,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   await jikaWujud('#program-seterusnya-list', 'program-seterusnya', initProgramSeterusnya);
   await jikaWujud('[data-takwim]', 'takwim', initTakwim);
   await jikaWujud('[data-roda-nama]', 'roda-nama', initRodaNama);
+  await jikaWujud('[data-yuran-salin]', 'yuran', initYuran);
   await jikaWujud('#bookshelf', 'perpustakaan', initLibrary);
 });
 

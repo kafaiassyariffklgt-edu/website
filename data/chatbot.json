@@ -27,6 +27,11 @@
       "soalan": "Apakah program sekolah yang akan datang?"
     },
     {
+      "id": "yuran",
+      "label": "Yuran 2026 & bayaran",
+      "soalan": "Berapakah yuran sekolah Tahun 2026 dan bagaimana cara membayarnya?"
+    },
+    {
       "id": "hubungi",
       "label": "Lokasi & hubungan",
       "soalan": "Di mana lokasi sekolah dan bagaimana saya boleh menghubungi pihak sekolah?"

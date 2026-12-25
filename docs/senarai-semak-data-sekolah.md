@@ -36,7 +36,7 @@ Keutamaan: **A** = perlu sebelum laman diterbitkan, **B** = patut ada, **C** = t
 |---|---|---|---|---|---|
 | 11 | Syarat kemasukan (umur, dokumen) | A | | | halaman baharu / `data/chatbot-kontekst.json` |
 | 12 | Tempoh pendaftaran sesi 2027 | A | | | sama |
-| 13 | Yuran dan bayaran lain (ada/tiada, jumlah) | A | | | sama |
+| 13 | Yuran dan bayaran lain (ada/tiada, jumlah) | A | Disediakan: jadual Tahun 2026 (Pakej A &amp; B) dalam `data/yuran.json` dan `pages/yuran.html`; jumlah A+B T1 RM376, T2 RM358, T3 RM398, T4 RM398, T5 RM438, T6 RM428; akaun Bank Islam 12074010033972. Jadual 2027 belum diterbitkan. | Poster rasmi sekolah (25.12.2026) | `data/yuran.json`, `pages/yuran.html`, `data/chatbot-kontekst.json` |
 | 14 | Kekosongan kelas / kaedah permohonan | B | | | sama |
 
 ## 4. Kurikulum dan pentaksiran

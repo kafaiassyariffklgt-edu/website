@@ -15,6 +15,7 @@ Tiada kebergantungan luar yang besar; kesemuanya Node/Python biasa.
 | `bina-pangkalan-data.mjs` | Gabungkan data awam untuk chatbot |
 | `bina-konteks.mjs` | Kemas kini fakta terpilih chatbot |
 | `bina-statik.mjs` | Bina bahagian statik/program |
+| `bina-yuran.mjs` | Bina jadual dan akaun bank halaman Yuran daripada `data/yuran.json` + semakan jumlah |
 | `program.mjs` | Alat bantu program |
 | `tema-awal.js` | Skrip tema awal dalam `<head>` |
 | `apply-galeri.ps1` | Ganti bahagian galeri dalam HTML |
@@ -63,6 +64,8 @@ node tools/bina-pangkalan-data.mjs --semak
 node tools/bina-konteks.mjs
 node tools/bina-konteks.mjs --semak
 node tools/bina-statik.mjs
+node tools/bina-yuran.mjs
+node tools/bina-yuran.mjs --semak
 ```
 
 Mod `--semak` tidak menulis fail; ia keluar dengan kod 1 jika fail janaan tidak
@@ -104,6 +107,7 @@ python tools/check-site.py
 node tools/check-motion.mjs
 node tools/bina-sitemap.mjs --semak
 node tools/bina-pangkalan-data.mjs --semak
+node tools/bina-yuran.mjs --semak
 node --check js/main.js
 ```
 

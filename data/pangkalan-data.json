@@ -163,7 +163,6 @@
           "kategori": "Majlis",
           "kumpulan": "murid",
           "status": "disahkan",
-          "sorotan": 1,
           "laporan": "pages/program.html?slug=hkm-2026",
           "ringkas": "Program HKM mengikut kalendar sekolah.",
           "caption": "Program HKM. Butiran penuh belum disahkan dalam data awam.",
@@ -240,14 +239,15 @@
           "kategori": "Kursus",
           "kumpulan": "guru-kakitangan",
           "status": "disahkan",
+          "laporan": "pages/program.html?slug=ladap-guru-2026",
           "status_program": "selesai",
           "folder": "ladap-guru-2026",
           "tarikh_tamat": "2026-12-22",
           "masa_mula": "13:30",
-          "masa": "21–22 Disember 2026 (Isnin & Selasa)",
+          "masa": "1.30 petang (21 Dis) – 12.00 tengah hari (22 Dis)",
           "lokasi": "Dash Box Hotel, Cyberjaya",
           "ringkas": "LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.",
-          "caption": "Program LADAP dan Perkembangan Staf 2026 untuk semua guru KAFAI As-Syariff pada 21–22 Disember 2026 di Dash Box Hotel, Cyberjaya. Aturcara merangkumi team building dan bengkel Canva bijak AI, tazkirah, terapi diri, Ukir Ukhwah (kad penghargaan rakan guru), penyampaian anugerah guru dan penulisan azam 2027.",
+          "caption": "Program LADAP Guru 2026 bertema \"Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi\" berlangsung selama dua hari, 21–22 Disember 2026 di Dash Box Hotel, Cyberjaya dengan penyertaan 27 peserta.\n\nKesemua lapan slot dilaksanakan merangkumi team building, Bengkel Canva bijak AI, tazkirah, terapi diri dan sukaneka, Ukir Ukhwah, release tension dan tukar hadiah, penyampaian sembilan anugerah guru serta penulisan 10 impian dan azam 2027.",
           "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026.",
           "gambar": [
             {
@@ -255,7 +255,99 @@
               "alt": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bergambar bersama sijil, plak anugerah dan hamper di hadapan layar Program LADAP Guru 2026.",
               "kapsyen": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bersama anugerah Program LADAP Guru 2026."
             }
+          ],
+          "sorotanGambar": [
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-05.webp",
+              "alt": "Suasana bengkel Canva di bilik program dengan guru-guru di meja bulat dan paparan 'Pengenalan Canva untuk Pendidik'.",
+              "kapsyen": "Suasana bilik program ketika bengkel Canva untuk Pendidik."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-25.webp",
+              "alt": "Guru-guru lelaki dan perempuan berdiri serta duduk di sekeliling meja dengan laptop dan tablet semasa bengkel.",
+              "kapsyen": "Suasana meja bengkel ketika peserta saling membantu."
+            },
+            {
+              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-58.webp",
+              "alt": "Peserta lelaki memegang mikrofon dan memberi penerangan sambil skrin utama memaparkan grafik bulat berwarna.",
+              "kapsyen": "Peserta membentangkan hasil kerja di hadapan rakan guru."
+            }
           ]
+        },
+        {
+          "id": 17,
+          "slug": "taklimat-yuran-2027",
+          "tarikh": "2026-12-28",
+          "tajuk": "Taklimat Yuran 2027 & Penyelesaian Dokumen Yuran 2026",
+          "kategori": "Mesyuarat",
+          "status": "disahkan",
+          "laporan": "pages/program.html?slug=taklimat-yuran-2027",
+          "ringkas": "Taklimat Yuran 2027 dan penyelesaian dokumen serahan serta tunggakan yuran 2026 untuk guru.",
+          "caption": "Taklimat Yuran 2027 untuk guru-guru KAFAI As-Syariff, diikuti penyelesaian borang serahan dan tunggakan yuran 2026, pengesahan resit serta penyediaan fail serahan yuran dan resit.",
+          "masa": "9.00 pagi",
+          "lokasi": "KAFAI As-Syariff Telok Datok",
+          "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+          "folder": "taklimat-yuran-2027"
+        },
+        {
+          "id": 18,
+          "slug": "taklimat-erpp-erph-2027",
+          "tarikh": "2026-12-29",
+          "tajuk": "Taklimat ERPP & ERPH 2027",
+          "kategori": "Kursus",
+          "status": "disahkan",
+          "laporan": "pages/program.html?slug=taklimat-erpp-erph-2027",
+          "ringkas": "Taklimat dan penyediaan ERPP serta ERPH 2027, termasuk ERPH Minggu 0 sebelum sesi persekolahan.",
+          "caption": "Taklimat ERPP dan ERPH 2027 untuk guru-guru KAFAI As-Syariff, termasuk penyediaan ERPP 2027, ERPH Minggu 0 dan muat naik item berkaitan ke ERPH 2027.",
+          "masa": "9.00 pagi",
+          "lokasi": "KAFAI As-Syariff Telok Datok",
+          "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+          "folder": "taklimat-erpp-erph-2027"
+        },
+        {
+          "id": 19,
+          "slug": "mesyuarat-guru-kali-1-2027",
+          "tarikh": "2026-12-30",
+          "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
+          "kategori": "Mesyuarat",
+          "status": "disahkan",
+          "laporan": "pages/program.html?slug=mesyuarat-guru-kali-1-2027",
+          "ringkas": "Mesyuarat gabungan guru, kurikulum, HEM, kokurikulum dan panitia kali pertama bagi sesi 2027.",
+          "caption": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027 pada 30 Disember 2026, 9.00 pagi. Setiap unit menyediakan cadangan program, tarikh dan tempat mengikut unit masing-masing.",
+          "masa": "9.00 pagi",
+          "lokasi": "KAFAI As-Syariff Telok Datok",
+          "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+          "folder": "mesyuarat-guru-kali-1-2027"
+        },
+        {
+          "id": 20,
+          "slug": "persediaan-kelas-gotong-royong-2026",
+          "tarikh": "2026-12-31",
+          "tajuk": "Persediaan Kelas & Gotong-royong Sekolah",
+          "kategori": "Aktiviti",
+          "status": "disahkan",
+          "laporan": "pages/program.html?slug=persediaan-kelas-gotong-royong-2026",
+          "ringkas": "Penyediaan jadual kelas, carta organisasi, paparan nama murid dan gotong-royong persekitaran sekolah.",
+          "caption": "Hari persediaan kelas dan gotong-royong pada 31 Disember 2026, 9.00 pagi. Guru menyiapkan jadual kelas, carta organisasi kelas dan paparan nama murid di pintu kelas, serta membersihkan kawasan kelas dan persekitaran sekolah bersama JPS.",
+          "masa": "9.00 pagi",
+          "lokasi": "KAFAI As-Syariff Telok Datok",
+          "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+          "folder": "persediaan-kelas-gotong-royong-2026"
+        },
+        {
+          "id": 21,
+          "slug": "hari-kutipan-yuran-2027",
+          "tarikh": "2027-01-02",
+          "tajuk": "Hari Kutipan Yuran 2027",
+          "kategori": "Sekolah",
+          "status": "disahkan",
+          "laporan": "pages/program.html?slug=hari-kutipan-yuran-2027",
+          "ringkas": "Hari kutipan yuran sesi 2027 di sekolah; guru dan urus setia hadir awal untuk persediaan.",
+          "caption": "Hari Kutipan Yuran 2027 pada 2 Januari 2027 (Sabtu) di KAFAI As-Syariff Telok Datok. Guru dan urus setia diminta hadir awal untuk persediaan, termasuk penyediaan wang kecil bagi baki bayaran buku secara tunai.",
+          "masa": "Datang awal untuk persediaan",
+          "lokasi": "KAFAI As-Syariff Telok Datok",
+          "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
+          "folder": "hari-kutipan-yuran-2027"
         }
       ]
     },
@@ -305,7 +397,7 @@
     },
     "data/chatbot-kontekst.json": {
       "data": {
-        "dikemaskini": "2026-12-22",
+        "dikemaskini": "2026-12-25",
         "nota": "Kandungan ini dihimpun daripada data awam laman. Item yang bertanda 'belum disahkan' tidak boleh dijawab sebagai fakta. Jangan tambah data peribadi murid atau guru.",
         "fakta": [
           {
@@ -328,7 +420,7 @@
           {
             "id": "statistik",
             "tajuk": "Statistik agregat",
-            "teks": "6 kelas (Tahun 1 hingga Tahun 6), 181 murid berdaftar (98 lelaki dan 83 perempuan; papan catatan harian mencatat 180 dan perbezaan satu murid belum diselesaikan), 8 guru, 11 mata pelajaran dan 15 program dalam kalendar. Bangunan sendiri sejak 2007. Tarikh penubuhan sekitar tahun 2000 masih memerlukan pengesahan. Tiada asrama.",
+            "teks": "6 kelas (Tahun 1 hingga Tahun 6), 181 murid berdaftar (98 lelaki dan 83 perempuan; papan catatan harian mencatat 180 dan perbezaan satu murid belum diselesaikan), 8 guru, 11 mata pelajaran dan 21 program dalam kalendar. Bangunan sendiri sejak 2007. Tarikh penubuhan sekitar tahun 2000 masih memerlukan pengesahan. Tiada asrama.",
             "sumber": "pages/tentang.html"
           },
           {
@@ -353,8 +445,8 @@
           },
           {
             "id": "program",
-            "tajuk": "Program 2026",
-            "teks": "Program yang disahkan dalam kalendar sekolah: 16 November 2026 Raptai Khatam; 17 November Majlis Khatam; 18 November Mesyuarat Guru Kali Ke-3; 19 November PSRA Umum; 20 November Majlis Penyerahan Keputusan PSRA; 23 November Kursus Pembugaran 1 dan Hari Komunikasi UASA; 24 November Kursus Pembugaran 2; 27 November Jamuan Akhir Tahun; 30 November Watikah Pengawas; 1 Disember Raptai HKM; 2 Disember HKM; 3 Disember Gotong-royong; 4 Disember Hari Terakhir Persekolahan; 7 Disember Lawatan Sambil Belajar 2026; 21 Disember Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi. Masa, tempat dan kehadiran yang tiada dalam data awam hendaklah dirujuk kepada pihak sekolah (Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.",
+            "tajuk": "Program 2026-2027",
+            "teks": "Program yang disahkan dalam kalendar sekolah: 16 November 2026 Raptai Khatam; 17 November 2026 Majlis Khatam; 18 November 2026 Mesyuarat Guru Kali Ke-3; 19 November 2026 PSRA Umum; 20 November 2026 Majlis Penyerahan Keputusan PSRA; 23 November 2026 Kursus Pembugaran 1 dan Hari Komunikasi UASA; 24 November 2026 Kursus Pembugaran 2; 27 November 2026 Jamuan Akhir Tahun; 30 November 2026 Watikah Pengawas; 1 Disember 2026 Raptai HKM; 2 Disember 2026 HKM; 3 Disember 2026 Gotong-royong; 4 Disember 2026 Hari Terakhir Persekolahan; 7 Disember 2026 Lawatan Sambil Belajar 2026; 21 Disember 2026 Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi; 28 Disember 2026 Taklimat Yuran 2027 & Penyelesaian Dokumen Yuran 2026; 29 Disember 2026 Taklimat ERPP & ERPH 2027; 30 Disember 2026 Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027; 31 Disember 2026 Persediaan Kelas & Gotong-royong Sekolah; 2 Januari 2027 Hari Kutipan Yuran 2027. Masa, tempat dan kehadiran yang tiada dalam data awam hendaklah dirujuk kepada pihak sekolah (Linktree dan Facebook). Rujuk tarikh hari ini sebelum menyatakan sesuatu program sebagai akan datang atau sudah berlalu.",
             "sumber": "pages/program.html"
           },
           {
@@ -365,8 +457,13 @@
           },
           {
             "tajuk": "Pendaftaran dan yuran",
-            "teks": "Sekolah menerima murid Tahun 1 hingga Tahun 6 pada sesi petang. Dokumen pendaftaran: Sijil Lahir murid, MyKid murid, salinan kad pengenalan ibu bapa dan rekod Sekolah Rendah Kebangsaan. Dokumen diserahkan terus kepada pejabat sekolah, bukan melalui borang laman web. Tarikh pendaftaran, kekosongan kelas dan yuran BELUM DISAHKAN dalam data awam; jangan reka jumlah yuran atau tarikh. Arahkan pengguna ke halaman Pendaftaran dan menghubungi sekolah melalui telefon pejabat 03-3187 8498, WhatsApp 013-665 6964 atau e-mel kafaiassyariff.klgt@gmail.com.",
+            "teks": "Sekolah menerima murid Tahun 1 hingga Tahun 6 pada sesi petang. Dokumen pendaftaran: Sijil Lahir murid, MyKid murid, salinan kad pengenalan ibu bapa dan rekod Sekolah Rendah Kebangsaan. Dokumen diserahkan terus kepada pejabat sekolah, bukan melalui borang laman web. Tarikh pendaftaran dan kekosongan kelas BELUM DISAHKAN dalam data awam; jangan reka tarikh. Yuran Tahun 2026 telah disahkan dan dipaparkan di halaman Yuran (lihat fakta 'Yuran sekolah 2026'); jadual yuran Tahun 2027 belum diterbitkan. Arahkan pengguna ke halaman Yuran dan Pendaftaran, serta menghubungi sekolah melalui telefon pejabat 03-3187 8498, WhatsApp 013-665 6964 atau e-mel kafaiassyariff.klgt@gmail.com.",
             "sumber": "pages/pendaftaran.html"
+          },
+          {
+            "tajuk": "Yuran sekolah 2026",
+            "teks": "Jadual yuran Tahun 2026 yang disahkan merangkumi Pakej A (Bahagian A - Yuran Sekolah) dan Pakej B (Bahagian B - Sumbangan Ahli Jemaah Pengurusan Sekolah). Jumlah keseluruhan A+B mengikut tahun: Tahun 1 RM376 (A RM76 + B RM300), Tahun 2 RM358 (A RM58 + B RM300), Tahun 3 RM398 (A RM58 + B RM340), Tahun 4 RM398 (A RM58 + B RM340), Tahun 5 RM438 (A RM68 + B RM370), Tahun 6 RM428 (A RM58 + B RM370). Pakej A: Pendaftaran RM18 (Tahun 1 sahaja; bayaran pendaftaran dikenakan bagi semua murid Darjah 1 dan pendaftaran baru), Bayaran Tambahan RM18, Kurikulum RM18, Kokurikulum RM12, Keceriaan RM6, Kebajikan RM4, UPKK RM10 (Tahun 5 sahaja). Pakej B: Yuran Khas KAFA RM20 x 11 bulan = RM220, Kelas Tambahan Setahun (Tahun 1-2 RM60, Tahun 3-6 RM100), Motivasi dan Seminar RM30 (Tahun 5 dan 6 sahaja), Hari Kecemerlangan/Pelbagai RM20; sumbangan Pakej B dipersetujui dan ditetapkan pada Mesyuarat Agung 25.07.2025. Cara bayaran: Tunai/Cash atau pindahan atas talian/Online ke akaun Bank Islam No. 12074010033972 (Account Holder: KAFA INTEGRASI AS-SYARIFF); sertakan slip/resit sebagai bukti pembayaran. Jadual yuran Tahun 2027 BELUM diterbitkan dalam data awam; jangan reka angka 2027. Rujuk pages/yuran.html.",
+            "sumber": "pages/yuran.html"
           },
           {
             "tajuk": "Kokurikulum dan prasarana",
@@ -434,6 +531,11 @@
             "tajuk": "Pendaftaran",
             "url": "pages/pendaftaran.html",
             "keterangan": "Syarat kemasukan, dokumen diperlukan, waktu operasi dan soalan lazim waris."
+          },
+          {
+            "tajuk": "Yuran Sekolah 2026",
+            "url": "pages/yuran.html",
+            "keterangan": "Jadual yuran Tahun 2026 (Pakej A dan Pakej B), jumlah mengikut tahun, akaun Bank Islam dan kaedah bayaran."
           },
           {
             "tajuk": "Pencapaian",
@@ -511,6 +613,11 @@
             "id": "program",
             "label": "Program akan datang",
             "soalan": "Apakah program sekolah yang akan datang?"
+          },
+          {
+            "id": "yuran",
+            "label": "Yuran 2026 & bayaran",
+            "soalan": "Berapakah yuran sekolah Tahun 2026 dan bagaimana cara membayarnya?"
           },
           {
             "id": "hubungi",
@@ -1715,6 +1822,13 @@
           "kata_kunci": "pendaftaran daftar murid waris ibu bapa kemasukan sijil lahir mykid kad pengenalan rekod sekolah rendah tahun 1 tahun 6 waktu operasi sesi petang"
         },
         {
+          "tajuk": "Yuran Sekolah Tahun 2026",
+          "url": "pages/yuran.html",
+          "jenis": "Halaman",
+          "keterangan": "Jadual yuran Tahun 2026: Pakej A (Yuran Sekolah), Pakej B (Sumbangan Ahli Jemaah Pengurusan Sekolah), jumlah mengikut tahun, akaun Bank Islam dan kaedah bayaran.",
+          "kata_kunci": "yuran yuran sekolah yuran kafa 2026 pakej a pakej b bahagian a bahagian b pendaftaran upkk kokurikulum keceriaan kebajikan yuran khas kafa kelas tambahan motivasi seminar hari kecemerlangan bank islam akaun 12074010033972 tunai pindahan online resit slip"
+        },
+        {
           "tajuk": "Pencapaian",
           "url": "pages/pencapaian.html",
           "jenis": "Halaman",
@@ -1900,13 +2014,13 @@
           "simpeni": "https://simpeni.islam.gov.my/pages/semakan_sekolah_view.php?sek_id=983",
           "portal_jais": "https://pendidikan.jais.gov.my/"
         },
-        "pengumuman": "Laman web rasmi KAFA Integrasi As-Syariff Telok Datok (BYT1005). Pendaftaran dan pertanyaan waris: lihat halaman Pendaftaran.",
+        "pengumuman": "Laman web rasmi KAFA Integrasi As-Syariff Telok Datok (BYT1005). Pendaftaran dan yuran Tahun 2026: lihat halaman Pendaftaran dan Yuran.",
         "status": "rasmi"
       }
     },
     "data/sitemap.json": {
       "data": {
-        "dikemaskini": "2026-12-21",
+        "dikemaskini": "2026-12-25",
         "halaman": [
           {
             "url": "/",
@@ -1942,6 +2056,11 @@
             "url": "/pages/pendaftaran.html",
             "tajuk": "Pendaftaran",
             "keterangan": "Syarat kemasukan, dokumen diperlukan, waktu operasi dan soalan lazim waris."
+          },
+          {
+            "url": "/pages/yuran.html",
+            "tajuk": "Yuran Sekolah 2026",
+            "keterangan": "Jadual yuran Tahun 2026: Pakej A (Yuran Sekolah), Pakej B (Sumbangan Ahli Jemaah Pengurusan Sekolah), jumlah mengikut tahun, akaun Bank Islam dan kaedah bayaran."
           },
           {
             "url": "/pages/pencapaian.html",
@@ -2011,8 +2130,257 @@
         },
         "guru": 8,
         "mataPelajaran": 11,
-        "program": 15,
+        "program": 21,
         "nota": "Statistik agregat sahaja. Tiada nama, nombor kad pengenalan, markah, kehadiran atau rekod disiplin murid disiarkan. Status kehadiran dan cuti guru juga tidak disiarkan."
+      }
+    },
+    "data/yuran.json": {
+      "data": {
+        "tahun": 2026,
+        "status": "disahkan",
+        "dikemaskini": "2026-12-25",
+        "tajuk": "Yuran Sekolah Tahun 2026",
+        "sumber": "Poster rasmi \"YURAN SEKOLAH TAHUN 2026\" KAFA Integrasi As-Syariff Telok Datok — Pakej A (Bahagian A: Yuran Sekolah) dan Pakej B (Bahagian B: Sumbangan Ahli Jemaah Pengurusan Sekolah).",
+        "skop": "Jadual Tahun 2026 yang telah disahkan. Jadual yuran Tahun 2027 belum diterbitkan dalam data awam; sila rujuk pihak sekolah.",
+        "mata_uang": "RM",
+        "tahun_tahun": [
+          {
+            "kunci": "t1",
+            "label": "Tahun 1",
+            "singkatan": "T1"
+          },
+          {
+            "kunci": "t2",
+            "label": "Tahun 2",
+            "singkatan": "T2"
+          },
+          {
+            "kunci": "t3",
+            "label": "Tahun 3",
+            "singkatan": "T3"
+          },
+          {
+            "kunci": "t4",
+            "label": "Tahun 4",
+            "singkatan": "T4"
+          },
+          {
+            "kunci": "t5",
+            "label": "Tahun 5",
+            "singkatan": "T5"
+          },
+          {
+            "kunci": "t6",
+            "label": "Tahun 6",
+            "singkatan": "T6"
+          }
+        ],
+        "bahagian": [
+          {
+            "id": "pakej-a",
+            "kod": "Pakej A",
+            "tajuk": "Bahagian A — Yuran Sekolah",
+            "ringkasan": "Bayaran asas persekolahan mengikut tahun.",
+            "item": [
+              {
+                "bil": 1,
+                "nama": "Pendaftaran",
+                "nota": "Tahun 1 sahaja",
+                "nilai": {
+                  "t1": 18,
+                  "t2": null,
+                  "t3": null,
+                  "t4": null,
+                  "t5": null,
+                  "t6": null
+                }
+              },
+              {
+                "bil": 2,
+                "nama": "Bayaran Tambahan",
+                "nilai": {
+                  "t1": 18,
+                  "t2": 18,
+                  "t3": 18,
+                  "t4": 18,
+                  "t5": 18,
+                  "t6": 18
+                }
+              },
+              {
+                "bil": 3,
+                "nama": "Kurikulum",
+                "nilai": {
+                  "t1": 18,
+                  "t2": 18,
+                  "t3": 18,
+                  "t4": 18,
+                  "t5": 18,
+                  "t6": 18
+                }
+              },
+              {
+                "bil": 4,
+                "nama": "Kokurikulum",
+                "nilai": {
+                  "t1": 12,
+                  "t2": 12,
+                  "t3": 12,
+                  "t4": 12,
+                  "t5": 12,
+                  "t6": 12
+                }
+              },
+              {
+                "bil": 5,
+                "nama": "Keceriaan",
+                "nilai": {
+                  "t1": 6,
+                  "t2": 6,
+                  "t3": 6,
+                  "t4": 6,
+                  "t5": 6,
+                  "t6": 6
+                }
+              },
+              {
+                "bil": 6,
+                "nama": "Kebajikan",
+                "nilai": {
+                  "t1": 4,
+                  "t2": 4,
+                  "t3": 4,
+                  "t4": 4,
+                  "t5": 4,
+                  "t6": 4
+                }
+              },
+              {
+                "bil": 7,
+                "nama": "UPKK",
+                "nota": "Tahun 5 sahaja",
+                "nilai": {
+                  "t1": null,
+                  "t2": null,
+                  "t3": null,
+                  "t4": null,
+                  "t5": 10,
+                  "t6": null
+                }
+              }
+            ],
+            "jumlah": {
+              "t1": 76,
+              "t2": 58,
+              "t3": 58,
+              "t4": 58,
+              "t5": 68,
+              "t6": 58
+            },
+            "catatan": [
+              "Bayaran Pendaftaran dikenakan bagi semua murid Darjah 1 dan pendaftaran baru."
+            ]
+          },
+          {
+            "id": "pakej-b",
+            "kod": "Pakej B",
+            "tajuk": "Bahagian B — Sumbangan Ahli Jemaah Pengurusan Sekolah",
+            "ringkasan": "Sumbangan ahli jemaah pengurusan sekolah mengikut tahun.",
+            "item": [
+              {
+                "bil": 1,
+                "nama": "Yuran Khas KAFA",
+                "nota": "RM20.00 × 11 bulan",
+                "nilai": {
+                  "t1": 220,
+                  "t2": 220,
+                  "t3": 220,
+                  "t4": 220,
+                  "t5": 220,
+                  "t6": 220
+                }
+              },
+              {
+                "bil": 2,
+                "nama": "Kelas Tambahan Setahun",
+                "nilai": {
+                  "t1": 60,
+                  "t2": 60,
+                  "t3": 100,
+                  "t4": 100,
+                  "t5": 100,
+                  "t6": 100
+                }
+              },
+              {
+                "bil": 3,
+                "nama": "Motivasi dan Seminar",
+                "nilai": {
+                  "t1": null,
+                  "t2": null,
+                  "t3": null,
+                  "t4": null,
+                  "t5": 30,
+                  "t6": 30
+                }
+              },
+              {
+                "bil": 4,
+                "nama": "Hari Kecemerlangan / Pelbagai",
+                "nilai": {
+                  "t1": 20,
+                  "t2": 20,
+                  "t3": 20,
+                  "t4": 20,
+                  "t5": 20,
+                  "t6": 20
+                }
+              }
+            ],
+            "jumlah": {
+              "t1": 300,
+              "t2": 300,
+              "t3": 340,
+              "t4": 340,
+              "t5": 370,
+              "t6": 370
+            },
+            "catatan": [
+              "Bayaran sumbangan Ahli Jemaah Pengurusan telah dipersetujui dan ditetapkan pada Mesyuarat Agung yang lepas (25.07.2025)."
+            ]
+          }
+        ],
+        "jumlah_keseluruhan": {
+          "t1": 376,
+          "t2": 358,
+          "t3": 398,
+          "t4": 398,
+          "t5": 438,
+          "t6": 428
+        },
+        "bayaran": {
+          "tajuk": "Cara bayaran",
+          "kaedah": [
+            {
+              "nama": "Tunai / Cash",
+              "keterangan": "Bayaran tunai."
+            },
+            {
+              "nama": "Pindahan atas talian / Online",
+              "keterangan": "Pindahan ke akaun Bank Islam sekolah."
+            }
+          ],
+          "bank": {
+            "nama": "Bank Islam",
+            "no_akaun": "12074010033972",
+            "pemegang": "KAFA INTEGRASI AS-SYARIFF"
+          },
+          "bukti": "Sila sertakan slip / resit sebagai bukti pembayaran."
+        },
+        "catatan": [
+          "Semua nilai dalam Ringgit Malaysia (RM). Tanda “–” bermaksud tiada bayaran bagi item tersebut pada tahun berkenaan.",
+          "Jadual ini hanya merangkumi Tahun 2026. Sebarang perubahan atau jadual tahun baharu akan dimaklumkan melalui saluran rasmi sekolah."
+        ]
       }
     },
     "program/gotong-royong-2026/program.json": {
@@ -2111,6 +2479,100 @@
         "dikemaskini": "2026-11-23",
         "ringkasan": "",
         "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/hari-kutipan-yuran-2027/program.json": {
+      "data": {
+        "slug": "hari-kutipan-yuran-2027",
+        "tajuk": "Hari Kutipan Yuran 2027",
+        "kategori": "Sekolah",
+        "ringkas": "Hari kutipan yuran sesi 2027 di sekolah; guru dan urus setia hadir awal untuk persediaan.",
+        "pengenalan": "Hari kutipan yuran 2027 di KAFAI As-Syariff Telok Datok. Guru dan urus setia diminta hadir awal untuk persediaan, termasuk penyediaan wang kecil bagi baki bayaran buku secara tunai.",
+        "tarikh_mula": "2027-01-02",
+        "tarikh_tamat": "2027-01-02",
+        "masa": "Datang awal untuk persediaan",
+        "lokasi": "KAFAI As-Syariff Telok Datok",
+        "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+        "sasaran": "Guru, staf, ibu bapa dan penjaga",
+        "status": "disahkan",
+        "tema": "Hari Kutipan Yuran 2027",
+        "slot": [
+          {
+            "no": 1,
+            "tajuk": "Persediaan awal hari kutipan yuran 2027"
+          },
+          {
+            "no": 2,
+            "tajuk": "Kutipan yuran 2027 dan baki bayaran buku tunai"
+          }
+        ],
+        "tindakan": [
+          "Guru dan urus setia diminta hadir awal untuk persediaan hari kutipan yuran 2027.",
+          "Sediakan wang kecil untuk baki bayaran buku secara tunai.",
+          "Butiran pembayaran yuran 2027 akan dimaklumkan oleh pihak sekolah."
+        ],
+        "tentatif": [
+          {
+            "hari": 1,
+            "tarikh": "2027-01-02",
+            "tajuk": "Hari Kutipan Yuran 2027",
+            "item": [
+              {
+                "slot": 1,
+                "tajuk": "Datang awal untuk persediaan",
+                "jenis": "rutin"
+              },
+              {
+                "slot": 2,
+                "tajuk": "Kutipan yuran 2027",
+                "butiran": [
+                  "Sediakan wang kecil untuk baki bayaran buku secara tunai."
+                ],
+                "jenis": "slot"
+              }
+            ]
+          }
+        ],
+        "nota": "Masa tepat dan kaedah pembayaran akan dimaklumkan oleh pihak sekolah. Status kehadiran dan cuti guru tidak disiarkan di laman awam.",
+        "dikemaskini": "2026-12-25",
+        "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+      }
+    },
+    "program/hari-kutipan-yuran-2027/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-25",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian akan diterbitkan selepas program tamat pada 2 Januari 2027.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/hari-kutipan-yuran-2027/semasa.json": {
+      "data": {
+        "status": "belum_mula",
+        "dikemaskini": "2026-12-25",
+        "ringkasan": "",
+        "catatan": "Ruang laporan semasa akan dikemas kini sepanjang program berlangsung.",
         "kemas_kini": [],
         "slot": []
       }
@@ -2376,7 +2838,7 @@
         "tarikh_mula": "2026-12-21",
         "tarikh_tamat": "2026-12-22",
         "masa_mula": "13:30",
-        "masa": "21–22 Disember 2026 (Isnin & Selasa)",
+        "masa": "1.30 petang (21 Dis) – 12.00 tengah hari (22 Dis)",
         "lokasi": "Dash Box Hotel, Cyberjaya",
         "penganjur": "Urusetia LADAP Guru 2026, KAFAI As-Syariff",
         "sasaran": "Semua guru KAFAI As-Syariff",
@@ -3775,6 +4237,97 @@
         "slot": []
       }
     },
+    "program/mesyuarat-guru-kali-1-2027/program.json": {
+      "data": {
+        "slug": "mesyuarat-guru-kali-1-2027",
+        "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
+        "kategori": "Mesyuarat",
+        "ringkas": "Mesyuarat gabungan guru, kurikulum, HEM, kokurikulum dan panitia kali pertama bagi sesi 2027.",
+        "pengenalan": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027 diadakan pada 30 Disember 2026, 9.00 pagi. Setiap unit diminta menyediakan cadangan program, tarikh dan tempat mengikut unit masing-masing untuk perbincangan.",
+        "tarikh_mula": "2026-12-30",
+        "tarikh_tamat": "2026-12-30",
+        "masa": "9.00 pagi",
+        "lokasi": "KAFAI As-Syariff Telok Datok",
+        "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+        "sasaran": "Semua guru KAFAI As-Syariff",
+        "status": "disahkan",
+        "tema": "Mesyuarat Kali 1/2027",
+        "slot": [
+          {
+            "no": 1,
+            "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027"
+          },
+          {
+            "no": 2,
+            "tajuk": "Pembentangan cadangan program, tarikh dan tempat mengikut unit"
+          }
+        ],
+        "tindakan": [
+          "Semua guru dimohon hadir pada 30 Disember 2026, 9.00 pagi.",
+          "Setiap unit menyediakan cadangan program, tarikh dan tempat untuk dibentangkan dalam mesyuarat."
+        ],
+        "tentatif": [
+          {
+            "hari": 1,
+            "tarikh": "2026-12-30",
+            "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
+            "item": [
+              {
+                "masa": "9.00 pagi",
+                "slot": 1,
+                "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
+                "jenis": "slot"
+              },
+              {
+                "slot": 2,
+                "tajuk": "Cadangan program, tarikh dan tempat mengikut unit",
+                "jenis": "slot"
+              }
+            ]
+          }
+        ],
+        "nota": "Program dalaman guru. Butiran perbincangan dan minit mesyuarat tidak disiarkan di laman awam. Status kehadiran dan cuti guru juga tidak disiarkan.",
+        "dikemaskini": "2026-12-25",
+        "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+      }
+    },
+    "program/mesyuarat-guru-kali-1-2027/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-25",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian akan diterbitkan selepas program tamat pada 30 Disember 2026.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/mesyuarat-guru-kali-1-2027/semasa.json": {
+      "data": {
+        "status": "belum_mula",
+        "dikemaskini": "2026-12-25",
+        "ringkasan": "",
+        "catatan": "Ruang laporan semasa akan dikemas kini sepanjang program berlangsung.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
     "program/mesyuarat-guru-kali-3-2026/program.json": {
       "data": {
         "slug": "mesyuarat-guru-kali-3-2026",
@@ -3821,6 +4374,107 @@
         "dikemaskini": "2026-11-18",
         "ringkasan": "",
         "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/persediaan-kelas-gotong-royong-2026/program.json": {
+      "data": {
+        "slug": "persediaan-kelas-gotong-royong-2026",
+        "tajuk": "Persediaan Kelas & Gotong-royong Sekolah",
+        "kategori": "Aktiviti",
+        "ringkas": "Penyediaan jadual kelas, carta organisasi, paparan nama murid dan gotong-royong persekitaran sekolah.",
+        "pengenalan": "Hari persediaan kelas dan gotong-royong bersama guru-guru KAFAI As-Syariff Telok Datok. Guru menyiapkan jadual kelas, carta organisasi kelas dan bahan paparan kelas; paparan nama murid disediakan di pintu kelas masing-masing. Aktiviti gotong-royong meliputi kawasan kelas dan persekitaran sekolah dengan jemputan bersama JPS.",
+        "tarikh_mula": "2026-12-31",
+        "tarikh_tamat": "2026-12-31",
+        "masa": "9.00 pagi",
+        "lokasi": "KAFAI As-Syariff Telok Datok",
+        "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+        "sasaran": "Semua guru KAFAI As-Syariff",
+        "status": "disahkan",
+        "tema": "Persediaan Kelas 2027",
+        "slot": [
+          {
+            "no": 1,
+            "tajuk": "Penyediaan jadual kelas dan carta organisasi kelas"
+          },
+          {
+            "no": 2,
+            "tajuk": "Paparan nama murid di pintu kelas"
+          },
+          {
+            "no": 3,
+            "tajuk": "Gotong-royong kawasan kelas dan persekitaran sekolah"
+          }
+        ],
+        "tindakan": [
+          "Semua guru dimohon hadir pada 31 Disember 2026, 9.00 pagi.",
+          "Siapkan jadual kelas, carta organisasi kelas dan paparan nama murid di pintu kelas masing-masing.",
+          "Gotong-royong melibatkan kawasan kelas dan persekitaran sekolah; JPS dijemput bersama."
+        ],
+        "tentatif": [
+          {
+            "hari": 1,
+            "tarikh": "2026-12-31",
+            "tajuk": "Persediaan Kelas & Gotong-royong Sekolah",
+            "item": [
+              {
+                "masa": "9.00 pagi",
+                "slot": 1,
+                "tajuk": "Penyediaan jadual kelas dan carta organisasi kelas",
+                "jenis": "slot"
+              },
+              {
+                "slot": 2,
+                "tajuk": "Paparan nama murid di pintu kelas",
+                "jenis": "slot"
+              },
+              {
+                "slot": 3,
+                "tajuk": "Gotong-royong kawasan kelas dan persekitaran sekolah",
+                "jenis": "slot"
+              }
+            ]
+          }
+        ],
+        "nota": "Program dalaman guru. Tiada nama murid disiarkan di laman awam. Status kehadiran dan cuti guru tidak disiarkan.",
+        "dikemaskini": "2026-12-25",
+        "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+      }
+    },
+    "program/persediaan-kelas-gotong-royong-2026/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-25",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian akan diterbitkan selepas program tamat pada 31 Disember 2026.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/persediaan-kelas-gotong-royong-2026/semasa.json": {
+      "data": {
+        "status": "belum_mula",
+        "dikemaskini": "2026-12-25",
+        "ringkasan": "",
+        "catatan": "Ruang laporan semasa akan dikemas kini sepanjang program berlangsung.",
         "kemas_kini": [],
         "slot": []
       }
@@ -3971,6 +4625,226 @@
         "dikemaskini": "2026-11-16",
         "ringkasan": "",
         "catatan": "Tiada kemas kini semasa direkodkan dalam data awam.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/taklimat-erpp-erph-2027/program.json": {
+      "data": {
+        "slug": "taklimat-erpp-erph-2027",
+        "tajuk": "Taklimat ERPP & ERPH 2027",
+        "kategori": "Kursus",
+        "ringkas": "Taklimat dan penyediaan ERPP serta ERPH 2027, termasuk ERPH Minggu 0 sebelum sesi persekolahan.",
+        "pengenalan": "Taklimat ERPP dan ERPH 2027 untuk guru-guru KAFAI As-Syariff Telok Datok. Sesi ini memberi tumpuan kepada penyediaan ERPP 2027, ERPH Minggu 0 sebelum sesi persekolahan dan muat naik item berkaitan ke ERPH 2027. Peserta diminta membawa laptop atau iPad.",
+        "tarikh_mula": "2026-12-29",
+        "tarikh_tamat": "2026-12-29",
+        "masa": "9.00 pagi",
+        "lokasi": "KAFAI As-Syariff Telok Datok",
+        "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+        "sasaran": "Semua guru KAFAI As-Syariff",
+        "status": "disahkan",
+        "tema": "ERPP & ERPH 2027",
+        "slot": [
+          {
+            "no": 1,
+            "tajuk": "Taklimat ERPP dan ERPH 2027"
+          },
+          {
+            "no": 2,
+            "tajuk": "Penyediaan ERPP 2027"
+          },
+          {
+            "no": 3,
+            "tajuk": "Penyediaan ERPH Minggu 0"
+          },
+          {
+            "no": 4,
+            "tajuk": "Muat naik item ke ERPH 2027"
+          }
+        ],
+        "tindakan": [
+          "Semua guru dimohon hadir pada 29 Disember 2026, 9.00 pagi.",
+          "Bawa laptop atau iPad untuk kegunaan sepanjang sesi.",
+          "Siapkan ERPP 2027, ERPH Minggu 0 dan muat naik item berkaitan ke ERPH 2027."
+        ],
+        "tentatif": [
+          {
+            "hari": 1,
+            "tarikh": "2026-12-29",
+            "tajuk": "Taklimat ERPP & ERPH 2027",
+            "item": [
+              {
+                "masa": "9.00 pagi",
+                "slot": 1,
+                "tajuk": "Taklimat ERPP dan ERPH 2027",
+                "jenis": "slot"
+              },
+              {
+                "slot": 2,
+                "tajuk": "Penyediaan ERPP 2027",
+                "jenis": "slot"
+              },
+              {
+                "slot": 3,
+                "tajuk": "Penyediaan ERPH Minggu 0",
+                "jenis": "slot"
+              },
+              {
+                "slot": 4,
+                "tajuk": "Muat naik item ke ERPH 2027",
+                "jenis": "slot"
+              }
+            ]
+          }
+        ],
+        "nota": "Program dalaman guru. Peserta perlu membawa laptop atau iPad. Status kehadiran dan cuti guru tidak disiarkan di laman awam.",
+        "dikemaskini": "2026-12-25",
+        "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+      }
+    },
+    "program/taklimat-erpp-erph-2027/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-25",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian akan diterbitkan selepas program tamat pada 29 Disember 2026.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/taklimat-erpp-erph-2027/semasa.json": {
+      "data": {
+        "status": "belum_mula",
+        "dikemaskini": "2026-12-25",
+        "ringkasan": "",
+        "catatan": "Ruang laporan semasa akan dikemas kini sepanjang program berlangsung.",
+        "kemas_kini": [],
+        "slot": []
+      }
+    },
+    "program/taklimat-yuran-2027/program.json": {
+      "data": {
+        "slug": "taklimat-yuran-2027",
+        "tajuk": "Taklimat Yuran 2027 & Penyelesaian Dokumen Yuran 2026",
+        "kategori": "Mesyuarat",
+        "ringkas": "Taklimat Yuran 2027 dan penyelesaian dokumen serahan serta tunggakan yuran 2026 untuk guru.",
+        "pengenalan": "Taklimat Yuran 2027 untuk guru-guru KAFAI As-Syariff Telok Datok, diikuti sesi penyelesaian borang serahan dan tunggakan yuran 2026. Guru turut mengesahkan resit 2026 dan menyediakan fail serahan yuran serta resit untuk diserahkan kepada Ketua Guru.",
+        "tarikh_mula": "2026-12-28",
+        "tarikh_tamat": "2026-12-28",
+        "masa": "9.00 pagi",
+        "lokasi": "KAFAI As-Syariff Telok Datok",
+        "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
+        "sasaran": "Semua guru KAFAI As-Syariff",
+        "status": "disahkan",
+        "tema": "Yuran 2027 & Penyelesaian Yuran 2026",
+        "slot": [
+          {
+            "no": 1,
+            "tajuk": "Taklimat Yuran 2027"
+          },
+          {
+            "no": 2,
+            "tajuk": "Penyelesaian borang serahan dan tunggakan yuran 2026"
+          },
+          {
+            "no": 3,
+            "tajuk": "Cop resit 2026 dan serahan kepada Ketua Guru"
+          },
+          {
+            "no": 4,
+            "tajuk": "Penyediaan fail serahan yuran dan resit 2026"
+          }
+        ],
+        "tindakan": [
+          "Semua guru dimohon hadir pada 28 Disember 2026, 9.00 pagi.",
+          "Bawa dan lengkapkan borang serahan serta rekod yuran 2026 yang berkaitan.",
+          "Pastikan resit 2026 dicop dan fail serahan yuran serta resit disediakan untuk diserahkan kepada Ketua Guru."
+        ],
+        "tentatif": [
+          {
+            "hari": 1,
+            "tarikh": "2026-12-28",
+            "tajuk": "Taklimat Yuran 2027 & Penyelesaian Dokumen Yuran 2026",
+            "item": [
+              {
+                "masa": "9.00 pagi",
+                "slot": 1,
+                "tajuk": "Taklimat Yuran 2027",
+                "jenis": "slot"
+              },
+              {
+                "slot": 2,
+                "tajuk": "Penyelesaian borang serahan dan tunggakan yuran 2026",
+                "jenis": "slot"
+              },
+              {
+                "slot": 3,
+                "tajuk": "Cop resit 2026 dan serahan kepada Ketua Guru",
+                "jenis": "slot"
+              },
+              {
+                "slot": 4,
+                "tajuk": "Penyediaan fail serahan yuran dan resit 2026",
+                "jenis": "slot"
+              }
+            ]
+          }
+        ],
+        "nota": "Program dalaman guru. Status kehadiran dan cuti guru tidak disiarkan di laman awam.",
+        "dikemaskini": "2026-12-25",
+        "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+      }
+    },
+    "program/taklimat-yuran-2027/laporan.json": {
+      "data": {
+        "status": "belum",
+        "dikemaskini": "2026-12-25",
+        "catatan": "Laporan akhir, dokumentasi dan penilaian akan diterbitkan selepas program tamat pada 28 Disember 2026.",
+        "laporan": {
+          "ringkasan": "",
+          "metrik": [],
+          "hasil": [],
+          "dapatan": []
+        },
+        "dokumentasi": {
+          "ringkasan": "",
+          "gambar": []
+        },
+        "rumusan": {
+          "perenggan": [],
+          "petikan": {
+            "teks": "",
+            "oleh": ""
+          }
+        },
+        "kelebihan": [],
+        "penambahbaikan": [],
+        "tindakan_susulan": []
+      }
+    },
+    "program/taklimat-yuran-2027/semasa.json": {
+      "data": {
+        "status": "belum_mula",
+        "dikemaskini": "2026-12-25",
+        "ringkasan": "",
+        "catatan": "Ruang laporan semasa akan dikemas kini sepanjang program berlangsung.",
         "kemas_kini": [],
         "slot": []
       }
