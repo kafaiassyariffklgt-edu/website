@@ -359,7 +359,7 @@ export default {
     // Monitor Sistem: kandungan hanya dipulangkan jika sesi/admin sah di server.
     if (req.method === 'GET' && path === '/monitor') {
       const papan = await identify(req, env);
-      const dibenarkan = papan.isAdmin || Boolean(papan.user && papan.user.active);
+      const dibenarkan = papan.isAdmin || Boolean(papan.user);
       if (!dibenarkan) {
         return new Response('Akses ditolak. Log masuk sebagai staf/admin Papan KAFA.', {
           status: 401,
