@@ -736,7 +736,7 @@ export default {
         return send({ room: bilik });
       }
 
-      if (req.method !== 'POST' || !allowed) return send({ error: 'Tidak dibenarkan' }, 403);
+      if ((req.method !== 'POST' && path !== '/api/program/draft') || !allowed) return send({ error: 'Tidak dibenarkan' }, 403);
 
       if (path === '/api/auth/logout') {
         const sesi = await sesiDaripadaReq(req, env);
@@ -776,7 +776,7 @@ export default {
         return send({ key, mime });
       }
 
-      const d = await req.json();
+      const d = await req.json().catch(() => ({}));
       const id = crypto.randomUUID();
 
         /* ---------- Draf & terbitan program (guru / GPK) ---------- */
