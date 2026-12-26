@@ -5,9 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Monitor Sistem</title>
-  <meta http-equiv="refresh" content="0; url=https://monitor-web.asyariff-kafa.workers.dev/">
+  <link rel="stylesheet" href="css/papan.css">
 </head>
 <body>
-  <p>Halaman ini telah berpindah ke <a href="https://monitor-web.asyariff-kafa.workers.dev/">Monitor Sistem (akses terhad)</a>.</p>
+  <p id="monitorStatus" role="status" aria-live="polite">Menyemak sesi…</p>
+  <script>
+  (function () {
+    var API = 'https://papan-worker.asyariff-kafa.workers.dev';
+    var s = document.getElementById('monitorStatus');
+    var t = '';
+    try { t = localStorage.getItem('papan_session') || ''; } catch (e) {}
+    if (!t) {
+      s.textContent = 'Akses terhad kepada staf/admin. ';
+      var a = document.createElement('a');
+      a.href = 'pages/papan.html?login=1';
+      a.textContent = 'Log masuk di Papan KAFA';
+      s.appendChild(a);
+      return;
+    }
+    fetch(API + '/monitor', { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 401 || r.status === 403) throw new Error('auth');
+        if (!r.ok) throw new Error('http' + r.status);
+        return r.text();
+      })
+      .then(function (html) { document.open(); document.write(html); document.close(); })
+      .catch(function () {
+        s.textContent = 'Sesi tidak sah atau tamat. ';
+        var a = document.createElement('a');
+        a.href = 'pages/papan.html?login=1';
+        a.textContent = 'Log masuk semula';
+        s.appendChild(a);
+      });
+  })();
+  </script>
 </body>
 </html>

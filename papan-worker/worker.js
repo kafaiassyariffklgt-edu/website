@@ -1,3 +1,4 @@
+import { htmlMonitor } from './monitor-page.mjs';
 const RESERVED = /admin|guru besar|pentadbir|ustaz|ustazah|cikgu/i;
 const EMOJI = new Set(['👍', '❤️', '😄', '🎉', '👏', '🙏']);
 const MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
@@ -352,6 +353,33 @@ export default {
           'Cache-Control': 'public, max-age=31536000, immutable',
           'X-Content-Type-Options': 'nosniff',
         },
+      });
+    }
+
+    // Monitor Sistem: kandungan hanya dipulangkan jika sesi/admin sah di server.
+    if (req.method === 'GET' && path === '/monitor') {
+      const papan = await identify(req, env);
+      const dibenarkan = papan.isAdmin || Boolean(papan.user && papan.user.active);
+      if (!dibenarkan) {
+        return new Response('Akses ditolak. Log masuk sebagai staf/admin Papan KAFA.', {
+          status: 401,
+          headers: {
+            ...headers,
+            'content-type': 'text/plain; charset=utf-8',
+            'cache-control': 'no-store'
+          }
+        });
+      }
+      return new Response(htmlMonitor(papan.user, papan.isAdmin || papan.user?.role === 'admin'), {
+        status: 200,
+        headers: {
+          ...headers,
+          'content-type': 'text/html; charset=utf-8',
+          'cache-control': 'no-store',
+          'x-content-type-options': 'nosniff',
+          'x-frame-options': 'DENY',
+          'referrer-policy': 'no-referrer'
+        }
       });
     }
 
