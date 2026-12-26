@@ -44,7 +44,7 @@ try{git(['--version'])}catch{die('Git tidak dipasang. Muat turun di https://git-
 const SULIT=['.env','kafa-db.json','*.db.json'];
 let gi=fs.existsSync('.gitignore')?fs.readFileSync('.gitignore','utf8'):'';
 const tambah=SULIT.filter(s=>!gi.split(/\r?\n/).map(x=>x.trim()).includes(s));
-if(tambah.length){gi+=(gi.endsWith('\n')||!gi?'':'\n')+'# ditambah oleh push.js\n'+tambah.join('\n')+'\n';
+if(tambah.length&&fs.existsSync('.gitignore')){gi+=(gi.endsWith('\n')||!gi?'':'\n')+'# ditambah oleh push.js\n'+tambah.join('\n')+'\n';
   fs.writeFileSync('.gitignore',gi);console.log('🔒 .gitignore dikemas kini:',tambah.join(', '))}
 
 /* ---------- 4. Sediakan repo ---------- */

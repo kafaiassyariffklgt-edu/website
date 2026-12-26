@@ -15,7 +15,6 @@ Semakan:
   5. Tiada id berganda, tiada pautan akar mutlak yang memecahkan GitHub Pages.
   6. Tiada rujukan kepada pangkalan data peribadi, nombor kad pengenalan
      atau kunci data murid dalam fail awam.
-  7. Tiada sisa jenama/kandungan PERKIM dalam fail awam.
 """
 
 from __future__ import annotations
@@ -511,7 +510,6 @@ IC_RE = re.compile(r"\b\d{6}-\d{2}-\d{4}\b")
 STUDENT_KEY_RE = re.compile(
     r'"(namaMurid|noKp|nokp|markah|kehadiran|disiplin)"\s*:', re.IGNORECASE
 )
-PERKIM_RE = re.compile(r"PERKIM", re.IGNORECASE)
 
 
 def scan_public_text() -> None:
@@ -540,8 +538,6 @@ def scan_public_text() -> None:
                 errors.append(f"{rel(path)}:{number}: corak nombor kad pengenalan")
             if STUDENT_KEY_RE.search(line):
                 errors.append(f"{rel(path)}:{number}: kunci data murid dikesan")
-            if PERKIM_RE.search(line):
-                errors.append(f"{rel(path)}:{number}: sisa jenama PERKIM")
             if "file://" in line:
                 errors.append(f"{rel(path)}:{number}: rujukan file:// tidak dibenarkan")
 
@@ -550,7 +546,6 @@ PRIVATE_LOCAL_FILES = (
     ".env",
     "kafa-db.json",
     "status.txt",
-    "semak-perkim.ps1",
     "Guru dan Murid terkini.txt",
 )
 

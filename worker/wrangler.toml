@@ -12,7 +12,7 @@ SITE_ORIGIN = "https://kafaiassyariffklgt-edu.github.io/website"
 
 # Origin pelayar yang dibenarkan memanggil /api/chat.
 # Boleh guna *.github.io atau .github.io untuk semua subdomain.
-ALLOWED_ORIGINS = "https://kafaiassyariffklgt-edu.github.io"
+ALLOWED_ORIGINS = "https://kafaiassyariffklgt-edu.github.io,http://127.0.0.1:6573,http://localhost:6573"
 
 # Kosong = bot Telegram terbuka kepada semua. Isi chat ID untuk hadkan.
 TELEGRAM_ALLOWED_CHAT_IDS = ""

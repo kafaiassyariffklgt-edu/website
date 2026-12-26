@@ -175,7 +175,7 @@ Lapisan tambahan dalam `src/utils/denyList.js` menghalang akses kepada:
 - `.env`, `.env.*`, `.dev.vars`, `.npmrc`, `.netrc`
 - `.git/`, `.wrangler/`, `.pawprints/`, `node_modules/`
 - `status.txt`, `Guru dan Murid terkini.txt`, `_laporan/`
-- `semak-perkim.*`, `push.js`, `push.bat`, `*.pem`, `*.key`
+- `push.js`, `push.bat`, `*.pem`, `*.key`
 
 Sekatan ini terpakai pada baca, tulis, padam, senarai direktori dan carian
 seluruh projek. Jika fail baharu perlu dilindungi, tambah namanya dalam
@@ -233,7 +233,7 @@ node tools/bina-pangkalan-data.mjs --semak
 
 `check-site.py` menyemak pautan, aset, anchor, JSON, CSS `@import`, import JS, metadata
 robots mengikut status laman (`data/site.json`), id berganda, rujukan pangkalan data
-peribadi, corak nombor kad pengenalan dan sisa jenama PERKIM. `check-motion.mjs`
+peribadi dan corak nombor kad pengenalan. `check-motion.mjs`
 menyemak inventori gerakan dalam `data/motion.json`. `bina-sitemap.mjs --semak`
 memastikan `sitemap.xml` dan `robots.txt` selaras dengan `data/sitemap.json`; halaman
 `noindex` dilangkau secara automatik. `bina-pangkalan-data.mjs --semak` memastikan
@@ -284,4 +284,4 @@ Skrip `push.js` / `push.bat` dan fail `.env` dikekalkan untuk aliran kerja sedia
   rujukan serta fallback 2027.
 - Kalendar Akademik KPM 2026 dan 2027, Kumpulan B (Selangor) untuk `data/cuti.json`.
 
-Tiada kandungan, aset atau data PERKIM digunakan dalam laman ini.
+Tiada kandungan, aset atau data daripada projek lain digunakan dalam laman ini.

@@ -54,10 +54,9 @@ const PRIVATE_NAMES = new Set([
   '.env',
   'kafa-db.json',
   'status.txt',
-  'semak-perkim.ps1',
   'Guru dan Murid terkini.txt',
 ]);
-const PRIVATE_DIRS = new Set(['_laporan', '_perkim-import', '.git', '.pawprints']);
+const PRIVATE_DIRS = new Set(['_laporan', '.git', '.pawprints']);
 
 function isPrivatePath(pathname) {
   const segments = pathname.split('/').filter(Boolean);

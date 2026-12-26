@@ -34,7 +34,6 @@ Semak:
 - Tiada id pendua dalam satu halaman.
 - Tiada rujukan kepada pangkalan data peribadi (contoh `kafa-db.json`).
 - Tiada corak nombor kad pengenalan.
-- Tiada sisa jenama PERKIM.
 - Halaman `noindex` (`papan`, `tetapan`) hanya diberi amaran, bukan ralat.
 
 ```powershell
