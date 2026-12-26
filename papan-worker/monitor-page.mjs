@@ -20,23 +20,30 @@ function escapeHtml(s) {
   })[c]);
 }
 
+function itemMON(date, title, meta, extra = '') {
+  const label = /^<(a|strong)\b/.test(title) ? title : '<strong>' + title + '</strong>';
+  return '<li class="mon-item">' +
+    (date ? '<span class="mon-item__date">' + escapeHtml(date) + '</span>' : '') +
+    label +
+    (meta ? '<span class="mon-item__meta">' + escapeHtml(meta) + '</span>' : '') +
+    extra + '</li>';
+}
+
 function senaraiProgram(aktiviti) {
-  if (!aktiviti) return '<li>Data aktiviti tidak dapat dimuatkan.</li>';
+  if (!aktiviti) return '<li class="mon-item">Data aktiviti tidak dapat dimuatkan.</li>';
   const hariIni = new Date().toISOString().slice(0, 10);
   const susun = [...aktiviti].sort((a, b) => String(a.tarikh).localeCompare(String(b.tarikh)));
   const seterusnya = susun.find((x) => String(x.tarikh) >= hariIni);
   const baris = susun.slice().reverse().map((x) => {
+    const meta = [x.kategori, x.kumpulan, x.status].filter(Boolean).join(' · ');
     const pautan = x.laporan
       ? ' · <a href="' + SITE + '/' + escapeHtml(x.laporan) + '">laporan</a>'
       : '';
-    return '<li><code>' + escapeHtml(x.tarikh) + '</code> <strong>' + escapeHtml(x.tajuk) +
-      '</strong> — ' + escapeHtml(x.kategori || '') +
-      (x.kumpulan ? ' · ' + escapeHtml(x.kumpulan) : '') +
-      (x.status ? ' · ' + escapeHtml(x.status) : '') + pautan + '</li>';
+    return itemMON(x.tarikh, escapeHtml(x.tajuk), meta, pautan);
   }).join('\n          ');
-  return '<li><strong>Seterusnya:</strong> ' +
-    (seterusnya ? escapeHtml(seterusnya.tarikh) + ' — ' + escapeHtml(seterusnya.tajuk) : 'tiada program akan datang dalam data') +
-    '</li>\n          ' + baris;
+  return itemMON('', '<strong>Seterusnya</strong>', seterusnya
+    ? seterusnya.tarikh + ' — ' + seterusnya.tajuk
+    : 'tiada program akan datang dalam data') + '\n          ' + baris;
 }
 
 export async function htmlMonitor(user, isAdmin) {
@@ -71,63 +78,90 @@ export async function htmlMonitor(user, isAdmin) {
     <div class="papan-tools">
       <span class="user-chip">${escapeHtml(who)}</span>
       <a class="btn btn--ghost" href="${SITE}/pages/papan.html">Papan KAFA</a>
-      <a class="btn btn--ghost" href="${SITE}/pages/program.html">Program</a>
-      <a class="btn btn--ghost" href="${SITE}/pages/takwim.html">Takwim</a>
+      <a class="btn btn--ghost" href="${SITE}/index.html">Laman utama</a>
     </div>
   </header>
 
   <div class="papan-layout">
+    <aside class="papan-side" id="papanSide" aria-label="Navigasi monitor">
+      <button id="sideToggle" class="btn btn--ghost side-toggle" type="button" aria-expanded="false" aria-controls="sideNav">Menu monitor</button>
+      <nav id="sideNav" class="papan-nav">
+        <section class="side-group">
+          <h2 class="side-title">Bahagian</h2>
+          <a class="side-item" href="#monitorStatus">Status sistem</a>
+          <a class="side-item" href="#monitorProgram">Program / Takwim</a>
+          <a class="side-item" href="#monitorLinks">Pautan fail</a>
+        </section>
+        <section class="side-group">
+          <h2 class="side-title">Pintasan</h2>
+          <a class="side-item" href="${SITE}/pages/papan.html">Papan KAFA</a>
+          <a class="side-item" href="${SITE}/pages/program.html">Halaman Program</a>
+          <a class="side-item" href="${SITE}/pages/takwim.html">Halaman Takwim</a>
+          <a class="side-item" href="${SITE}/index.html#sorotan">Sorotan</a>
+        </section>
+      </nav>
+    </aside>
     <div class="papan-main">
       <header class="papan-hero">
         <p class="papan-kicker">Staf${isAdmin ? ' · admin' : ''}</p>
         <h1>Monitor Sistem</h1>
         <p class="papan-sub">Status sistem, program/takwim/sorotan dan fail luar sistem. Akses terhad kepada staf/admin yang disahkan.</p>
       </header>
-      <section class="dash-program" aria-labelledby="monitorStatusTitle">
+      <section id="monitorStatus" class="dash-program" aria-labelledby="monitorStatusTitle">
         <header class="dash-program__head">
           <div>
             <p class="dash-program__kicker">Status</p>
             <h2 class="dash-program__title" id="monitorStatusTitle">Status sistem</h2>
           </div>
         </header>
-        <ul>
-          <li><strong>Pelayan tempatan</strong> : <code>http://127.0.0.1:6573</code> (lokal)</li>
-          <li><strong>Worker chatbot (asyariff-bot)</strong> : <a href="https://asyariff-bot.asyariff-kafa.workers.dev/health">kesihatan</a></li>
-          <li><strong>Worker papan (papan-worker)</strong> : <a href="https://papan-worker.asyariff-kafa.workers.dev/api/auth/config">konfigurasi</a></li>
-          <li><strong>GitHub Pages</strong> : <a href="${SITE}/">laman terkini</a></li>
+        <ul class="mon-list">
+          ${itemMON('', 'Pelayan tempatan', 'http://127.0.0.1:6573 (lokal)')}
+          ${itemMON('', 'Worker chatbot (asyariff-bot)', '', ' · <a href="https://asyariff-bot.asyariff-kafa.workers.dev/health">kesihatan</a>')}
+          ${itemMON('', 'Worker papan (papan-worker)', '', ' · <a href="https://papan-worker.asyariff-kafa.workers.dev/api/auth/config">konfigurasi</a>')}
+          ${itemMON('', 'GitHub Pages', '', ' · <a href="' + SITE + '/">laman terkini</a>')}
         </ul>
       </section>
-      <section class="dash-program" aria-labelledby="monitorProgramTitle">
+      <section id="monitorProgram" class="dash-program" aria-labelledby="monitorProgramTitle">
         <header class="dash-program__head">
           <div>
             <p class="dash-program__kicker">Kalendar &amp; sorotan</p>
             <h2 class="dash-program__title" id="monitorProgramTitle">Program / Takwim / Sorotan</h2>
           </div>
         </header>
-        <p>Sumber data awam: <code>aktiviti.json</code> (${aktiviti ? aktiviti.length : '—'} rekod) · <code>program.json</code> (${program ? program.length : '—'} rekod). Halaman: <a href="${SITE}/pages/program.html">Program</a> · <a href="${SITE}/pages/takwim.html">Takwim</a> · <a href="${SITE}/index.html#sorotan">Sorotan</a>.</p>
-        <ul>
+        <p class="mon-note">Sumber data awam: <code>aktiviti.json</code> (${aktiviti ? aktiviti.length : '—'} rekod) · <code>program.json</code> (${program ? program.length : '—'} rekod).</p>
+        <ul class="mon-list">
           ${senaraiProgram(aktiviti)}
         </ul>
       </section>
-      <section class="dash-program" aria-labelledby="monitorLinksTitle">
+      <section id="monitorLinks" class="dash-program" aria-labelledby="monitorLinksTitle">
         <header class="dash-program__head">
           <div>
             <p class="dash-program__kicker">Fail luar sistem</p>
             <h2 class="dash-program__title" id="monitorLinksTitle">Pautan fail</h2>
           </div>
         </header>
-        <ul>
-          <li><a href="${SITE}/dev/motion-lab.html">dev/motion-lab.html</a></li>
-          <li><a href="${SITE}/gas-portal/index.html">gas-portal/index.html</a></li>
-          <li><a href="${SITE}/gas-portal/akses.html">gas-portal/akses.html</a></li>
-          <li><a href="${SITE}/tools/galeri-bahagian.html">tools/galeri-bahagian.html</a></li>
-          <li><a href="${SITE}/kafai_as_syariff_studio_vektor_kesan_css_profesional.html">kafai_as_syariff_studio_vektor_kesan_css_profesional.html</a></li>
+        <ul class="mon-list">
+          ${itemMON('', '<a href="' + SITE + '/dev/motion-lab.html">dev/motion-lab.html</a>')}
+          ${itemMON('', '<a href="' + SITE + '/gas-portal/index.html">gas-portal/index.html</a>')}
+          ${itemMON('', '<a href="' + SITE + '/gas-portal/akses.html">gas-portal/akses.html</a>')}
+          ${itemMON('', '<a href="' + SITE + '/tools/galeri-bahagian.html">tools/galeri-bahagian.html</a>')}
+          ${itemMON('', '<a href="' + SITE + '/kafai_as_syariff_studio_vektor_kesan_css_profesional.html">kafai_as_syariff_studio_vektor_kesan_css_profesional.html</a>')}
         </ul>
       </section>
     </div>
   </div>
   <p id="msg" role="status" aria-live="polite"></p>
   <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+<script>
+(function () {
+  var b = document.getElementById('sideToggle');
+  var s = document.getElementById('papanSide');
+  if (b && s) b.addEventListener('click', function () {
+    var open = s.classList.toggle('is-open');
+    b.setAttribute('aria-expanded', String(open));
+  });
+})();
+</script>
 </body>
 </html>`;
 }

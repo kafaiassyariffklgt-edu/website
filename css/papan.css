@@ -2317,3 +2317,42 @@ a { color: var(--p-emerald-ink); }
   .dash-route__train,
   .dash-route__fill { transition: none; }
 }
+
+/* ---------- Monitor Sistem ---------- */
+
+.mon-list {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mon-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.72);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.mon-item__date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--p-emerald-ink);
+}
+
+.mon-item__meta { color: var(--p-muted); font-size: 0.74rem; }
+
+.mon-note {
+  margin: 0.55rem 0 0;
+  color: var(--p-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
