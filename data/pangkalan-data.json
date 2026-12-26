@@ -24,18 +24,18 @@
           "kategori": "Majlis",
           "kumpulan": "murid",
           "status": "disahkan",
-          "laporan": "pages/program.html?slug=majlis-khatam-2026",
           "ringkas": "Majlis khatam bacaan Al-Quran murid, selepas raptai pada 16 November 2026.",
           "caption": "Majlis Khatam merupakan program rasmi dalam kalendar sekolah. Butiran masa, tempat dan kehadiran belum disahkan dalam data awam.",
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "majlis-khatam-2026",
+          "laporan": "pages/program.html?slug=majlis-khatam-2026",
           "gambar": [
             {
               "src": "assets/img/sorotan/majlis-khatam-2026.svg",
               "alt": "Poster grafik Majlis Khatam 2026 dengan lencana KAFAI As-Syariff Telok Datok.",
               "kapsyen": "Poster grafik Majlis Khatam 2026 — KAFAI As-Syariff Telok Datok."
             }
-          ],
-          "sumber": "Kalendar program sekolah (data awam).",
-          "folder": "majlis-khatam-2026"
+          ]
         },
         {
           "id": 3,
@@ -73,7 +73,6 @@
           "status": "disahkan",
           "ringkas": "Majlis penyerahan keputusan PSRA kepada pihak berkaitan.",
           "caption": "Majlis penyerahan keputusan PSRA. Keputusan individu murid tidak disiarkan di laman awam.",
-          "anyflipUrl": "https://anyflip.com/tcxuc/tzrm/",
           "sumber": "Kalendar program sekolah (data awam).",
           "folder": "majlis-penyerahan-keputusan-psra-2026"
         },
@@ -163,25 +162,18 @@
           "kategori": "Majlis",
           "kumpulan": "murid",
           "status": "disahkan",
-          "laporan": "pages/program.html?slug=hkm-2026",
           "ringkas": "Program HKM mengikut kalendar sekolah.",
           "caption": "Program HKM. Butiran penuh belum disahkan dalam data awam.",
-          "anyflipUrl": "https://anyflip.com/tcxuc/movo/",
-          "anyflipKapsyen": "Buku Program Majlis Apresiasi Kecemerlangan 2026 (42 halaman) dalam pembaca AnyFlip.",
-          "anyflipQr": {
-            "src": "assets/img/program/hkm-2026/qr-buku-program-apresiasi-2026.jpeg",
-            "alt": "Kod QR Buku Program Majlis Apresiasi Kecemerlangan 2026 - KAFAI As-Syariff Telok Datok.",
-            "kapsyen": "Imbas kod QR untuk membuka Buku Program Majlis Apresiasi Kecemerlangan 2026 di AnyFlip."
-          },
+          "sumber": "Kalendar program sekolah (data awam).",
+          "folder": "hkm-2026",
+          "laporan": "pages/program.html?slug=hkm-2026",
           "gambar": [
             {
               "src": "assets/img/sorotan/hkm-2026.svg",
               "alt": "Poster grafik HKM 2026 dengan lencana KAFAI As-Syariff Telok Datok.",
               "kapsyen": "Poster grafik HKM 2026 — KAFAI As-Syariff Telok Datok."
             }
-          ],
-          "sumber": "Kalendar program sekolah (data awam).",
-          "folder": "hkm-2026"
+          ]
         },
         {
           "id": 11,
@@ -219,6 +211,8 @@
           "status": "disahkan",
           "ringkas": "Lawatan sambil belajar sehari ke Tasik Shah Alam, AIWEC I-City Shah Alam, Masjid Negeri Shah Alam dan Kilang Coklat Beryl's.",
           "caption": "Lawatan sambil belajar sehari pada 7 Disember 2026 ke Tasik Shah Alam (Mini Santai Picnic dan sarapan pagi), AIWEC I-City Shah Alam, Masjid Negeri Shah Alam (makan tengah hari dan solat) serta Kilang Coklat Beryl's, Sri Kembangan. Semua masa bergantung pada faktor cuaca dan keadaan trafik semasa.",
+          "sumber": "Tentatif Program Lawatan, KAFA Integrasi As-Syariff Telok Datok (7 Disember 2026).",
+          "folder": "lawatan-2026",
           "gambar": [
             {
               "src": "assets/img/program/lawatan-2026/cover-lawatan-2026.webp",
@@ -226,8 +220,6 @@
               "kapsyen": "Lawatan sambil belajar 2026 di AIWEC I-City Shah Alam."
             }
           ],
-          "sumber": "Tentatif Program Lawatan, KAFA Integrasi As-Syariff Telok Datok (7 Disember 2026).",
-          "folder": "lawatan-2026",
           "masa": "8.00 pagi - 6.30 petang",
           "lokasi": "Tasik Shah Alam, AIWEC I-City, Masjid Negeri Shah Alam & Beryl's"
         },
@@ -239,16 +231,11 @@
           "kategori": "Kursus",
           "kumpulan": "guru-kakitangan",
           "status": "disahkan",
-          "laporan": "pages/program.html?slug=ladap-guru-2026",
-          "status_program": "selesai",
-          "folder": "ladap-guru-2026",
-          "tarikh_tamat": "2026-12-22",
-          "masa_mula": "13:30",
-          "masa": "1.30 petang (21 Dis) – 12.00 tengah hari (22 Dis)",
-          "lokasi": "Dash Box Hotel, Cyberjaya",
           "ringkas": "LADAP dan perkembangan staf guru: Memperkasa Kompetensi, Menghargai Dedikasi.",
           "caption": "Program LADAP Guru 2026 bertema \"Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi\" berlangsung selama dua hari, 21–22 Disember 2026 di Dash Box Hotel, Cyberjaya dengan penyertaan 27 peserta.\n\nKesemua lapan slot dilaksanakan merangkumi team building, Bengkel Canva bijak AI, tazkirah, terapi diri dan sukaneka, Ukir Ukhwah, release tension dan tukar hadiah, penyampaian sembilan anugerah guru serta penulisan 10 impian dan azam 2027.",
           "sumber": "Tentatif LADAP Guru 2026, Urusetia LADAP Guru 2026.",
+          "folder": "ladap-guru-2026",
+          "laporan": "pages/program.html?slug=ladap-guru-2026",
           "gambar": [
             {
               "src": "assets/img/program/ladap-guru-2026/cover-ladap-2026.webp",
@@ -256,23 +243,8 @@
               "kapsyen": "Guru-guru KAFA Integrasi As-Syariff Telok Datok bersama anugerah Program LADAP Guru 2026."
             }
           ],
-          "sorotanGambar": [
-            {
-              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-05.webp",
-              "alt": "Suasana bengkel Canva di bilik program dengan guru-guru di meja bulat dan paparan 'Pengenalan Canva untuk Pendidik'.",
-              "kapsyen": "Suasana bilik program ketika bengkel Canva untuk Pendidik."
-            },
-            {
-              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-25.webp",
-              "alt": "Guru-guru lelaki dan perempuan berdiri serta duduk di sekeliling meja dengan laptop dan tablet semasa bengkel.",
-              "kapsyen": "Suasana meja bengkel ketika peserta saling membantu."
-            },
-            {
-              "src": "assets/img/program/ladap-guru-2026/slaid/ladap-2026-58.webp",
-              "alt": "Peserta lelaki memegang mikrofon dan memberi penerangan sambil skrin utama memaparkan grafik bulat berwarna.",
-              "kapsyen": "Peserta membentangkan hasil kerja di hadapan rakan guru."
-            }
-          ]
+          "masa": "1.30 petang (21 Dis) – 12.00 tengah hari (22 Dis)",
+          "lokasi": "Dash Box Hotel, Cyberjaya"
         },
         {
           "id": 17,
@@ -280,14 +252,15 @@
           "tarikh": "2026-12-28",
           "tajuk": "Taklimat Yuran 2027 & Penyelesaian Dokumen Yuran 2026",
           "kategori": "Mesyuarat",
+          "kumpulan": "",
           "status": "disahkan",
-          "laporan": "pages/program.html?slug=taklimat-yuran-2027",
           "ringkas": "Taklimat Yuran 2027 dan penyelesaian dokumen serahan serta tunggakan yuran 2026 untuk guru.",
           "caption": "Taklimat Yuran 2027 untuk guru-guru KAFAI As-Syariff, diikuti penyelesaian borang serahan dan tunggakan yuran 2026, pengesahan resit serta penyediaan fail serahan yuran dan resit.",
-          "masa": "9.00 pagi",
-          "lokasi": "KAFAI As-Syariff Telok Datok",
           "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
-          "folder": "taklimat-yuran-2027"
+          "folder": "taklimat-yuran-2027",
+          "laporan": "pages/program.html?slug=taklimat-yuran-2027",
+          "masa": "9.00 pagi",
+          "lokasi": "KAFAI As-Syariff Telok Datok"
         },
         {
           "id": 18,
@@ -295,14 +268,15 @@
           "tarikh": "2026-12-29",
           "tajuk": "Taklimat ERPP & ERPH 2027",
           "kategori": "Kursus",
+          "kumpulan": "",
           "status": "disahkan",
-          "laporan": "pages/program.html?slug=taklimat-erpp-erph-2027",
           "ringkas": "Taklimat dan penyediaan ERPP serta ERPH 2027, termasuk ERPH Minggu 0 sebelum sesi persekolahan.",
           "caption": "Taklimat ERPP dan ERPH 2027 untuk guru-guru KAFAI As-Syariff, termasuk penyediaan ERPP 2027, ERPH Minggu 0 dan muat naik item berkaitan ke ERPH 2027.",
-          "masa": "9.00 pagi",
-          "lokasi": "KAFAI As-Syariff Telok Datok",
           "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
-          "folder": "taklimat-erpp-erph-2027"
+          "folder": "taklimat-erpp-erph-2027",
+          "laporan": "pages/program.html?slug=taklimat-erpp-erph-2027",
+          "masa": "9.00 pagi",
+          "lokasi": "KAFAI As-Syariff Telok Datok"
         },
         {
           "id": 19,
@@ -310,14 +284,15 @@
           "tarikh": "2026-12-30",
           "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
           "kategori": "Mesyuarat",
+          "kumpulan": "",
           "status": "disahkan",
-          "laporan": "pages/program.html?slug=mesyuarat-guru-kali-1-2027",
           "ringkas": "Mesyuarat gabungan guru, kurikulum, HEM, kokurikulum dan panitia kali pertama bagi sesi 2027.",
           "caption": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027 pada 30 Disember 2026, 9.00 pagi. Setiap unit menyediakan cadangan program, tarikh dan tempat mengikut unit masing-masing.",
-          "masa": "9.00 pagi",
-          "lokasi": "KAFAI As-Syariff Telok Datok",
           "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
-          "folder": "mesyuarat-guru-kali-1-2027"
+          "folder": "mesyuarat-guru-kali-1-2027",
+          "laporan": "pages/program.html?slug=mesyuarat-guru-kali-1-2027",
+          "masa": "9.00 pagi",
+          "lokasi": "KAFAI As-Syariff Telok Datok"
         },
         {
           "id": 20,
@@ -325,14 +300,15 @@
           "tarikh": "2026-12-31",
           "tajuk": "Persediaan Kelas & Gotong-royong Sekolah",
           "kategori": "Aktiviti",
+          "kumpulan": "",
           "status": "disahkan",
-          "laporan": "pages/program.html?slug=persediaan-kelas-gotong-royong-2026",
           "ringkas": "Penyediaan jadual kelas, carta organisasi, paparan nama murid dan gotong-royong persekitaran sekolah.",
           "caption": "Hari persediaan kelas dan gotong-royong pada 31 Disember 2026, 9.00 pagi. Guru menyiapkan jadual kelas, carta organisasi kelas dan paparan nama murid di pintu kelas, serta membersihkan kawasan kelas dan persekitaran sekolah bersama JPS.",
-          "masa": "9.00 pagi",
-          "lokasi": "KAFAI As-Syariff Telok Datok",
           "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
-          "folder": "persediaan-kelas-gotong-royong-2026"
+          "folder": "persediaan-kelas-gotong-royong-2026",
+          "laporan": "pages/program.html?slug=persediaan-kelas-gotong-royong-2026",
+          "masa": "9.00 pagi",
+          "lokasi": "KAFAI As-Syariff Telok Datok"
         },
         {
           "id": 21,
@@ -340,14 +316,15 @@
           "tarikh": "2027-01-02",
           "tajuk": "Hari Kutipan Yuran 2027",
           "kategori": "Sekolah",
+          "kumpulan": "",
           "status": "disahkan",
-          "laporan": "pages/program.html?slug=hari-kutipan-yuran-2027",
           "ringkas": "Hari kutipan yuran sesi 2027 di sekolah; guru dan urus setia hadir awal untuk persediaan.",
           "caption": "Hari Kutipan Yuran 2027 pada 2 Januari 2027 (Sabtu) di KAFAI As-Syariff Telok Datok. Guru dan urus setia diminta hadir awal untuk persediaan, termasuk penyediaan wang kecil bagi baki bayaran buku secara tunai.",
-          "masa": "Datang awal untuk persediaan",
-          "lokasi": "KAFAI As-Syariff Telok Datok",
           "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
-          "folder": "hari-kutipan-yuran-2027"
+          "folder": "hari-kutipan-yuran-2027",
+          "laporan": "pages/program.html?slug=hari-kutipan-yuran-2027",
+          "masa": "Datang awal untuk persediaan",
+          "lokasi": "KAFAI As-Syariff Telok Datok"
         }
       ]
     },
@@ -1708,14 +1685,13 @@
           "kategori": "Kursus"
         },
         {
-          "id": 8,
+          "id": 7,
           "tarikh": "2026-11-23",
           "tajuk": "Hari Komunikasi UASA",
-          "kategori": "Murid & Ibu Bapa",
-          "catatan": "Penyerahan laporan UASA 2026 kepada ibu bapa / penjaga"
+          "kategori": "Murid & Ibu Bapa"
         },
         {
-          "id": 7,
+          "id": 8,
           "tarikh": "2026-11-24",
           "tajuk": "Kursus Pembugaran 2",
           "kategori": "Kursus"
@@ -1727,46 +1703,76 @@
           "kategori": "Majlis"
         },
         {
-          "id": 14,
+          "id": 10,
           "tarikh": "2026-11-30",
           "tajuk": "Watikah Pengawas",
           "kategori": "Majlis"
         },
         {
-          "id": 15,
+          "id": 11,
           "tarikh": "2026-12-01",
           "tajuk": "Raptai HKM",
           "kategori": "Majlis"
         },
         {
-          "id": 10,
+          "id": 12,
           "tarikh": "2026-12-02",
           "tajuk": "HKM",
           "kategori": "Majlis"
         },
         {
-          "id": 11,
+          "id": 13,
           "tarikh": "2026-12-03",
           "tajuk": "Gotong-royong",
           "kategori": "Aktiviti"
         },
         {
-          "id": 12,
+          "id": 14,
           "tarikh": "2026-12-04",
           "tajuk": "Hari Terakhir Persekolahan",
           "kategori": "Sekolah"
         },
         {
-          "id": 13,
+          "id": 15,
           "tarikh": "2026-12-07",
-          "tajuk": "Lawatan",
+          "tajuk": "Lawatan Sambil Belajar 2026",
           "kategori": "Aktiviti"
         },
         {
           "id": 16,
           "tarikh": "2026-12-21",
-          "tajuk": "LADAP Guru 2026 (21–22 Dis)",
+          "tajuk": "Inovasi Pendidik Cemerlang 2027: Memperkasa Kompetensi, Menghargai Dedikasi.",
           "kategori": "Kursus"
+        },
+        {
+          "id": 17,
+          "tarikh": "2026-12-28",
+          "tajuk": "Taklimat Yuran 2027 & Penyelesaian Dokumen Yuran 2026",
+          "kategori": "Mesyuarat"
+        },
+        {
+          "id": 18,
+          "tarikh": "2026-12-29",
+          "tajuk": "Taklimat ERPP & ERPH 2027",
+          "kategori": "Kursus"
+        },
+        {
+          "id": 19,
+          "tarikh": "2026-12-30",
+          "tajuk": "Mesyuarat Guru/Kurikulum/HEM/Kokurikulum/Panitia Kali 1/2027",
+          "kategori": "Mesyuarat"
+        },
+        {
+          "id": 20,
+          "tarikh": "2026-12-31",
+          "tajuk": "Persediaan Kelas & Gotong-royong Sekolah",
+          "kategori": "Aktiviti"
+        },
+        {
+          "id": 21,
+          "tarikh": "2027-01-02",
+          "tajuk": "Hari Kutipan Yuran 2027",
+          "kategori": "Sekolah"
         }
       ]
     },
@@ -1937,6 +1943,7 @@
       "data": {
         "organisasi": {
           "nama": "KAFA Integrasi As-Syariff Telok Datok",
+          "nama_singkat": "KAFAI As-Syariff",
           "nama_penuh": "Kelas Al-Quran dan Fardu Ain Integrasi As-Syariff",
           "nama_inggeris": "Integrated Quran and Fardhu Ain Class",
           "motto": "علمو سينر هيدوڤ",
