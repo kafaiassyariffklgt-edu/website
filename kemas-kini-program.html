@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Kemas Kini Program</title>
+  <link rel="stylesheet" href="css/papan.css">
+</head>
+<body>
+  <p id="flowStatus" role="status" aria-live="polite">Menyemak sesi…</p>
+  <script>
+  (function () {
+    var API = 'https://papan-worker.asyariff-kafa.workers.dev';
+    var s = document.getElementById('flowStatus');
+    var t = '';
+    try { t = localStorage.getItem('papan_session') || ''; } catch (e) {}
+    function mintaLogMasuk() {
+      s.textContent = 'Akses terhad kepada staf/admin. ';
+      var a = document.createElement('a');
+      a.href = 'pages/papan.html?login=1';
+      a.textContent = 'Log masuk di Papan KAFA';
+      s.appendChild(a);
+    }
+    if (!t) { mintaLogMasuk(); return; }
+    fetch(API + '/program-flow', { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 401 || r.status === 403) throw new Error('auth');
+        if (!r.ok) throw new Error('http' + r.status);
+        return r.text();
+      })
+      .then(function (html) { document.open(); document.write(html); document.close(); })
+      .catch(mintaLogMasuk);
+  })();
+  </script>
+</body>
+</html>

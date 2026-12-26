@@ -77,6 +77,7 @@ export async function htmlMonitor(user, isAdmin) {
     </a>
     <div class="papan-tools">
       <span class="user-chip">${escapeHtml(who)}</span>
+      <a class="btn btn--ghost" href="${SITE}/kemas-kini-program.html">Kemas kini program</a>
       <a class="btn btn--ghost" href="${SITE}/pages/papan.html">Papan KAFA</a>
       <a class="btn btn--ghost" href="${SITE}/index.html">Laman utama</a>
     </div>
@@ -94,6 +95,7 @@ export async function htmlMonitor(user, isAdmin) {
         </section>
         <section class="side-group">
           <h2 class="side-title">Pintasan</h2>
+          <a class="side-item" href="${SITE}/kemas-kini-program.html">Kemas kini program</a>
           <a class="side-item" href="${SITE}/pages/papan.html">Papan KAFA</a>
           <a class="side-item" href="${SITE}/pages/program.html">Halaman Program</a>
           <a class="side-item" href="${SITE}/pages/takwim.html">Halaman Takwim</a>

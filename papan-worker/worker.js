@@ -1,4 +1,5 @@
 import { htmlMonitor } from './monitor-page.mjs';
+import { htmlProgramFlow } from './program-flow.mjs';
 const RESERVED = /admin|guru besar|pentadbir|ustaz|ustazah|cikgu/i;
 const EMOJI = new Set(['👍', '❤️', '😄', '🎉', '👏', '🙏']);
 const MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
@@ -357,7 +358,7 @@ export default {
     }
 
     // Monitor Sistem: kandungan hanya dipulangkan jika sesi/admin sah di server.
-    if (req.method === 'GET' && path === '/monitor') {
+    if (req.method === 'GET' && (path === '/monitor' || path === '/program-flow')) {
       const papan = await identify(req, env);
       const dibenarkan = papan.isAdmin || Boolean(papan.user);
       if (!dibenarkan) {
@@ -370,7 +371,10 @@ export default {
           }
         });
       }
-      return new Response(await htmlMonitor(papan.user, papan.isAdmin || papan.user?.role === 'admin'), {
+      const html = path === '/monitor'
+        ? await htmlMonitor(papan.user, papan.isAdmin || papan.user?.role === 'admin')
+        : htmlProgramFlow(papan.user, papan.isAdmin || papan.user?.role === 'admin');
+      return new Response(html, {
         status: 200,
         headers: {
           ...headers,
