@@ -71,7 +71,7 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
 
   <main id="main">
     <section class="page-hero page-hero--takwim">
-      <div class="container">
+      <section class="container">
         <nav class="breadcrumb" aria-label="Jejak navigasi">
           <ol>
             <li><a href="../index.html">Utama</a></li>
@@ -86,8 +86,8 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
           Sabtu dan Ahad ditutup. Semua program yang disahkan dipaparkan mengikut tarikh dan
           fasa semasa.</p>
 
-        <div class="takwim-hero__grid">
-          <div class="takwim-hero__next" data-takwim-seterusnya>
+        <section class="takwim-hero__grid">
+          <section class="takwim-hero__next" data-takwim-seterusnya>
             <p class="takwim-hero__next-label">Program seterusnya</p>
             <a class="takwim-hero__next-title" href="program.html" data-takwim-seterusnya-tajuk>Memuatkan takwim...</a>
             <p class="takwim-hero__next-meta">
@@ -95,44 +95,44 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
               <span class="takwim-hero__sep" aria-hidden="true"></span>
               <span class="takwim-hero__next-kira" data-takwim-seterusnya-kiraan>Kiraan detik -</span>
             </p>
-          </div>
+          </section>
           <dl class="takwim-hero__stats" aria-label="Ringkasan takwim">
-            <div>
+            <section>
               <dt>Program direkod</dt>
               <dd data-takwim-stat="jumlah">-</dd>
-            </div>
-            <div>
+            </section>
+            <section>
               <dt>Akan datang</dt>
               <dd data-takwim-stat="akan">-</dd>
-            </div>
-            <div>
+            </section>
+            <section>
               <dt>Sesi persekolahan</dt>
               <dd data-takwim-stat="sesi">Isnin - Jumaat</dd>
-            </div>
+            </section>
           </dl>
-        </div>
+        </section>
 
-        <div class="takwim-hero__actions">
+        <section class="takwim-hero__actions">
           <a class="btn" href="#jadual-penuh">
             <span>Jadual penuh</span>
           </a>
           <a class="btn btn--ghost" href="program.html">Senarai program</a>
-        </div>
-      </div>
+        </section>
+      </section>
     </section>
 
     <section class="container section takwim-app" data-takwim aria-label="Kalendar takwim persekolahan" aria-busy="true">
-      <div class="notice takwim-notice" role="note">
+      <section class="notice takwim-notice" role="note">
         <strong>Kalendar berkurasi.</strong> Tarikh program diambil daripada data awam sekolah dan
         status fasa dikira automatik mengikut tarikh hari ini (waktu Malaysia). Hari persekolahan
         Isnin - Jumaat berdasarkan data sesi sekolah; cuti penggal diambil daripada Kalendar
         Akademik KPM (Kumpulan B), manakala cuti umum, cuti pengganti dan cuti perayaan masih
         belum disahkan dalam data awam.
-      </div>
+      </section>
 
-      <div class="takwim-shell">
+      <section class="takwim-shell">
         <header class="takwim-toolbar">
-          <div class="takwim-toolbar__nav">
+          <section class="takwim-toolbar__nav">
             <button type="button" class="takwim-btn takwim-btn--icon m-focus" data-takwim-prev
                     aria-label="Bulan sebelumnya">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -140,10 +140,10 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
                       stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-            <div class="takwim-toolbar__title-wrap">
+            <section class="takwim-toolbar__title-wrap">
               <p class="takwim-toolbar__eyebrow">Kalendar bulanan</p>
               <h2 class="takwim-toolbar__title" id="takwim-bulan-tajuk" data-takwim-label aria-live="polite">-</h2>
-            </div>
+            </section>
             <button type="button" class="takwim-btn takwim-btn--icon m-focus" data-takwim-next
                     aria-label="Bulan seterusnya">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -151,8 +151,8 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
                       stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-          </div>
-          <div class="takwim-toolbar__jump">
+          </section>
+          <section class="takwim-toolbar__jump">
             <label class="takwim-select">
               <span class="visually-hidden">Pilih bulan</span>
               <select data-takwim-bulan aria-label="Pilih bulan"></select>
@@ -162,10 +162,10 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
               <select data-takwim-tahun aria-label="Pilih tahun"></select>
             </label>
             <button type="button" class="takwim-btn takwim-btn--today m-focus" data-takwim-hari-ini>Hari ini</button>
-          </div>
+          </section>
         </header>
 
-        <div class="takwim-legend" role="group" aria-label="Petunjuk kalendar">
+        <section class="takwim-legend" role="group" aria-label="Petunjuk kalendar">
           <span class="takwim-legend__item">
             <i class="takwim-legend__swatch takwim-legend__swatch--school" aria-hidden="true"></i>Hari persekolahan
           </span>
@@ -187,14 +187,14 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
           <span class="takwim-legend__item">
             <i class="takwim-legend__dot takwim-legend__dot--lepas" aria-hidden="true"></i>Selesai
           </span>
-        </div>
+        </section>
 
-        <div class="takwim-months" data-takwim-bulan-pil role="group"
-             aria-label="Dua belas bulan dalam tahun yang dipilih"></div>
+        <section class="takwim-months" data-takwim-bulan-pil role="group"
+             aria-label="Dua belas bulan dalam tahun yang dipilih"></section>
 
-        <div class="takwim-layout">
-          <div class="takwim-calendar">
-            <div class="takwim-weekdays" aria-hidden="true">
+        <section class="takwim-layout">
+          <section class="takwim-calendar">
+            <section class="takwim-weekdays" aria-hidden="true">
               <span>Isnin</span>
               <span>Selasa</span>
               <span>Rabu</span>
@@ -202,74 +202,74 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
               <span>Jumaat</span>
               <span class="is-weekend">Sabtu</span>
               <span class="is-weekend">Ahad</span>
-            </div>
-            <div class="takwim-grid" data-takwim-grid role="group"
+            </section>
+            <section class="takwim-grid" data-takwim-grid role="group"
                  aria-labelledby="takwim-bulan-tajuk">
               <p class="takwim-loading">Memuatkan kalendar...</p>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div class="takwim-daypanel" role="region" aria-label="Butiran hari dan program bulan ini">
-            <div class="takwim-daypanel__block">
+          <section class="takwim-daypanel" role="region" aria-label="Butiran hari dan program bulan ini">
+            <section class="takwim-daypanel__block">
               <p class="takwim-daypanel__eyebrow">Hari dipilih</p>
               <p class="takwim-daypanel__date" data-takwim-pilihan-tarikh>Pilih tarikh pada kalendar</p>
               <p class="takwim-daypanel__status" data-takwim-pilihan-status>-</p>
               <ul class="takwim-daypanel__list" data-takwim-pilihan-senarai></ul>
-            </div>
-            <div class="takwim-daypanel__block">
+            </section>
+            <section class="takwim-daypanel__block">
               <p class="takwim-daypanel__eyebrow">Program pada bulan ini</p>
               <ul class="takwim-bulan-list" data-takwim-senarai-bulan
                   aria-label="Program dalam bulan yang dipaparkan">
                 <li class="takwim-kosong">Memuatkan program...</li>
               </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+            </section>
+          </section>
+        </section>
+      </section>
     </section>
 
     <section class="section" id="cuti-sekolah" aria-labelledby="cuti-sekolah-tajuk">
-      <div class="container">
-        <div class="section__head">
-          <div>
+      <section class="container">
+        <section class="section__head">
+          <section>
             <p class="takwim-kicker">Cuti sekolah</p>
             <h2 class="section__title" id="cuti-sekolah-tajuk">Cuti persekolahan</h2>
             <p class="section__lead">Tarikh cuti penggal dan cuti akhir tahun bagi Kumpulan B
               (Selangor) mengikut Kalendar Akademik KPM. Klik tarikh pada kalendar di atas untuk
               melihat status setiap hari.</p>
-          </div>
-        </div>
+          </section>
+        </section>
         <ul class="takwim-cuti-list" data-takwim-cuti aria-live="polite">
           <li class="takwim-kosong">Memuatkan tarikh cuti...</li>
         </ul>
         <p class="takwim-cuti-nota" data-takwim-sesi-cuti></p>
-      </div>
+      </section>
     </section>
 
     <section class="section section--alt" id="jadual-penuh" aria-labelledby="jadual-penuh-tajuk">
-      <div class="container">
-        <div class="section__head">
-          <div>
+      <section class="container">
+        <section class="section__head">
+          <section>
             <p class="takwim-kicker">Jadual penuh</p>
             <h2 class="section__title" id="jadual-penuh-tajuk">Jadual takwim persekolahan</h2>
             <p class="section__lead">Semua program sekolah yang direkodkan dalam sistem,
               diurutkan mengikut tarikh. Tapis mengikut fasa atau kategori untuk mencari
               program tertentu.</p>
-          </div>
-        </div>
+          </section>
+        </section>
 
-        <div class="takwim-jadual__kawalan">
-          <div class="chips" data-takwim-fasa role="group" aria-label="Tapis mengikut fasa program"></div>
+        <section class="takwim-jadual__kawalan">
+          <section class="chips" data-takwim-fasa role="group" aria-label="Tapis mengikut fasa program"></section>
           <label class="takwim-select takwim-select--kategori">
             <span class="visually-hidden">Tapis mengikut kategori</span>
             <select data-takwim-kategori aria-label="Tapis mengikut kategori">
               <option value="Semua">Semua kategori</option>
             </select>
           </label>
-        </div>
+        </section>
         <p class="card__meta" data-takwim-kiraan aria-live="polite">Memuatkan jadual...</p>
 
-        <div class="takwim-table-wrap">
+        <section class="takwim-table-wrap">
           <table class="takwim-table">
             <caption class="visually-hidden">Jadual penuh takwim persekolahan mengikut tarikh</caption>
             <thead>
@@ -540,19 +540,19 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
           <!-- statik:jadual-takwim:tamat -->
             </tbody>
           </table>
-        </div>
+        </section>
         <noscript>
           <p class="note-small">JavaScript diperlukan untuk kalendar interaktif dan penapis.
             Jadual di atas mengandungi senarai program yang dijana secara statik daripada data awam.</p>
         </noscript>
 
-        <div class="notice takwim-notice" role="note">
+        <section class="notice takwim-notice" role="note">
           <strong>Nota &amp; privasi.</strong> Tiada nama murid, markah atau data peribadi
           dipaparkan di halaman ini. Cuti umum, cuti pengganti dan perubahan tarikh rasmi akan
           dimaklumkan melalui saluran rasmi sekolah (Linktree dan Facebook). Rujuk halaman
           <a href="program.html">Program</a> untuk butiran penuh setiap program.
-        </div>
-      </div>
+        </section>
+      </section>
     </section>
   </main>
 

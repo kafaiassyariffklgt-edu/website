@@ -71,7 +71,7 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
 
   <main id="main">
     <section class="page-hero page-hero--roda">
-      <div class="container">
+      <section class="container">
         <nav class="breadcrumb" aria-label="Jejak navigasi">
           <ol>
             <li><a href="../index.html">Utama</a></li>
@@ -85,24 +85,24 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
           tugasan. Taip satu entri pada setiap baris, kemudian pusing. Semua data kekal dalam
           pelayar peranti ini.</p>
         <dl class="roda-hero__spec" aria-label="Spesifikasi ringkas roda">
-          <div>
+          <section>
             <dt>Peluang setiap entri</dt>
             <dd>1 / N</dd>
-          </div>
-          <div>
+          </section>
+          <section>
             <dt>Kaedah pemilihan</dt>
             <dd>Rawak adil</dd>
-          </div>
-          <div>
+          </section>
+          <section>
             <dt>Storan</dt>
             <dd>Peranti sahaja</dd>
-          </div>
+          </section>
         </dl>
-      </div>
+      </section>
     </section>
 
     <section class="container section roda-page" aria-label="Alat Roda Nama">
-      <div class="roda-privasi" role="note">
+      <section class="roda-privasi" role="note">
         <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false">
           <path d="M7 10V7.5a5 5 0 0 1 10 0V10m-9.5 0h9A1.5 1.5 0 0 1 18 11.5v7A1.5 1.5 0 0 1 16.5 20h-9A1.5 1.5 0 0 1 6 18.5v-7A1.5 1.5 0 0 1 7.5 10Z"
                 fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -110,37 +110,37 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
         <p><strong>Setempat &amp; peribadi.</strong> Senarai entri disimpan dalam pelayar peranti ini
           sahaja dan tidak dihantar ke pelayan. Senarai templat menggunakan nama guru KAFAI As-Syariff
           dan boleh diedit mengikut keperluan.</p>
-      </div>
+      </section>
 
-      <div class="roda-app" data-roda-nama data-roda-storage-key="kafai:roda-nama:v2"
+      <section class="roda-app" data-roda-nama data-roda-storage-key="kafai:roda-nama:v2"
            data-roda-min="2" data-roda-max="500" data-roda-spin-ms="5200" data-roda-turns="7"
            data-roda-state="ready" aria-label="Roda cabutan rawak" aria-busy="false">
 
         <section class="roda-panel roda-panel--stage" aria-labelledby="roda-tajuk-pentas">
           <header class="roda-panel__head">
-            <div class="roda-panel__heading">
+            <section class="roda-panel__heading">
               <p class="roda-kicker">Meja cabutan</p>
               <h2 class="roda-panel__title" id="roda-tajuk-pentas">Roda</h2>
-            </div>
-            <div class="roda-status">
+            </section>
+            <section class="roda-status">
               <span class="roda-status__dot" aria-hidden="true"></span>
               <span data-roda-state-label>Sedia</span>
-            </div>
+            </section>
           </header>
 
-          <div class="roda-stage">
+          <section class="roda-stage">
             <canvas class="roda-canvas" data-roda-canvas width="800" height="800" role="img"
                     aria-label="Roda cabutan rawak dengan 9 entri.">Roda cabutan interaktif.
               Gunakan butang Pusing roda untuk memilih satu entri.</canvas>
-          </div>
+          </section>
 
-          <div class="roda-readout" aria-live="polite" aria-atomic="true">
+          <section class="roda-readout" aria-live="polite" aria-atomic="true">
             <p class="roda-readout__label" data-roda-result-label>Sedia untuk cabutan</p>
             <p class="roda-readout__value" data-roda-result>9 entri</p>
             <p class="roda-readout__meta" data-roda-result-meta>Setiap entri mempunyai peluang 1/9.</p>
-          </div>
+          </section>
 
-          <div class="roda-actions roda-actions--stage">
+          <section class="roda-actions roda-actions--stage">
             <button type="button" class="btn roda-btn-spin" data-roda-action="spin"
                     aria-keyshortcuts="Control+Enter Meta+Enter">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -164,22 +164,22 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
                       fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-          </div>
+          </section>
         </section>
 
         <section class="roda-panel roda-panel--list" aria-labelledby="roda-tajuk-senarai">
           <header class="roda-panel__head">
-            <div class="roda-panel__heading">
+            <section class="roda-panel__heading">
               <p class="roda-kicker">Kawalan senarai</p>
               <h2 class="roda-panel__title" id="roda-tajuk-senarai">Senarai cabutan</h2>
-            </div>
-            <div class="roda-count">
+            </section>
+            <section class="roda-count">
               <strong data-roda-count>9</strong>
               <span data-roda-count-unit>entri</span>
-            </div>
+            </section>
           </header>
 
-          <div class="field roda-field">
+          <section class="field roda-field">
             <label class="visually-hidden" for="roda-entri">Entri cabutan, satu entri pada setiap baris</label>
             <textarea id="roda-entri" data-roda-input rows="12" spellcheck="false" autocomplete="off"
                       autocapitalize="off" placeholder="Taip satu entri pada setiap baris…" aria-describedby="roda-petunjuk">Mufidah binti Masroni
@@ -191,17 +191,17 @@ Muhamad Taqiyuddin bin Aminuddin
 Siti Nor Afiqah binti Molyan
 Muhammad Aiman bin Muhammad Rafee
 Khairun Nisa binti Sahlan</textarea>
-            <div class="roda-field__foot">
+            <section class="roda-field__foot">
               <p class="field__hint" id="roda-petunjuk">Satu entri setiap baris. Perubahan disimpan
                 automatik; Ctrl + Enter untuk memusing.</p>
               <span class="roda-saved" data-roda-save-state>
                 <span class="roda-saved__dot" aria-hidden="true"></span>
                 <span data-roda-save-label>Disimpan di peranti</span>
               </span>
-            </div>
-          </div>
+            </section>
+          </section>
 
-          <div class="roda-tools" role="group" aria-label="Alat senarai">
+          <section class="roda-tools" role="group" aria-label="Alat senarai">
             <button type="button" class="roda-tool" data-roda-action="shuffle"
                     aria-label="Acak susunan senarai" title="Acak susunan senarai">
               <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
@@ -224,7 +224,7 @@ Khairun Nisa binti Sahlan</textarea>
               </svg>
               <span>Kosongkan</span>
             </button>
-          </div>
+          </section>
 
           <details class="roda-method">
             <summary>
@@ -256,7 +256,7 @@ Khairun Nisa binti Sahlan</textarea>
             </ol>
           </details>
         </section>
-      </div>
+      </section>
     </section>
   </main>
 

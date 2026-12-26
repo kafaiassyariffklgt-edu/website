@@ -64,7 +64,7 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
 
   <main id="main">
     <section class="page-hero">
-      <div class="container">
+      <section class="container">
         <nav class="breadcrumb" aria-label="Jejak navigasi">
           <ol>
             <li><a href="../index.html">Utama</a></li>
@@ -73,11 +73,11 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
         </nav>
         <h1>Hubungi Kami</h1>
         <p>Dua talian telefon, dua e-mel rasmi, WhatsApp, peta dan borang pertanyaan untuk ibu bapa.</p>
-      </div>
+      </section>
     </section>
 
     <section class="container section">
-      <div class="contact-grid">
+      <section class="contact-grid">
         <section class="info-card" id="lokasi" aria-labelledby="info-hubungi-title">
           <h2 id="info-hubungi-title">Maklumat hubungan</h2>
           <address>
@@ -122,14 +122,14 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
             <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=2.8208772,101.5251832&amp;query_place_id=ChIJ8QWQ6lm7zTERMtyEuu6K9zg" target="_blank" rel="noopener noreferrer">Lihat peta</a>
           </p>
 
-          <div style="margin-top:1.25rem">
+          <section style="margin-top:1.25rem">
             <a class="btn-map"
                href="https://www.google.com/maps/search/?api=1&amp;query=2.8208772,101.5251832&amp;query_place_id=ChIJ8QWQ6lm7zTERMtyEuu6K9zg"
                target="_blank" rel="noopener noreferrer"
                data-map-label="Buka Google Maps"
                data-map-hint="Arahkan ke sekolah"
                data-map-address="Telok Datok, 42700 Banting, Selangor">Buka Google Maps</a>
-          </div>
+          </section>
 
           <h3 style="margin-top:1.5rem" id="media-sosial">Saluran rasmi dalam talian</h3>
           <ul class="contact-social">
@@ -142,32 +142,32 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
           </ul>
         </section>
 
-        <div id="mesej">
+        <section id="mesej">
           <h2>Borang pertanyaan waris</h2>
-          <div class="notice" role="note">
+          <section class="notice" role="note">
             <strong>Cara ia berfungsi.</strong> Selepas anda menekan <em>Hantar melalui WhatsApp</em>,
             aplikasi WhatsApp dibuka dengan mesej berstruktur yang sudah diisi, ditujukan kepada
             pentadbiran sekolah (013-665 6964). Anda perlu menekan hantar dalam WhatsApp untuk
             melengkapkan mesej. Jangan masukkan nombor kad pengenalan atau dokumen murid.
-          </div>
+          </section>
 
           <form class="form" data-form-waris novalidate>
-            <div class="form__row">
-              <div class="field">
+            <section class="form__row">
+              <section class="field">
                 <label for="nama">Nama waris <span class="req" aria-hidden="true">*</span></label>
                 <input id="nama" name="nama" type="text" autocomplete="name" required
                        maxlength="80" placeholder="Nama ibu / bapa / penjaga">
-              </div>
-              <div class="field">
+              </section>
+              <section class="field">
                 <label for="telefon">No. telefon untuk dihubungi</label>
                 <input id="telefon" name="telefon" type="tel" autocomplete="tel"
                        inputmode="tel" maxlength="20" placeholder="Contoh: 012-345 6789"
                        pattern="[0-9+\-\s]{9,20}">
-              </div>
-            </div>
+              </section>
+            </section>
 
-            <div class="form__row">
-              <div class="field">
+            <section class="form__row">
+              <section class="field">
                 <label for="hubungan">Hubungan dengan murid</label>
                 <select id="hubungan" name="hubungan">
                   <option value="Ibu">Ibu</option>
@@ -175,8 +175,8 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
                   <option value="Penjaga">Penjaga</option>
                   <option value="Lain-lain">Lain-lain</option>
                 </select>
-              </div>
-              <div class="field">
+              </section>
+              <section class="field">
                 <label for="jenis">Jenis pertanyaan</label>
                 <select id="jenis" name="jenis">
                   <option value="Pendaftaran murid">Pendaftaran murid</option>
@@ -184,10 +184,10 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
                   <option value="Kurikulum dan pentaksiran">Kurikulum dan pentaksiran</option>
                   <option value="Hal lain">Hal lain</option>
                 </select>
-              </div>
-            </div>
+              </section>
+            </section>
 
-            <div class="field">
+            <section class="field">
               <label for="tahun">Tahun murid (jika berkaitan)</label>
               <select id="tahun" name="tahun">
                 <option value="">Tidak berkaitan</option>
@@ -198,46 +198,46 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
                 <option value="Tahun 5">Tahun 5</option>
                 <option value="Tahun 6">Tahun 6</option>
               </select>
-            </div>
+            </section>
 
-            <div class="field">
+            <section class="field">
               <label for="mesej-teks">Mesej <span class="req" aria-hidden="true">*</span></label>
               <textarea id="mesej-teks" name="mesej" required minlength="10" maxlength="1000"
                         placeholder="Tulis pertanyaan anda…"></textarea>
               <span class="field__hint">10 hingga 1,000 aksara. Jangan sertakan nama penuh murid
                 atau nombor kad pengenalan.</span>
-            </div>
+            </section>
 
-            <div class="field">
+            <section class="field">
               <label for="persetujuan" class="field__check">
                 <input id="persetujuan" name="persetujuan" type="checkbox" required>
                 <span>Saya faham mesej ini akan dibuka dalam WhatsApp dan dihantar kepada
                   pentadbiran sekolah, dan maklumat yang saya berikan digunakan untuk menjawab
                   pertanyaan ini (PDPA 2010).</span>
               </label>
-            </div>
+            </section>
 
-            <div>
+            <section>
               <button class="btn" type="submit">Hantar melalui WhatsApp</button>
-            </div>
+            </section>
 
-            <div class="form__status" role="status" aria-live="polite"></div>
+            <section class="form__status" role="status" aria-live="polite"></section>
           </form>
-        </div>
-      </div>
+        </section>
+      </section>
     </section>
 
     <section class="container section section--tight">
-      <div class="prose">
+      <section class="prose">
         <h2>Pembetulan maklumat</h2>
         <p>Sebarang pembetulan nama, jawatan atau maklumat hubungan boleh dimaklumkan kepada
           pejabat sekolah melalui saluran di atas. Sertakan rujukan surat atau minit mesyuarat
           supaya perubahan boleh direkodkan.</p>
-      </div>
-      <div class="source-note">
+      </section>
+      <section class="source-note">
         <p><strong>Sumber:</strong> profil sekolah SIMPENI (BYT1005), rekod JAIS dan saluran
           media sosial rasmi sekolah. Tarikh semakan: 21 November 2026.</p>
-      </div>
+      </section>
     </section>
   </main>
 
