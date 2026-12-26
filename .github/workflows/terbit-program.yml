@@ -4,6 +4,9 @@ on:
     types: [terbit-program]
 permissions:
   contents: write
+concurrency:
+  group: terbit-program
+  cancel-in-progress: false
 jobs:
   terbit:
     runs-on: ubuntu-latest

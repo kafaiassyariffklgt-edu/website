@@ -736,7 +736,7 @@ export default {
         return send({ room: bilik });
       }
 
-      if ((req.method !== 'POST' && path !== '/api/program/draft') || !allowed) return send({ error: 'Tidak dibenarkan' }, 403);
+      if ((req.method !== 'POST' && path !== '/api/program/draft' && path !== '/api/program/status') || !allowed) return send({ error: 'Tidak dibenarkan' }, 403);
 
       if (path === '/api/auth/logout') {
         const sesi = await sesiDaripadaReq(req, env);
@@ -780,6 +780,21 @@ export default {
       const id = crypto.randomUUID();
 
         /* ---------- Draf & terbitan program (guru / GPK) ---------- */
+        if (req.method === 'GET' && path === '/api/program/status') {
+          if (!user.isAdmin && !user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+          try {
+            const gh = await fetch('https://api.github.com/repos/kafaiassyariffklgt-edu/website/actions/runs?per_page=5', {
+              headers: { Authorization: 'Bearer ' + (env.GITHUB_TOKEN || ''), Accept: 'application/vnd.github+json', 'User-Agent': 'kafai-papan-worker' }
+            });
+            if (!gh.ok) return send({ error: 'GitHub tidak dapat dicapai (' + gh.status + ')' }, 502);
+            const data = await gh.json();
+            const run = ((data.workflow_runs || []).find((r) => r.name === 'Terbit Program') || null);
+            return send({ run: run ? { status: run.status, conclusion: run.conclusion, html_url: run.html_url, created_at: run.created_at, id: run.id } : null });
+          } catch {
+            return send({ error: 'Gagal menyemak status Actions' }, 502);
+          }
+        }
+
         if (path === '/api/program/draft') {
           if (!user.isAdmin && !user.user) return send({ error: 'Log masuk diperlukan' }, 401);
           const siapa = user.user ? user.user.username : 'admin-key';

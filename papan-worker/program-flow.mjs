@@ -112,6 +112,7 @@ export function htmlProgramFlow(user, isAdmin) {
           <button id="pfJanaProgram" class="btn btn--ghost" type="button">Jana program.json</button>
         </div>
         <p id="pfRingkasan" class="mon-note" role="status" aria-live="polite">Belum ada semakan.</p>
+        <p id="pfStatusActions" class="mon-note" role="status" aria-live="polite"></p>
         <div id="pfDrafList" class="mon-list"></div>
         ${isAdmin ? '<div class="mon-actions"><button id="pfTerbit" class="btn btn--primary" type="button">Terbit satu klik (GPK/admin)</button></div>' : ''}
         <textarea id="pfOutput" class="mon-field" rows="10" readonly placeholder="Fail janaan (aktiviti.json / program.json) akan muncul di sini..."></textarea>
@@ -154,6 +155,7 @@ python tools/check-site.py</pre>
 (function () {
   var SITE = '${SITE}';
   var API = 'https://papan-worker.asyariff-kafa.workers.dev';
+  var ADMIN = ${isAdmin ? 'true' : 'false'};
   var draft = [];
   var senaraiDraf = [];
   var draftId = '';
@@ -297,7 +299,9 @@ python tools/check-site.py</pre>
       return '<div class="mon-item"><span class="mon-item__date">' + esc(String(d.created_at || '').slice(0, 10)) + '</span>' +
         '<strong>' + esc(d.status) + ' · ' + esc(d.nota || 'Draf program') + '</strong>' +
         '<span class="mon-item__meta">' + esc(d.created_by) + ' · ' + (d.payload || []).length + ' program</span>' +
-        '<button class="btn btn--ghost" type="button" data-muatdraf="' + esc(d.id) + '">Muat</button></div>';
+        '<button class="btn btn--ghost" type="button" data-muatdraf="' + esc(d.id) + '">Muat</button>' +
+        (ADMIN && d.status !== 'diterbitkan' ? '<button class="btn btn--primary" type="button" data-terbitdraf="' + esc(d.id) + '">Terbit draf ini</button>' : '') +
+        '</div>';
     }).join('');
   }
   function kemasKiniMedan(e) {
@@ -310,8 +314,53 @@ python tools/check-site.py</pre>
     var el = e.target;
     if (el && el.dataset && el.dataset.padam != null) { draft.splice(Number(el.dataset.padam), 1); render(); }
   });
+  function sahkanStatusActions() {
+    var box = $('pfStatusActions');
+    var cubaan = 0;
+    function semak() {
+      cubaan += 1;
+      api('/api/program/status', 'GET')
+        .then(function (res) {
+          if (!res.data.run) { box.textContent = 'Status Actions: belum ada larian.'; return; }
+          var r = res.data.run;
+          var mesej = 'GitHub Actions · ' + r.status + (r.conclusion ? ' (' + r.conclusion + ')' : '');
+          var a = document.createElement('a');
+          a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = 'Lihat larian';
+          box.textContent = mesej + ' · ';
+          box.appendChild(a);
+          if ((r.status === 'in_progress' || r.status === 'queued') && cubaan < 18) setTimeout(semak, 10000);
+        })
+        .catch(function () { box.textContent = 'Tidak dapat menyemak status Actions.'; });
+    }
+    semak();
+  }
+  function terbitSekarang(payload, idDraf) {
+    api('/api/program/terbit', 'POST', { draft_id: idDraf || '', payload: payload, nota: $('pfNota').value.trim() })
+      .then(function (res) {
+        if (!res.data.ok) { setRingkasan('Ralat: ' + (res.data.error || res.status)); return; }
+        setRingkasan(res.data.mesej);
+        sahkanStatusActions();
+      })
+      .catch(function () { setRingkasan('Gagal menghantar terbitan.'); });
+  }
   $('pfDrafList').addEventListener('click', function (e) {
     var el = e.target;
+    if (el && el.dataset && el.dataset.terbitdraf) {
+      var pilih = senaraiDraf.filter(function (x) { return x.id === el.dataset.terbitdraf; })[0];
+      if (!pilih) return;
+      draft = (pilih.payload || []).map(function (x) {
+        return { tarikh: x.tarikh || '', tajuk: x.tajuk || '', kategori: x.kategori || 'Lain-lain',
+          kumpulan: x.kumpulan || 'murid', status: x.status || 'disahkan', ringkas: x.ringkas || '',
+          sumber: x.sumber || '', slug: x.slug || '' };
+      });
+      draftId = pilih.id;
+      render();
+      var payload = null;
+      try { payload = JSON.parse(binaAktiviti()); } catch (err) {}
+      if (payload && payload.length) terbitSekarang(payload, pilih.id);
+      return;
+    }
     if (el && el.dataset && el.dataset.muatdraf) {
       var d = senaraiDraf.filter(function (x) { return x.id === el.dataset.muatdraf; })[0];
       if (d) {
@@ -411,12 +460,7 @@ python tools/check-site.py</pre>
     var payload = null;
     try { payload = JSON.parse(binaAktiviti()); } catch (e) {}
     if (!payload || !payload.length) { setRingkasan('Tiada program untuk diterbitkan.'); return; }
-    api('/api/program/terbit', 'POST', { draft_id: draftId, payload: payload, nota: $('pfNota').value.trim() })
-      .then(function (res) {
-        if (!res.data.ok) { setRingkasan('Ralat: ' + (res.data.error || res.status)); return; }
-        setRingkasan(res.data.mesej + ' Semak status di GitHub Actions.');
-      })
-      .catch(function () { setRingkasan('Gagal menghantar terbitan.'); });
+    terbitSekarang(payload, draftId);
   });
   var b = $('sideToggle'), s = $('papanSide');
   if (b && s) b.addEventListener('click', function () {
