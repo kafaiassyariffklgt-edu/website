@@ -322,9 +322,9 @@ function cardMedia(item) {
   const image = imageItems(item)[0];
   const src = image ? localImageUrl(image.src) : '';
   if (!image || !src) return '';
-  return `<div class="card__media program-card__media">
+  return `<section class="card__media program-card__media">
       <img src="${esc(src)}" alt="${esc(image.alt)}" loading="lazy" decoding="async">
-    </div>`;
+    </section>`;
 }
 
 function renderCard(item, options = {}) {
@@ -341,30 +341,30 @@ function renderCard(item, options = {}) {
     ? `<time datetime="${esc(item.tarikh)}">${esc(tarikhTeks)}</time>`
     : '<span>Tarikh belum disahkan</span>';
 
-  const stubHtml = `<div class="program-card__stub" aria-hidden="true">
+  const stubHtml = `<section class="program-card__stub" aria-hidden="true">
         <span class="program-card__day">${esc(stub.hari)}</span>
         <span class="program-card__month">${esc(stub.bulan)}</span>
         <span class="program-card__year">${esc(stub.tahun)}</span>
-      </div>`;
+      </section>`;
 
   return `<article class="card program-card${nearest}" data-tarikh="${esc(item.tarikh || '')}" data-tamat="${esc(item.tarikh_tamat || '')}"${fasaAktif ? ` data-fasa="${esc(fasaAktif)}"` : ''}>
     ${flag}${cardMedia(item)}
-    <div class="program-card__row">
+    <section class="program-card__row">
       ${stubHtml}
-      <div class="card__body program-card__body">
-        <div class="program-card__meta">
+      <section class="card__body program-card__body">
+        <section class="program-card__meta">
           ${tarikhHtml}
           ${item.kategori ? `<span class="card__tag">${esc(item.kategori)}</span>` : ''}
-        </div>
+        </section>
         <h3 class="program-card__title"><a href="${esc(url)}">${esc(item.tajuk || '')}</a></h3>
         <p class="program-card__summary">${esc(item.ringkas || '')}</p>
         ${item.lokasi ? `<p class="program-card__place"><span class="visually-hidden">Lokasi: </span>${esc(item.lokasi)}</p>` : ''}
-        <div class="program-card__foot">
+        <section class="program-card__foot">
           ${pillFasa(item, today)}
           <a class="card__link" href="${esc(url)}">Lihat butiran</a>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   </article>`;
 }
 
@@ -391,10 +391,10 @@ function stateChip(text, tone = 'pending') {
 function phaseHead(no, label, title, lead, extra = '') {
   return `<header class="program-phase__head">
     <p class="program-phase__eyebrow">${esc(no)} · ${esc(label)}</p>
-    <div class="program-phase__title-row">
+    <section class="program-phase__title-row">
       <h2 class="program-phase__title">${esc(title)}</h2>
       ${extra}
-    </div>
+    </section>
     ${lead ? `<p class="program-phase__lead">${esc(lead)}</p>` : ''}
   </header>`;
 }
@@ -461,33 +461,33 @@ function renderFacts(model, today) {
     '';
 
   const fakta = [];
-  fakta.push(`<div class="program-facts__item program-facts__item--wide">
+  fakta.push(`<section class="program-facts__item program-facts__item--wide">
       <dt>Tarikh</dt>
       <dd>${model.tarikh ? `<time datetime="${esc(model.tarikh)}">${esc(tarikhTeks)}</time>${hariTeks ? ` · ${esc(hariTeks)}` : ''}` : 'Belum disahkan'}</dd>
-    </div>`);
+    </section>`);
   if (model.lokasi) {
-    fakta.push(`<div class="program-facts__item"><dt>Lokasi</dt><dd>${esc(model.lokasi)}</dd></div>`);
+    fakta.push(`<section class="program-facts__item"><dt>Lokasi</dt><dd>${esc(model.lokasi)}</dd></section>`);
   }
   if (model.penganjur) {
-    fakta.push(`<div class="program-facts__item"><dt>Penganjur</dt><dd>${esc(model.penganjur)}</dd></div>`);
+    fakta.push(`<section class="program-facts__item"><dt>Penganjur</dt><dd>${esc(model.penganjur)}</dd></section>`);
   }
   if (pesertaTeks) {
-    fakta.push(`<div class="program-facts__item"><dt>Peserta</dt><dd>${esc(pesertaTeks)}</dd></div>`);
+    fakta.push(`<section class="program-facts__item"><dt>Peserta</dt><dd>${esc(pesertaTeks)}</dd></section>`);
   }
   if (model.tema) {
-    fakta.push(`<div class="program-facts__item program-facts__item--wide"><dt>Tema</dt><dd>${esc(model.tema)}</dd></div>`);
+    fakta.push(`<section class="program-facts__item program-facts__item--wide"><dt>Tema</dt><dd>${esc(model.tema)}</dd></section>`);
   }
 
   return `<section class="program-facts" aria-label="Fakta program">
-    <div class="program-facts__date" aria-hidden="true">
+    <section class="program-facts__date" aria-hidden="true">
       <span class="program-facts__day">${esc(stub.hari)}</span>
       <span class="program-facts__month">${esc(stub.bulan)}</span>
       <span class="program-facts__year">${esc(stub.tahun)}</span>
-    </div>
-    <div class="program-facts__main">
-      <div class="program-facts__pills">${pillsDetail(model, today)}</div>
+    </section>
+    <section class="program-facts__main">
+      <section class="program-facts__pills">${pillsDetail(model, today)}</section>
       <dl class="program-facts__grid">${fakta.join('')}</dl>
-    </div>
+    </section>
   </section>`;
 }
 
@@ -513,14 +513,14 @@ function renderAgenda(tentatif) {
                 ? `<span class="agenda__time">${esc(row.masa)}</span>`
                 : '<span class="agenda__time agenda__time--kosong" aria-hidden="true"></span>'
             }
-            <div class="agenda__body">
+            <section class="agenda__body">
               <p class="agenda__title">${slotNo ? `<span class="agenda__slot">Slot ${esc(slotNo)}</span>` : ''}<span>${esc(row.tajuk)}</span></p>
               ${
                 butiran.length
                   ? `<ul class="agenda__notes">${butiran.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
                   : ''
               }
-            </div>
+            </section>
           </li>`;
         })
         .filter(Boolean)
@@ -534,13 +534,13 @@ function renderAgenda(tentatif) {
         </header>
         <ol class="agenda">${
           baris ||
-          '<li class="agenda__row"><span class="agenda__time agenda__time--kosong" aria-hidden="true"></span><div class="agenda__body"><p class="agenda__title">Tentatif belum disahkan.</p></div></li>'
+          '<li class="agenda__row"><span class="agenda__time agenda__time--kosong" aria-hidden="true"></span><section class="agenda__body"><p class="agenda__title">Tentatif belum disahkan.</p></section></li>'
         }</ol>
       </section>`;
     })
     .join('');
 
-  return `<div class="agenda-days">${hari}</div>`;
+  return `<section class="agenda-days">${hari}</section>`;
 }
 
 function detailGallery(gambar) {
@@ -553,7 +553,7 @@ function detailGallery(gambar) {
     .filter((image) => image && image.url);
   if (!images.length) return '';
 
-  return `<div class="activity-gallery">
+  return `<section class="activity-gallery">
     ${images
       .map(
         (image, index) => `<figure>
@@ -563,7 +563,7 @@ function detailGallery(gambar) {
         </figure>`
       )
       .join('')}
-  </div>`;
+  </section>`;
 }
 
 function slaidIalahVideo(g) {
@@ -594,10 +594,10 @@ function galeriSlaid(imej) {
   if (senarai.length === 1) {
     const satu = senarai[0];
     const video = slaidIalahVideo(satu);
-    return `<div class="activity-gallery report-gallery"><figure${video ? ' class="slaid-galeri__slaid--video"' : ''}>
+    return `<section class="activity-gallery report-gallery"><figure${video ? ' class="slaid-galeri__slaid--video"' : ''}>
       ${slaidMedia(satu, 0)}
       ${satu.kapsyen ? `<figcaption>${esc(satu.kapsyen)}</figcaption>` : ''}
-    </figure></div>`;
+    </figure></section>`;
   }
 
   const jumlah = senarai.length;
@@ -610,20 +610,20 @@ function galeriSlaid(imej) {
     )
     .join('');
 
-  return `<div class="slaid-galeri" data-slaid>
-    <div class="slaid-galeri__frame">
-      <div class="slaid-galeri__track" tabindex="0" aria-label="Slaid dokumentasi program (${jumlah} item)">${slaid}</div>
+  return `<section class="slaid-galeri" data-slaid>
+    <section class="slaid-galeri__frame">
+      <section class="slaid-galeri__track" tabindex="0" aria-label="Slaid dokumentasi program (${jumlah} item)">${slaid}</section>
       <button type="button" class="slaid-galeri__nav slaid-galeri__nav--prev" data-slaid-prev aria-label="Slaid sebelumnya">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <button type="button" class="slaid-galeri__nav slaid-galeri__nav--next" data-slaid-next aria-label="Slaid seterusnya">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-    </div>
-    <div class="slaid-galeri__bar">
+    </section>
+    <section class="slaid-galeri__bar">
       <span class="slaid-galeri__kira" aria-live="polite" data-slaid-kira>1 / ${jumlah}</span>
-    </div>
-  </div>`;
+    </section>
+  </section>`;
 }
 
 function initSlaidGaleri(akar) {
@@ -713,22 +713,22 @@ function anyflipButton(model) {
         ${typeof qr.kapsyen === 'string' && qr.kapsyen.trim() ? `<figcaption>${esc(qr.kapsyen)}</figcaption>` : ''}
       </figure>`
     : '';
-  return `<div class="activity-detail__anyflip${qrHtml ? ' activity-detail__anyflip--qr' : ''}">
-    <div class="activity-detail__anyflip-body">
+  return `<section class="activity-detail__anyflip${qrHtml ? ' activity-detail__anyflip--qr' : ''}">
+    <section class="activity-detail__anyflip-body">
       <a class="btn btn--gold btn--icon" href="${esc(model.anyflipUrl)}" target="_blank" rel="noopener noreferrer">
         <span aria-hidden="true">📖</span>
         <span>Buka Buku AnyFlip</span>
       </a>
       <p class="activity-detail__anyflip-hint">${esc(kapsyen)}</p>
-    </div>
+    </section>
     ${qrHtml}
-  </div>`;
+  </section>`;
 }
 
 function pautanProgram(model) {
   const pautan = Array.isArray(model.pautan) ? model.pautan : [];
   if (!pautan.length) return '';
-  return `<div class="program-links">${pautan
+  return `<section class="program-links">${pautan
     .map(
       (p) => `<a class="program-link" href="${esc(p.url.trim())}" target="_blank" rel="noopener noreferrer">
         <span class="program-link__label">${esc(p.label.trim())}</span>
@@ -736,7 +736,7 @@ function pautanProgram(model) {
         <span class="program-link__cta">Buka pautan <span aria-hidden="true">↗</span></span>
       </a>`
     )
-    .join('')}</div>`;
+    .join('')}</section>`;
 }
 
 const NOTA_SALURAN =
@@ -768,7 +768,7 @@ function renderPersediaan(model, today) {
     }
     bahagian.push(statusNote(model, today));
     if (model.caption) {
-      bahagian.push(`<div class="activity-caption">${esc(model.caption)}</div>`);
+      bahagian.push(`<section class="activity-caption">${esc(model.caption)}</section>`);
     }
     if (model.gambar.length) {
       bahagian.push(`<h3 class="program-subhead">Gambar program</h3>${detailGallery(model.gambar)}`);
@@ -788,9 +788,9 @@ function renderPersediaan(model, today) {
 
   if (model.tindakan.length) {
     bahagian.push(`<h3 class="program-subhead">Tindakan wajib &amp; makluman penting</h3>
-      <div class="brief-panel">
+      <section class="brief-panel">
         <ol class="brief-list">${model.tindakan.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
-      </div>`);
+      </section>`);
   }
 
   if (model.slot.length) {
@@ -800,10 +800,10 @@ function renderPersediaan(model, today) {
           .map(
             (s) => `<li class="slot-card">
               <span class="slot-card__no">${esc(String(s.no ?? '').padStart(2, '0'))}</span>
-              <div>
+              <section>
                 <p class="slot-card__title">${esc(s.tajuk || '')}</p>
                 ${s.catatan ? `<p class="slot-card__note">${esc(s.catatan)}</p>` : ''}
-              </div>
+              </section>
             </li>`
           )
           .join('')}
@@ -884,12 +884,12 @@ function renderSemasa(model, today) {
           .map(
             (u) => `<li class="live-feed__item">
               ${u.masa ? `<span class="live-feed__time">${esc(u.masa)}</span>` : '<span class="live-feed__time" aria-hidden="true"></span>'}
-              <div class="live-feed__body">
+              <section class="live-feed__body">
                 <p class="live-feed__title">${
                   u.slot ? `<span class="agenda__slot">Slot ${esc(String(u.slot).padStart(2, '0'))}</span>` : ''
                 }<span>${esc(u.tajuk)}</span></p>
                 ${u.teks ? `<p class="live-feed__text">${esc(u.teks)}</p>` : ''}
-              </div>
+              </section>
             </li>`
           )
           .join('')}
@@ -911,10 +911,10 @@ function renderSemasa(model, today) {
         : 'Kemas kini semasa akan diterbitkan semasa program berlangsung.';
     }
     const setem = fasa === 'akan-datang' ? 'Belum mula' : 'Tiada';
-    bahagian.push(`<div class="pending-panel">
+    bahagian.push(`<section class="pending-panel">
       <span class="pending-stamp">${esc(setem)}</span>
-      <div><strong>${esc(tajuk)}</strong><p>${esc(teks)}</p></div>
-    </div>`);
+      <section><strong>${esc(tajuk)}</strong><p>${esc(teks)}</p></section>
+    </section>`);
   }
 
   if (model.slot.length) {
@@ -1016,10 +1016,10 @@ function renderSelepas(model, today) {
         : fasa === 'sedang-berlangsung'
           ? 'Program sedang berlangsung. Laporan terperinci tidak tersedia untuk rekod ini.'
           : 'Program ini belum mempunyai folder laporan terperinci.';
-    bahagian.push(`<div class="pending-panel">
+    bahagian.push(`<section class="pending-panel">
       <span class="pending-stamp">Tiada laporan</span>
-      <div><strong>Laporan &amp; penilaian belum tersedia</strong><p>${esc(teks)}</p></div>
-    </div>`);
+      <section><strong>Laporan &amp; penilaian belum tersedia</strong><p>${esc(teks)}</p></section>
+    </section>`);
     return `<section class="program-phase" id="fasa-selepas" aria-label="Laporan dan penilaian selepas program">${bahagian.join('')}</section>`;
   }
 
@@ -1042,14 +1042,14 @@ function renderSelepas(model, today) {
   );
   const badanHasil = [
     metrik.length
-      ? `<div class="report-metrics">${metrik
+      ? `<section class="report-metrics">${metrik
           .map(
-            (m) => `<div class="report-metric">
-              <div class="report-metric__value">${esc(String(m.nilai ?? ''))}</div>
-              <div class="report-metric__label">${esc(String(m.label ?? ''))}</div>
-            </div>`
+            (m) => `<section class="report-metric">
+              <section class="report-metric__value">${esc(String(m.nilai ?? ''))}</section>
+              <section class="report-metric__label">${esc(String(m.label ?? ''))}</section>
+            </section>`
           )
-          .join('')}</div>`
+          .join('')}</section>`
       : '',
     typeof lap.ringkasan === 'string' && lap.ringkasan.trim()
       ? `<p class="report-text">${esc(lap.ringkasan)}</p>`
@@ -1178,10 +1178,10 @@ function renderSelepas(model, today) {
         `Laporan akhir, dokumentasi dan penilaian akan diisi selepas program tamat${tamatTeks}.`;
     }
     const setem = fasa === 'akan-datang' ? 'Belum mula' : 'Belum lengkap';
-    bahagian.push(`<div class="pending-panel">
+    bahagian.push(`<section class="pending-panel">
       <span class="pending-stamp">${esc(setem)}</span>
-      <div><strong>Laporan akhir belum diterbitkan</strong><p>${esc(teks)}</p></div>
-    </div>`);
+      <section><strong>Laporan akhir belum diterbitkan</strong><p>${esc(teks)}</p></section>
+    </section>`);
   } else if (statusDraf) {
     bahagian.push(`<p class="report-meta">Laporan masih dalam <strong>draf</strong> dan belum disahkan untuk penerbitan akhir.${
       laporan.dikemaskini ? ` Dikemas kini ${esc(formatDate(laporan.dikemaskini))}.` : ''
@@ -1195,29 +1195,29 @@ function renderSelepas(model, today) {
       const stateKey = s.ada ? (statusDraf ? 'draf' : 'ada') : 'kosong';
       const stateLabel = s.ada ? (statusDraf ? 'Draf' : 'Tersedia') : 'Belum tersedia';
       return `<section class="dossier-card${s.ada ? ' dossier-card--ada' : ''}" data-state="${stateKey}">
-        <div class="dossier-card__top">
+        <section class="dossier-card__top">
           <span class="dossier-card__no">${s.no}</span>
           <span class="dossier-card__state" data-state="${stateKey}">${stateLabel}</span>
-        </div>
+        </section>
         <h3>${esc(s.tajuk)}</h3>
-        ${s.ada ? `<div class="dossier-card__content">${s.badan}</div>` : `<p>${esc(s.ringkas)}</p>`}
+        ${s.ada ? `<section class="dossier-card__content">${s.badan}</section>` : `<p>${esc(s.ringkas)}</p>`}
       </section>`;
     })
     .join('');
 
-  bahagian.push(`<div class="dossier-grid">${kad}</div>`);
+  bahagian.push(`<section class="dossier-grid">${kad}</section>`);
 
   const susulan = senaraiTeks(laporan.tindakan_susulan);
   if (susulan.length) {
     bahagian.push(`<section class="dossier-card dossier-card--ada dossier-card--susulan" data-state="ada">
-      <div class="dossier-card__top">
+      <section class="dossier-card__top">
         <span class="dossier-card__no">06</span>
         <span class="dossier-card__state" data-state="ada">Tindakan susulan</span>
-      </div>
+      </section>
       <h3>Tindakan susulan</h3>
-      <div class="dossier-card__content">
+      <section class="dossier-card__content">
         <ul class="report-list">${susulan.map((s) => renderItemSenarai(s, 'arrow')).join('')}</ul>
-      </div>
+      </section>
     </section>`);
   }
 
@@ -1246,9 +1246,9 @@ function renderDetail(model) {
     ${renderPersediaan(model, today)}
     ${renderSemasa(model, today)}
     ${renderSelepas(model, today)}
-    <div class="source-note">
+    <section class="source-note">
       <p><strong>Sumber:</strong> ${esc(sumber)}${dikemaskini ? ` Kemas kini terakhir: ${esc(formatDate(dikemaskini))}.` : ''} Program yang belum disahkan tidak dianggap sebagai kenyataan rasmi.</p>
-    </div>
+    </section>
   </article>`;
 }
 
@@ -1366,10 +1366,10 @@ export async function initAktiviti() {
 
     if (!item) {
       detail.setAttribute('aria-busy', 'false');
-      detail.innerHTML = `<div class="empty">
+      detail.innerHTML = `<section class="empty">
         <p>Program yang diminta tidak ditemui.</p>
         <p><a href="${esc(siteHref('pages/program.html'))}">Kembali ke semua program</a></p>
-      </div>`;
+      </section>`;
       return;
     }
 

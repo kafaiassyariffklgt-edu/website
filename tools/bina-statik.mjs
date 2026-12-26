@@ -195,9 +195,9 @@ function kadProgram(item, { awalan, pautanProgram, terdekat, hariIni }) {
   const attrDimensi = dimensi ? ` width="${dimensi.lebar}" height="${dimensi.tinggi}"` : '';
 
   const media = src
-    ? `<div class="card__media program-card__media">
+    ? `<section class="card__media program-card__media">
       <img src="${esc(src)}"${attrDimensi} alt="${esc(gambar.alt)}" loading="lazy" decoding="async">
-    </div>`
+    </section>`
     : '';
 
   const flag = terdekat ? '<span class="program-card__flag">Terdekat</span>' : '';
@@ -207,29 +207,29 @@ function kadProgram(item, { awalan, pautanProgram, terdekat, hariIni }) {
   const dataFasa = disahkan && fasa ? ` data-fasa="${esc(fasa)}"` : '';
 
   return `<article class="card program-card${terdekat ? ' is-nearest' : ''}" data-tarikh="${esc(item.tarikh || '')}" data-tamat="${esc(tamat || '')}"${dataFasa}>
-${flag || media ? `    ${flag}${media}\n` : ''}    <div class="program-card__row">
-      <div class="program-card__stub" aria-hidden="true">
+${flag || media ? `    ${flag}${media}\n` : ''}    <section class="program-card__row">
+      <section class="program-card__stub" aria-hidden="true">
         <span class="program-card__day">${esc(stub.hari)}</span>
         <span class="program-card__month">${esc(stub.bulan)}</span>
         <span class="program-card__year">${esc(stub.tahun)}</span>
-      </div>
-      <div class="card__body program-card__body">
-        <div class="program-card__meta">
+      </section>
+      <section class="card__body program-card__body">
+        <section class="program-card__meta">
           ${tarikh}
           ${item.kategori ? `<span class="card__tag">${esc(item.kategori)}</span>` : ''}
-        </div>
+        </section>
         <h3 class="program-card__title"><a href="${esc(url)}">${esc(item.tajuk || '')}</a></h3>
         <p class="program-card__summary">${esc(item.ringkas || '')}</p>${
           item.lokasi
             ? `\n        <p class="program-card__place"><span class="visually-hidden">Lokasi: </span>${esc(item.lokasi)}</p>`
             : ''
         }
-        <div class="program-card__foot">
+        <section class="program-card__foot">
           ${pilFasa(item, hariIni, fasa)}
           <a class="card__link" href="${esc(url)}">Lihat butiran</a>
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </section>
   </article>`;
 }
 

@@ -806,6 +806,7 @@ export default {
         }
 
         if (req.method === 'POST' && path === '/api/program/terbit') {
+          if (!user.isAdmin && !user.user) return send({ error: 'Log masuk diperlukan' }, 401);
           const boleh = user.isAdmin || Boolean(user.user && user.user.role === 'admin');
           if (!boleh) return send({ error: 'Hanya GPK/admin boleh menerbitkan program' }, 403);
           const oleh = user.user ? user.user.username : 'admin-key';
