@@ -779,6 +779,61 @@ export default {
       const d = await req.json();
       const id = crypto.randomUUID();
 
+        /* ---------- Draf & terbitan program (guru / GPK) ---------- */
+        if (path === '/api/program/draft') {
+          if (!user.isAdmin && !user.user) return send({ error: 'Log masuk diperlukan' }, 401);
+          const siapa = user.user ? user.user.username : 'admin-key';
+          if (req.method === 'GET') {
+            const rows = await all('SELECT id, status, payload, nota, created_by, created_at, updated_at, reviewed_by, reviewed_at FROM program_drafts ORDER BY created_at DESC LIMIT 50');
+            return send({ drafts: rows.map((r) => ({ ...r, payload: JSON.parse(r.payload || '[]') })) });
+          }
+          if (req.method === 'POST') {
+            const p = Array.isArray(d.payload) ? d.payload : [];
+            if (!p.length || p.length > 200) return send({ error: 'Senarai program kosong atau terlalu panjang' }, 400);
+            const rows = p.map((x) => ({
+              tarikh: clean(x.tarikh, 10), tajuk: clean(x.tajuk, 160),
+              kategori: clean(x.kategori, 80), kumpulan: clean(x.kumpulan, 80),
+              status: clean(x.status, 40) || 'disahkan', ringkas: clean(x.ringkas, 500),
+              sumber: clean(x.sumber, 200) || 'Input staf (laporan/pengesahan).',
+              slug: clean(x.slug, 100)
+            })).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.tarikh) && x.tajuk);
+            if (!rows.length) return send({ error: 'Tiada program sah. Tarikh (YYYY-MM-DD) dan tajuk wajib.' }, 400);
+            const id = crypto.randomUUID(), now = Date.now();
+            await run('INSERT INTO program_drafts (id, status, payload, nota, created_by, created_at, updated_at) VALUES (?,?,?,?,?,?,?)',
+              id, 'draf', JSON.stringify(rows), clean(d.nota, 300), siapa, now, now);
+            return send({ ok: true, id, bilangan: rows.length });
+          }
+        }
+
+        if (req.method === 'POST' && path === '/api/program/terbit') {
+          const boleh = user.isAdmin || Boolean(user.user && user.user.role === 'admin');
+          if (!boleh) return send({ error: 'Hanya GPK/admin boleh menerbitkan program' }, 403);
+          const oleh = user.user ? user.user.username : 'admin-key';
+          let payload = Array.isArray(d.payload) ? d.payload : null;
+          let nota = clean(d.nota, 300);
+          let draftId = clean(d.draft_id, 80);
+          if (draftId) {
+            const row = await db.prepare('SELECT * FROM program_drafts WHERE id = ?').bind(draftId).first();
+            if (!row) return send({ error: 'Draf tiada' }, 404);
+            if (!payload) payload = JSON.parse(row.payload || '[]');
+            if (!nota) nota = row.nota || '';
+          }
+          if (!Array.isArray(payload) || !payload.length) return send({ error: 'Tiada program untuk diterbitkan' }, 400);
+          const gh = await fetch('https://api.github.com/repos/kafaiassyariffklgt-edu/website/dispatches', {
+            method: 'POST',
+            headers: {
+              Authorization: 'Bearer ' + (env.GITHUB_TOKEN || ''),
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              'User-Agent': 'kafai-papan-worker'
+            },
+            body: JSON.stringify({ event_type: 'terbit-program', client_payload: { payload, nota, oleh } })
+          });
+          if (!gh.ok) return send({ error: 'Gagal menghantar ke GitHub Actions (' + gh.status + ')' }, 502);
+          if (draftId) await run("UPDATE program_drafts SET status = 'diterbitkan', reviewed_by = ?, reviewed_at = ? WHERE id = ?", oleh, Date.now(), draftId);
+          return send({ ok: true, status: 202, mesej: 'GitHub Actions sedang menjana dan menerbitkan program.' });
+        }
+
       if (path === '/api/auth/code') {
         const kenal = clean(d.identifier, 120).toLowerCase();
         const kod = clean(d.code, 24).toUpperCase().replace(/[^A-Z0-9]/g, '');

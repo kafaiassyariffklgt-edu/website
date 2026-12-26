@@ -11,7 +11,7 @@ function escapeHtml(s) {
 
 export function htmlProgramFlow(user, isAdmin) {
   const who = user
-    ? '@' + user.username + (user.role === 'admin' ? ' · admin' : ' · guru')
+    ? '@' + user.username + (user.role === 'admin' ? ' · admin' : ' · GPK')
     : 'admin-key';
   return `<!doctype html>
 <html lang="ms">
@@ -20,7 +20,7 @@ export function htmlProgramFlow(user, isAdmin) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="${SITE}/assets/img/favicon-kafa.png" sizes="64x64" type="image/png">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Aliran kemas kini program KAFAI: Sebelum (input laporan), Semasa (semak & jana), Selepas (terbit & sahkan). Halaman staf.">
+  <meta name="description" content="Aliran kemas kini program KAFAI: Sebelum (isi borang/paste laporan), Semasa (semak &amp; jana), Selepas (terbit &amp; sahkan). Halaman staf.">
   <title>Kemas Kini Program</title>
   <link rel="stylesheet" href="${SITE}/css/papan.css">
   <link rel="manifest" href="${SITE}/manifest.webmanifest">
@@ -47,9 +47,9 @@ export function htmlProgramFlow(user, isAdmin) {
       <nav id="sideNav" class="papan-nav">
         <section class="side-group">
           <h2 class="side-title">Fasa</h2>
-          <a class="side-item" href="#sebelum">1 · Sebelum (input)</a>
-          <a class="side-item" href="#semasa">2 · Semasa (semak &amp; jana)</a>
-          <a class="side-item" href="#selepas">3 · Selepas (terbit)</a>
+          <a class="side-item" href="#sebelum">1 · Sebelum (isi / paste)</a>
+          <a class="side-item" href="#semasa">2 · Semasa (semak &amp; terbit)</a>
+          <a class="side-item" href="#selepas">3 · Selepas (sahkan)</a>
         </section>
         <section class="side-group">
           <h2 class="side-title">Rujukan</h2>
@@ -63,53 +63,64 @@ export function htmlProgramFlow(user, isAdmin) {
 
     <div class="papan-main">
       <header class="papan-hero">
-        <p class="papan-kicker">Staf${isAdmin ? ' · admin' : ''} · aliran kerja</p>
+        <p class="papan-kicker">Staf${isAdmin ? ' · GPK/admin' : ''} · aliran kerja</p>
         <h1>Kemas Kini Program</h1>
-        <p class="papan-sub">Satu halaman untuk tempatkan keseluruhan aliran: <strong>Sebelum</strong> (input laporan/pengesahan) → <strong>Semasa</strong> (semak &amp; jana data) → <strong>Selepas</strong> (terbit &amp; sahkan).</p>
+        <p class="papan-sub">Satu halaman untuk <strong>Sebelum</strong> (isi borang / paste laporan) → <strong>Semasa</strong> (semak, hantar draf, terbit) → <strong>Selepas</strong> (sahkan di laman). Tak perlu coding.</p>
       </header>
 
       <section id="sebelum" class="dash-program" aria-labelledby="fasaSebelum">
         <header class="dash-program__head">
           <div>
             <p class="dash-program__kicker">Fasa 1 · Sebelum</p>
-            <h2 class="dash-program__title" id="fasaSebelum">Input laporan / pengesahan</h2>
+            <h2 class="dash-program__title" id="fasaSebelum">Isi program atau paste laporan</h2>
           </div>
         </header>
-        <p class="mon-note">Paste teks laporan, notis atau pengesahan program (satu program per baris: <code>tarikh · tajuk · kategori · kumpulan · status</code>), atau muat fail <code>.txt</code> / <code>.md</code> / <code>.json</code>. Format tarikh: <code>YYYY-MM-DD</code>, <code>DD/MM/YYYY</code>, atau <code>16 November 2026</code>.</p>
-        <label class="mon-field" for="pfInput">Bahan mentah
-          <textarea id="pfInput" rows="8" placeholder="2027-01-04 · Taklimat Yuran 2027 &amp; Pendaftaran · Mesyuarat · ibu-bapa · disahkan&#10;2027-01-09 · Hari Pertama Persekolahan 2027 · Persekolahan · murid · disahkan"></textarea>
+        <p class="mon-note"><strong>Cara A (paling mudah, macam Canva):</strong> tekan <em>+ Tambah program</em> dan isi ruang yang disediakan. <strong>Cara B (macam ChatGPT):</strong> paste laporan/pengesahan satu program per baris, atau muat fail <code>.txt</code> / <code>.md</code> / <code>.json</code>, kemudian tekan <em>Ekstrak draf</em>.</p>
+        <div class="mon-actions">
+          <button id="pfTambahBorang" class="btn btn--primary" type="button">+ Tambah program</button>
+          <button id="pfMuatSedia" class="btn btn--ghost" type="button">Muat data sedia ada</button>
+        </div>
+        <div id="pfDraft" class="mon-list" style="margin-top:0.65rem"></div>
+        <label class="mon-field" for="pfInput">Atau paste laporan / pengesahan di sini
+          <textarea id="pfInput" rows="6" placeholder="2027-01-04 · Taklimat Yuran 2027 &amp; Pendaftaran · Mesyuarat · ibu-bapa · disahkan&#10;2027-01-09 · Hari Pertama Persekolahan 2027 · Persekolahan · murid · disahkan"></textarea>
         </label>
         <div class="mon-actions">
           <input id="pfFile" type="file" accept=".txt,.md,.json">
           <button id="pfMuatFail" class="btn btn--ghost" type="button">Muat fail</button>
-          <button id="pfEkstrak" class="btn btn--primary" type="button">Ekstrak draf</button>
-          <button id="pfMuatSedia" class="btn btn--ghost" type="button">Muat aktiviti.json sedia ada</button>
-          <button id="pfTambah" class="btn btn--ghost" type="button">Tambah baris</button>
+          <button id="pfEkstrak" class="btn btn--ghost" type="button">Ekstrak draf</button>
         </div>
-        <div id="pfDraft" class="mon-table-wrap"></div>
+        <label class="mon-field" for="pfNota">Nota ringkas untuk draf
+          <input id="pfNota" maxlength="300" placeholder="cth. Kemas kini takwim Januari 2027">
+        </label>
+        <div class="mon-actions">
+          <button id="pfHantarDraf" class="btn btn--primary" type="button">Hantar draf untuk semakan</button>
+        </div>
       </section>
 
       <section id="semasa" class="dash-program" aria-labelledby="fasaSemasa">
         <header class="dash-program__head">
           <div>
             <p class="dash-program__kicker">Fasa 2 · Semasa</p>
-            <h2 class="dash-program__title" id="fasaSemasa">Semak, banding &amp; jana data</h2>
+            <h2 class="dash-program__title" id="fasaSemasa">Semak draf &amp; terbit</h2>
           </div>
         </header>
-        <p class="mon-note">Banding draf dengan <code>data/aktiviti.json</code> yang sedang hidup, semak tarikh/slug, kemudian jana fail siap untuk disimpan ke repo.</p>
+        <p class="mon-note">Semak draf yang dihantar, banding dengan data sedia ada, kemudian ${isAdmin ? '<strong>tekan “Terbit satu klik”</strong> — sistem akan menjana dan mempush sendiri.' : 'minta GPK/admin menekan “Terbit satu klik”.'}</p>
         <div class="mon-actions">
-          <button id="pfBanding" class="btn btn--primary" type="button">Banding &amp; semak</button>
+          <button id="pfMuatDraf" class="btn btn--ghost" type="button">Muat senarai draf</button>
+          <button id="pfBanding" class="btn btn--ghost" type="button">Banding &amp; semak draf ini</button>
           <button id="pfJanaAktiviti" class="btn btn--ghost" type="button">Jana aktiviti.json</button>
           <button id="pfJanaProgram" class="btn btn--ghost" type="button">Jana program.json</button>
         </div>
         <p id="pfRingkasan" class="mon-note" role="status" aria-live="polite">Belum ada semakan.</p>
-        <textarea id="pfOutput" class="mon-field" rows="12" readonly placeholder="Fail janaan akan muncul di sini..."></textarea>
+        <div id="pfDrafList" class="mon-list"></div>
+        ${isAdmin ? '<div class="mon-actions"><button id="pfTerbit" class="btn btn--primary" type="button">Terbit satu klik (GPK/admin)</button></div>' : ''}
+        <textarea id="pfOutput" class="mon-field" rows="10" readonly placeholder="Fail janaan (aktiviti.json / program.json) akan muncul di sini..."></textarea>
         <div class="mon-actions">
           <button id="pfMuatTurun" class="btn btn--ghost" type="button">Muat turun fail</button>
           <button id="pfSalin" class="btn btn--ghost" type="button">Salin JSON</button>
-          <button id="pfSalinArahan" class="btn btn--ghost" type="button">Salin arahan penjana</button>
         </div>
-        <pre id="pfArahan" class="mon-code"># Selepas gantikan data/aktiviti.json (dan data/program.json):
+        <pre id="pfArahan" class="mon-code"># Jika terbit satu klik digunakan, langkah ini automatik oleh GitHub Actions:
+node tools/terbit-program.mjs
 node tools/bina-statik.mjs
 node tools/bina-pangkalan-data.mjs
 node tools/bina-konteks.mjs
@@ -121,15 +132,14 @@ python tools/check-site.py</pre>
         <header class="dash-program__head">
           <div>
             <p class="dash-program__kicker">Fasa 3 · Selepas</p>
-            <h2 class="dash-program__title" id="fasaSelepas">Terbit &amp; sahkan</h2>
+            <h2 class="dash-program__title" id="fasaSelepas">Sahkan di laman</h2>
           </div>
         </header>
-        <p class="mon-note">Turuti senarai semak ini selepas fail janaan disimpan. <code>bina-statik.mjs</code> wajib dijalankan semula kerana “program seterusnya” bergantung pada tarikh hari ini.</p>
-        <label class="mon-check"><input type="checkbox" id="pfC1"> Simpan <code>data/aktiviti.json</code> (sumber kebenaran) dan kemas kini <code>data/program.json</code> (tarikh, tajuk, kategori).</label>
-        <label class="mon-check"><input type="checkbox" id="pfC2"> Jalankan 4 penjana + <code>python tools/check-site.py</code> → mesti <strong>0 ralat</strong>.</label>
-        <label class="mon-check"><input type="checkbox" id="pfC3"> <code>push.bat "Kemas kini program &lt;tarikh&gt;"</code> → tunggu workflow Pages <em>success</em>.</label>
-        <label class="mon-check"><input type="checkbox" id="pfC4"> Sahkan di GitHub Pages: <a href="${SITE}/pages/program.html">Program</a> · <a href="${SITE}/pages/takwim.html">Takwim</a> · <a href="${SITE}/index.html#sorotan">Sorotan</a>.</label>
-        <label class="mon-check"><input type="checkbox" id="pfC5"> Sahkan <a href="https://papan-worker.asyariff-kafa.workers.dev/monitor">Monitor Sistem</a> (panel Program) dan data chatbot (terbit semula ~5 minit).</label>
+        <p class="mon-note">Selepas <em>Terbit satu klik</em>, GitHub Actions menjana semua fail, semak laman (<code>0 ralat</code>), commit &amp; push, kemudian GitHub Pages membina semula secara automatik.</p>
+        <label class="mon-check"><input type="checkbox" id="pfC1"> Workflow <em>Terbit Program</em> &amp; <em>pages build and deployment</em> → <strong>success</strong>.</label>
+        <label class="mon-check"><input type="checkbox" id="pfC2"> Sahkan <a href="${SITE}/pages/program.html">Program</a> · <a href="${SITE}/pages/takwim.html">Takwim</a> · <a href="${SITE}/index.html#sorotan">Sorotan</a> di GitHub Pages.</label>
+        <label class="mon-check"><input type="checkbox" id="pfC3"> Sahkan <a href="https://papan-worker.asyariff-kafa.workers.dev/monitor">Monitor Sistem</a> (panel Program) memaparkan data baharu.</label>
+        <label class="mon-check"><input type="checkbox" id="pfC4"> Chatbot &amp; carian mengambil data baharu (~5 minit).</label>
         <div class="mon-actions">
           <a class="btn btn--ghost" href="https://github.com/kafaiassyariffklgt-edu/website/actions">GitHub Actions</a>
           <a class="btn btn--ghost" href="${SITE}/pages/program.html">Program</a>
@@ -143,9 +153,15 @@ python tools/check-site.py</pre>
 <script>
 (function () {
   var SITE = '${SITE}';
+  var API = 'https://papan-worker.asyariff-kafa.workers.dev';
   var draft = [];
+  var senaraiDraf = [];
+  var draftId = '';
   var failNama = 'aktiviti.json';
   var sedia = [];
+  var KATEGORI = ['Majlis', 'Mesyuarat', 'Persekolahan', 'Kokurikulum', 'Latihan', 'Lawatan', 'Sambutan', 'Lain-lain'];
+  var KUMPULAN = ['murid', 'guru-kakitangan', 'ibu-bapa', 'jemaah', 'umum'];
+  var STATUS = ['disahkan', 'cadangan', 'dibatalkan'];
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -153,9 +169,14 @@ python tools/check-site.py</pre>
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function token() { try { return localStorage.getItem('papan_session') || ''; } catch (e) { return ''; } }
+  function pilihan(senarai, nilai) {
+    return senarai.map(function (v) {
+      return '<option value="' + esc(v) + '"' + (String(nilai || '') === v ? ' selected' : '') + '>' + esc(v) + '</option>';
+    }).join('');
+  }
   function slug(tajuk, tarikh) {
-    var s = String(tajuk || '').toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+    var s = String(tajuk || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
     var y = String(tarikh || '').slice(0, 4);
     if (y && s.indexOf(y) === -1) s += '-' + y;
     return s || 'program-' + y;
@@ -182,7 +203,7 @@ python tools/check-site.py</pre>
     if (!tajuk) return null;
     return {
       tarikh: tarikh, tajuk: tajuk,
-      kategori: bahagian[0] || '', kumpulan: bahagian[1] || '',
+      kategori: bahagian[0] || 'Lain-lain', kumpulan: bahagian[1] || 'murid',
       status: bahagian[2] || 'disahkan', ringkas: bahagian[3] || '',
       sumber: 'Input staf (laporan/pengesahan).'
     };
@@ -194,11 +215,9 @@ python tools/check-site.py</pre>
       try {
         var arr = JSON.parse(t);
         if (Array.isArray(arr)) return arr.map(function (x) {
-          return {
-            tarikh: x.tarikh || '', tajuk: x.tajuk || '', kategori: x.kategori || '',
-            kumpulan: x.kumpulan || '', status: x.status || 'disahkan',
-            ringkas: x.ringkas || '', sumber: x.sumber || 'Input staf (laporan/pengesahan).'
-          };
+          return { tarikh: x.tarikh || '', tajuk: x.tajuk || '', kategori: x.kategori || 'Lain-lain',
+            kumpulan: x.kumpulan || 'murid', status: x.status || 'disahkan',
+            ringkas: x.ringkas || '', sumber: x.sumber || 'Input staf (laporan/pengesahan).' };
         });
       } catch (e) {}
     }
@@ -207,21 +226,30 @@ python tools/check-site.py</pre>
       .map(parseBaris).filter(Boolean);
   }
   function render() {
-    var html = '<table class="mon-table"><thead><tr>' +
-      '<th>Tarikh</th><th>Tajuk</th><th>Kategori</th><th>Kumpulan</th><th>Status</th><th>Ringkas</th><th></th>' +
-      '</tr></thead><tbody>';
+    var html = '';
     draft.forEach(function (r, i) {
-      html += '<tr class="mon-cell">' +
-        ['tarikh', 'tajuk', 'kategori', 'kumpulan', 'status', 'ringkas'].map(function (k) {
-          return '<td><input data-i="' + i + '" data-k="' + k + '" value="' + esc(r[k]) + '"></td>';
-        }).join('') +
-        '<td><button class="btn btn--ghost" type="button" data-padam="' + i + '">Padam</button></td></tr>';
+      html += '<div class="mon-item" style="display:grid;gap:0.45rem">' +
+        '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center">' +
+        '<strong>Program ' + (i + 1) + '</strong>' +
+        '<button class="btn btn--ghost" type="button" data-padam="' + i + '">Padam</button></div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.45rem">' +
+        '<label class="mon-field" style="margin:0">Tarikh<input type="date" data-i="' + i + '" data-k="tarikh" value="' + esc(r.tarikh || '') + '"></label>' +
+        '<label class="mon-field" style="margin:0">Tajuk<input type="text" data-i="' + i + '" data-k="tajuk" value="' + esc(r.tajuk || '') + '" placeholder="Nama program"></label>' +
+        '<label class="mon-field" style="margin:0">Kategori<select data-i="' + i + '" data-k="kategori">' + pilihan(KATEGORI.concat(r.kategori && KATEGORI.indexOf(r.kategori) === -1 ? [r.kategori] : []), r.kategori) + '</select></label>' +
+        '<label class="mon-field" style="margin:0">Kumpulan<select data-i="' + i + '" data-k="kumpulan">' + pilihan(KUMPULAN.concat(r.kumpulan && KUMPULAN.indexOf(r.kumpulan) === -1 ? [r.kumpulan] : []), r.kumpulan) + '</select></label>' +
+        '<label class="mon-field" style="margin:0">Status<select data-i="' + i + '" data-k="status">' + pilihan(STATUS.concat(r.status && STATUS.indexOf(r.status) === -1 ? [r.status] : []), r.status) + '</select></label>' +
+        '<label class="mon-field" style="margin:0">Ringkas<input type="text" data-i="' + i + '" data-k="ringkas" value="' + esc(r.ringkas || '') + '" placeholder="Nota ringkas"></label>' +
+        '</div></div>';
     });
-    html += '</tbody></table>';
-    if (!draft.length) html = '<p class="mon-note">Tiada draf. Paste laporan di atas atau tekan “Muat aktiviti.json sedia ada”.</p>';
+    if (!draft.length) html = '<p class="mon-note">Tiada draf. Tekan “+ Tambah program”, atau paste laporan / muat data sedia ada.</p>';
     $('pfDraft').innerHTML = html;
   }
   function setRingkasan(t) { $('pfRingkasan').textContent = t; }
+  function api(path, kaedah, body) {
+    var h = { Authorization: 'Bearer ' + token(), 'Content-Type': 'application/json' };
+    return fetch(API + path, { method: kaedah, headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, data: j }; }); });
+  }
   function muatTurun(nama, isi) {
     var blob = new Blob([isi], { type: 'application/json;charset=utf-8' });
     var a = document.createElement('a');
@@ -252,8 +280,7 @@ python tools/check-site.py</pre>
         sumber: r.sumber || lama.sumber || 'Input staf (laporan/pengesahan).',
         folder: lama.folder || sl
       };
-      if (lama.laporan) o.laporan = lama.laporan;
-      if (lama.gambar) o.gambar = lama.gambar;
+      for (var k in lama) if (['laporan', 'gambar', 'masa', 'lokasi'].indexOf(k) !== -1) o[k] = lama[k];
       return o;
     });
     return JSON.stringify(keluar, null, 2);
@@ -263,15 +290,43 @@ python tools/check-site.py</pre>
       return { id: i + 1, tarikh: r.tarikh, tajuk: r.tajuk, kategori: r.kategori || '' };
     }), null, 2);
   }
-  $('pfDraft').addEventListener('input', function (e) {
+  function paparDraf() {
+    var box = $('pfDrafList');
+    if (!senaraiDraf.length) { box.innerHTML = '<p class="mon-note">Tiada draf disimpan lagi.</p>'; return; }
+    box.innerHTML = senaraiDraf.map(function (d) {
+      return '<div class="mon-item"><span class="mon-item__date">' + esc(String(d.created_at || '').slice(0, 10)) + '</span>' +
+        '<strong>' + esc(d.status) + ' · ' + esc(d.nota || 'Draf program') + '</strong>' +
+        '<span class="mon-item__meta">' + esc(d.created_by) + ' · ' + (d.payload || []).length + ' program</span>' +
+        '<button class="btn btn--ghost" type="button" data-muatdraf="' + esc(d.id) + '">Muat</button></div>';
+    }).join('');
+  }
+  function kemasKiniMedan(e) {
     var el = e.target;
     if (el && el.dataset && el.dataset.i != null) draft[Number(el.dataset.i)][el.dataset.k] = el.value;
-  });
+  }
+  $('pfDraft').addEventListener('input', kemasKiniMedan);
+  $('pfDraft').addEventListener('change', kemasKiniMedan);
   $('pfDraft').addEventListener('click', function (e) {
     var el = e.target;
-    if (el && el.dataset && el.dataset.padam != null) {
-      draft.splice(Number(el.dataset.padam), 1); render();
+    if (el && el.dataset && el.dataset.padam != null) { draft.splice(Number(el.dataset.padam), 1); render(); }
+  });
+  $('pfDrafList').addEventListener('click', function (e) {
+    var el = e.target;
+    if (el && el.dataset && el.dataset.muatdraf) {
+      var d = senaraiDraf.filter(function (x) { return x.id === el.dataset.muatdraf; })[0];
+      if (d) {
+        draft = (d.payload || []).map(function (x) {
+          return { tarikh: x.tarikh || '', tajuk: x.tajuk || '', kategori: x.kategori || 'Lain-lain',
+            kumpulan: x.kumpulan || 'murid', status: x.status || 'disahkan', ringkas: x.ringkas || '', sumber: x.sumber || '' };
+        });
+        draftId = d.id;
+        render(); setRingkasan('Draf dimuat: ' + draft.length + ' program. Semak sebelum terbit.');
+      }
     }
+  });
+  $('pfTambahBorang').addEventListener('click', function () {
+    draft.push({ tarikh: '', tajuk: '', kategori: 'Majlis', kumpulan: 'murid', status: 'disahkan', ringkas: '', sumber: 'Input staf (laporan/pengesahan).' });
+    draftId = ''; render();
   });
   $('pfMuatFail').addEventListener('click', function () {
     var f = $('pfFile').files[0];
@@ -281,8 +336,8 @@ python tools/check-site.py</pre>
     rd.readAsText(f);
   });
   $('pfEkstrak').addEventListener('click', function () {
-    draft = ekstrak($('pfInput').value); render();
-    setRingkasan('Diekstrak: ' + draft.length + ' baris draf. Semak sebelum jana.');
+    draft = draft.concat(ekstrak($('pfInput').value)); render();
+    setRingkasan('Diekstrak: ' + draft.length + ' program keseluruhan. Semak sebelum hantar/terbit.');
   });
   $('pfMuatSedia').addEventListener('click', function () {
     fetch(SITE + '/data/aktiviti.json', { cache: 'no-store' })
@@ -290,17 +345,32 @@ python tools/check-site.py</pre>
       .then(function (arr) {
         sedia = arr;
         draft = arr.map(function (x) {
-          return { tarikh: x.tarikh || '', tajuk: x.tajuk || '', kategori: x.kategori || '',
-            kumpulan: x.kumpulan || '', status: x.status || '', ringkas: x.ringkas || '',
+          return { tarikh: x.tarikh || '', tajuk: x.tajuk || '', kategori: x.kategori || 'Lain-lain',
+            kumpulan: x.kumpulan || 'murid', status: x.status || 'disahkan', ringkas: x.ringkas || '',
             sumber: x.sumber || '', slug: x.slug || '' };
         });
         render(); setRingkasan('Dimuat ' + arr.length + ' rekod sedia ada dari aktiviti.json.');
       })
       .catch(function () { setRingkasan('Gagal memuat aktiviti.json dari laman.'); });
   });
-  $('pfTambah').addEventListener('click', function () {
-    draft.push({ tarikh: '', tajuk: '', kategori: '', kumpulan: '', status: 'disahkan', ringkas: '', sumber: '' });
-    render();
+  $('pfHantarDraf').addEventListener('click', function () {
+    if (!draft.length) { setRingkasan('Tiada program untuk dihantar.'); return; }
+    api('/api/program/draft', 'POST', { payload: draft, nota: $('pfNota').value.trim() })
+      .then(function (res) {
+        if (!res.data.ok) { setRingkasan('Ralat: ' + (res.data.error || res.status)); return; }
+        draftId = res.data.id;
+        setRingkasan('Draf dihantar (' + res.data.bilangan + ' program). GPK/admin boleh semak & terbit di Fasa 2.');
+      })
+      .catch(function () { setRingkasan('Gagal menghantar draf. Semak sesi log masuk.'); });
+  });
+  $('pfMuatDraf').addEventListener('click', function () {
+    api('/api/program/draft', 'GET')
+      .then(function (res) {
+        if (!res.data.drafts) { setRingkasan('Ralat: ' + (res.data.error || res.status)); return; }
+        senaraiDraf = res.data.drafts; paparDraf();
+        setRingkasan('Dimuat ' + senaraiDraf.length + ' draf dari papan-db.');
+      })
+      .catch(function () { setRingkasan('Gagal memuat draf.'); });
   });
   $('pfBanding').addEventListener('click', function () {
     fetch(SITE + '/data/aktiviti.json', { cache: 'no-store' })
@@ -323,7 +393,7 @@ python tools/check-site.py</pre>
   $('pfJanaAktiviti').addEventListener('click', function () {
     if (!draft.length) { setRingkasan('Tiada draf untuk dijana.'); return; }
     failNama = 'aktiviti.json'; $('pfOutput').value = binaAktiviti();
-    setRingkasan('aktiviti.json dijana (' + draft.length + ' rekod). Muat turun / salin, kemudian ikut Fasa 3.');
+    setRingkasan('aktiviti.json dijana (' + draft.length + ' rekod).');
   });
   $('pfJanaProgram').addEventListener('click', function () {
     if (!draft.length) { setRingkasan('Tiada draf untuk dijana.'); return; }
@@ -336,7 +406,18 @@ python tools/check-site.py</pre>
     muatTurun(failNama, isi);
   });
   $('pfSalin').addEventListener('click', function () { salin($('pfOutput').value); });
-  $('pfSalinArahan').addEventListener('click', function () { salin($('pfArahan').textContent); });
+  var btnTerbit = $('pfTerbit');
+  if (btnTerbit) btnTerbit.addEventListener('click', function () {
+    var payload = null;
+    try { payload = JSON.parse(binaAktiviti()); } catch (e) {}
+    if (!payload || !payload.length) { setRingkasan('Tiada program untuk diterbitkan.'); return; }
+    api('/api/program/terbit', 'POST', { draft_id: draftId, payload: payload, nota: $('pfNota').value.trim() })
+      .then(function (res) {
+        if (!res.data.ok) { setRingkasan('Ralat: ' + (res.data.error || res.status)); return; }
+        setRingkasan(res.data.mesej + ' Semak status di GitHub Actions.');
+      })
+      .catch(function () { setRingkasan('Gagal menghantar terbitan.'); });
+  });
   var b = $('sideToggle'), s = $('papanSide');
   if (b && s) b.addEventListener('click', function () {
     b.setAttribute('aria-expanded', String(s.classList.toggle('is-open')));

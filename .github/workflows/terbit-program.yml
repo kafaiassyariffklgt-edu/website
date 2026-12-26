@@ -1,0 +1,42 @@
+name: Terbit Program
+on:
+  repository_dispatch:
+    types: [terbit-program]
+permissions:
+  contents: write
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tulis data program daripada draf diluluskan
+        env:
+          PAYLOAD: ${{ toJSON(github.event.client_payload.payload) }}
+        run: node tools/terbit-program.mjs
+      - name: Jana fail terbitan dan semak laman
+        run: |
+          node tools/bina-statik.mjs
+          node tools/bina-pangkalan-data.mjs
+          node tools/bina-konteks.mjs
+          node tools/bina-sitemap.mjs
+          python tools/check-site.py
+      - name: Commit dan push ke main
+        env:
+          NOTA: ${{ github.event.client_payload.nota }}
+          OLEH: ${{ github.event.client_payload.oleh }}
+        run: |
+          git config user.name "kafai-program-bot"
+          git config user.email "kafaiassyariff.klgt@gmail.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Terbit program: ${NOTA:-kemas kini} (oleh ${OLEH:-staf})"
+            git push
+          else
+            echo "Tiada perubahan berbeza; Pages tidak perlu dibina semula."
+          fi
