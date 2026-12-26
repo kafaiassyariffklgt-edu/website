@@ -414,7 +414,7 @@
           },
           {
             "tajuk": "Waktu operasi",
-            "teks": "Sesi persekolahan petang, sekitar 12.30 tengah hari hingga 5.30 petang, Isnin hingga Jumaat. Sabtu dan Ahad tutup. Waktu pejabat sekolah belum disahkan dalam data awam; hubungi sekolah untuk pengesahan.",
+            "teks": "Sesi persekolahan petang, 2.30 petang hingga 5.30 petang, Isnin hingga Jumaat. Sabtu dan Ahad tutup. Waktu pejabat sekolah belum disahkan dalam data awam; hubungi sekolah untuk pengesahan.",
             "sumber": "pages/hubungi.html"
           },
           {
@@ -1913,7 +1913,7 @@
         "motto": "علمو سينر هيدوڤ",
         "mottoRumi": "Ilmu Sinar Hidup",
         "jenis": "KAFA (Kelas Al-Quran dan Fardu Ain), di bawah JAIS",
-        "waktu": "Sesi petang (sekitar 12.30 tengah hari – 5.30 petang)",
+        "waktu": "Sesi petang (2.30 petang – 5.30 petang)",
         "hariOperasi": "Isnin hingga Jumaat",
         "lokasiBersebelahan": "bangunan JKR dan Jabatan Perhutanan",
         "peta": "https://www.google.com/maps/search/?api=1&query=2.8208772,101.5251832&query_place_id=ChIJ8QWQ6lm7zTERMtyEuu6K9zg",
@@ -1960,7 +1960,7 @@
           "whatsapp": "https://wa.me/60136656964",
           "emel_jais": "byt1005@pendidikanjais.my",
           "emel": "kafaiassyariff.klgt@gmail.com",
-          "waktu": "Sesi petang: sekitar 12.30 tengah hari – 5.30 petang",
+          "waktu": "Sesi petang: 2.30 petang – 5.30 petang",
           "waktu_nota": "Isnin – Jumaat · Sabtu dan Ahad tutup",
           "waktu_penuh": [
             {

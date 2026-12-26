@@ -168,26 +168,13 @@
   pointer-events: none;
 }
 
-.hero-home__video,
-.hero-home__still {
+.hero-home__video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
-}
-
-.hero-home__still {
-  opacity: 0;
-}
-
-.reduce-motion .hero-home__video {
-  display: none;
-}
-
-.reduce-motion .hero-home__still {
-  opacity: 1;
 }
 
 .hero-home__emblem-caption {
@@ -224,6 +211,10 @@
   cursor: pointer;
   box-shadow: 0 1px 3px rgba(10, 30, 20, 0.15);
   transition: transform var(--t-press) var(--ease-out), background-color var(--t-color) var(--ease-out);
+}
+
+.hero-home__play[hidden] {
+  display: none;
 }
 
 .hero-home__play:hover {

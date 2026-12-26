@@ -110,7 +110,10 @@
    Topbar — jalur maklumat yang tenang (tarikh · pengumuman · sosial)
    -------------------------------------------------------------------------- */
 
-#site-header {
+/* Pembungkus tempat letak dan <header> semantik tidak menghasilkan kotak supaya
+   .mainnav (position: sticky) kekal melekat sepanjang halaman. */
+#site-header,
+.site-header {
   display: contents;
 }
 

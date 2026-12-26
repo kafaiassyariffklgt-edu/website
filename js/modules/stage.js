@@ -2,8 +2,12 @@
  * stage.js — pentas 3D pada hero: condong mengikut penuding (rasa fizikal),
  * butang jeda video, dan menghormati "kurangkan gerakan".
  *
- * Tiada kebergantungan. Jika pelayar menyekat autoplay, gambar pegun
- * (poster) kekal kelihatan di bawah video.
+ * Prestasi: video 3D (608 KB) tidak dimuatkan pada telefon, mod jimat data
+ * atau rangkaian perlahan — poster ringan (23 KB) kekal sebagai paparan dan
+ * pengguna boleh menekan butang main. Pada desktop, video dimainkan selepas
+ * halaman selesai dimuatkan supaya tidak bersaing dengan kandungan kritikal.
+ *
+ * Tiada kebergantungan. Jika pelayar menyekat autoplay, poster kekal kelihatan.
  */
 
 const MAX_TILT = 5; // darjah
@@ -21,68 +25,76 @@ export function initStage() {
 
   const video = stage.querySelector('[data-hero-video]');
   const toggle = stage.querySelector('[data-hero-play]');
+  const connection =
+    navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+  const desktop = window.matchMedia('(min-width: 900px)');
 
-  // ── Video: jeda automatik jika gerakan dikurangkan ─────────────────────
+  // Video 3D hanya dimainkan automatik pada skrin desktop dengan rangkaian
+  // normal. Pada telefon, mod jimat data atau rangkaian perlahan, poster
+  // kekal sebagai paparan sehingga pengguna menekan butang main.
+  const bolehAutoplay = () =>
+    desktop.matches &&
+    !connection.saveData &&
+    !/(^|-)2g$/.test(String(connection.effectiveType || ''));
+
+  // paused = true bermaksud video tidak dimainkan (padan dengan aria-pressed="true").
+  let paused = !bolehAutoplay();
+  let dimulakan = false; // sekurang-kurangnya satu percubaan main telah dibuat
+  let dalamPaparan = true;
+
+  const mula = () => {
+    if (!video || paused || motionReduced() || !dalamPaparan) return;
+    dimulakan = true;
+    video.play().catch(() => {});
+  };
+
   const syncVideo = () => {
     if (!video) return;
     if (motionReduced()) {
       video.pause();
       toggle?.setAttribute('hidden', '');
-    } else {
-      toggle?.removeAttribute('hidden');
-      if (toggle?.getAttribute('aria-pressed') !== 'true') {
-        video.play().catch(() => {});
-      }
+      return;
     }
+    toggle?.removeAttribute('hidden');
+    toggle?.setAttribute('aria-pressed', String(paused));
+    toggle?.setAttribute('aria-label', paused ? 'Mainkan animasi lencana' : 'Jeda animasi lencana');
+    if (paused) video.pause();
   };
 
   toggle?.addEventListener('click', () => {
     if (!video) return;
-    const paused = toggle.getAttribute('aria-pressed') === 'true';
-    if (paused) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-    toggle.setAttribute('aria-pressed', String(!paused));
-    toggle.setAttribute('aria-label', paused ? 'Jeda animasi lencana' : 'Mainkan animasi lencana');
+    paused = !paused;
+    dimulakan = true;
+    syncVideo();
+    if (!paused) mula();
   });
 
-  // Jeda bila di luar skrin (jimat bateri)
+  // Jeda bila di luar skrin (jimat bateri / CPU)
   if (video && 'IntersectionObserver' in window) {
     new IntersectionObserver(
       ([entry]) => {
-        if (motionReduced() || toggle?.getAttribute('aria-pressed') === 'true') return;
-        entry.isIntersecting ? video.play().catch(() => {}) : video.pause();
+        dalamPaparan = entry.isIntersecting;
+        if (!dimulakan) return;
+        if (motionReduced() || paused) return;
+        dalamPaparan ? video.play().catch(() => {}) : video.pause();
       },
       { threshold: 0.15 }
     ).observe(stage);
   }
 
+  // Mulakan autoplay selepas halaman siap dimuatkan (tidak menyekat FCP/LCP).
+  const jadualAutoplay = () => {
+    if (motionReduced() || paused) return;
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => mula(), { timeout: 1500 });
+    } else {
+      window.setTimeout(mula, 600);
+    }
+  };
+  if (document.readyState === 'complete') jadualAutoplay();
+  else window.addEventListener('load', jadualAutoplay, { once: true });
+
   window.addEventListener('kafai:pilihan', syncVideo);
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', syncVideo);
   syncVideo();
-
-  // ── Condong 3D ─────────────────────────────────────────────────────────
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!finePointer) return;
-
-  let frame = 0;
-  stage.addEventListener('pointermove', (event) => {
-    if (motionReduced()) return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const box = stage.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width - 0.5;
-      const y = (event.clientY - box.top) / box.height - 0.5;
-      stage.style.setProperty('--tilt-y', `${(x * MAX_TILT * 2).toFixed(2)}deg`);
-      stage.style.setProperty('--tilt-x', `${(-y * MAX_TILT * 2).toFixed(2)}deg`);
-    });
-  });
-
-  stage.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(frame);
-    stage.style.setProperty('--tilt-x', '0deg');
-    stage.style.setProperty('--tilt-y', '0deg');
-  });
 }

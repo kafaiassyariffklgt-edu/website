@@ -473,8 +473,8 @@
 }
 
 .takwim-month[aria-pressed="true"] .takwim-month__count {
-  background: color-mix(in srgb, var(--c-on-primary) 22%, transparent);
-  color: var(--c-on-primary);
+  background: var(--c-on-primary);
+  color: var(--c-primary);
 }
 
 .takwim-month:active {
@@ -1413,8 +1413,12 @@ html.reduce-motion .takwim-table tbody tr {
   border-left-color: var(--c-primary);
 }
 
+/* Cuti yang telah berlalu dimalapkan melalui latar dan garis tepi sahaja —
+   teks kekal pada token warna penuh supaya kontras WCAG AA terpelihara. */
 .takwim-cuti-item[data-status="lalu"] {
-  opacity: 0.72;
+  border-left-color: var(--c-border-strong);
+  background: color-mix(in srgb, var(--c-bg) 55%, var(--c-surface));
+  box-shadow: none;
 }
 
 .takwim-cuti-item__tarikh {

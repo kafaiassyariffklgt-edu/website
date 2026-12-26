@@ -22,6 +22,29 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Papan tanda KAFA Integrasi As-Syariff Telok Datok">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hubungi Kami | KAFAI As-Syariff">
+  <meta name="twitter:image" content="https://kafaiassyariffklgt-edu.github.io/website/assets/img/og-sekolah.jpg">
+  <meta name="twitter:image:alt" content="Papan tanda KAFA Integrasi As-Syariff Telok Datok">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Utama",
+        "item": "https://kafaiassyariffklgt-edu.github.io/website/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Hubungi",
+        "item": "https://kafaiassyariffklgt-edu.github.io/website/pages/hubungi.html"
+      }
+    ]
+  }
+  </script>
   <script>(function(){try{var p=JSON.parse(localStorage.getItem('kafai:pilihan:v1')||'{}'),r=document.documentElement;
 if(p.tema==='cerah'||p.tema==='gelap')r.setAttribute('data-tema',p.tema);
 if(p.teks==='besar')r.classList.add('teks-besar');else if(p.teks==='besaran')r.classList.add('teks-besaran');
@@ -55,8 +78,8 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
 
     <section class="container section">
       <div class="contact-grid">
-        <aside class="info-card" id="lokasi">
-          <h2>Maklumat hubungan</h2>
+        <section class="info-card" id="lokasi" aria-labelledby="info-hubungi-title">
+          <h2 id="info-hubungi-title">Maklumat hubungan</h2>
           <address>
             KAFA Integrasi As-Syariff<br>
             Telok Datok,<br>
@@ -83,7 +106,7 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
             <dt>Sesi persekolahan</dt>
             <dd>
               Isnin – Jumaat: sesi petang<br>
-              Sekitar 12.30 tengah hari – 5.30 petang<br>
+              2.30 petang – 5.30 petang<br>
               <span class="field__hint">Sabtu dan Ahad tutup.</span>
             </dd>
 
@@ -117,7 +140,7 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
             <li><a href="https://simpeni.islam.gov.my/pages/semakan_sekolah_view.php?sek_id=983" target="_blank" rel="noopener noreferrer">Profil pengesahan SIMPENI JAKIM</a></li>
             <li><a href="https://pendidikan.jais.gov.my/" target="_blank" rel="noopener noreferrer">Portal Pendidikan JAIS</a></li>
           </ul>
-        </aside>
+        </section>
 
         <div id="mesej">
           <h2>Borang pertanyaan waris</h2>
@@ -186,9 +209,8 @@ if(p.padat===true)r.setAttribute('data-padat','ya');}catch(e){}})();</script>
             </div>
 
             <div class="field">
-              <label for="persetujuan" style="font-weight:400;display:flex;gap:.6rem;align-items:flex-start">
-                <input id="persetujuan" name="persetujuan" type="checkbox" required
-                       style="width:auto;margin-top:.3rem">
+              <label for="persetujuan" class="field__check">
+                <input id="persetujuan" name="persetujuan" type="checkbox" required>
                 <span>Saya faham mesej ini akan dibuka dalam WhatsApp dan dihantar kepada
                   pentadbiran sekolah, dan maklumat yang saya berikan digunakan untuk menjawab
                   pertanyaan ini (PDPA 2010).</span>

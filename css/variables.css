@@ -27,7 +27,7 @@
   --ref-emerald-900: #06291a;
   --ref-gold-300: #ffe46b;
   --ref-gold-500: #f4c400;
-  --ref-gold-700: #a87f00;
+  --ref-gold-700: #7a5a00;
   --ref-red-500: #e5301f;
 
   /* 2 ── Semantik (cerah) ─────────────────────────────────────────────── */
@@ -38,7 +38,7 @@
   --c-surface-glass: rgba(255, 255, 255, 0.72);
   --c-text: #1d1d1f;
   --c-text-soft: #5f6368;
-  --c-text-faint: #86868b;
+  --c-text-faint: #6b6b70;
   --c-border: rgba(20, 40, 30, 0.1);
   --c-border-strong: rgba(20, 40, 30, 0.22);
   --c-hairline: rgba(20, 40, 30, 0.07);
@@ -200,7 +200,7 @@
     --c-surface-glass: rgba(18, 25, 21, 0.72);
     --c-text: #f2f5f3;
     --c-text-soft: #a7b3ac;
-    --c-text-faint: #78857e;
+    --c-text-faint: #8a9790;
     --c-border: rgba(220, 255, 235, 0.11);
     --c-border-strong: rgba(220, 255, 235, 0.24);
     --c-hairline: rgba(220, 255, 235, 0.07);
@@ -244,7 +244,7 @@
   --c-surface-glass: rgba(18, 25, 21, 0.72);
   --c-text: #f2f5f3;
   --c-text-soft: #a7b3ac;
-  --c-text-faint: #78857e;
+  --c-text-faint: #8a9790;
   --c-border: rgba(220, 255, 235, 0.11);
   --c-border-strong: rgba(220, 255, 235, 0.24);
   --c-hairline: rgba(220, 255, 235, 0.07);

@@ -26,7 +26,7 @@ Keutamaan: **A** = perlu sebelum laman diterbitkan, **B** = patut ada, **C** = t
 | # | Item | Kep. | Jawapan | Disahkan oleh | Fail terlibat |
 |---|---|---|---|---|---|
 | 7 | Waktu pejabat sekolah (hari dan jam) | A | | | `pages/hubungi.html`, `data/chatbot-kontekst.json` |
-| 8 | Waktu sesi persekolahan tepat (kini "sekitar 12.30 – 5.30") | A | | | `data/sekolah.json` |
+| 8 | Waktu sesi persekolahan tepat (kini "2.30 – 5.30 petang") | A | | | `data/sekolah.json` |
 | 9 | Saluran rasmi pertanyaan: WhatsApp, e-mel, Facebook, Telegram | B | | | `data/site.json`, `data/chatbot.json` |
 | 10 | Nama pengurus media sosial / Admin yang dibenarkan | C | | | dalaman |
 

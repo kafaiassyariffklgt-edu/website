@@ -52,7 +52,7 @@
 .sorotan__kicker .card__tag {
   padding: 0;
   background: transparent;
-  color: var(--c-primary);
+  color: var(--c-primary-ink);
   font-size: 0.6rem;
   letter-spacing: 0.18em;
 }
@@ -136,7 +136,7 @@ html.js-ready .sorotan__actions {
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--c-primary);
+  color: var(--c-primary-ink);
   font: inherit;
   font-size: 0.66rem;
   font-weight: 700;
@@ -853,7 +853,6 @@ html.js-ready .sorotan__controls {
 
 .sorotan__card[aria-current="true"] .sorotan__card-year {
   color: var(--c-on-primary);
-  opacity: 0.78;
 }
 
 .sorotan__card[aria-current="true"] .sorotan__card-tag,

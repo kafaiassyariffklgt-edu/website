@@ -28,12 +28,13 @@
 
 .lead-stat--ok {
   background: var(--c-primary-soft);
-  border-color: #b9d8c6;
+  border-color: color-mix(in srgb, var(--c-primary) 38%, var(--c-border));
 }
 
 .lead-stat--pending {
-  background: #fff8e6;
-  border-color: #eed9a0;
+  background: var(--c-draft-bg);
+  border-color: var(--c-draft-border);
+  color: var(--c-draft-text);
 }
 
 .lead-grid {
@@ -56,10 +57,10 @@
   border-top-color: var(--c-draft-border);
   background: repeating-linear-gradient(
     -45deg,
-    #fffdf6,
-    #fffdf6 10px,
-    #fffaeb 10px,
-    #fffaeb 20px
+    var(--c-draft-bg),
+    var(--c-draft-bg) 10px,
+    color-mix(in srgb, var(--c-draft-bg) 72%, var(--c-surface)) 10px,
+    color-mix(in srgb, var(--c-draft-bg) 72%, var(--c-surface)) 20px
   );
 }
 
@@ -81,7 +82,7 @@
 
 .lead-card--pending .lead-card__name {
   font-weight: 600;
-  color: #7a651f;
+  color: var(--c-draft-text);
   font-style: italic;
 }
 
@@ -99,12 +100,12 @@
 
 .lead-card__status--ok {
   background: var(--c-primary-soft);
-  color: #14532d;
+  color: var(--c-primary-ink);
 }
 
 .lead-card__status--pending {
-  background: #fff1c9;
-  color: #6b5200;
+  background: var(--c-draft-bg);
+  color: var(--c-draft-text);
 }
 
 .lead-card__note {
@@ -123,15 +124,15 @@
   display: grid;
   place-items: center;
   background: var(--c-primary-soft);
-  color: var(--c-primary);
+  color: var(--c-primary-ink);
   font-weight: 800;
   font-size: 0.85rem;
   letter-spacing: 0.02em;
 }
 
 .lead-card--pending .lead-card__initials {
-  background: #fff1c9;
-  color: #8a6d00;
+  background: var(--c-draft-bg);
+  color: var(--c-draft-text);
 }
 
 .lead-card__initials:empty {

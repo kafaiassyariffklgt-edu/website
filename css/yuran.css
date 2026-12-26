@@ -77,8 +77,12 @@
 
 .yuran-table .yuran-table__bil {
   width: 3.5rem;
-  color: var(--c-text-faint);
   font-variant-numeric: tabular-nums;
+}
+
+/* Nombor baris jadual; tajuk lajur (thead) kekal menggunakan warna aksen jadual. */
+.yuran-table tbody .yuran-table__bil {
+  color: var(--c-text-faint);
 }
 
 .yuran-table .yuran-table__nombor {

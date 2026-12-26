@@ -26,6 +26,7 @@
  * kerana "program seterusnya" bergantung pada tarikh hari ini.
  */
 import { readFile, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -118,6 +119,59 @@ function imejTempatan(src, awalan) {
   return `${awalan}${laluan}`;
 }
 
+/**
+ * Baca dimensi asal imej (WebP/PNG/JPEG/SVG) terus daripada fail supaya kad
+ * program boleh memaparkan atribut width/height dan mengelak lonjakan susun atur
+ * (CLS). Pulangkan null jika format tidak dikenali atau fail tiada.
+ */
+function dimensiImej(src) {
+  try {
+    const buf = readFileSync(path.join(AKAR, src));
+    const ext = path.extname(src).toLowerCase();
+    if (ext === '.svg') {
+      const teks = buf.toString('utf8', 0, Math.min(buf.length, 800));
+      const vb = teks.match(/viewBox=["']\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)\s*["']/i);
+      if (vb) return { lebar: Math.round(Number(vb[1])), tinggi: Math.round(Number(vb[2])) };
+      const w = teks.match(/\bwidth=["']([\d.]+)/i);
+      const h = teks.match(/\bheight=["']([\d.]+)/i);
+      if (w && h) return { lebar: Math.round(Number(w[1])), tinggi: Math.round(Number(h[1])) };
+      return null;
+    }
+    if (ext === '.webp' && buf.length >= 30) {
+      const jenis = buf.toString('ascii', 12, 16);
+      if (jenis === 'VP8 ') {
+        return { lebar: buf.readUInt16LE(26) & 0x3fff, tinggi: buf.readUInt16LE(28) & 0x3fff };
+      }
+      if (jenis === 'VP8L') {
+        const b = buf.readUInt32LE(21);
+        return { lebar: (b & 0x3fff) + 1, tinggi: ((b >> 14) & 0x3fff) + 1 };
+      }
+      if (jenis === 'VP8X' && buf.length >= 30) {
+        return { lebar: 1 + buf.readUIntLE(24, 3), tinggi: 1 + buf.readUIntLE(27, 3) };
+      }
+      return null;
+    }
+    if (ext === '.png' && buf.length >= 24) {
+      return { lebar: buf.readUInt32BE(16), tinggi: buf.readUInt32BE(20) };
+    }
+    if ((ext === '.jpg' || ext === '.jpeg') && buf.length > 4) {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) { i += 1; continue; }
+        const penanda = buf[i + 1];
+        if (penanda >= 0xc0 && penanda <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(penanda)) {
+          return { tinggi: buf.readUInt16BE(i + 5), lebar: buf.readUInt16BE(i + 7) };
+        }
+        if (penanda === 0xd8 || (penanda >= 0xd0 && penanda <= 0xd9)) { i += 2; continue; }
+        i += 2 + buf.readUInt16BE(i + 2);
+      }
+    }
+  } catch {
+    /* fail tiada atau tidak dapat dibaca — biarkan tanpa dimensi */
+  }
+  return null;
+}
+
 function pilFasa(item, hariIni, fasa) {
   if (item.status !== 'disahkan') {
     return '<span class="status-pill status-pill--draf">Cadangan</span>';
@@ -137,10 +191,12 @@ function kadProgram(item, { awalan, pautanProgram, terdekat, hariIni }) {
     ? item.gambar.find((g) => g && typeof g.src === 'string' && typeof g.alt === 'string')
     : null;
   const src = gambar ? imejTempatan(gambar.src, awalan) : '';
+  const dimensi = src ? dimensiImej(gambar.src) : null;
+  const attrDimensi = dimensi ? ` width="${dimensi.lebar}" height="${dimensi.tinggi}"` : '';
 
   const media = src
     ? `<div class="card__media program-card__media">
-      <img src="${esc(src)}" alt="${esc(gambar.alt)}" loading="lazy" decoding="async">
+      <img src="${esc(src)}"${attrDimensi} alt="${esc(gambar.alt)}" loading="lazy" decoding="async">
     </div>`
     : '';
 

@@ -127,7 +127,7 @@ const FALLBACK = {
     whatsapp: 'https://wa.me/60136656964',
     emel_jais: 'byt1005@pendidikanjais.my',
     emel: 'kafaiassyariff.klgt@gmail.com',
-    waktu: 'Sesi petang: sekitar 12.30 tengah hari – 5.30 petang',
+    waktu: 'Sesi petang: 2.30 petang – 5.30 petang',
     waktu_nota: 'Isnin – Jumaat · Sabtu dan Ahad tutup',
     sesi: {
       mula: '14:30',
@@ -392,6 +392,7 @@ export async function mountHeaderFooter() {
     const initialTime = todayTime();
     const initialTimeLabel = initialTime === '--:--' ? initialTime : formatMasa12Jam(initialTime);
     header.innerHTML = `
+      <header class="site-header">
       <div class="topbar">
         <div class="container topbar__inner">
           <p class="topbar__date" data-calendar-display>
@@ -673,7 +674,8 @@ export async function mountHeaderFooter() {
             </div>
           </div>
         </div>
-      </section>`;
+      </section>
+      </header>`;
   }
 
   if (footer) {

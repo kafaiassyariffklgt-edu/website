@@ -64,6 +64,10 @@ export function initGaleri() {
 
   function pergiKe(n, { umumkan = true } = {}) {
     indeks = (n + slaid.length) % slaid.length;
+    // Slaid carousel berada di luar skrin secara mendatar; tukar lazy -> eager
+    // sebelum ditayangkan supaya tiada bingkai kosong semasa pertukaran.
+    const imej = slaid[indeks]?.querySelector('img');
+    if (imej && imej.loading === 'lazy') imej.loading = 'eager';
     trek.scrollTo({
       left: indeks * trek.clientWidth,
       behavior: kurangGerak.matches ? 'auto' : 'smooth',
@@ -167,6 +171,23 @@ export function initGaleri() {
       },
       { threshold: 0.35 }
     ).observe(akar);
+  }
+
+  // Hangatkan slaid lain selepas halaman siap dimuatkan supaya putaran
+  // automatik (6 saat) tidak memaparkan bingkai kosong semasa imej dimuatkan.
+  const panaskanSlaid = () => {
+    slaid.forEach((el) => {
+      const imej = el.querySelector('img');
+      if (!imej) return;
+      if (imej.loading === 'lazy') imej.loading = 'eager';
+      // Pastikan imej dinyahkod sebelum slaid ditayangkan (elak bingkai kosong).
+      imej.decode?.().catch(() => {});
+    });
+  };
+  if (document.readyState === 'complete') {
+    window.setTimeout(panaskanSlaid, 1200);
+  } else {
+    window.addEventListener('load', () => window.setTimeout(panaskanSlaid, 1200), { once: true });
   }
 
   kemasKini(false);
