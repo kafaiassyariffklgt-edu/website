@@ -370,7 +370,7 @@ export default {
           }
         });
       }
-      return new Response(htmlMonitor(papan.user, papan.isAdmin || papan.user?.role === 'admin'), {
+      return new Response(await htmlMonitor(papan.user, papan.isAdmin || papan.user?.role === 'admin'), {
         status: 200,
         headers: {
           ...headers,
