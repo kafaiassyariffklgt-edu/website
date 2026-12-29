@@ -1,25 +1,94 @@
 {
-  "status": "belum",
-  "dikemaskini": "2026-12-25",
-  "catatan": "Laporan akhir, dokumentasi dan penilaian akan diterbitkan selepas program tamat pada 29 Disember 2026.",
+  "status": "disahkan",
+  "dikemaskini": "2026-12-29",
+  "catatan": "Laporan akhir berdasarkan tentatif program, pengumuman Ketua Guru dan dokumentasi 4 gambar aktiviti pada 29 Disember 2026.",
   "laporan": {
-    "ringkasan": "",
-    "metrik": [],
-    "hasil": [],
-    "dapatan": []
+    "ringkasan": "Taklimat ERPP & ERPH 2027 telah diadakan pada Selasa, 29 Disember 2026 di KAFAI As-Syariff Telok Datok untuk guru-guru KAFA. Program satu hari ini memberi tumpuan kepada penyediaan ERPP 2027, ERPH Minggu 0 sebelum sesi persekolahan dan muat naik item berkaitan ke ERPH 2027. Peserta mengikuti sesi menggunakan laptop atau iPad masing-masing.",
+    "metrik": [
+      {
+        "label": "Tarikh",
+        "nilai": "29 Dis 2026"
+      },
+      {
+        "label": "Hari",
+        "nilai": "1"
+      },
+      {
+        "label": "Slot",
+        "nilai": "4"
+      },
+      {
+        "label": "Sasaran",
+        "nilai": "Semua guru KAFAI As-Syariff"
+      },
+      {
+        "label": "Dokumentasi",
+        "nilai": "4 gambar"
+      }
+    ],
+    "hasil": [
+      "Slot 1 · Taklimat ERPP & ERPH 2027 memberi penerangan tentang penyediaan ERPP dan ERPH bagi tahun 2027.",
+      "Slot 2 · Sesi penyediaan ERPP 2027 dijalankan dengan bimbingan dan rujukan dokumen yang dibentangkan.",
+      "Slot 3 · Guru menyediakan ERPH Minggu 0 untuk persediaan sebelum sesi persekolahan bermula.",
+      "Slot 4 · Peserta memuat naik item berkaitan ke ERPH 2027 menggunakan laptop atau iPad.",
+      "Dokumentasi · Empat gambar aktiviti direkodkan pada 29 Disember 2026 antara 12.31 tengah hari hingga 12.43 tengah hari."
+    ],
+    "dapatan": [
+      "Sesi praktikal membantu guru menyelaraskan penyediaan ERPP dan ERPH dengan keperluan sekolah bagi tahun 2027.",
+      "ERPH Minggu 0 disediakan lebih awal supaya perancangan pengajaran sedia sebelum sesi persekolahan dibuka.",
+      "Penggunaan laptop atau iPad dan muat naik item ke ERPH 2027 menjadikan penyediaan dokumen lebih tersusun.",
+      "Dokumentasi program direkodkan dalam empat gambar untuk rujukan sekolah."
+    ]
   },
   "dokumentasi": {
-    "ringkasan": "",
-    "gambar": []
+    "ringkasan": "Dokumentasi program merangkumi 4 gambar aktiviti pada 29 Disember 2026 di KAFAI As-Syariff Telok Datok, meliputi sesi taklimat, penyediaan ERPP/ERPH dan rujukan takwim persekolahan 2027.",
+    "gambar": [
+      {
+        "src": "assets/img/program/taklimat-erpp-erph-2027/slaid/taklimat-erpp-erph-2027-01.webp",
+        "alt": "Guru-guru KAFAI As-Syariff Telok Datok duduk di meja panjang sambil menggunakan laptop dan melihat paparan dokumen ERPP di skrin projektor.",
+        "kapsyen": "Sesi taklimat dan penyediaan ERPP & ERPH 2027 pada 12.31 tengah hari."
+      },
+      {
+        "src": "assets/img/program/taklimat-erpp-erph-2027/slaid/taklimat-erpp-erph-2027-02.webp",
+        "alt": "Beberapa guru KAFAI As-Syariff Telok Datok berbual sambil menyemak dokumen dan menggunakan laptop di meja program.",
+        "kapsyen": "Guru-guru menyemak dokumen ERPP dan ERPH 2027 sambil menggunakan laptop."
+      },
+      {
+        "src": "assets/img/program/taklimat-erpp-erph-2027/slaid/taklimat-erpp-erph-2027-03.webp",
+        "alt": "Peserta taklimat melihat paparan dokumen ERPP di skrin projektor sambil menggunakan laptop dan iPad.",
+        "kapsyen": "Penyediaan ERPP 2027 di hadapan paparan projektor pada 12.33 tengah hari."
+      },
+      {
+        "src": "assets/img/program/taklimat-erpp-erph-2027/slaid/taklimat-erpp-erph-2027-04.webp",
+        "alt": "Seorang guru membentangkan paparan takwim persekolahan 2027 yang mengandungi maklumat cuti akhir persekolahan di skrin projektor.",
+        "kapsyen": "Rujukan takwim persekolahan 2027 semasa sesi penyediaan ERPP dan ERPH pada 12.43 tengah hari."
+      }
+    ]
   },
   "rumusan": {
-    "perenggan": [],
+    "perenggan": [
+      "Taklimat ERPP & ERPH 2027 berjaya menghimpunkan guru KAFAI As-Syariff Telok Datok untuk penyediaan dokumen perancangan tahunan bagi 2027. Sesi ini merangkumi penerangan ERPP, penyediaan ERPH Minggu 0 dan muat naik item berkaitan ke ERPH.",
+      "Melalui sesi praktikal menggunakan laptop dan iPad, guru dapat menyemak keperluan dokumen serta takwim persekolahan 2027 secara terus. Dokumentasi aktiviti disimpan sebagai rujukan program dan tidak mengandungi data peribadi murid."
+    ],
     "petikan": {
-      "teks": "",
-      "oleh": ""
+      "teks": "ERPP & ERPH 2027",
+      "oleh": "Tema program"
     }
   },
-  "kelebihan": [],
-  "penambahbaikan": [],
-  "tindakan_susulan": []
+  "kelebihan": [
+    "Sesi praktikal dengan laptop atau iPad memberi peluang guru terus menyediakan dokumen ERPP dan ERPH.",
+    "Fokus khusus pada ERPH Minggu 0 membantu persediaan awal sebelum sesi persekolahan.",
+    "Penerangan dan muat naik item ke ERPH 2027 dijalankan dalam satu program yang teratur.",
+    "Dokumentasi bergambar tersedia sebagai rujukan sekolah."
+  ],
+  "penambahbaikan": [
+    "Menyediakan senarai semak muat naik ERPH 2027 untuk rujukan guru selepas taklimat.",
+    "Mengadakan sesi susulan ringkas untuk memastikan semua item ERPP dan ERPH berjaya dimuat naik.",
+    "Menambah dokumentasi aktiviti penyediaan pada program akan datang."
+  ],
+  "tindakan_susulan": [
+    "Guru menyempurnakan penyediaan ERPP 2027 dan ERPH Minggu 0 mengikut garis panduan sekolah.",
+    "Pastikan semua item berkaitan telah dimuat naik ke ERPH 2027 sebelum sesi persekolahan bermula.",
+    "Simpan dokumentasi dan laporan program sebagai rujukan penyediaan ERPP/ERPH tahun seterusnya."
+  ]
 }

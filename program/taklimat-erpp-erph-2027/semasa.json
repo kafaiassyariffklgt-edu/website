@@ -1,8 +1,29 @@
 {
-  "status": "belum_mula",
-  "dikemaskini": "2026-12-25",
-  "ringkasan": "",
-  "catatan": "Ruang laporan semasa akan dikemas kini sepanjang program berlangsung.",
+  "status": "selesai",
+  "dikemaskini": "2026-12-29",
+  "ringkasan": "Taklimat ERPP & ERPH 2027 telah berlangsung pada 29 Disember 2026 di KAFAI As-Syariff Telok Datok.",
+  "catatan": "Program satu hari selesai; laporan dan dokumentasi aktiviti telah diterbitkan.",
   "kemas_kini": [],
-  "slot": []
+  "slot": [
+    {
+      "no": 1,
+      "status": "selesai",
+      "catatan": "Taklimat ERPP dan ERPH 2027."
+    },
+    {
+      "no": 2,
+      "status": "selesai",
+      "catatan": "Penyediaan ERPP 2027."
+    },
+    {
+      "no": 3,
+      "status": "selesai",
+      "catatan": "Penyediaan ERPH Minggu 0."
+    },
+    {
+      "no": 4,
+      "status": "selesai",
+      "catatan": "Muat naik item ke ERPH 2027."
+    }
+  ]
 }

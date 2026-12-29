@@ -267,13 +267,21 @@
     "kategori": "Kursus",
     "kumpulan": "",
     "status": "disahkan",
+    "status_program": "selesai",
     "ringkas": "Taklimat dan penyediaan ERPP serta ERPH 2027, termasuk ERPH Minggu 0 sebelum sesi persekolahan.",
     "caption": "Taklimat ERPP dan ERPH 2027 untuk guru-guru KAFAI As-Syariff, termasuk penyediaan ERPP 2027, ERPH Minggu 0 dan muat naik item berkaitan ke ERPH 2027.",
     "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026).",
     "folder": "taklimat-erpp-erph-2027",
     "laporan": "pages/program.html?slug=taklimat-erpp-erph-2027",
     "masa": "9.00 pagi",
-    "lokasi": "KAFAI As-Syariff Telok Datok"
+    "lokasi": "KAFAI As-Syariff Telok Datok",
+    "gambar": [
+      {
+        "src": "assets/img/program/taklimat-erpp-erph-2027/cover-taklimat-erpp-erph-2027.webp",
+        "alt": "Guru-guru KAFAI As-Syariff Telok Datok mengikuti Taklimat ERPP & ERPH 2027 sambil menggunakan laptop di hadapan skrin projektor.",
+        "kapsyen": "Taklimat ERPP & ERPH 2027 di KAFAI As-Syariff Telok Datok pada 29 Disember 2026."
+      }
+    ]
   },
   {
     "id": 19,
