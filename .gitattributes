@@ -1,0 +1,6 @@
+# Normalisasi akhir baris fail teks.
+# Repositori simpan LF; fail skrip Windows dikekalkan CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
