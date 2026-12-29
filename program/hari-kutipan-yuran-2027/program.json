@@ -2,12 +2,12 @@
   "slug": "hari-kutipan-yuran-2027",
   "tajuk": "Hari Kutipan Yuran 2027",
   "kategori": "Sekolah",
-  "ringkas": "Hari kutipan yuran sesi 2027 di sekolah; guru dan urus setia hadir awal untuk persediaan.",
-  "pengenalan": "Hari kutipan yuran 2027 di KAFAI As-Syariff Telok Datok. Guru dan urus setia diminta hadir awal untuk persediaan, termasuk penyediaan wang kecil bagi baki bayaran buku secara tunai.",
+  "ringkas": "Pembayaran Yuran A+B+C+D (tunai/pindahan atas talian) dan keperluan sekolah sesi 2027 (tunai sahaja), 9.00–11.00 pagi di kelas anak masing-masing.",
+  "pengenalan": "Hari kutipan yuran 2027 pada 2 Januari 2027 (Sabtu), 9.00 hingga 11.00 pagi di kelas anak masing-masing, KAFAI As-Syariff Telok Datok. Yuran A+B+C+D boleh dibayar secara tunai melalui guru kelas atau pindahan atas talian ke akaun Bank Islam sekolah, manakala bayaran keperluan sekolah (buku dan lain-lain) adalah secara tunai sahaja. Bagi pindahan atas talian, nama anak, kelas dan bayaran dicatatkan pada ruang rujukan dan slip pembayaran disertakan kepada guru kelas. Guru dan urus setia diminta hadir awal untuk persediaan, termasuk penyediaan wang kecil bagi baki bayaran buku secara tunai.",
   "tarikh_mula": "2027-01-02",
   "tarikh_tamat": "2027-01-02",
-  "masa": "Datang awal untuk persediaan",
-  "lokasi": "KAFAI As-Syariff Telok Datok",
+  "masa": "9.00 hingga 11.00 pagi",
+  "lokasi": "Kelas anak masing-masing, KAFAI As-Syariff Telok Datok",
   "penganjur": "Pentadbiran KAFAI As-Syariff Telok Datok",
   "sasaran": "Guru, staf, ibu bapa dan penjaga",
   "status": "disahkan",
@@ -19,13 +19,14 @@
     },
     {
       "no": 2,
-      "tajuk": "Kutipan yuran 2027 dan baki bayaran buku tunai"
+      "tajuk": "Kutipan Yuran A+B+C+D dan bayaran keperluan sekolah"
     }
   ],
   "tindakan": [
-    "Guru dan urus setia diminta hadir awal untuk persediaan hari kutipan yuran 2027.",
-    "Sediakan wang kecil untuk baki bayaran buku secara tunai.",
-    "Butiran pembayaran yuran 2027 akan dimaklumkan oleh pihak sekolah."
+    "Ibu bapa/penjaga membuat pembayaran pada 2 Januari 2027, 9.00 hingga 11.00 pagi di kelas anak masing-masing.",
+    "Yuran A+B+C+D: tunai atau pindahan atas talian. Keperluan sekolah (buku dan lain-lain): tunai sahaja.",
+    "Bagi pindahan atas talian, tulis nama anak, kelas dan bayaran pada ruang rujukan serta sertakan slip pembayaran kepada guru kelas.",
+    "Guru dan urus setia diminta hadir awal untuk persediaan dan menyediakan wang kecil untuk baki bayaran buku secara tunai."
   ],
   "tentatif": [
     {
@@ -40,8 +41,10 @@
         },
         {
           "slot": 2,
-          "tajuk": "Kutipan yuran 2027",
+          "tajuk": "Kutipan Yuran A+B+C+D dan bayaran keperluan sekolah",
           "butiran": [
+            "Yuran A+B+C+D: tunai atau pindahan atas talian ke akaun Bank Islam sekolah.",
+            "Keperluan sekolah (buku dan lain-lain): tunai sahaja.",
             "Sediakan wang kecil untuk baki bayaran buku secara tunai."
           ],
           "jenis": "slot"
@@ -49,7 +52,7 @@
       ]
     }
   ],
-  "nota": "Masa tepat dan kaedah pembayaran akan dimaklumkan oleh pihak sekolah. Status kehadiran dan cuti guru tidak disiarkan di laman awam.",
-  "dikemaskini": "2026-12-25",
-  "sumber": "Pengumuman Ketua Guru, KAFAI As-Syariff Telok Datok (25 Disember 2026)."
+  "nota": "Jumlah yuran dan maklumat akaun Bank Islam sekolah adalah seperti di halaman Yuran. Status kehadiran dan cuti guru tidak disiarkan di laman awam.",
+  "dikemaskini": "2026-12-29",
+  "sumber": "Makluman pembayaran Yuran A+B+C+D & keperluan sekolah sesi 2027, Pentadbir Sekolah (25 Disember 2026)."
 }

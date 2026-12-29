@@ -16,7 +16,7 @@
  * <!-- statik:NAMA:tamat -->):
  *   program-seterusnya  index.html          4 program disahkan terdekat
  *   senarai-program     pages/program.html  semua program (terbaru dahulu)
- *   jadual-takwim       pages/takwim.html   semua program mengikut tarikh (terawal dahulu)
+ *   jadual-takwim       pages/takwim.html   semua program mengikut tarikh (terkini dahulu)
  *
  * Penggunaan:
  *   node tools/bina-statik.mjs           tulis perubahan ke fail
@@ -313,7 +313,11 @@ function barisJadual(item, hariIni) {
 function janaJadual(items, hariIni) {
   const susunan = items
     .filter((item) => item && item.tarikh)
-    .sort((a, b) => String(a.tarikh).localeCompare(String(b.tarikh)));
+    .sort(
+      (a, b) =>
+        String(b.tarikh).localeCompare(String(a.tarikh)) ||
+        String(tarikhTamat(b)).localeCompare(String(tarikhTamat(a)))
+    );
   if (!susunan.length) {
     return '<tr class="takwim-table__kosong"><td colspan="7">Tiada program sepadan dengan penapis yang dipilih.</td></tr>';
   }

@@ -12,8 +12,8 @@
  *      hari ini, hari dipilih dan penanda fasa setiap program.
  *   2. Panel hari dipilih + senarai program bulan yang dipaparkan.
  *   3. Jalur 12 bulan untuk melompat pantas antara bulan dalam tahun yang sama.
- *   4. Jadual penuh program (statik dijana tools/bina-statik.mjs) dengan penapis
- *      fasa dan kategori.
+ *   4. Jadual penuh program (statik dijana tools/bina-statik.mjs; terkini dahulu)
+ *      dengan penapis fasa dan kategori.
  *   5. Kiraan detik langsung ke program seterusnya (disahkan, belum tamat).
  *
  * Tiada data peribadi murid dipaparkan; semua tarikh program datang daripada
@@ -243,6 +243,15 @@ function programDalamBulan(items, tahun, bulan) {
   const awal = isoDari(tahun, bulan, 1);
   const akhir = isoDari(tahun, bulan, jumlahHariBulan(tahun, bulan));
   return items.filter((item) => item.tarikh <= akhir && item.tarikh_tamat >= awal);
+}
+
+/** Salinan senarai disusun daripada tarikh terkini hingga terkemudian. */
+function susunanTerbaru(items) {
+  return [...items].sort(
+    (a, b) =>
+      String(b.tarikh).localeCompare(String(a.tarikh)) ||
+      String(b.tarikh_tamat || b.tarikh).localeCompare(String(a.tarikh_tamat || a.tarikh))
+  );
 }
 
 function programAkanDatang(items, today) {
@@ -556,7 +565,7 @@ export async function initTakwim() {
 
   function renderSenaraiBulan() {
     if (!els.senaraiBulan) return;
-    const program = programDalamBulan(state.items, state.viewYear, state.viewMonth + 1);
+    const program = susunanTerbaru(programDalamBulan(state.items, state.viewYear, state.viewMonth + 1));
     if (!program.length) {
       els.senaraiBulan.innerHTML = '<li class="takwim-kosong">Tiada program direkodkan pada bulan ini.</li>';
       return;
@@ -662,7 +671,7 @@ export async function initTakwim() {
     });
 
     els.jadual.innerHTML = tersaring.length
-      ? tersaring.map((item) => barisJadual(item, state.today)).join('\n')
+      ? susunanTerbaru(tersaring).map((item) => barisJadual(item, state.today)).join('\n')
       : '<tr class="takwim-table__kosong"><td colspan="7">Tiada program sepadan dengan penapis yang dipilih.</td></tr>';
 
     if (els.kiraan) {

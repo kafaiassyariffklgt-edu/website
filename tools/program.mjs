@@ -480,7 +480,7 @@ function kemasSorotanHtml(html, aktiviti, jenama) {
     ['kehadiran', 'attendance', rec.kehadiran == null ? '' : String(rec.kehadiran), '[data-sorotan-attendance]'],
   ];
   for (const [kunci, nama, nilai] of fakta) {
-    const corakDiv = new RegExp(`(<div class="sorotan__fact" data-sorotan-fact="${kunci}")[^>]*(>)`);
+    const corakDiv = new RegExp(`(<(?:div|section) class="sorotan__fact" data-sorotan-fact="${kunci}")[^>]*(>)`);
     if (!corakDiv.test(out)) throw new Error(`index.html: data-sorotan-fact="${kunci}" tiada.`);
     out = out.replace(corakDiv, (_, a, b) => `${a}${nilai ? '' : ' hidden'}${b}`);
     if (nama) {
@@ -495,11 +495,11 @@ function kemasSorotanHtml(html, aktiviti, jenama) {
     (_, a, b) => `${a}${detail ? '' : ' hidden'}>${esc(detail)}${b}`);
   ganti('petikan', /(<blockquote class="sorotan__quote" data-sorotan-quote)(?: hidden)?>[\s\S]*?(<\/blockquote>)/,
     (_, a, b) => `${a}${rec.petikan ? '' : ' hidden'}>\n                  <p data-sorotan-quote-text>${esc(rec.petikan || '')}</p>\n                  <cite data-sorotan-quote-cite>${esc(rec.petikan_oleh || '')}</cite>\n                ${b}`);
-  ganti('laporan-row', /(<div class="btn-row" data-sorotan-report-row)(?: hidden)?>\s*<a class="btn" href="[^"]*"(\s+)data-sorotan-report>[\s\S]*?<\/a>\s*<\/div>/,
-    (_, a, sp) => `${a}>\n                  <a class="btn" href="${escAttr(pautanButiran(rec))}"${sp}data-sorotan-report>Buka butiran program</a>\n                </div>`);
-  ganti('aria-label', /(<div class="sorotan__slideshow"[\s\S]*?aria-label=")[^"]*(")/,
+  ganti('laporan-row', /(<(?:div|section) class="btn-row" data-sorotan-report-row)(?: hidden)?>\s*<a class="btn" href="[^"]*"(\s+)data-sorotan-report>[\s\S]*?<\/a>\s*(<\/(?:div|section)>)/,
+    (_, a, sp, tutup) => `${a}>\n                  <a class="btn" href="${escAttr(pautanButiran(rec))}"${sp}data-sorotan-report>Buka butiran program</a>\n                ${tutup}`);
+  ganti('aria-label', /(<(?:div|section) class="sorotan__slideshow"[\s\S]*?aria-label=")[^"]*(")/,
     (_, a, b) => `${a}${escAttr(`Galeri gambar ${rec.tajuk || ''}`)}${b}`);
-  ganti('stage', /(<div class="sorotan__stage" data-sorotan-stage>)[\s\S]*?\s*(?=<\/div>\s*\n\s*<div class="sorotan__controls")/,
+  ganti('stage', /(<(?:div|section) class="sorotan__stage" data-sorotan-stage>)[\s\S]*?\s*(?=<\/(?:div|section)>\s*\n\s*<(?:div|section) class="sorotan__controls")/,
     (_, a) => `${a}\n                ${images.length ? images.map(gambarSlideHtml).join('\n                ') : posterSlideHtml(rec, 0, jumlah, jenama)}\n              `);
   ganti('kiraan', /(<p class="sorotan__count" data-sorotan-count>)[\s\S]*?(<\/p>)/,
     (_, a, b) => `${a}1 / ${images.length || 1}${b}`);
@@ -527,7 +527,7 @@ async function selarasStatistikIndex(aktiviti) {
     await tulisJson(F.statistik, stat);
   }
   const asal = await readFile(F.index, 'utf8');
-  const corak = /(<div class="stat__value" data-bind="statistik\.program">)(\d+)(<\/div>)/;
+  const corak = /(<(?:div|section) class="stat__value" data-bind="statistik\.program">)(\d+)(<\/(?:div|section)>)/;
   if (!corak.test(asal)) throw new Error('index.html: elemen statistik.program tidak dijumpai.');
   const baru = asal.replace(corak, `$1${aktif}$3`);
   if (baru !== asal) await writeFile(F.index, baru, 'utf8');
@@ -575,7 +575,7 @@ async function semakKeselarasan() {
   const aktif = aktiviti.filter((i) => i && i.status !== 'ditarik').length;
   if (stat.program !== aktif) throw new Error(`data/statistik.json: program=${stat.program}, sepatutnya ${aktif}.`);
   const html = await readFile(F.index, 'utf8');
-  const cocok = /<div class="stat__value" data-bind="statistik\.program">(\d+)<\/div>/.exec(html);
+  const cocok = /<(?:div|section) class="stat__value" data-bind="statistik\.program">(\d+)<\/(?:div|section)>/.exec(html);
   if (!cocok || Number(cocok[1]) !== aktif) throw new Error('index.html: nombor statistik.program tidak selaras.');
   const jenama = namaJenama(await bacaJson(F.site));
   const norm = (s) => s.replace(/\s+/g, ' ').replace(/>\s+</g, '><').trim();
