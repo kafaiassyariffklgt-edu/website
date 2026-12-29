@@ -16,7 +16,7 @@
  * <!-- statik:NAMA:tamat -->):
  *   program-seterusnya  index.html          4 program disahkan terdekat
  *   senarai-program     pages/program.html  semua program (terbaru dahulu)
- *   jadual-takwim       pages/takwim.html   semua program mengikut tarikh (terkini dahulu)
+ *   jadual-takwim       pages/takwim.html   semua program ikut tahun (terkini dahulu), Januari–Disember
  *
  * Penggunaan:
  *   node tools/bina-statik.mjs           tulis perubahan ke fail
@@ -315,8 +315,10 @@ function janaJadual(items, hariIni) {
     .filter((item) => item && item.tarikh)
     .sort(
       (a, b) =>
-        String(b.tarikh).localeCompare(String(a.tarikh)) ||
-        String(tarikhTamat(b)).localeCompare(String(tarikhTamat(a)))
+        String(b.tarikh).slice(0, 4).localeCompare(String(a.tarikh).slice(0, 4)) ||
+        String(a.tarikh).localeCompare(String(b.tarikh)) ||
+        String(tarikhTamat(a)).localeCompare(String(tarikhTamat(b))) ||
+        String(a.tajuk || '').localeCompare(String(b.tajuk || ''), 'ms')
     );
   if (!susunan.length) {
     return '<tr class="takwim-table__kosong"><td colspan="7">Tiada program sepadan dengan penapis yang dipilih.</td></tr>';

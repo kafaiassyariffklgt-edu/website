@@ -966,6 +966,28 @@
   min-height: 44px;
 }
 
+.takwim-jadual__tapis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.takwim-jadual__kumpulan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+}
+
+.takwim-jadual__label {
+  color: var(--c-text-soft);
+  font-size: 0.66rem;
+  font-weight: 760;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .takwim-table-wrap {
   /* Kandungan jadual yang lebih lebar digulir di dalam bekas; `contain: paint`
      memastikan lebar dokumen tidak terjejas oleh jadual (Chrome). */

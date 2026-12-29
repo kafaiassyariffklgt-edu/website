@@ -12,8 +12,8 @@
  *      hari ini, hari dipilih dan penanda fasa setiap program.
  *   2. Panel hari dipilih + senarai program bulan yang dipaparkan.
  *   3. Jalur 12 bulan untuk melompat pantas antara bulan dalam tahun yang sama.
- *   4. Jadual penuh program (statik dijana tools/bina-statik.mjs; terkini dahulu)
- *      dengan penapis fasa dan kategori.
+ *   4. Jadual penuh program ikut tahun (statik dijana tools/bina-statik.mjs; Januari hingga Disember)
+ *      dengan penapis tahun, fasa dan kategori.
  *   5. Kiraan detik langsung ke program seterusnya (disahkan, belum tamat).
  *
  * Tiada data peribadi murid dipaparkan; semua tarikh program datang daripada
@@ -254,6 +254,23 @@ function susunanTerbaru(items) {
   );
 }
 
+/** Salinan senarai disusun dari Januari hingga Disember (tarikh menaik). */
+function susunanMenaik(items) {
+  return [...items].sort(
+    (a, b) =>
+      String(a.tarikh).localeCompare(String(b.tarikh)) ||
+      String(a.tarikh_tamat || a.tarikh).localeCompare(String(b.tarikh_tamat || b.tarikh)) ||
+      String(a.tajuk || '').localeCompare(String(b.tajuk || ''), 'ms')
+  );
+}
+
+/** Tahun yang ada dalam data, disusun terkini dahulu (cth. 2027, 2026). */
+function senaraiTahun(items) {
+  return [...new Set(items.map((item) => String(item.tarikh || '').slice(0, 4)))]
+    .filter((tahun) => /^\d{4}$/.test(tahun))
+    .sort((a, b) => b.localeCompare(a));
+}
+
 function programAkanDatang(items, today) {
   return items.filter(
     (item) => item.status === 'disahkan' && item.status_program !== 'selesai' && item.tarikh_tamat >= today
@@ -349,6 +366,7 @@ export async function initTakwim() {
     pilihanSenarai: document.querySelector('[data-takwim-pilihan-senarai]'),
     senaraiBulan: document.querySelector('[data-takwim-senarai-bulan]'),
     fasa: document.querySelector('[data-takwim-fasa]'),
+    tahunJadual: document.querySelector('[data-takwim-tahun-jadual]'),
     kategori: document.querySelector('[data-takwim-kategori]'),
     kiraan: document.querySelector('[data-takwim-kiraan]'),
     jadual: document.querySelector('[data-takwim-jadual]'),
@@ -396,6 +414,7 @@ export async function initTakwim() {
     viewYear: tahunAwal,
     viewMonth: (bulanAwal || 1) - 1,
     selectedDate: masaAwal.tarikh,
+    tahunFilter: '',
     fasaFilter: 'semua',
     kategoriFilter: 'Semua',
   };
@@ -620,7 +639,36 @@ export async function initTakwim() {
 
   /* ---- Jadual penuh ----------------------------------------------------- */
 
+  function sediaTahunJadual() {
+    const tahun = senaraiTahun(state.items);
+    if (!tahun.length) {
+      state.tahunFilter = '';
+      if (els.tahunJadual) els.tahunJadual.innerHTML = '';
+      return;
+    }
+    if (!tahun.includes(state.tahunFilter)) state.tahunFilter = tahun[0];
+    if (!els.tahunJadual) return;
+    els.tahunJadual.innerHTML = tahun
+      .map((nilai) => {
+        const jumlah = state.items.filter((item) => String(item.tarikh).slice(0, 4) === nilai).length;
+        return `<button type="button" class="chip" data-takwim-tahun-pilih="${nilai}"
+          aria-pressed="${nilai === state.tahunFilter}" aria-label="Tahun ${nilai}, ${jumlah} program">${nilai}</button>`;
+      })
+      .join('');
+    els.tahunJadual.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-takwim-tahun-pilih]');
+      if (!btn) return;
+      state.tahunFilter = btn.dataset.takwimTahunPilih || '';
+      els.tahunJadual
+        .querySelectorAll('[data-takwim-tahun-pilih]')
+        .forEach((entry) => entry.setAttribute('aria-pressed', String(entry === btn)));
+      renderJadual();
+    });
+  }
+
   function sediaPenapis() {
+    sediaTahunJadual();
+
     if (els.fasa) {
       const pilihan = [
         { kunci: 'semua', label: 'Semua fasa' },
@@ -660,7 +708,11 @@ export async function initTakwim() {
 
   function renderJadual() {
     if (!els.jadual) return;
-    const tersaring = state.items.filter((item) => {
+    const tahun = state.tahunFilter;
+    const dalamTahun = tahun
+      ? state.items.filter((item) => String(item.tarikh).slice(0, 4) === tahun)
+      : state.items;
+    const tersaring = dalamTahun.filter((item) => {
       const fasa = fasaProgram(item, state.today);
       const cocokFasa =
         state.fasaFilter === 'semua' ||
@@ -671,11 +723,13 @@ export async function initTakwim() {
     });
 
     els.jadual.innerHTML = tersaring.length
-      ? susunanTerbaru(tersaring).map((item) => barisJadual(item, state.today)).join('\n')
-      : '<tr class="takwim-table__kosong"><td colspan="7">Tiada program sepadan dengan penapis yang dipilih.</td></tr>';
+      ? susunanMenaik(tersaring).map((item) => barisJadual(item, state.today)).join('\n')
+      : `<tr class="takwim-table__kosong"><td colspan="7">Tiada program sepadan dengan penapis yang dipilih${tahun ? ` bagi tahun ${esc(tahun)}` : ''}.</td></tr>`;
 
     if (els.kiraan) {
-      els.kiraan.textContent = `${tersaring.length} daripada ${state.items.length} program dipaparkan.`;
+      els.kiraan.textContent = tahun
+        ? `${tersaring.length} daripada ${dalamTahun.length} program tahun ${tahun} dipaparkan · susunan Januari–Disember.`
+        : `${tersaring.length} daripada ${state.items.length} program dipaparkan.`;
     }
   }
 

@@ -24,8 +24,11 @@ Fail utama:
    ini, hari dipilih dan penanda fasa setiap program.
 2. **Panel hari dipilih** + senarai program bulan yang dipaparkan.
 3. **Jalur 12 bulan** untuk lompat pantas dalam tahun yang sama.
-4. **Jadual penuh program** (dijana `tools/bina-statik.mjs`) dengan penapis
-   fasa dan kategori.
+4. **Jadual penuh program** (dijana `tools/bina-statik.mjs`) sebagai paparan
+   ikut tahun (cth. 2027, 2026; tahun terkini dipilih secara lalai), disusun
+   dari Januari hingga Disember dalam setiap tahun, dengan penapis tahun, fasa
+   dan kategori. Tanpa JavaScript, jadual statik memaparkan semua tahun
+   (tahun terkini dahulu) dengan susunan bulan menaik.
 5. **Kiraan detik langsung** ke program seterusnya (disahkan, belum tamat).
 
 ### Elemen/data hook utama
@@ -40,6 +43,7 @@ Fail utama:
 [data-takwim-pilihan-status]     penapis status
 [data-takwim-pilihan-senarai]    paparan senarai/jadual
 [data-takwim-senarai-bulan]      senarai program bulan
+[data-takwim-tahun-jadual]       penapis tahun jadual
 [data-takwim-fasa]               penapis fasa
 [data-takwim-kategori]           penapis kategori
 [data-takwim-jadual]             jadual penuh
@@ -61,7 +65,9 @@ selepas              hari ini > tarikh tamat
 - Butang bulan menggunakan `aria-pressed`.
 - Hari dipilih ditanda dan dikemas kini dalam panel.
 - Butang sebelum/seterusnya mesti ada label yang jelas.
-- Jadual boleh ditapis tanpa memuat semula halaman.
+- Jadual boleh ditapis mengikut tahun, fasa dan kategori tanpa memuat semula halaman.
+- Menukar tahun mengekalkan penapis fasa dan kategori sedia ada; susunan tahun
+  sentiasa Januari hingga Disember.
 - Keadaan kosong mesti dipaparkan dengan teks, bukan grid kosong.
 
 ### Gaya
@@ -105,7 +111,7 @@ Ciri:
 ## 4. Semakan
 
 1. Buka Takwim di desktop dan 390px.
-2. Tukar bulan, pilih hari, tapis fasa/kategori.
+2. Tukar bulan, pilih hari, tukar tahun jadual, tapis fasa/kategori.
 3. Pastikan program hari ini dan cuti ditanda betul.
 4. Pastikan tiada limpahan mendatar halaman.
 5. Uji dengan data kosong atau rangkaian gagal; mesej ralat mesti jelas.
