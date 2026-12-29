@@ -22,6 +22,7 @@ Binding (`wrangler.toml`):
 | `LIVEKIT_URL` | secret | URL LiveKit untuk panggilan dan bilik suara |
 | `LIVEKIT_API_KEY` | secret | Kunci API LiveKit (JWT) |
 | `LIVEKIT_API_SECRET` | secret | Rahsia HMAC token LiveKit |
+| `GITHUB_TOKEN` | secret | Token GitHub untuk status Actions dan `repository_dispatch` terbit program |
 
 **Jangan** masukkan nilai rahsia dalam dokumen, kod atau commit.
 
@@ -143,6 +144,21 @@ setiap saluran dan 300 item setiap seksyen.
 sudah wujud dengan e-mel dan username yang sama, ia **reset**: kata laluan
 dikosongkan, sesi lama dibatalkan dan kod lama dibatalkan.
 
+### Program (draf & terbit)
+
+| Kaedah | Laluan | Fungsi |
+|---|---|---|
+| GET | `/api/program/status` | Status run terakhir workflow GitHub Actions “Terbit Program” |
+| GET | `/api/program/draft` | Senarai 50 draf program terkini (`payload` sebagai array) |
+| POST | `/api/program/draft` | Simpan draf: `{ payload: [...], nota? }`; setiap baris perlu `tarikh` (YYYY-MM-DD) dan `tajuk` |
+| POST | `/api/program/terbit` | Hantar `repository_dispatch` (`terbit-program`) ke GitHub; hanya admin/GPK atau `X-Admin-Key` |
+
+Medan baris draf yang disimpan: `tarikh`, `tajuk`, `kategori`, `kumpulan`,
+`status`, `ringkas`, `sumber`, `slug`. `slug` dikekalkan untuk kemas kini
+program sedia ada; slug kosong bermaksud program baharu (dijana semasa terbit).
+Penerbitan sebenar dibuat oleh workflow `.github/workflows/terbit-program.yml`
+melalui `tools/terbit-program.mjs` (upsert/gabung dengan data sedia ada).
+
 ## 4. Skema D1
 
 ```text
@@ -179,6 +195,16 @@ checklist_items(id, group_id, parent_id, title, done, done_by, done_at,
 `parent_id` kosong untuk item utama dan merujuk item utama dalam `group_id`
 yang sama untuk sub-item (satu aras sahaja).
 
+Jadual draf program (migrasi `012-program-drafts.sql`):
+
+```text
+program_drafts(id, status, payload, nota, created_by, created_at,
+               updated_at, reviewed_by, reviewed_at)
+```
+
+`status` ialah `draf` atau `diterbitkan`; `payload` menyimpan array JSON baris
+program.
+
 Nota:
 
 - Tiada kunci asing dinyatakan dalam skema; integriti dikendalikan oleh kod.
@@ -208,6 +234,7 @@ Nota:
 009-edit-delete.sql
 010-voice-rooms.sql
 011-checklist.sql
+012-program-drafts.sql
 ```
 
 Gunakan:

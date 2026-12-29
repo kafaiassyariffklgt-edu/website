@@ -99,10 +99,20 @@ menamatkan fasa lebih awal.
 4. Jalankan:
 
 ```powershell
-node tools/bina-statik.mjs
+node tools/program.mjs bina --tanpa-semak
 python tools/check-site.py
 node tools/check-motion.mjs
 ```
+
+Cara lebih mudah:
+
+- Tempatan: `node tools/program.mjs tambah ...` mencipta folder
+  `program/<slug>/` + 3 fail JSON + entri `data/aktiviti.json` secara automatik.
+- Papan KAFA (`/program-flow`): draf program baharu atau kemas kini program
+  sedia ada diterbitkan melalui “Terbit satu klik”; workflow
+  `.github/workflows/terbit-program.yml` menjalankan `tools/terbit-program.mjs`
+  yang mencipta folder bagi program baharu dan menyelaraskan `program.json`
+  sedia ada sebelum menjana & menyemak laman.
 
 `check-site.py` mengesahkan JSON program dan medan yang mesti selari dengan
 `data/aktiviti.json`.
@@ -124,6 +134,6 @@ node tools/check-motion.mjs
 
 ## 10. Folder semasa
 
-Repo mempunyai 16 folder program (contoh `raptai-khatam-2026`,
-`lawatan-2026`, `hkm-2026`) dan satu `_templat`. Jangan anggap `_templat`
-sebagai program sebenar.
+Repo mempunyai satu folder program bagi setiap entri `data/aktiviti.json`
+(lebih 180 program; contoh `raptai-khatam-2026`, `lawatan-2026`, `hkm-2026`)
+dan satu `_templat`. Jangan anggap `_templat` sebagai program sebenar.

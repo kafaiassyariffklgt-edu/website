@@ -75,10 +75,13 @@ export function htmlProgramFlow(user, isAdmin) {
             <h2 class="dash-program__title" id="fasaSebelum">Isi program atau paste laporan</h2>
           </div>
         </header>
-        <p class="mon-note"><strong>Cara A (paling mudah, macam Canva):</strong> tekan <em>+ Tambah program</em> dan isi ruang yang disediakan. <strong>Cara B (macam ChatGPT):</strong> paste laporan/pengesahan satu program per baris, atau muat fail <code>.txt</code> / <code>.md</code> / <code>.json</code>, kemudian tekan <em>Ekstrak draf</em>.</p>
+        <p class="mon-note"><strong>Cara A — Program baharu:</strong> tekan <em>+ Tambah program</em> dan isi ruang yang disediakan. <strong>Cara B — Kemas kini program sedia ada:</strong> pilih program daripada senarai, ubah medan yang perlu. <strong>Cara C — Tampal laporan:</strong> paste laporan/pengesahan satu program per baris, atau muat fail <code>.txt</code> / <code>.md</code> / <code>.json</code>, kemudian tekan <em>Ekstrak draf</em>.</p>
         <div class="mon-actions">
           <button id="pfTambahBorang" class="btn btn--primary" type="button">+ Tambah program</button>
-          <button id="pfMuatSedia" class="btn btn--ghost" type="button">Muat data sedia ada</button>
+          <label class="mon-field" for="pfPilihSedia" style="margin:0;flex:1;min-width:240px">Kemas kini program sedia ada
+            <select id="pfPilihSedia"><option value="">— Pilih program —</option></select>
+          </label>
+          <button id="pfMuatSedia" class="btn btn--ghost" type="button">Muat semula senarai</button>
         </div>
         <div id="pfDraft" class="mon-list" style="margin-top:0.65rem"></div>
         <label class="mon-field" for="pfInput">Atau paste laporan / pengesahan di sini
@@ -104,7 +107,7 @@ export function htmlProgramFlow(user, isAdmin) {
             <h2 class="dash-program__title" id="fasaSemasa">Semak draf &amp; terbit</h2>
           </div>
         </header>
-        <p class="mon-note">Semak draf yang dihantar, banding dengan data sedia ada, kemudian ${isAdmin ? '<strong>tekan “Terbit satu klik”</strong> — sistem akan menjana dan mempush sendiri.' : 'minta GPK/admin menekan “Terbit satu klik”.'}</p>
+        <p class="mon-note">Semak draf yang dihantar, banding dengan data sedia ada, kemudian ${isAdmin ? '<strong>tekan “Terbit satu klik”</strong> — sistem akan gabung dengan data sedia ada (program baharu dicipta foldernya, program sedia ada dikemas kini), jana fail, semak &amp; push sendiri.' : 'minta GPK/admin menekan “Terbit satu klik”.'}</p>
         <div class="mon-actions">
           <button id="pfMuatDraf" class="btn btn--ghost" type="button">Muat senarai draf</button>
           <button id="pfBanding" class="btn btn--ghost" type="button">Banding &amp; semak draf ini</button>
@@ -115,7 +118,7 @@ export function htmlProgramFlow(user, isAdmin) {
         <p id="pfStatusActions" class="mon-note" role="status" aria-live="polite"></p>
         <div id="pfDrafList" class="mon-list"></div>
         ${isAdmin ? '<div class="mon-actions"><button id="pfTerbit" class="btn btn--primary" type="button">Terbit satu klik (GPK/admin)</button></div>' : ''}
-        <textarea id="pfOutput" class="mon-field" rows="10" readonly placeholder="Fail janaan (aktiviti.json / program.json) akan muncul di sini..."></textarea>
+        <textarea id="pfOutput" class="mon-field" rows="10" readonly placeholder="Pratonton draf yang dihantar (sistem akan gabung dengan data sedia ada semasa terbit)..."></textarea>
         <div class="mon-actions">
           <button id="pfMuatTurun" class="btn btn--ghost" type="button">Muat turun fail</button>
           <button id="pfSalin" class="btn btn--ghost" type="button">Salin JSON</button>
@@ -185,22 +188,22 @@ python tools/check-site.py</pre>
   }
   function tukarTarikh(teks) {
     var t = String(teks || '').trim();
-    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t);
+    var m = /^(\\d{4})-(\\d{1,2})-(\\d{1,2})/.exec(t);
     if (m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
-    m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(t);
+    m = /^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/.exec(t);
     if (m) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
     var bulan = { januari: 1, februari: 2, mac: 3, april: 4, mei: 5, jun: 6, julai: 7, ogos: 8, september: 9, oktober: 10, november: 11, disember: 12, january: 1, february: 2, march: 3, may: 5, june: 6, july: 7, august: 8, october: 10, december: 12 };
-    m = /^(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/.exec(t);
+    m = /^(\\d{1,2})\\s+([a-zA-Z]+)\\s+(\\d{4})/.exec(t);
     if (m && bulan[m[2].toLowerCase()]) return m[3] + '-' + ('0' + bulan[m[2].toLowerCase()]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
     return '';
   }
   function parseBaris(baris) {
     var tarikh = tukarTarikh(baris);
     if (!tarikh) return null;
-    var baki = baris.replace(/^\s*\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}\s*/, '')
-      .replace(/^\s*\d{1,2}\s+[A-Za-z]+\s+\d{4}\s*/, '')
-      .replace(/^\s*\d{4}-\d{1,2}-\d{1,2}\s*/, '').trim();
-    var bahagian = baki.split(/\s*[·|]\s*|\s+-\s+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var baki = baris.replace(/^\\s*\\d{1,2}[\\/-]\\d{1,2}[\\/-]\\d{2,4}\\s*/, '')
+      .replace(/^\\s*\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4}\\s*/, '')
+      .replace(/^\\s*\\d{4}-\\d{1,2}-\\d{1,2}\\s*/, '').trim();
+    var bahagian = baki.split(/\\s*[·|]\\s*|\\s+-\\s+/).map(function (x) { return x.trim(); }).filter(Boolean);
     var tajuk = bahagian.shift() || '';
     if (!tajuk) return null;
     return {
@@ -223,9 +226,39 @@ python tools/check-site.py</pre>
         });
       } catch (e) {}
     }
-    return t.split(/\r?\n/).map(function (l) { return l.trim(); })
+    return t.split(/\\r?\\n/).map(function (l) { return l.trim(); })
       .filter(function (l) { return l && l.charAt(0) !== '#'; })
       .map(parseBaris).filter(Boolean);
+  }
+  function slugBaris(r) { return r.slug || slug(r.tajuk, r.tarikh); }
+  function adalahSedia(r) {
+    var sl = slugBaris(r);
+    return sedia.some(function (x) { return x && x.slug === sl; });
+  }
+  function tarikhSah(s) {
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(s || ''))) return false;
+    var a = String(s).split('-').map(Number);
+    var dt = new Date(Date.UTC(a[0], a[1] - 1, a[2]));
+    return dt.getUTCFullYear() === a[0] && dt.getUTCMonth() === a[1] - 1 && dt.getUTCDate() === a[2];
+  }
+  function ralatDraf() {
+    if (!draft.length) return 'Tiada program dalam draf.';
+    var wujudSedia = {};
+    sedia.forEach(function (x) { if (x && x.slug) wujudSedia[x.slug] = true; });
+    var dilihat = {};
+    for (var i = 0; i < draft.length; i += 1) {
+      var r = draft[i] || {};
+      if (!tarikhSah(r.tarikh) || !String(r.tajuk || '').trim()) {
+        return 'Baris ' + (i + 1) + ': tarikh (YYYY-MM-DD yang sah) dan tajuk wajib diisi.';
+      }
+      var sl = slugBaris(r);
+      if (dilihat[sl]) return 'Baris ' + (i + 1) + ': slug sama dengan baris ' + dilihat[sl] + ' (' + sl + ').';
+      dilihat[sl] = i + 1;
+      if (!r.slug && wujudSedia[sl]) {
+        return 'Baris ' + (i + 1) + ': program ini sudah wujud (' + sl + '). Guna senarai "Kemas kini program sedia ada".';
+      }
+    }
+    return '';
   }
   function render() {
     var html = '';
@@ -233,6 +266,7 @@ python tools/check-site.py</pre>
       html += '<div class="mon-item" style="display:grid;gap:0.45rem">' +
         '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center">' +
         '<strong>Program ' + (i + 1) + '</strong>' +
+        '<span class="mon-item__meta">' + (adalahSedia(r) ? 'Kemas kini sedia ada · ' + esc(slugBaris(r)) : 'Program baharu') + '</span>' +
         '<button class="btn btn--ghost" type="button" data-padam="' + i + '">Padam</button></div>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.45rem">' +
         '<label class="mon-field" style="margin:0">Tarikh<input type="date" data-i="' + i + '" data-k="tarikh" value="' + esc(r.tarikh || '') + '"></label>' +
@@ -291,6 +325,30 @@ python tools/check-site.py</pre>
     return JSON.stringify(draft.map(function (r, i) {
       return { id: i + 1, tarikh: r.tarikh, tajuk: r.tajuk, kategori: r.kategori || '' };
     }), null, 2);
+  }
+  function isiPilihanSedia() {
+    var sel = $('pfPilihSedia');
+    if (!sel) return;
+    var dipilih = sel.value;
+    var html = '<option value="">— Pilih program —</option>';
+    sedia.slice().sort(function (a, b) {
+      return String((b && b.tarikh) || '').localeCompare(String((a && a.tarikh) || ''));
+    }).forEach(function (x) {
+      if (!x || !x.slug) return;
+      html += '<option value="' + esc(x.slug) + '">' + esc((x.tarikh || '') + ' · ' + (x.tajuk || x.slug)) + '</option>';
+    });
+    sel.innerHTML = html;
+    if (dipilih) sel.value = dipilih;
+  }
+  function muatSedia() {
+    return fetch(SITE + '/data/aktiviti.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (arr) {
+        sedia = Array.isArray(arr) ? arr : [];
+        isiPilihanSedia();
+        render();
+        return sedia;
+      });
   }
   function paparDraf() {
     var box = $('pfDrafList');
@@ -356,6 +414,8 @@ python tools/check-site.py</pre>
       });
       draftId = pilih.id;
       render();
+      var ralat = ralatDraf();
+      if (ralat) { setRingkasan(ralat); return; }
       var payload = null;
       try { payload = JSON.parse(binaAktiviti()); } catch (err) {}
       if (payload && payload.length) terbitSekarang(payload, pilih.id);
@@ -366,7 +426,8 @@ python tools/check-site.py</pre>
       if (d) {
         draft = (d.payload || []).map(function (x) {
           return { tarikh: x.tarikh || '', tajuk: x.tajuk || '', kategori: x.kategori || 'Lain-lain',
-            kumpulan: x.kumpulan || 'murid', status: x.status || 'disahkan', ringkas: x.ringkas || '', sumber: x.sumber || '' };
+            kumpulan: x.kumpulan || 'murid', status: x.status || 'disahkan', ringkas: x.ringkas || '',
+            sumber: x.sumber || '', slug: x.slug || '' };
         });
         draftId = d.id;
         render(); setRingkasan('Draf dimuat: ' + draft.length + ' program. Semak sebelum terbit.');
@@ -389,21 +450,33 @@ python tools/check-site.py</pre>
     setRingkasan('Diekstrak: ' + draft.length + ' program keseluruhan. Semak sebelum hantar/terbit.');
   });
   $('pfMuatSedia').addEventListener('click', function () {
-    fetch(SITE + '/data/aktiviti.json', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (arr) {
-        sedia = arr;
-        draft = arr.map(function (x) {
-          return { tarikh: x.tarikh || '', tajuk: x.tajuk || '', kategori: x.kategori || 'Lain-lain',
-            kumpulan: x.kumpulan || 'murid', status: x.status || 'disahkan', ringkas: x.ringkas || '',
-            sumber: x.sumber || '', slug: x.slug || '' };
-        });
-        render(); setRingkasan('Dimuat ' + arr.length + ' rekod sedia ada dari aktiviti.json.');
-      })
+    muatSedia()
+      .then(function () { setRingkasan('Senarai ' + sedia.length + ' program sedia ada dimuat semula.'); })
       .catch(function () { setRingkasan('Gagal memuat aktiviti.json dari laman.'); });
   });
+  $('pfPilihSedia').addEventListener('change', function () {
+    var slugDipilih = this.value;
+    if (!slugDipilih) return;
+    var x = sedia.filter(function (i) { return i && i.slug === slugDipilih; })[0];
+    this.value = '';
+    if (!x) return;
+    var wujud = draft.some(function (r) { return slugBaris(r) === x.slug; });
+    if (wujud) {
+      setRingkasan('Program "' + (x.tajuk || x.slug) + '" sudah ada dalam senarai draf di bawah.');
+      return;
+    }
+    draftId = '';
+    draft.push({
+      tarikh: x.tarikh || '', tajuk: x.tajuk || '', kategori: x.kategori || 'Lain-lain',
+      kumpulan: x.kumpulan || 'murid', status: x.status || 'disahkan',
+      ringkas: x.ringkas || '', sumber: x.sumber || '', slug: x.slug || ''
+    });
+    render();
+    setRingkasan('Program sedia ada dimuatkan ke draf: ' + (x.tajuk || x.slug) + '. Ubah medan, kemudian Hantar draf atau Terbit.');
+  });
   $('pfHantarDraf').addEventListener('click', function () {
-    if (!draft.length) { setRingkasan('Tiada program untuk dihantar.'); return; }
+    var ralat = ralatDraf();
+    if (ralat) { setRingkasan(ralat); return; }
     api('/api/program/draft', 'POST', { payload: draft, nota: $('pfNota').value.trim() })
       .then(function (res) {
         if (!res.data.ok) { setRingkasan('Ralat: ' + (res.data.error || res.status)); return; }
@@ -426,11 +499,13 @@ python tools/check-site.py</pre>
       .then(function (r) { return r.json(); })
       .then(function (arr) {
         sedia = arr;
+        isiPilihanSedia();
+        render();
         var lama = {}, dup = {}, ralat = 0;
         arr.forEach(function (x) { lama[x.slug] = x; });
         draft.forEach(function (r) {
           var sl = r.slug || slug(r.tajuk, r.tarikh);
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(r.tarikh) || !r.tajuk) ralat += 1;
+          if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(r.tarikh) || !r.tajuk) ralat += 1;
           if (dup[sl]) ralat += 1; dup[sl] = true;
         });
         var baru = draft.filter(function (r) { return !lama[r.slug || slug(r.tajuk, r.tarikh)]; }).length;
@@ -457,6 +532,8 @@ python tools/check-site.py</pre>
   $('pfSalin').addEventListener('click', function () { salin($('pfOutput').value); });
   var btnTerbit = $('pfTerbit');
   if (btnTerbit) btnTerbit.addEventListener('click', function () {
+    var ralat = ralatDraf();
+    if (ralat) { setRingkasan(ralat); return; }
     var payload = null;
     try { payload = JSON.parse(binaAktiviti()); } catch (e) {}
     if (!payload || !payload.length) { setRingkasan('Tiada program untuk diterbitkan.'); return; }
@@ -465,6 +542,9 @@ python tools/check-site.py</pre>
   var b = $('sideToggle'), s = $('papanSide');
   if (b && s) b.addEventListener('click', function () {
     b.setAttribute('aria-expanded', String(s.classList.toggle('is-open')));
+  });
+  muatSedia().catch(function () {
+    setRingkasan('Senarai program sedia ada tidak dapat dimuatkan. Cuban tekan "Muat semula senarai".');
   });
 })();
 </script>

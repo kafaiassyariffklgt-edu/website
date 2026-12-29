@@ -24,11 +24,11 @@ jobs:
         run: node tools/terbit-program.mjs
       - name: Jana fail terbitan dan semak laman
         run: |
-          node tools/bina-statik.mjs
+          node tools/program.mjs bina --tanpa-semak
           node tools/bina-pangkalan-data.mjs
-          node tools/bina-konteks.mjs
           node tools/bina-sitemap.mjs
           python tools/check-site.py
+          node tools/check-motion.mjs
       - name: Commit dan push ke main
         env:
           NOTA: ${{ github.event.client_payload.nota }}
